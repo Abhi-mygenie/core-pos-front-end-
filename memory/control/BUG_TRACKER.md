@@ -1,3 +1,9 @@
+**CURRENT 2026-12-01 — FAST LANE IMPLEMENTED: BUG-764 → GATE_5A_IMPLEMENTED.** Room Bill (Order View) double-count fix. `OrderCard.jsx` L116: added `getOrderById` to `useOrders()` destructure. L268-269: `const orderForPrint = getOrderById(orderId) || order;` — mirrors `TableCard.handlePrintBill` exactly. Compile: 0 new warnings. EXIT GATE 5/5 PASS. Owner approved Fast Lane (R5 hotspot exception, print path, 1 file, 2 lines). **Next: QA spot-check on preprod** — room order Bill from Order View: Grand Total = food + transfers + roomBal (not doubled). Table View regression check. Owner smoke → CLOSURE.
+
+
+**CURRENT 2026-12-01 — INTAKE: BUG-764 REGISTERED (GATE_1_INTAKE_COMPLETE, P0/CRITICAL, dec_sprint).** Room Bill (Order View) — Print Bill double-counts transfers + room balance; side-effect of BUG-755. `OrderCard.handlePrintBill` L265 uses enriched `order` prop (food+transfers+roomBal from BUG-755 display fix) → `buildBillPrintPayload` adds associatedTotal + roomBal again → Grand Total = food + 2×transfers + 2×roomBal. Table View correct (uses `getOrderById`). Fix: 1 line in `OrderCard.jsx` L265. Fast Lane eligible (owner approve). **OD-764-01 OPEN:** Fast Lane or full Gate 2-3? Client ALL, Assignee Abhishek. Intake: `change_requests/BUG-764_ROOM_BILL_ORDER_VIEW_DOUBLE_COUNT_INTAKE.md`.
+
+
 **CURRENT 2026-11-28 — GATE_5A_IMPLEMENTED: BUG-759..763 ringer/YTC pack (registry sync).** Code @ `784aedf0` on tip built from `ultimate-fix`/`430edce9` + intake/IA/plan. Status advanced owner-directed after Gates 1–3 backfill. **Push target: `core/fix_ui`** for other-agent merge (not pushing `ultimate-fix` this pass). Next: merge + owner smoke (Accept flash, Mute color, compact banner, Sidebar unlock, Mute grey).
 
 
