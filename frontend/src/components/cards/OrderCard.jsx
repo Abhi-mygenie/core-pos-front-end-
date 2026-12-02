@@ -113,7 +113,7 @@ const OrderCard = ({
   const { getProductById } = useMenu();
   const { restaurant, printerAgents, currencySymbol } = useRestaurant(); // CR-112: added currencySymbol
   const { user, permissions, hasPermission } = useAuth(); // BUG-628: +permissions for dispatch role_name // CR-489: +hasPermission
-  const { updateOrder } = useOrders();
+  const { updateOrder, getOrderById } = useOrders(); // BUG-764
 
   if (!order) return null;
 
@@ -262,7 +262,11 @@ const OrderCard = ({
       // dashboard re-print recompute branch (buildBillPrintPayload) uses the
       // same SC/Tip/Delivery GST rates as the live Collect Bill flow.
       // Missing/unset → 0 (force-0 fallback per frozen rule §1 row 10).
-      await printOrder(orderId, 'bill', null, order, scPctForPrint, {
+      // BUG-764: use getOrderById to get food-only order.amount (mirrors TableCard.handlePrintBill).
+      // order prop has enriched amount (food+transfers+roomBal) after BUG-755 display fix —
+      // feeding it to buildBillPrintPayload double-counts associatedTotal + roomBalance.
+      const orderForPrint = getOrderById(orderId) || order;
+      await printOrder(orderId, 'bill', null, orderForPrint, scPctForPrint, {
         serviceChargeTaxPct:  restaurant?.serviceChargeTaxPct  || 0,
         deliveryChargeGstPct: restaurant?.deliveryChargeGstPct || 0,
       }, printerAgents || []);
