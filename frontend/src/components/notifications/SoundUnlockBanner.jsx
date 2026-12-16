@@ -4,6 +4,19 @@
 // "Turn on ringer" unlocks audio; "Keep it silent" uses existing sidebar Silent Mode.
 import { VolumeX } from 'lucide-react';
 import { useNotifications } from '../../contexts/NotificationContext';
+import { useAuth } from '../../contexts/AuthContext';
+
+// CR-568: Android APK WebView exposes window.MyGenieNative; autoplay is always allowed there
+// and the app rings natively, so the browser unlock banner is never needed.
+export const isNativeApp = () => typeof window !== 'undefined' && !!window.MyGenieNative;
+
+// CR-568: browser-specific wording for where to allow sound.
+export const soundHintText = (ua) => {
+  const agent = ua != null ? ua : (typeof navigator !== 'undefined' ? navigator.userAgent || '' : '');
+  return /firefox/i.test(agent)
+    ? 'To keep ringing after refresh: browser padlock → Permissions → Autoplay → Allow Audio and Video'
+    : 'To keep ringing after refresh: browser padlock → Site settings → Sound → Allow';
+};
 
 export default function SoundUnlockBanner() {
   const {
@@ -13,6 +26,11 @@ export default function SoundUnlockBanner() {
     setSoundEnabled,
     unlockAudioNow,
   } = useNotifications();
+  const { isAuthenticated } = useAuth();
+
+  // CR-568: never on the login / logged-out screen (the unlock probe only runs after login)
+  // and never inside the APK.
+  if (!isAuthenticated || isNativeApp()) return null;
 
   // Hide when unlocked, no block stamp, or staff chose Silent (Keep it silent / sidebar).
   if (!audioBlockedAt || audioUnlocked || !soundEnabled) return null;
@@ -50,7 +68,7 @@ export default function SoundUnlockBanner() {
         </button>
       </div>
       <p className="px-1 pb-0.5 text-[10px] leading-snug text-white/85" data-testid="sound-unlock-banner-hint">
-        To keep ringing after refresh: browser padlock → Site settings → Sound → Allow
+        {soundHintText()}
       </p>
     </div>
   );

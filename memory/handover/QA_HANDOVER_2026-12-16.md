@@ -56,6 +56,10 @@ Setup: two POS devices (or two browsers) A and B, same restaurant, both logged i
 | T23 | Cancel id | A cancels order 7; B | Socket and FCM carry `order_id` 7 (not 0); B one banner; cancelling two different orders within 8 s gives two banners |
 | T24 | Old backend fallback | Run web against a backend without the change | No crash; Place mutes only its own `new_order` (3 s), aggregator rings, failed place-order mutes nothing |
 | T25 | Tone routes | Settings > Order Alerts: upload and clear a tone | 200, no 404 (`order-alert-tone` routes restored) |
+| T26 | Order edit alert | A adds items to an existing order; B open (any role) | B rings `item_added` once and shows one "Items added to order" banner (`Order #seq`); A is silent. B also gets the FCM when the tab is hidden |
+| T27 | Banner logged out | Open the login page / log out (Chromium and Firefox) | No red "Turn on ringer" banner |
+| T28 | Banner in APK | Open the APK, login, dashboard | Red banner never shown; Silent Mode button still works |
+| T29 | Banner hint | Browser blocks sound after login | Chromium: "Site settings -> Sound -> Allow"; Firefox: "Permissions -> Autoplay -> Allow Audio and Video" |
 
 ## 3. Regression tests
 
