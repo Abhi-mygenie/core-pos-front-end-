@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   X, ArrowLeft, Store, Clock, Receipt, CreditCard, Percent,
-  Tags, Printer, Ban, LayoutGrid, Truck, SlidersHorizontal, Bell,
+  Tags, Printer, Ban, LayoutGrid, Truck, SlidersHorizontal, Bell, Volume2,
 } from "lucide-react";
 import { COLORS } from "../../constants";
 
@@ -13,6 +13,7 @@ import { OperatingHoursView, PaymentMethodsView, DiscountTypesView, PrintersView
 import { TableManagementView } from "./settings/TableManagementView";
 // Notification Tester
 import NotificationTester from "../layout/NotificationTester";
+import OrderAlertToneView from "./settings/OrderAlertToneView";
 
 // ─── Tile Definitions ───────────────────────────────────────────────────────
 const TILES = [
@@ -27,6 +28,7 @@ const TILES = [
   { id: "delivery-settings", label: "Delivery Settings", icon: Truck },
   { id: "general-settings", label: "General Settings", icon: SlidersHorizontal },
   { id: "service-charge", label: "Service Charge", icon: Percent },
+  { id: "order-alerts", label: "Order Alerts", icon: Volume2 },
   { id: "notification-test", label: "Test Notifications", icon: Bell },
 ];
 
@@ -43,6 +45,7 @@ const DETAIL_VIEWS = {
   "delivery-settings": DeliverySettingsView,
   "general-settings": GeneralSettingsView,
   "service-charge": ServiceChargeView,
+  "order-alerts": OrderAlertToneView,
   "notification-test": NotificationTester,
 };
 

@@ -156,6 +156,10 @@ export const fromAPI = {
         confirmOrderShowTab: toBool(basic.confirm_order_show_tab),
         confirmOrderTone:    basic.confirm_order_tone || 'default',
         locationSelection:   basic.locationSelection  || 'scanner',
+        // Additive shared order-alert options (custom ringtone + until-accept)
+        orderAlertCustomUrl: basic.order_alert_custom_url || basic.orderAlertCustomUrl || null,
+        orderAlertRingUntilAccept: !!(basic.order_alert_ring_until_accept ?? basic.orderAlertRingUntilAccept),
+        orderAlertRingMaxSeconds: parseInt(basic.order_alert_ring_max_seconds ?? basic.orderAlertRingMaxSeconds, 10) || 300,
         searchBy: Array.isArray(advanced.search_by) ? advanced.search_by : [],
         // CR-135 pass-throughs (no UI — echo back in toAPI to avoid clearing)
         aggregatorOrderTone:    basic.aggregator_order_tone    || 'buzzer',
@@ -269,6 +273,8 @@ export const toAPI = {
         confirm_order_show_tab: toYesNo(s5.confirmOrderShowTab),
         confirm_order_tone:   s5.confirmOrderTone,
         locationSelection:    s5.locationSelection,
+        order_alert_ring_until_accept: !!s5.orderAlertRingUntilAccept,
+        order_alert_ring_max_seconds: parseInt(s5.orderAlertRingMaxSeconds, 10) || 300,
         // Screen 5 — CR-135 pass-throughs
         aggregator_order_tone:    s5.aggregatorOrderTone,
         aggregator_auto_kot:      toYesNo(s5.aggregatorAutoKot),

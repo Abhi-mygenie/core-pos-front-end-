@@ -33,16 +33,24 @@ if (firebaseConfig.projectId) {
     const title = data.title || payload.notification?.title || 'MyGenie POS';
     const body = data.body || payload.notification?.body || 'New notification';
     const sound = data.sound || '';
+    const isSilent = sound === 'silent';
+    const orderId = data.orderid || data.order_id || data.orderId || '';
 
-    // Show native notification
+    // Show native notification — stronger tray alert for non-silent (Android screen-off backup)
     const options = {
       body: body,
       icon: '/logo192.png',
       badge: '/logo192.png',
-      tag: data.type || 'notification',
+      tag: orderId
+        ? `order-${orderId}`
+        : (data.type || data.notification_type || 'notification'),
       data: data,
-      requireInteraction: sound !== 'silent',
+      requireInteraction: !isSilent,
+      renotify: !isSilent,
     };
+    if (!isSilent) {
+      options.vibrate = [200, 100, 200, 100, 400];
+    }
 
     self.registration.showNotification(title, options);
 

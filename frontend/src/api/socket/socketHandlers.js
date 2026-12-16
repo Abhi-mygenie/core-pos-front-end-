@@ -14,6 +14,7 @@ import { fromAPI as orderFromAPI } from '../transforms/orderTransform';
 import { fromAPI as productFromAPI } from '../transforms/productTransform';
 import { fetchSingleOrderForSocket } from '../services/orderService';
 import { toast } from '../../hooks/use-toast';
+import { playOrderAlert } from '../../utils/playOrderAlert';
 
 // BUG-089 (POS3.0): Dedup map — tracks orderIds recently processed by
 // handleOrderDataEvent (v2 payload events). When handleUpdateFoodStatus
@@ -542,6 +543,57 @@ export const handleUpdateOrderStatus = async (message, { updateOrder, removeOrde
  * Owner directive Q-082-4: channel-based fallback at former L508-511 RETIRED.
  * Runtime validated 2026-05-17 (restaurant 478, order 868557).
  */
+/**
+ * Dedicated POS ringer from POST /order-alert → channel order_alert_${rid}.
+ * Payload object (food_update-style): { type, order_id, restaurant_id, alert_kind, sound, source }
+ * Also tolerates being passed as a one-element args array.
+ * Optional actions.getOrderById resolves restaurant sequential orderNumber for banners.
+ */
+export const handleOrderAlert = (message, { getOrderById } = {}) => {
+  const payload = Array.isArray(message)
+    ? (message[0] && typeof message[0] === 'object' ? message[0] : null)
+    : (message && typeof message === 'object' ? message : null);
+
+  if (!payload || !payload.sound) {
+    log('WARN', 'order-alert ignored — missing sound payload', message);
+    return;
+  }
+
+  const orderId = payload.order_id != null ? Number(payload.order_id) : null;
+  const orderNumber = (orderId && getOrderById)
+    ? (getOrderById(orderId)?.orderNumber || null)
+    : null;
+  log('INFO', `order-alert received: orderId=${orderId}, orderNumber=${orderNumber || ''}, alert_kind=${payload.alert_kind}, sound=${payload.sound}, sound_url=${payload.sound_url || ''}, ring_until_accept=${!!payload.ring_until_accept}, source=${payload.source || ''}`);
+
+  playOrderAlert({
+    sound: payload.sound,
+    orderId,
+    source: payload.source ? `socket-order-alert:${payload.source}` : 'socket-order-alert',
+    alertKind: payload.alert_kind || null,
+    soundUrl: payload.sound_url || null,
+    ringUntilAccept: !!payload.ring_until_accept,
+    ringMaxSeconds: payload.ring_max_seconds != null ? Number(payload.ring_max_seconds) : null,
+  });
+
+  // CR-440: enqueue top banner from socket when Banners toggle is ON (NotificationContext listens).
+  // Cancel uses sound=silent but still needs a banner on other devices (banner only, no ring).
+  const isCancelSilent = payload.source === 'cancel_silent'
+    || /cancel/i.test(String(payload.source || ''));
+  if (payload.sound !== 'silent' || isCancelSilent) {
+    try {
+      window.dispatchEvent(new CustomEvent('mygenie:order-alert-banner', {
+        detail: {
+          orderId,
+          orderNumber,
+          sound: payload.sound,
+          alertKind: payload.alert_kind || null,
+          source: payload.source || null,
+        },
+      }));
+    } catch { /* ignore */ }
+  }
+};
+
 export const handleScanNewOrder = (message, { addOrder }) => {
   if (!Array.isArray(message) || message.length < 4) {
     log('ERROR', 'Invalid scan-new-order message format', message);
@@ -566,6 +618,8 @@ export const handleScanNewOrder = (message, { addOrder }) => {
     log('INFO', `scan-new-order: skipping order ${orderId} (fOrderStatus=${fOrderStatus} → Hold)`);
     return;
   }
+
+  // Ringer is dedicated order_alert_${rid} (handleOrderAlert) — not nested on scan-new-order.
 
   // New format: parse full order through orderFromAPI.order() — same as handleNewOrder
   if (hasFullPayload) {

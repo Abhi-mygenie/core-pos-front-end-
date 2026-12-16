@@ -346,22 +346,43 @@ export const useOrderPollingReconciliation = () => {
     };
   }, [isAuthenticated, restaurantLoaded, pollOnce]);
 
-  // --- Visibility listener (resume kick) ---------------------------------
+  // --- Resume listeners (visibility + focus/pageshow) --------------------
+  // Some WebViews keep visibilityState=visible while backgrounded; focus /
+  // pageshow still fire on foreground. Shared debounce avoids stampede.
   useEffect(() => {
-    if (typeof document === 'undefined') return undefined;
+    if (typeof document === 'undefined' || typeof window === 'undefined') {
+      return undefined;
+    }
 
-    const onVisChange = () => {
-      if (document.visibilityState !== 'visible') return;
+    const scheduleResumePoll = (trigger) => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+        return;
+      }
       if (visibleTimerRef.current) clearTimeout(visibleTimerRef.current);
       visibleTimerRef.current = setTimeout(() => {
-        pollOnce('visibility');
+        pollOnce(trigger);
         visibleTimerRef.current = null;
       }, POLL_VISIBLE_DEBOUNCE_MS);
     };
 
+    const onVisChange = () => {
+      if (document.visibilityState !== 'visible') return;
+      scheduleResumePoll('visibility');
+    };
+
+    const onFocus = () => scheduleResumePoll('focus');
+    const onPageShow = (e) => {
+      // Always kick on pageshow; persisted=true is bfcache restore.
+      scheduleResumePoll(e?.persisted ? 'pageshow-bfcache' : 'pageshow');
+    };
+
     document.addEventListener('visibilitychange', onVisChange);
+    window.addEventListener('focus', onFocus);
+    window.addEventListener('pageshow', onPageShow);
     return () => {
       document.removeEventListener('visibilitychange', onVisChange);
+      window.removeEventListener('focus', onFocus);
+      window.removeEventListener('pageshow', onPageShow);
       if (visibleTimerRef.current) {
         clearTimeout(visibleTimerRef.current);
         visibleTimerRef.current = null;

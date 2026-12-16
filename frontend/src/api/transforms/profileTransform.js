@@ -401,6 +401,28 @@ export const fromAPI = {
       // 'default' / 'buzzer'. See utils/toneMapper.js for the FE consumer.
       confirmOrderTone: apiSettings.settings?.confirm_order_tone ?? apiSettings.confirm_order_tone ?? null,
 
+      // Additive shared order-alert options (socket ringer; dual-write payload)
+      orderAlertCustomUrl:
+        apiSettings.settings?.order_alert_custom_url
+        ?? apiSettings.settings?.orderAlertCustomUrl
+        ?? apiSettings.order_alert_custom_url
+        ?? apiSettings.orderAlertCustomUrl
+        ?? null,
+      orderAlertRingUntilAccept: toBoolean(
+        apiSettings.settings?.order_alert_ring_until_accept
+        ?? apiSettings.settings?.orderAlertRingUntilAccept
+        ?? apiSettings.order_alert_ring_until_accept
+        ?? apiSettings.orderAlertRingUntilAccept
+      ),
+      orderAlertRingMaxSeconds: parseInt(
+        apiSettings.settings?.order_alert_ring_max_seconds
+        ?? apiSettings.settings?.orderAlertRingMaxSeconds
+        ?? apiSettings.order_alert_ring_max_seconds
+        ?? apiSettings.orderAlertRingMaxSeconds
+        ?? 300,
+        10
+      ) || 300,
+
       // POS2-007 Phase 1 — pass-through ONLY (no FE consumer this CR).
       // Owner directive 2026-05-09: "just put in transform don't map".
       // Exposed for any future settings-page UI; do NOT add a consumer

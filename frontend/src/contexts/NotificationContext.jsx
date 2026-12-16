@@ -9,6 +9,81 @@ import { mapConfirmOrderTone, mapAggregatorOrderTone } from '../utils/toneMapper
 import { getRestaurantRef } from '../utils/restaurantRef';
 import { enqueueYtcFcm } from '../utils/ytcFcmPending';
 import SoundUnlockBanner from '../components/notifications/SoundUnlockBanner';
+import { playOrderAlert } from '../utils/playOrderAlert';
+import { isLocalActorAlert, wasAlertPlayed } from '../utils/localAlertMute';
+import {
+  startScreenWakeLock,
+  stopScreenWakeLock,
+} from '../utils/screenWakeLock';
+
+// Local socket-ringer spike: skip in-app FCM + red unlock banner (CRA restart required).
+const DISABLE_FCM = process.env.REACT_APP_DISABLE_FCM === 'true';
+
+// Socket order-alert dual-writes these — skip FCM audible when page is visible
+// to avoid double ring. Includes ready/serve now that BE dual-writes them too.
+const SOCKET_OWNED_ALERT_SOUNDS = new Set([
+  'confirm_order',
+  'forty_five_sec_buzzer',
+  'five_sec_buzzer',
+  'ten_sec_buzzer',
+  'new_order',
+  'swiggy_new_order',
+  'order_ready',
+  'attend_table',
+  'silent',
+]);
+
+const ALERT_KIND_BANNER_COPY = {
+  order_ready: { title: 'Ready to serve', body: 'An item is ready to be served' },
+  attend_table: { title: 'Order served', body: 'An order has been served' },
+  order_tone: { title: 'New order', body: 'Incoming order alert' },
+  alert: { title: 'Order alert', body: 'Incoming order alert' },
+};
+
+// Dual-write (FCM + socket) banners: ready / serve / cancel.
+// First path to claim wins for 8s; the other is suppressed.
+const DUAL_ALERT_BANNER_CLAIM_MS = 8000;
+const DUAL_ALERT_BANNER_KINDS = new Set(['order_ready', 'attend_table', 'cancel']);
+const dualAlertBannerClaims = new Map();
+
+const dualAlertBannerKey = (kind, orderId) => {
+  const raw = orderId != null && orderId !== '' ? String(orderId) : '';
+  const id = raw && raw !== '0' ? raw : '';
+  return id ? `${kind}:${id}` : kind;
+};
+
+/** @returns {boolean} true if this path should show the dual-write banner */
+const claimDualAlertBanner = (kind, orderId) => {
+  if (!DUAL_ALERT_BANNER_KINDS.has(kind)) return true;
+  const key = dualAlertBannerKey(kind, orderId);
+  const now = Date.now();
+  const prev = dualAlertBannerClaims.get(key);
+  if (prev && now - prev < DUAL_ALERT_BANNER_CLAIM_MS) return false;
+  dualAlertBannerClaims.set(key, now);
+  for (const [k, at] of dualAlertBannerClaims) {
+    if (now - at >= DUAL_ALERT_BANNER_CLAIM_MS) dualAlertBannerClaims.delete(k);
+  }
+  return true;
+};
+
+/** Map FCM sound / title+body → dual-write banner kind, or null. */
+const dualAlertKindFromFcm = (resolvedSound, title = '', body = '') => {
+  if (resolvedSound === 'order_ready') return 'order_ready';
+  if (resolvedSound === 'attend_table' || resolvedSound === 'order_serve') return 'attend_table';
+  const text = `${title} ${body}`;
+  if (/cancel/i.test(text)) return 'cancel';
+  if (/\bready\b/i.test(text)) return 'order_ready';
+  if (/\bserved\b|\battend\b/i.test(text)) return 'attend_table';
+  return null;
+};
+
+/** Map socket alertKind / sound / cancel source → dual-write banner kind, or null. */
+const dualAlertKindFromSocket = ({ alertKind, sound, isCancelSilent }) => {
+  if (isCancelSilent) return 'cancel';
+  if (alertKind === 'order_ready' || sound === 'order_ready') return 'order_ready';
+  if (alertKind === 'attend_table' || sound === 'attend_table' || sound === 'order_serve') return 'attend_table';
+  return null;
+};
 
 const NotificationContext = createContext(null);
 
@@ -72,9 +147,15 @@ const isAggregatorOrderNotification = (data, resolvedSound) => {
 export const NotificationProvider = ({ children }) => {
   const { isAuthenticated } = useAuth();
   const [notifications, setNotifications] = useState([]);
-  const [soundEnabled, setSoundEnabled] = useState(true);
+  // Preference only (Silent vs want sound) — does NOT mean browser autoplay is unlocked.
+  const [soundEnabled, setSoundEnabled] = useState(() => {
+    try { return localStorage.getItem('mygenie_sound_enabled') !== 'false'; }
+    catch { return true; }
+  });
   // CR-440: FCM notification banner kill switch — per-device localStorage, default ON
+  // DISABLE_FCM forces banners off for socket-ringer local test.
   const [notificationsEnabled, setNotificationsEnabled] = useState(() => {
+    if (DISABLE_FCM) return false;
     try { return localStorage.getItem('mygenie_notifications_enabled') !== 'false'; }
     catch { return true; }
   });
@@ -98,6 +179,13 @@ export const NotificationProvider = ({ children }) => {
   audioUnlockedRef.current = audioUnlocked;
   const soundEnabledRef = useRef(soundEnabled);
   soundEnabledRef.current = soundEnabled;
+  const notificationsEnabledRef = useRef(notificationsEnabled);
+  notificationsEnabledRef.current = notificationsEnabled;
+  const [notificationPermission, setNotificationPermission] = useState(() => {
+    if (typeof Notification === 'undefined') return 'unsupported';
+    return Notification.permission;
+  });
+  const pendingHiddenAlertRef = useRef(null); // FCM/SW payload received while page hidden
 
   // =========================================================================
   // PROCESS NOTIFICATION — play sound + show toast + add to list
@@ -118,6 +206,7 @@ export const NotificationProvider = ({ children }) => {
     // dedup/mute gating, so the panel can prove whether an order's payload arrived.
     const diagSource = payload.__source || 'simulate';
     const diagOrderId = String(data.orderid || data.order_id || data.orderId || '');
+    // BE FCM uses `orderid`; keep underscore/camel aliases for older payloads.
     try { fcmDiagLog.add('received', { source: diagSource, order_id: diagOrderId, type: data.type || data.notification_type || '', title, body }); } catch { /* ignore */ }
 
     // BUG-034 (Apr-2026): deduplicate notifications that arrive via both the
@@ -135,7 +224,11 @@ export const NotificationProvider = ({ children }) => {
     lastNotifTimeRef.current = now;
 
     // Determine sound: explicit key > inferred from content
-    const soundKey = data.sound || data.notification_sound || '';
+    // Strip .wav/.mp3 if BE/channel stamps filename instead of key.
+    const rawSoundKey = data.sound || data.notification_sound || '';
+    const soundKey = typeof rawSoundKey === 'string'
+      ? rawSoundKey.replace(/\.(wav|mp3|ogg)$/i, '')
+      : rawSoundKey;
     let resolvedSound = soundKey || inferSoundFromContent(title, body);
 
     // BUG-600 — Aggregator order tone override.
@@ -199,41 +292,83 @@ export const NotificationProvider = ({ children }) => {
       } catch { /* ignore */ }
     }
 
+    // BE served ringtone is order_serve; FE wav catalog uses attend_table.
+    if (resolvedSound === 'order_serve') {
+      console.log('[Notification] Alias order_serve → attend_table');
+      resolvedSound = 'attend_table';
+    }
+
     console.log('[Notification] Extracted - title:', title, '| body:', body);
     console.log('[Notification] Sound - from payload:', soundKey, '| resolved:', resolvedSound);
 
-    // Play sound only after sidebar Ringer unlock (Tap to enable) and not Silent Mode.
-    // Mute/snooze is instance-only (stop current audio) — do not suppress later FCM by orderId.
+    // Socket order-alert owns new-order / YTC / aggregator tones while visible
+    // (avoid double ring). Ready/served and other FCM-only keys still play.
+    // When hidden, play all via FCM fallback (socket HTMLAudio may be frozen).
+    // silent still stops current audio. Unlock banner if locked so staff can enable for socket.
     if (resolvedSound) {
+      const pageHidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
+      const socketOwns = SOCKET_OWNED_ALERT_SOUNDS.has(resolvedSound);
       if (resolvedSound === 'silent') {
         soundManager.play('silent');
       } else if (!audioUnlockedRef.current) {
-        console.log('[Notification] Sound suppressed — Tap to enable ringer first:', resolvedSound);
-        setAudioBlockedAt(Date.now()); // show sidebar-directed unlock banner
+        console.log('[Notification] FCM sound skipped; Tap to enable:', resolvedSound);
+        setAudioBlockedAt(Date.now());
         try { fcmDiagLog.add('suppressed_needs_unlock', { source: diagSource, order_id: diagOrderId, sound: resolvedSound }); } catch { /* ignore */ }
       } else if (!soundEnabledRef.current) {
-        // Intentional Silent Mode — no floating banner (staff chose sidebar Silent).
-        console.log('[Notification] Sound suppressed — Silent Mode:', resolvedSound);
+        console.log('[Notification] FCM sound skipped — Silent Mode:', resolvedSound);
         try { fcmDiagLog.add('suppressed_sound_off', { source: diagSource, order_id: diagOrderId, sound: resolvedSound }); } catch { /* ignore */ }
+      } else if (isLocalActorAlert({ orderId: diagOrderId, sound: resolvedSound })) {
+        console.log('[Notification] FCM sound skipped — this device performed the action:', resolvedSound);
+        try { fcmDiagLog.add('fcm_sound_skipped_local_actor', { source: diagSource, order_id: diagOrderId, sound: resolvedSound }); } catch { /* ignore */ }
+      } else if (wasAlertPlayed({ orderId: diagOrderId, sound: resolvedSound })) {
+        console.log('[Notification] FCM sound skipped — socket already played:', resolvedSound);
+        try { fcmDiagLog.add('fcm_sound_skipped_already_played', { source: diagSource, order_id: diagOrderId, sound: resolvedSound }); } catch { /* ignore */ }
+      } else if (pageHidden) {
+        console.log('[Notification] FCM sound via playOrderAlert — page hidden:', resolvedSound);
+        try { fcmDiagLog.add('fcm_sound_hidden_fallback', { source: diagSource, order_id: diagOrderId, sound: resolvedSound }); } catch { /* ignore */ }
+        pendingHiddenAlertRef.current = {
+          sound: resolvedSound,
+          orderId: diagOrderId,
+          at: Date.now(),
+        };
+        playOrderAlert({
+          sound: resolvedSound,
+          orderId: diagOrderId,
+          source: 'fcm-hidden',
+        });
       } else {
-        console.log('[Notification] Playing sound:', resolvedSound);
-        try { fcmDiagLog.add('played', { source: diagSource, order_id: diagOrderId, sound: resolvedSound }); } catch { /* ignore */ }
-        soundManager.play(resolvedSound);
-        // Instance-only Mute UI: next ringable alert resets Mute button color.
-        try {
-          window.dispatchEvent(new CustomEvent('mygenie:order-alert-played', {
-            detail: { orderId: diagOrderId || null },
-          }));
-        } catch { /* ignore */ }
+        console.log('[Notification] FCM sound via playOrderAlert fallback:', resolvedSound, socketOwns ? '(socket-owned, socket did not play)' : '');
+        try { fcmDiagLog.add('fcm_sound_played', { source: diagSource, order_id: diagOrderId, sound: resolvedSound }); } catch { /* ignore */ }
+        playOrderAlert({
+          sound: resolvedSound,
+          orderId: diagOrderId,
+          source: socketOwns ? 'fcm-socket-fallback' : 'fcm',
+        });
       }
     }
 
-    // Silent notification: stop sound, don't show anything
-    if (resolvedSound === 'silent') return;
+    // Silent: stop-only, no banner — except Order Cancelled (banner only, no ring).
+    const isCancelBanner = /cancel/i.test(`${title} ${body}`);
+    if (resolvedSound === 'silent' && !isCancelBanner) return;
+
+    // Acting device: no sound and no orange banner for the action just performed here.
+    if (isLocalActorAlert({ orderId: diagOrderId, sound: resolvedSound })) {
+      try { fcmDiagLog.add('banner_suppressed_local_actor', { source: diagSource, order_id: diagOrderId, sound: resolvedSound }); } catch { /* ignore */ }
+      return;
+    }
 
     // CR-440: banner kill switch — sound already played above; skip banner entry when disabled on this device
-    if (!notificationsEnabled) {
+    // DISABLE_FCM also suppresses banner feed for socket-only local test.
+    if (DISABLE_FCM || !notificationsEnabled) {
       try { fcmDiagLog.add('banner_suppressed_kill_switch', { source: diagSource, order_id: diagOrderId }); } catch { /* ignore */ }
+      return;
+    }
+
+    // Dual-write ready/serve/cancel: FCM + socket both fire — show one banner only.
+    const dualKind = dualAlertKindFromFcm(resolvedSound, title, body)
+      || (isCancelBanner ? 'cancel' : null);
+    if (dualKind && !claimDualAlertBanner(dualKind, diagOrderId)) {
+      try { fcmDiagLog.add('banner_suppressed_dual_dedupe', { source: diagSource, order_id: diagOrderId, kind: dualKind }); } catch { /* ignore */ }
       return;
     }
 
@@ -243,7 +378,7 @@ export const NotificationProvider = ({ children }) => {
       body,
       type: data.type || data.notification_type || '',
       sound: resolvedSound,
-      orderId: data.order_id || data.orderId || '',
+      orderId: data.orderid || data.order_id || data.orderId || '',
       tableId: data.table_id || data.tableId || '',
       channel: data.channel || data.order_type || '',
       timestamp: new Date(),
@@ -270,11 +405,27 @@ export const NotificationProvider = ({ children }) => {
 
     soundManager.preload();
 
+    if (DISABLE_FCM) {
+      console.log('[Notification] REACT_APP_DISABLE_FCM=true — skipping FCM token + foreground/SW listeners');
+      return undefined;
+    }
+
     let cancelled = false;
 
+    const syncPermission = () => {
+      if (typeof Notification === 'undefined') {
+        setNotificationPermission('unsupported');
+        return 'unsupported';
+      }
+      setNotificationPermission(Notification.permission);
+      return Notification.permission;
+    };
+
     (async () => {
+      const perm = syncPermission();
+      console.log('[Notification] FCM permission at login:', perm);
       // 1) Re-register live FCM token (BUG-749). Skip if permission not granted.
-      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+      if (perm === 'granted') {
         try {
           const r = await requestFCMToken();
           const token = r?.token || null;
@@ -285,11 +436,17 @@ export const NotificationProvider = ({ children }) => {
                 status: res?.status,
                 storedPreview: res?.fcm_token ? `${String(res.fcm_token).slice(0, 12)}…` : null,
               });
+              try { fcmDiagLog.add('fcm_token_registered', { ok: true }); } catch { /* ignore */ }
             }
+          } else if (!cancelled) {
+            console.warn('[Notification] FCM token missing after permission granted');
           }
         } catch (err) {
           if (!cancelled) console.warn('[BUG-749] device-token register failed:', err?.message || err);
         }
+      } else {
+        console.warn('[Notification] FCM token not registered — permission is', perm);
+        try { fcmDiagLog.add('fcm_permission_missing', { permission: perm }); } catch { /* ignore */ }
       }
 
       if (cancelled) return;
@@ -354,17 +511,40 @@ export const NotificationProvider = ({ children }) => {
     };
   }, []);
 
-  // BUG-747: unlock autoplay (muted silent clip). Only the sidebar Ringer
-  // "Tap to enable" control should call this — not Accept / random clicks.
+  // Sidebar / banner / piggyback: unlock() = muted play + audible probe.
+  // Only flip UI unlocked after audible autoplay is actually allowed.
   const unlockAudioNow = useCallback(async () => {
     const ok = await soundManager.unlock();
     if (ok) { setAudioUnlocked(true); setAudioBlockedAt(0); }
     return ok;
   }, []);
 
+  const requestNotificationAccess = useCallback(async () => {
+    if (DISABLE_FCM) return false;
+    try {
+      const r = await requestFCMToken();
+      const perm = typeof Notification !== 'undefined' ? Notification.permission : 'unsupported';
+      setNotificationPermission(perm);
+      const token = r?.token || null;
+      if (token) {
+        const res = await registerDeviceToken(token);
+        console.log('[BUG-749] device-token registered after Allow', {
+          status: res?.status,
+          storedPreview: res?.fcm_token ? `${String(res.fcm_token).slice(0, 12)}…` : null,
+        });
+        try { fcmDiagLog.add('fcm_token_registered', { ok: true, after: 'allow' }); } catch { /* ignore */ }
+        return true;
+      }
+      console.warn('[Notification] Allow notifications did not yield a token', r);
+      return false;
+    } catch (err) {
+      console.warn('[Notification] Allow notifications failed:', err?.message || err);
+      return false;
+    }
+  }, []);
+
   // Sidebar Ringer attention state: lock on boot when autoplay is not unlocked;
-  // re-lock when a play is blocked. Do NOT auto-unlock on window gestures —
-  // Accept/any click used to flip the icon green while sound was still "off".
+  // re-lock when a play is blocked. Do not claim unlocked without a successful unlock().
   useEffect(() => {
     if (!soundManager.getState().isUnlocked) {
       setAudioUnlocked(false);
@@ -374,17 +554,103 @@ export const NotificationProvider = ({ children }) => {
     return () => { soundManager.setBlockedHandler(null); };
   }, []);
 
+  // Boot audible probe (WhatsApp-after-grant): if Chrome already allows Sound for
+  // this origin, unmuted play works with no gesture — mark Ringer On after refresh.
+  useEffect(() => {
+    if (!isAuthenticated || !soundEnabled) return undefined;
+    let cancelled = false;
+    (async () => {
+      const ok = await soundManager.probeAudibleAutoplay();
+      if (cancelled) return;
+      if (ok) {
+        setAudioUnlocked(true);
+        setAudioBlockedAt(0);
+        console.log('[Notification] Boot audible autoplay probe OK — ringer unlocked without gesture');
+      } else {
+        console.log('[Notification] Boot audible autoplay probe blocked — need gesture / Allow Sound');
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [isAuthenticated, soundEnabled]);
+
+  // WhatsApp-style piggyback: first real gesture unlocks for the tab session.
+  // pointerdown/keydown only — pointermove does NOT count as user activation.
+  // Skip while Silent Mode so we don't fight "Keep it silent".
+  useEffect(() => {
+    if (!isAuthenticated || !soundEnabled || audioUnlocked) return undefined;
+
+    let cancelled = false;
+    const onGesture = async () => {
+      if (cancelled || audioUnlockedRef.current || !soundEnabledRef.current) return;
+      const ok = await unlockAudioNow();
+      if (ok) {
+        console.log('[Notification] Piggyback unlock succeeded (pointerdown/keydown)');
+      }
+    };
+
+    window.addEventListener('pointerdown', onGesture, { capture: true });
+    window.addEventListener('keydown', onGesture, { capture: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener('pointerdown', onGesture, { capture: true });
+      window.removeEventListener('keydown', onGesture, { capture: true });
+    };
+  }, [isAuthenticated, soundEnabled, audioUnlocked, unlockAudioNow]);
+
+  // Screen Wake Lock: keep POS awake while logged in so Android screen-off
+  // does not freeze the socket ringer. Preference default ON (device-local).
+  useEffect(() => {
+    if (!isAuthenticated) {
+      stopScreenWakeLock();
+      return undefined;
+    }
+    startScreenWakeLock();
+    return () => { stopScreenWakeLock(); };
+  }, [isAuthenticated]);
+
+  // Also request wake lock after successful audio unlock (user gesture path).
+  useEffect(() => {
+    if (isAuthenticated && audioUnlocked) {
+      startScreenWakeLock();
+    }
+  }, [isAuthenticated, audioUnlocked]);
+
+  // On unlock / tab visible: reacquire wake lock and replay a hidden FCM once.
+  useEffect(() => {
+    if (!isAuthenticated) return undefined;
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      startScreenWakeLock();
+      const pending = pendingHiddenAlertRef.current;
+      pendingHiddenAlertRef.current = null;
+      if (!pending || !pending.sound || pending.sound === 'silent') return;
+      if (Date.now() - pending.at > 120000) return;
+      console.log('[Notification] Replay hidden FCM after unlock:', pending.sound, pending.orderId);
+      try { fcmDiagLog.add('fcm_replay_on_visible', { sound: pending.sound, order_id: pending.orderId }); } catch { /* ignore */ }
+      playOrderAlert({
+        sound: pending.sound,
+        orderId: pending.orderId,
+        source: 'fcm-unlock-replay',
+      });
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [isAuthenticated]);
+
   // Reset on logout
   useEffect(() => {
     if (!isAuthenticated) {
       soundManager.stop(); soundManager.clearMutes(); // BUG-453: fresh mute state on next login
       setNotifications([]);
+      stopScreenWakeLock();
     }
   }, [isAuthenticated]);
 
-  // Sync sound enabled state
+  // Sync sound enabled state + persist preference (not unlock state)
   useEffect(() => {
     soundManager.setEnabled(soundEnabled);
+    try { localStorage.setItem('mygenie_sound_enabled', String(soundEnabled)); }
+    catch { /* localStorage unavailable */ }
   }, [soundEnabled]);
 
   // CR-440: sync notification banner preference to localStorage immediately on toggle
@@ -392,6 +658,95 @@ export const NotificationProvider = ({ children }) => {
     try { localStorage.setItem('mygenie_notifications_enabled', String(notificationsEnabled)); }
     catch { /* localStorage unavailable */ }
   }, [notificationsEnabled]);
+
+  // Socket order-alert → top banner when CR-440 toggle is ON (FCM is not required).
+  useEffect(() => {
+    const onSocketBanner = (event) => {
+      const detail = event?.detail || {};
+      const sound = detail.sound;
+      const source = String(detail.source || '');
+      const isCancelSilent = source === 'cancel_silent' || /cancel/i.test(source);
+      // Silent socket alerts skip banner except cancel (banner only).
+      if (!sound || (sound === 'silent' && !isCancelSilent)) return;
+      const orderId = detail.orderId != null && detail.orderId !== ''
+        ? String(detail.orderId)
+        : '';
+      if (isLocalActorAlert({ orderId, sound: sound === 'silent' && isCancelSilent ? 'silent' : sound })) {
+        try {
+          fcmDiagLog.add('socket_banner_suppressed_local_actor', {
+            order_id: orderId,
+            sound,
+          });
+        } catch { /* ignore */ }
+        return;
+      }
+      // CR-440 only — socket banners must work even when REACT_APP_DISABLE_FCM skips FCM listeners.
+      if (!notificationsEnabledRef.current) {
+        try {
+          fcmDiagLog.add('socket_banner_suppressed', {
+            order_id: orderId,
+            sound,
+          });
+        } catch { /* ignore */ }
+        return;
+      }
+
+      const kind = detail.alertKind || '';
+      const copy = isCancelSilent
+        ? { title: 'Order Cancelled', body: 'An order has been cancelled. Please check the order details.' }
+        : (ALERT_KIND_BANNER_COPY[kind]
+          || (sound === 'order_ready'
+            ? ALERT_KIND_BANNER_COPY.order_ready
+            : sound === 'attend_table'
+              ? ALERT_KIND_BANNER_COPY.attend_table
+              : { title: 'Order alert', body: sound }));
+
+      const usableOrderId = orderId && orderId !== '0' ? orderId : '';
+      // Restaurant sequential id (restaurant_order_id) — never show DB order id in banner text.
+      const sequential = detail.orderNumber != null && String(detail.orderNumber).trim() !== ''
+        ? String(detail.orderNumber).trim()
+        : '';
+
+      // Dual-write ready/serve/cancel: socket + FCM both fire — show one banner only.
+      const dualKind = dualAlertKindFromSocket({ alertKind: kind, sound, isCancelSilent });
+      if (dualKind && !claimDualAlertBanner(dualKind, usableOrderId || orderId)) {
+        try {
+          fcmDiagLog.add('socket_banner_suppressed_dual_dedupe', {
+            order_id: orderId,
+            sound,
+            kind: dualKind,
+          });
+        } catch { /* ignore */ }
+        return;
+      }
+
+      const notification = {
+        id: `socket-${Date.now()}`,
+        title: copy.title,
+        body: isCancelSilent
+          ? copy.body
+          : (sequential ? `Order #${sequential}` : copy.body),
+        type: kind || (isCancelSilent ? 'order_cancelled' : 'order_alert'),
+        sound,
+        orderId: usableOrderId,
+        tableId: '',
+        channel: '',
+        timestamp: new Date(),
+        read: false,
+      };
+      setNotifications((prev) => [notification, ...prev].slice(0, 50));
+      try {
+        fcmDiagLog.add('socket_banner_shown', {
+          order_id: orderId,
+          sound,
+          alert_kind: kind,
+        });
+      } catch { /* ignore */ }
+    };
+
+    window.addEventListener('mygenie:order-alert-banner', onSocketBanner);
+    return () => window.removeEventListener('mygenie:order-alert-banner', onSocketBanner);
+  }, []);
 
   // =========================================================================
   // PUBLIC METHODS
@@ -438,6 +793,8 @@ export const NotificationProvider = ({ children }) => {
     audioUnlocked,              // BUG-747
     audioBlockedAt,             // BUG-747
     unlockAudioNow,             // BUG-747
+    notificationPermission,
+    requestNotificationAccess,
   }), [
     notifications,
     unreadCount,
@@ -454,11 +811,14 @@ export const NotificationProvider = ({ children }) => {
     audioUnlocked,              // BUG-747
     audioBlockedAt,             // BUG-747
     unlockAudioNow,             // BUG-747
+    notificationPermission,
+    requestNotificationAccess,
   ]);
 
   return (
     <NotificationContext.Provider value={value}>
       {children}
+      {/* Unlock banner is not FCM — keep as fallback when socket alert hits while locked */}
       <SoundUnlockBanner />
     </NotificationContext.Provider>
   );

@@ -156,6 +156,9 @@ webpackConfig.devServer = (devServerConfig) => {
   // 'https' is not a valid top-level option in webpack-dev-server 4.x (moved to 'server')
   delete devServerConfig.https;
 
+  // Allow LAN access via http://<LAN-IP>:3000 (with HOST=0.0.0.0)
+  devServerConfig.allowedHosts = "all";
+
   // Add health check endpoints if enabled
   if (config.enableHealthCheck && setupHealthEndpoints && healthPluginInstance) {
     const originalSetupMiddlewares = devServerConfig.setupMiddlewares;

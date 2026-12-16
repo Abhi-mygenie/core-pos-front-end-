@@ -20,6 +20,7 @@ export {
   getOrderChannel,
   getTableChannel,
   getAggregatorChannel,
+  getOrderAlertChannel,
 } from './socketEvents';
 
 // Handlers
@@ -31,6 +32,7 @@ export {
   handleScanNewOrder,
   handleDeliveryAssignOrder,
   handleUpdateTable,
+  handleOrderAlert,
   getHandler,
   isAsyncHandler,
 } from './socketHandlers';

@@ -1,5 +1,6 @@
 // Axios instance with interceptors for API calls
 import axios from 'axios';
+import { stampFromApi } from '../utils/localAlertMute';
 
 // Base URL for MyGenie API
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
@@ -29,6 +30,7 @@ api.interceptors.request.use(
         config.headers.Authorization = `Bearer ${token}`;
       }
     }
+    try { stampFromApi(config); } catch { /* local mute is best-effort */ }
     return config;
   },
   (error) => {
@@ -39,6 +41,7 @@ api.interceptors.request.use(
 // Response interceptor - Handle errors
 api.interceptors.response.use(
   (response) => {
+    try { stampFromApi(response.config || {}, response.data); } catch { /* local mute is best-effort */ }
     return response;
   },
   (error) => {

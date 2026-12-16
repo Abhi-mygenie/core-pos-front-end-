@@ -1661,10 +1661,7 @@ const OrderEntry = ({ table, onClose, orderData, orderType = "delivery", onOrder
 
     await engagePromise;
     console.log('[CancelOrder] Socket engaged — redirecting to dashboard');
-    toast({
-      title: "Order Cancelled",
-      description: `Order cancelled for ${table?.label || table?.id}`,
-    });
+    // No actor success toast — same as ready/serve/new order (other devices get FCM).
 
     // CR-165: Trigger A — auto-refund for Razorpay PG orders
     if (orderData?.razorpayOrderId) {

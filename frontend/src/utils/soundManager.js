@@ -29,6 +29,24 @@ class SoundManager {
     this.lastResults = {};        // diagnostics: { [soundKey]: { ok, error, ts } }
     this.mutedOrders = new Set(); // BUG-453 helpers retained; notification path no longer suppresses by orderId
     this.onBlocked = null;        // BUG-747: optional observer invoked when a ring is blocked by autoplay policy
+    this._maxTimer = null;        // additive: hard stop for ring-until-accept
+  }
+
+  _clearMaxTimer() {
+    if (this._maxTimer) {
+      clearTimeout(this._maxTimer);
+      this._maxTimer = null;
+    }
+  }
+
+  _armMaxTimer(maxMs) {
+    this._clearMaxTimer();
+    if (!maxMs || maxMs <= 0) return;
+    this._maxTimer = setTimeout(() => {
+      this._maxTimer = null;
+      console.log('[SoundManager] ring max timeout — stopping');
+      this.stop();
+    }, maxMs);
   }
 
   /**
@@ -46,8 +64,9 @@ class SoundManager {
   /**
    * Play a sound by key name
    * @param {string} soundKey - Key from SOUND_FILES (e.g., "new_order")
+   * @param {{ loop?: boolean, maxMs?: number }} [opts] - Additive; default one-shot (unchanged)
    */
-  play(soundKey) {
+  play(soundKey, opts = {}) {
     if (!this.isEnabled) return;
 
     // Silent notification: stop current sound
@@ -62,6 +81,9 @@ class SoundManager {
       return;
     }
 
+    const loop = !!opts.loop;
+    const maxMs = opts.maxMs != null ? Number(opts.maxMs) : 0;
+
     // Stop any currently playing audio
     this.stop();
 
@@ -69,6 +91,8 @@ class SoundManager {
     const audio = this.audioCache[soundKey]
       ? this.audioCache[soundKey].cloneNode()
       : new Audio(path);
+
+    audio.loop = loop;
 
     audio.addEventListener('ended', () => {
       if (this.currentAudio === audio) {
@@ -82,14 +106,74 @@ class SoundManager {
     });
 
     this.currentAudio = audio;
+    if (loop) this._armMaxTimer(maxMs);
     audio.play()
       .then(() => { this.isUnlocked = true; this._record(soundKey, true, null); })
       .catch((err) => {
         console.warn('[SoundManager] Play blocked:', err.message);
         this._record(soundKey, false, err.message);
         if (this.currentAudio === audio) this.currentAudio = null; // BUG-453 Fix A
+        this._clearMaxTimer();
         try { this.onBlocked?.(soundKey, err.message); } catch { /* ignore */ } // BUG-747
       });
+  }
+
+  /**
+   * Play an absolute audio URL (custom ringtone). Additive — does not alter SOUND_FILES.
+   * @param {string} url
+   * @param {{ loop?: boolean, maxMs?: number }} [opts]
+   * @returns {Promise<boolean>} true if playback started; false on missing url / error / blocked
+   */
+  playUrl(url, opts = {}) {
+    if (!this.isEnabled) return Promise.resolve(false);
+    if (!url || typeof url !== 'string') {
+      console.warn('[SoundManager] playUrl missing url');
+      return Promise.resolve(false);
+    }
+
+    const loop = !!opts.loop;
+    const maxMs = opts.maxMs != null ? Number(opts.maxMs) : 0;
+
+    this.stop();
+    const audio = new Audio(url);
+    audio.loop = loop;
+
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = (ok, errMsg) => {
+        if (settled) return;
+        settled = true;
+        if (!ok) {
+          this._clearMaxTimer();
+          if (this.currentAudio === audio) this.currentAudio = null;
+          this._record('custom_url', false, errMsg || 'error');
+          try { this.onBlocked?.('custom_url', errMsg || 'error'); } catch { /* ignore */ }
+        } else {
+          this._record('custom_url', true, null);
+        }
+        resolve(ok);
+      };
+
+      audio.addEventListener('ended', () => {
+        if (this.currentAudio === audio) this.currentAudio = null;
+      });
+      audio.addEventListener('error', (e) => {
+        console.error('[SoundManager] Playback error for url', url, e);
+        finish(false, 'media_error');
+      });
+
+      this.currentAudio = audio;
+      if (loop) this._armMaxTimer(maxMs);
+      audio.play()
+        .then(() => {
+          this.isUnlocked = true;
+          finish(true);
+        })
+        .catch((err) => {
+          console.warn('[SoundManager] PlayUrl blocked:', err.message);
+          finish(false, err.message);
+        });
+    });
   }
 
   // ── Diagnostics helpers (additive; do not affect normal playback) ──────────
@@ -116,13 +200,52 @@ class SoundManager {
       });
   }
 
-  // Unlock autoplay with a user gesture (plays a muted silent clip).
+  /**
+   * Probe whether the browser allows *audible* autoplay for this origin
+   * (Chrome Sound allowlist / MEI — survives refresh like WhatsApp after grant).
+   * Muted success alone is NOT enough for ringing.
+   * @returns {Promise<boolean>}
+   */
+  probeAudibleAutoplay() {
+    const audio = this.audioCache.silent
+      ? this.audioCache.silent.cloneNode()
+      : new Audio(SOUND_FILES.silent);
+    audio.muted = false;
+    audio.volume = 0.01;
+    return audio.play()
+      .then(() => {
+        audio.pause();
+        try { audio.currentTime = 0; } catch { /* ignore */ }
+        this.isUnlocked = true;
+        try { fcmDiagLog.add('audible_probe', { ok: true }); } catch { /* ignore */ }
+        return true;
+      })
+      .catch((err) => {
+        this.isUnlocked = false;
+        try { fcmDiagLog.add('audible_probe', { ok: false, error: err?.message || String(err) }); } catch { /* ignore */ }
+        return false;
+      });
+  }
+
+  // Unlock for ringing: muted gesture-friendly play, then audible probe.
+  // Only report success if unmuted play is allowed (avoids false "Ringer On").
   unlock() {
     const audio = this.audioCache.silent ? this.audioCache.silent.cloneNode() : new Audio(SOUND_FILES.silent);
     audio.muted = true;
     return audio.play()
-      .then(() => { this.isUnlocked = true; audio.pause(); try { fcmDiagLog.add('unlock', { ok: true }); } catch { /* ignore */ } return true; })
-      .catch((err) => { try { fcmDiagLog.add('unlock', { ok: false, error: err.message }); } catch { /* ignore */ } return false; });
+      .then(() => {
+        audio.pause();
+        return this.probeAudibleAutoplay();
+      })
+      .then((ok) => {
+        try { fcmDiagLog.add('unlock', { ok }); } catch { /* ignore */ }
+        return ok;
+      })
+      .catch((err) => {
+        this.isUnlocked = false;
+        try { fcmDiagLog.add('unlock', { ok: false, error: err?.message || String(err) }); } catch { /* ignore */ }
+        return false;
+      });
   }
 
   // BUG-747: React subscribes here to show the "tap to enable" banner when a ring is blocked.
@@ -136,7 +259,9 @@ class SoundManager {
    * Stop currently playing sound
    */
   stop() {
+    this._clearMaxTimer();
     if (this.currentAudio) {
+      try { this.currentAudio.loop = false; } catch { /* ignore */ }
       this.currentAudio.pause();
       this.currentAudio.currentTime = 0;
       this.currentAudio = null;
