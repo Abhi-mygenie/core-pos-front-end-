@@ -117,3 +117,8 @@ These dated entries were moved verbatim from PRD.md on 2026-09-28 to keep that f
 - Replaced the 8 s timer / blanket acting-device mute with an origin tag: web sends `X-Origin-Device` (per tab); backend echoes `origin_device` on the `order_alert_${rid}` socket payload and FCM data; a tab mutes only alerts whose origin is itself. Empty origin (aggregator, scheduler) always rings; a second order one second later rings. Old backend (key absent) -> strict per-order fallback (no blanket window; exact `new_order` for Place in flight, 3 s max; failed request leaves no stamp).
 - Backend (5 files, see brief): `api.php` order-alert-tone routes restored (had been wiped), `helpers.php`, `SendFirebaseNotificationJob.php`, `OrderController.php` (cancel carries real order id), `publish.js` relay forwards `origin_device`.
 - 16 new unit tests PASS; related suites 12/12 suites, 112 tests PASS; ESLint 0 errors. QA (T19-T25) pending on real devices.
+
+## 2026-12-16 - CR-568 addendum: order edit alert + sound-unlock banner
+- Order edit (`item_added`) now reaches all staff devices: backend adds a socket `order-alert` and drops the station-role filter on the FCM; web treats `item_added` as a dual-write alert (one ring, one banner); the editing tab is muted via the origin tag.
+- Red sound-unlock banner hidden on the login / logged-out screen and in the Android APK; hint text is browser specific (Chromium vs Firefox).
+- 5 new unit tests; related suites 10/10 PASS (82 tests); ESLint clean; `php -l` clean. QA T26-T29 pending.

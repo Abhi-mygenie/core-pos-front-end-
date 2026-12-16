@@ -42,3 +42,12 @@ Either order of backend / web deploy is safe.
 
 ## Frontend Workaround
 Available: YES (legacy strict per-order fallback while the key is absent).
+
+## Addendum 2026-12-16 (order edit alert) - 1 more backend file
+
+| File | Change |
+|---|---|
+| `app/Http/Controllers/Api/V2/Vendoremployee/OrderController.php` (`updateOrderCommon`, ~L4098) | The "Items added to order" FCM (`item_added`) used to go only to employees whose role name equals the last edited item's station, and there was no socket alert. Now: (1) `Helpers::publishOrderAlertSocket($order->restaurant_id, $order->id, 'item_added', 'item_added', 'order_edit')` so every open POS tab hears it, (2) the FCM goes to all restaurant employees with a token (station filter removed). `origin_device` is echoed on both, so the editing tab is muted client-side |
+
+Deploy: sync `OrderController.php` only (no route / queue change). `php -l` clean.
+Verification: edit an order on device A; device B (any role) rings `item_added` once and shows one "Items added to order" banner; device A stays silent.

@@ -268,3 +268,10 @@ New:
 3. FCM banner text comes from the backend and can still show its own order-id wording. Only the socket banner uses the sequential id, and the shared claim means whichever path wins is what staff see.
 4. `craco.config.js` `allowedHosts: "all"` is dev-server only and must not be relied on for production builds.
 5. The web app depends on the backend contract in section 2; the tone settings and alert publishing must be deployed server-side for sections 3 and 6 to work end to end.
+
+---
+
+## Addendum 2026-12-16: order edit alert and unlock banner
+
+- **Order edit alert.** Adding items to an existing order publishes a socket `order-alert` (`sound`/`alert_kind` `item_added`, `source` `order_edit`) and sends the `item_added` FCM to all restaurant staff devices. Web: `item_added` is a socket-owned sound with one shared banner per order (8 s claim); the editing tab is muted by `origin_device`.
+- **Sound unlock banner.** Not shown on the login / logged-out screen or in the Android APK (`window.MyGenieNative`); the hint names the right setting for Chromium (Sound -> Allow) or Firefox (Autoplay -> Allow Audio and Video).

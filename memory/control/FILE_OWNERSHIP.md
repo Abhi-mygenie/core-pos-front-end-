@@ -2675,3 +2675,12 @@ NOT touched: `orderService.js`/`confirmOrder` · `toAPI.updateOrderStatus` · `p
 | BACKEND `app/Jobs/SendFirebaseNotificationJob.php` | carry `originDevice` | IMPLEMENTATION | CR-568 | 2026-12-16 |
 | BACKEND `app/Http/Controllers/Api/V2/Vendoremployee/OrderController.php` | cancel passes real order id | IMPLEMENTATION | CR-568 | 2026-12-16 |
 | BACKEND `publish.js` | relay forwards `origin_device` | IMPLEMENTATION | CR-568 | 2026-12-16 |
+
+### CR-568 addendum 2026-12-16 (edit alert + banner)
+
+| File | Change | Owner | ID | Date |
+|---|---|---|---|---|
+| `frontend/src/components/notifications/SoundUnlockBanner.jsx` | hidden when logged out or in APK (`window.MyGenieNative`); browser-specific hint | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/contexts/NotificationContext.jsx` | `item_added` socket-owned sound, banner copy, dual-write banner kind | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/__tests__/components/SoundUnlockBanner.cr568.test.jsx` | NEW - 5 tests | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| BACKEND `app/Http/Controllers/Api/V2/Vendoremployee/OrderController.php` | order edit: socket `item_added` + FCM to all staff | IMPLEMENTATION | CR-568 | 2026-12-16 |

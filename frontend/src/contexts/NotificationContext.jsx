@@ -31,12 +31,14 @@ const SOCKET_OWNED_ALERT_SOUNDS = new Set([
   'swiggy_new_order',
   'order_ready',
   'attend_table',
+  'item_added', // CR-568: order edit dual-write (socket + FCM)
   'silent',
 ]);
 
 const ALERT_KIND_BANNER_COPY = {
   order_ready: { title: 'Ready to serve', body: 'An item is ready to be served' },
   attend_table: { title: 'Order served', body: 'An order has been served' },
+  item_added: { title: 'Items added to order', body: 'New items were added to an order' }, // CR-568
   order_tone: { title: 'New order', body: 'Incoming order alert' },
   alert: { title: 'Order alert', body: 'Incoming order alert' },
 };
@@ -44,7 +46,7 @@ const ALERT_KIND_BANNER_COPY = {
 // Dual-write (FCM + socket) banners: ready / serve / cancel.
 // First path to claim wins for 8s; the other is suppressed.
 const DUAL_ALERT_BANNER_CLAIM_MS = 8000;
-const DUAL_ALERT_BANNER_KINDS = new Set(['order_ready', 'attend_table', 'cancel']);
+const DUAL_ALERT_BANNER_KINDS = new Set(['order_ready', 'attend_table', 'cancel', 'item_added']);
 const dualAlertBannerClaims = new Map();
 
 const dualAlertBannerKey = (kind, orderId) => {
@@ -71,6 +73,7 @@ const claimDualAlertBanner = (kind, orderId) => {
 const dualAlertKindFromFcm = (resolvedSound, title = '', body = '') => {
   if (resolvedSound === 'order_ready') return 'order_ready';
   if (resolvedSound === 'attend_table' || resolvedSound === 'order_serve') return 'attend_table';
+  if (resolvedSound === 'item_added') return 'item_added';
   const text = `${title} ${body}`;
   if (/cancel/i.test(text)) return 'cancel';
   if (/\bready\b/i.test(text)) return 'order_ready';
@@ -83,6 +86,7 @@ const dualAlertKindFromSocket = ({ alertKind, sound, isCancelSilent }) => {
   if (isCancelSilent) return 'cancel';
   if (alertKind === 'order_ready' || sound === 'order_ready') return 'order_ready';
   if (alertKind === 'attend_table' || sound === 'attend_table' || sound === 'order_serve') return 'attend_table';
+  if (alertKind === 'item_added' || sound === 'item_added') return 'item_added';
   return null;
 };
 
