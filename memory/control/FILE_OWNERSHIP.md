@@ -2658,3 +2658,20 @@ NOT touched: `orderService.js`/`confirmOrder` · `toAPI.updateOrderStatus` · `p
 | `frontend/src/utils/screenWakeLock.js` | NEW - Screen Wake Lock, key `mygenie_keep_screen_awake` | IMPLEMENTATION | CR-568 | 2026-12-16 |
 | `frontend/src/utils/soundManager.js` | `playUrl`, `_armMaxTimer`, `probeAudibleAutoplay`; BUG-453 / BUG-747 API unchanged | IMPLEMENTATION | CR-568 | 2026-12-16 |
 | `frontend/src/__tests__/contexts/SocketContext.test.jsx` | test mock gained `getStatus` (SocketContext now reads it on tab-visible) | IMPLEMENTATION | CR-568 | 2026-12-16 |
+
+### CR-568 addendum 2026-12-16 (origin tag)
+
+| File | Change | Owner | ID | Date |
+|---|---|---|---|---|
+| `frontend/src/utils/originDevice.js` | NEW - per-tab id, header name | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/utils/localAlertMute.js` | REWRITTEN - origin tag primary; strict per-order legacy fallback; exact `new_order` for Place; `begin/resolve/cancelStamp`; `originFromPayload` | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/api/axios.js` | `X-Origin-Device` header; stamp begin / resolve / cancel | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/api/socket/socketHandlers.js` | pass `originDevice` to `playOrderAlert` and banner event | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/utils/playOrderAlert.js` | `originDevice` option | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/contexts/NotificationContext.jsx` | read `origin_device` from FCM data / socket banner; pass to mute checks; replay passes `''` | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/__tests__/utils/localAlertMute.cr568.test.js`, `originDevice.cr568.test.js` | NEW - 16 tests | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| BACKEND `routes/api/v2/api.php` | restore `order-alert-tone` POST/DELETE | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| BACKEND `app/CentralLogics/helpers.php` | `resolveOriginDevice`, `origin_device` in socket payload + FCM data | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| BACKEND `app/Jobs/SendFirebaseNotificationJob.php` | carry `originDevice` | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| BACKEND `app/Http/Controllers/Api/V2/Vendoremployee/OrderController.php` | cancel passes real order id | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| BACKEND `publish.js` | relay forwards `origin_device` | IMPLEMENTATION | CR-568 | 2026-12-16 |

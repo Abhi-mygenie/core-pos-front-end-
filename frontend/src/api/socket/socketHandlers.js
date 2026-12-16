@@ -16,6 +16,7 @@ import { fromAPI as productFromAPI } from '../transforms/productTransform';
 import { fetchSingleOrderForSocket } from '../services/orderService';
 import { toast } from '../../hooks/use-toast';
 import { playOrderAlert } from '../../utils/playOrderAlert';
+import { originFromPayload } from '../../utils/localAlertMute';
 
 // BUG-089 (POS3.0): Dedup map — tracks orderIds recently processed by
 // handleOrderDataEvent (v2 payload events). When handleUpdateFoodStatus
@@ -561,6 +562,8 @@ export const handleOrderAlert = (message, { getOrderById } = {}) => {
   }
 
   const orderId = payload.order_id != null ? Number(payload.order_id) : null;
+  // CR-568: undefined when the backend does not send the key (old backend -> legacy fallback).
+  const originDevice = originFromPayload(payload);
   const orderNumber = (orderId && getOrderById)
     ? (getOrderById(orderId)?.orderNumber || null)
     : null;
@@ -574,6 +577,7 @@ export const handleOrderAlert = (message, { getOrderById } = {}) => {
     soundUrl: payload.sound_url || null,
     ringUntilAccept: !!payload.ring_until_accept,
     ringMaxSeconds: payload.ring_max_seconds != null ? Number(payload.ring_max_seconds) : null,
+    originDevice,
   });
 
   // CR-440: enqueue top banner from socket when Banners toggle is ON (NotificationContext listens).
@@ -589,6 +593,7 @@ export const handleOrderAlert = (message, { getOrderById } = {}) => {
           sound: payload.sound,
           alertKind: payload.alert_kind || null,
           source: payload.source || null,
+          originDevice,
         },
       }));
     } catch { /* ignore */ }

@@ -44,6 +44,11 @@ Test mock (1): `__tests__/contexts/SocketContext.test.jsx` (added `getStatus` to
 | E14 | h | `public/firebase-messaging-sw.js`, `NotificationContext.jsx` | SW tray alert (`tag`, `renotify`, vibrate); `REACT_APP_DISABLE_FCM` local test switch |
 | E15 | - | `craco.config.js` | Dev server `allowedHosts: "all"` (dev only) |
 | E16 | - | `__tests__/contexts/SocketContext.test.jsx` | Mock `getStatus` |
+| E17 | e | `utils/originDevice.js` (new), `api/axios.js` | Per-tab id; `X-Origin-Device` header on POS API calls |
+| E18 | e | `utils/localAlertMute.js` | `isLocalActorAlert({ originDevice })`: origin tag primary; strict per-order legacy fallback when key absent; no blanket window; `new_order` exact for Place |
+| E19 | e | `api/socket/socketHandlers.js`, `utils/playOrderAlert.js`, `contexts/NotificationContext.jsx` | Thread `origin_device` from socket payload and FCM data into every mute check |
+| E20 | e | backend: `routes/api/v2/api.php`, `helpers.php`, `SendFirebaseNotificationJob.php`, `OrderController.php`, `publish.js` | Echo `origin_device`; real order id on cancel; restore `order-alert-tone` routes (see backend brief) |
+| E21 | e | `__tests__/utils/localAlertMute.cr568.test.js`, `originDevice.cr568.test.js` (new) | 16 tests |
 
 Execution sequence (as built): E8/E4/E5 (utilities) -> E1/E2 (socket) -> E3 (NotificationContext) -> E6/E7 -> E9 -> E10 -> E11-E13 -> E14/E15 -> E16.
 
@@ -59,7 +64,7 @@ Execution sequence (as built): E8/E4/E5 (utilities) -> E1/E2 (socket) -> E3 (Not
 | E5 | `soundManager.js` | `soundManager.bug453.test.js` | YES | PASS (4/4) |
 | E6 | unlock / banners | Manual: fresh tab, no click, YTC arrives -> "Tap to enable"; first click -> next alert rings | NO | Pending (QA) |
 | E7 | `screenWakeLock.js` | Manual: Chrome devtools, wake lock active; toggle off persists | NO | Pending (QA) |
-| E8 | `localAlertMute.js`, `axios.js` | Manual: device A acts -> A silent; B rings | NO | Pending (QA) |
+| E8/E17-E19 | `localAlertMute.js`, `axios.js`, handlers | `localAlertMute.cr568.test.js` + `originDevice.cr568.test.js`; manual: A acts -> A silent, B rings, aggregator order 1 s after rings on A | YES / manual | Automated PASS (16/16). Manual pending |
 | E9 | `OrderEntry.jsx` | Manual: cancel order on A -> no toast on A | NO | Pending (QA) |
 | E10 | tone settings | `profileTransform.cr559.test.js`; manual: upload tone, set 60 s, reload, values persist | Partial | Automated PASS; `profileTransform.test.js` has 3 failures (`roomGstSlabs`), unrelated, see QA handover. Manual pending |
 | E11 | `SocketContext.jsx` | `SocketContext.test.jsx` (B2 now covers visibility path) | YES | PASS (all suites) |

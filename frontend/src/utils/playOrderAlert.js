@@ -29,6 +29,7 @@ function resolveSoundUrl(soundUrl) {
  *   soundUrl?: string|null,
  *   ringUntilAccept?: boolean,
  *   ringMaxSeconds?: number|null,
+ *   originDevice?: string,
  * }} opts
  * @returns {'played'|'silent'|'suppressed_silent'|'suppressed_locked'|'suppressed_dedup'|'skipped'|Promise<'played'|'skipped'>}
  */
@@ -40,10 +41,11 @@ export function playOrderAlert({
   soundUrl = null,
   ringUntilAccept = false,
   ringMaxSeconds = null,
+  originDevice, // CR-568: payload origin_device (undefined = old backend, key absent)
 } = {}) {
   if (!sound && !soundUrl) return 'skipped';
 
-  if (sound !== 'silent' && isLocalActorAlert({ orderId, sound })) {
+  if (sound !== 'silent' && isLocalActorAlert({ orderId, sound, originDevice })) {
     console.log('[playOrderAlert] suppressed — this device performed the action', { source, orderId, sound });
     return 'suppressed_local_actor';
   }

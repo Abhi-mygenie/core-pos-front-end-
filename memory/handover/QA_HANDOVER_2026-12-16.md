@@ -16,6 +16,7 @@
 | E1/E2 | `api/socket/*` | 5 existing socket suites | PASS |
 | E10 | `profileTransform.js` | `profileTransform.cr559.test.js` | PASS |
 | Regression | `ScanOrderPopOut`, `deviceTokenService.bug749` | existing suites | PASS |
+| E17-E19, E21 | origin tag + mute | `localAlertMute.cr568` + `originDevice.cr568` (16 tests) | PASS |
 | All | lint | ESLint on 25 changed files: 0 errors, 29 pre-existing warnings | PASS |
 | All | compile | `craco build` (see section 4) | PASS (compiled with warnings, all pre-existing) |
 | E3, E4, E6-E9, E12-E15 | manual behaviour | see section 2 | PENDING (needs real browsers) |
@@ -48,6 +49,13 @@ Setup: two POS devices (or two browsers) A and B, same restaurant, both logged i
 | T16 | `REACT_APP_DISABLE_FCM` | Build / run with it `true` | No FCM token, no FCM listeners, FCM banners off; socket banners still work. Must be unset for real builds |
 | T17 | Wake lock | Toggle "Keep screen awake" | Persists in `mygenie_keep_screen_awake`; default ON; re-acquired on visible |
 | T18 | Notification permission | First login with permission `default` | `NotificationPermissionBanner` appears; hides after allow / deny |
+| T19 | Origin tag, socket | A marks Ready; B open | A: `suppressed — this device performed the action`; B rings. Both consoles show `origin_device` in the `order-alert received` payload (proves `publish.js` forwards it) |
+| T20 | Origin tag, FCM | Same, FCM path (hide the tab or test FCM fallback) | `origin_device` present in FCM data; acting tab muted, other tab rings |
+| T21 | No loophole | A places an order, then within 1 s an aggregator (UrbanPiper) or YTC order arrives | Rings on A |
+| T22 | Another order right after | A acts on order 1; another device acts on order 2 one second later | A rings for order 2 |
+| T23 | Cancel id | A cancels order 7; B | Socket and FCM carry `order_id` 7 (not 0); B one banner; cancelling two different orders within 8 s gives two banners |
+| T24 | Old backend fallback | Run web against a backend without the change | No crash; Place mutes only its own `new_order` (3 s), aggregator rings, failed place-order mutes nothing |
+| T25 | Tone routes | Settings > Order Alerts: upload and clear a tone | 200, no 404 (`order-alert-tone` routes restored) |
 
 ## 3. Regression tests
 

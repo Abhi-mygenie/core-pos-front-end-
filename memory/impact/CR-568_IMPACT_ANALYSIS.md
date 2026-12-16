@@ -35,7 +35,7 @@ Files touched here were previously modified by other items. All of those items a
 | `contexts/SocketContext.jsx` | BUG-677 F2 (30 s ERROR heartbeat) | none | Adds visibility-triggered ERROR reconnect; heartbeat kept as the fallback |
 | `hooks/useOrderPollingReconciliation.js` | BUG-677 F4 (aggregator in poll), BUG-686 | none | Adds resume listeners with a shared debounce; poll body untouched |
 | `public/firebase-messaging-sw.js` | BUG-621 | none | Adds per-order `tag`, `renotify`, vibrate. The BUG-621 message listener is preserved |
-| `api/axios.js` | BUG-197/198/300 | none | Adds request/response interceptors that stamp local actions only; no header or auth change |
+| `api/axios.js` | BUG-197/198/300 | none | Adds `X-Origin-Device` header (POS API calls only) and legacy stamp begin / resolve / cancel in the interceptors; no auth change |
 | `api/constants.js`, `restaurantSettingsService.js`, `profileTransform.js`, `restaurantSettingsTransform.js`, `RestaurantSettingsPage.jsx`, `SettingsPanel.jsx` | CR-385, CR-493, CR-559, BUG-339 | none | Additive: new setting keys and tone upload / clear |
 | `components/notifications/SoundUnlockBanner.jsx` | BUG-747 | none | Layout change to a stacked card plus a one-line hint ("browser padlock -> Site settings -> Sound -> Allow"). Buttons, `data-testid`s and handlers unchanged |
 | `craco.config.js` | BUG-661 | none | `allowedHosts: "all"` for LAN testing (dev server only) |
@@ -87,8 +87,8 @@ Resume sync (separate path): `visibilitychange` / `focus` / `pageshow` -> `Socke
 
 | # | Risk | Likelihood | Mitigation |
 |---|---|---|---|
-| R1 | A real event gets no banner because the 8 s claim suppresses it (same kind + order within 8 s, e.g. two different Ready alerts on an order with unknown id `0`) | Low | Key is `kind:orderId`; `kind` alone is used only when the id is missing. Known gap documented |
-| R2 | Acting-device mute suppresses an alert the device should receive (8 s stamps from axios) | Low-Med | Stamps keyed by order id and action; cancel with id `0` treated as "unknown id" |
+| R1 | A real event gets no banner because the 8 s claim suppresses it | Low | Key is `kind:orderId`. Cancel now carries the real order id from the backend, so two different cancels no longer share one key. `kind` alone is used only when the id is missing (old backend) |
+| R2 | Acting-device mute silences an alert the device should hear | Low | **Resolved by origin tag:** mute only when payload `origin_device` equals this tab's id; empty origin always rings. Legacy fallback (old backend) is strict per order, with 3 s id-less cases only for Place-in-flight (exact `new_order`) and old-backend Cancel. Residual: a device that never sends the header rings for its own action (safe direction) |
 | R3 | Looping custom tone never stops (accept path missed) | Med | Hard cap 30-1800 s (default 300) via `_armMaxTimer`; silent alert also stops it |
 | R4 | Piggyback unlock plays an unintended sound | Low | Unlock uses a muted gesture play + an audible probe at zero risk to ring state |
 | R5 | Rehydrate on every ERROR -> CONNECTED increases API load | Low | Micro-blip < 1500 ms skipped; resume kick debounced 500 ms |
@@ -107,3 +107,10 @@ None open. Retroactive Gate 4 GO recorded as owner-directed. Backend publishing 
 ## Out of scope
 
 Android APK (`pos-android`), backend source / change inventory, the parked APK battery and performance work.
+
+
+## Addendum 2026-12-16 (origin tag)
+
+- New backend contract: `origin_device` on socket and FCM; backend files: `routes/api/v2/api.php`, `app/CentralLogics/helpers.php`, `app/Jobs/SendFirebaseNotificationJob.php`, `OrderController.php`, relay `publish.js` (relay whitelists fields, so it must forward the key). See the backend brief.
+- Rollout order is free: new backend + old web = field ignored; old backend + new web = strict legacy fallback.
+- Risk R11: the relay (`publish.js`) not restarted or not updated means the socket path carries no `origin_device`, so the web app uses the legacy fallback for socket alerts while FCM alerts use the origin tag. Verified in the QA handover (T19).

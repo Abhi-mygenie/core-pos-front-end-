@@ -170,14 +170,15 @@ Browsers block audio until a user gesture. Staff do not always tap "enable".
 
 ---
 
-## 7. Acting-device mute
+## 7. Acting-device mute (origin tag)
 
-The device that performed place / confirm / ready / serve / cancel must not ring or show a banner for it.
+The tab that performed place / confirm / ready / serve / cancel must not ring or show a banner for it, and must never be silenced for anyone else's alert.
 
-- `utils/localAlertMute.js` keeps 8 s stamps of local actions.
-- `api/axios.js` request/response interceptors call `stampFromApi(config, data)`, mapping the URL (`place-order`, `confirm-order`, `food-status-update`, `order-status-update`, `cancel-food-item`, `delivery-order-cancel`) and status to an action.
-- `isLocalActorAlert({ orderId, sound })` is checked in `playOrderAlert`, FCM audio, FCM banner and socket banner. Cancel socket events carry `order_id` 0, treated as "unknown id".
-- The cancel toast on the acting device was removed; the acting device gets nothing, other devices get a banner only.
+- **Origin tag (primary).** `utils/originDevice.js` gives each tab an id (`sessionStorage` key `mygenie_origin_device`). `api/axios.js` sends it as header `X-Origin-Device` on POS API calls. The backend echoes it as `origin_device` on both the `order_alert_${rid}` socket payload and the FCM `data` (see `backend_briefs/BACKEND_BRIEF_CR-568_ORIGIN_DEVICE_2026-12-16.md`). `isLocalActorAlert({ originDevice })` mutes **only** when `origin_device` equals this tab's id. Empty origin (aggregator webhook, scheduler, queue) always rings. No timers and no id comparison, so a different order one second later rings.
+- **Legacy fallback (key absent = old backend).** Strict per-order stamps (`utils/localAlertMute.js`): Ready / Serve / Confirm match the same order id only; Place mutes only the exact `new_order` tone while its request is pending (3 s max) and is converted to a per-order stamp when the response arrives; a failed request leaves no stamp; Cancel (old backend sends `order_id` 0) is matched for 3 s. Aggregator / YTC tones are never muted by a Place or Confirm stamp. There is no blanket 8 s window any more.
+- `isLocalActorAlert` is checked in `playOrderAlert`, FCM audio, FCM banner and socket banner (the call sites pass `originDevice` from the payload). A `silent` alert still always stops the ring, including on the acting tab.
+- The cancel toast on the acting device was removed; the acting device gets nothing, other devices get a banner only. Backend now publishes the real order id on cancel, so the shared banner claim is per order.
+- Not changed: the service-worker tray alert is not origin-aware (the SW cannot read the tab id). If the acting tab is hidden when its own push arrives, the OS tray notification can still show.
 
 ---
 

@@ -11,7 +11,7 @@ import { getRestaurantRef } from '../utils/restaurantRef';
 import { enqueueYtcFcm } from '../utils/ytcFcmPending';
 import SoundUnlockBanner from '../components/notifications/SoundUnlockBanner';
 import { playOrderAlert } from '../utils/playOrderAlert';
-import { isLocalActorAlert, wasAlertPlayed } from '../utils/localAlertMute';
+import { isLocalActorAlert, wasAlertPlayed, originFromPayload } from '../utils/localAlertMute';
 import {
   startScreenWakeLock,
   stopScreenWakeLock,
@@ -207,6 +207,8 @@ export const NotificationProvider = ({ children }) => {
     // dedup/mute gating, so the panel can prove whether an order's payload arrived.
     const diagSource = payload.__source || 'simulate';
     const diagOrderId = String(data.orderid || data.order_id || data.orderId || '');
+    // CR-568: acting tab id echoed by the backend; undefined = key absent (old backend -> legacy fallback).
+    const diagOrigin = originFromPayload(data);
     // BE FCM uses `orderid`; keep underscore/camel aliases for older payloads.
     try { fcmDiagLog.add('received', { source: diagSource, order_id: diagOrderId, type: data.type || data.notification_type || '', title, body }); } catch { /* ignore */ }
 
@@ -318,7 +320,7 @@ export const NotificationProvider = ({ children }) => {
       } else if (!soundEnabledRef.current) {
         console.log('[Notification] FCM sound skipped — Silent Mode:', resolvedSound);
         try { fcmDiagLog.add('suppressed_sound_off', { source: diagSource, order_id: diagOrderId, sound: resolvedSound }); } catch { /* ignore */ }
-      } else if (isLocalActorAlert({ orderId: diagOrderId, sound: resolvedSound })) {
+      } else if (isLocalActorAlert({ orderId: diagOrderId, sound: resolvedSound, originDevice: diagOrigin })) {
         console.log('[Notification] FCM sound skipped — this device performed the action:', resolvedSound);
         try { fcmDiagLog.add('fcm_sound_skipped_local_actor', { source: diagSource, order_id: diagOrderId, sound: resolvedSound }); } catch { /* ignore */ }
       } else if (wasAlertPlayed({ orderId: diagOrderId, sound: resolvedSound })) {
@@ -336,6 +338,7 @@ export const NotificationProvider = ({ children }) => {
           sound: resolvedSound,
           orderId: diagOrderId,
           source: 'fcm-hidden',
+          originDevice: diagOrigin,
         });
       } else {
         console.log('[Notification] FCM sound via playOrderAlert fallback:', resolvedSound, socketOwns ? '(socket-owned, socket did not play)' : '');
@@ -344,6 +347,7 @@ export const NotificationProvider = ({ children }) => {
           sound: resolvedSound,
           orderId: diagOrderId,
           source: socketOwns ? 'fcm-socket-fallback' : 'fcm',
+          originDevice: diagOrigin,
         });
       }
     }
@@ -353,7 +357,7 @@ export const NotificationProvider = ({ children }) => {
     if (resolvedSound === 'silent' && !isCancelBanner) return;
 
     // Acting device: no sound and no orange banner for the action just performed here.
-    if (isLocalActorAlert({ orderId: diagOrderId, sound: resolvedSound })) {
+    if (isLocalActorAlert({ orderId: diagOrderId, sound: resolvedSound, originDevice: diagOrigin })) {
       try { fcmDiagLog.add('banner_suppressed_local_actor', { source: diagSource, order_id: diagOrderId, sound: resolvedSound }); } catch { /* ignore */ }
       return;
     }
@@ -632,6 +636,7 @@ export const NotificationProvider = ({ children }) => {
         sound: pending.sound,
         orderId: pending.orderId,
         source: 'fcm-unlock-replay',
+        originDevice: '', // CR-568: already passed the acting-device check when it was queued
       });
     };
     document.addEventListener('visibilitychange', onVisible);
@@ -672,7 +677,7 @@ export const NotificationProvider = ({ children }) => {
       const orderId = detail.orderId != null && detail.orderId !== ''
         ? String(detail.orderId)
         : '';
-      if (isLocalActorAlert({ orderId, sound: sound === 'silent' && isCancelSilent ? 'silent' : sound })) {
+      if (isLocalActorAlert({ orderId, sound: sound === 'silent' && isCancelSilent ? 'silent' : sound, originDevice: detail.originDevice })) {
         try {
           fcmDiagLog.add('socket_banner_suppressed_local_actor', {
             order_id: orderId,
