@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { HAS_POINTER_DEVICE } from "../../constants/keyboardShortcuts"; // CR-482
 import { useKeyboardShortcuts, isTypingTarget, isKbdModalOpen, clickIfEnabled } from "../../hooks/useKeyboardShortcuts"; // CR-482 P3
@@ -1661,10 +1662,7 @@ const OrderEntry = ({ table, onClose, orderData, orderType = "delivery", onOrder
 
     await engagePromise;
     console.log('[CancelOrder] Socket engaged — redirecting to dashboard');
-    toast({
-      title: "Order Cancelled",
-      description: `Order cancelled for ${table?.label || table?.id}`,
-    });
+    // No actor success toast — same as ready/serve/new order (other devices get FCM).
 
     // CR-165: Trigger A — auto-refund for Razorpay PG orders
     if (orderData?.razorpayOrderId) {

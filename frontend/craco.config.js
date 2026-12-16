@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // craco.config.js
 const path = require("path");
 require("dotenv").config();
@@ -155,6 +156,9 @@ webpackConfig.devServer = (devServerConfig) => {
   delete devServerConfig.onAfterSetupMiddleware;
   // 'https' is not a valid top-level option in webpack-dev-server 4.x (moved to 'server')
   delete devServerConfig.https;
+
+  // Allow LAN access via http://<LAN-IP>:3000 (with HOST=0.0.0.0)
+  devServerConfig.allowedHosts = "all";
 
   // Add health check endpoints if enabled
   if (config.enableHealthCheck && setupHealthEndpoints && healthPluginInstance) {

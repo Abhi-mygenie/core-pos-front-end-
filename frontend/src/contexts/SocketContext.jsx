@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Socket Context - React context for socket state and methods
 // Provides socket connection status and methods to all components
 
@@ -68,14 +69,21 @@ export const SocketProvider = ({ children }) => {
   // ===========================================================================
 
   // Reconnect when tab becomes visible (handles browser sleep/wake)
-  // Only if authenticated (T-06)
+  // Only if authenticated (T-06). Also force-recover ERROR immediately so
+  // dashboard order sync does not wait for the 30s heartbeat.
   useEffect(() => {
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'visible' && isAuthenticated) {
-        // Tab is now visible - check connection
-        if (!socketService.isConnected()) {
+        const sockStatus = socketService.getStatus();
+        if (sockStatus === CONNECTION_STATUS.ERROR) {
+          console.log('[SocketContext] Tab visible, ERROR state — force reconnect');
+          socketService.disconnect();
+          socketService.connect();
+        } else if (!socketService.isConnected()) {
           console.log('[SocketContext] Tab visible, reconnecting...');
           socketService.connect();
+        } else {
+          console.log('[SocketContext] Tab visible, socket already connected');
         }
       }
     };

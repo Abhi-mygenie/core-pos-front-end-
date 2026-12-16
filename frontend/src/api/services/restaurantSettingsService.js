@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Restaurant Settings Service — CR-019
 // Self-onboarding wizard API calls
 
@@ -29,6 +30,22 @@ export const updateSettings = async (formState, logoFile = null, pdfFile = null)
   if (pdfFile) formData.append('pdf', pdfFile);
 
   const response = await api.post(API_ENDPOINTS.RESTAURANT_SETTINGS_UPDATE, formData);
+  return response.data;
+};
+
+/** Upload shared custom order-alert ringtone (wav/mp3/ogg). */
+export const uploadOrderAlertTone = async (file) => {
+  const formData = new FormData();
+  formData.append('tone', file);
+  const response = await api.post(API_ENDPOINTS.ORDER_ALERT_TONE, formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return response.data;
+};
+
+/** Clear shared custom order-alert ringtone. */
+export const clearOrderAlertTone = async () => {
+  const response = await api.delete(API_ENDPOINTS.ORDER_ALERT_TONE);
   return response.data;
 };
 

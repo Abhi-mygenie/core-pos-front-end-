@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // useSocketEvents Hook
 // Wires socket events to handlers and context updates
 // 
@@ -21,6 +22,7 @@ import {
   getOrderEngageChannel,
   getFoodUpdateChannel,
   getAggregatorChannel, // CR-106
+  getOrderAlertChannel,
 } from './socketEvents';
 import {
   handleNewOrder,
@@ -35,6 +37,7 @@ import {
   handleFoodUpdate,
   handleAggregatorNewOrder,    // CR-106
   handleAggregatorOrderUpdate, // CR-106
+  handleOrderAlert,
 } from './socketHandlers';
 import { fromAPI as aggregatorFromAPI } from '../transforms/aggregatorTransform'; // CR-106
 
@@ -71,9 +74,15 @@ export const useSocketEvents = () => {
 
   useEffect(() => {
     const unsubscribe = socketService.onStatusChange((newStatus, _attempts, oldStatus) => {
-      // Track when disconnection started (for debounce threshold)
+      // Track when disconnection started (for debounce threshold).
+      // Include ERROR so a long BACKGROUND→ERROR gap is preserved when
+      // visibility/heartbeat force-reconnects (do not reset the clock on ERROR).
       if (
-        (newStatus === CONNECTION_STATUS.RECONNECTING || newStatus === CONNECTION_STATUS.DISCONNECTED) &&
+        (
+          newStatus === CONNECTION_STATUS.RECONNECTING
+          || newStatus === CONNECTION_STATUS.DISCONNECTED
+          || newStatus === CONNECTION_STATUS.ERROR
+        ) &&
         !disconnectedAtRef.current
       ) {
         disconnectedAtRef.current = Date.now();
@@ -104,10 +113,41 @@ export const useSocketEvents = () => {
           .catch((err) => {
             console.error('[useSocketEvents] Rehydration failed:', err?.message);
           });
+        return;
       }
 
-      // Reset disconnect tracker on terminal states
-      if (newStatus === CONNECTION_STATUS.CONNECTED || newStatus === CONNECTION_STATUS.ERROR) {
+      // Also rehydrate on ERROR → CONNECTED (force reconnect from visibility /
+      // heartbeat). Do NOT clear disconnectedAtRef on ERROR — that used to make
+      // a fast post-ERROR reconnect look like a micro-blip and skip rehydrate.
+      if (oldStatus === CONNECTION_STATUS.ERROR && newStatus === CONNECTION_STATUS.CONNECTED) {
+        const disconnectDuration = disconnectedAtRef.current
+          ? Date.now() - disconnectedAtRef.current
+          : Infinity;
+        disconnectedAtRef.current = null;
+
+        if (disconnectDuration < 1500) {
+          console.log(`[useSocketEvents] ERROR→CONNECTED micro-blip (${disconnectDuration}ms), skipping rehydration`);
+          return;
+        }
+
+        console.log(`[useSocketEvents] Recovered from ERROR after ${disconnectDuration}ms, rehydrating orders...`);
+        getRunningOrders()
+          .then((freshOrders) => {
+            if (freshOrders && Array.isArray(freshOrders)) {
+              actionsRef.current.mergeRunningOrders(freshOrders);
+              console.log(`[useSocketEvents] Rehydration complete: ${freshOrders.length} orders merged`);
+            }
+          })
+          .catch((err) => {
+            console.error('[useSocketEvents] Rehydration failed:', err?.message);
+          });
+        return;
+      }
+
+      // Clear disconnect tracker only after a successful CONNECTED that did not
+      // go through the rehydrate branches above (e.g. initial connect).
+      // Never clear on ERROR — preserve gap for long-background resume.
+      if (newStatus === CONNECTION_STATUS.CONNECTED) {
         disconnectedAtRef.current = null;
       }
     });
@@ -192,6 +232,12 @@ export const useSocketEvents = () => {
     handleFoodUpdate(args, actionsRef.current);
   }, []);
 
+  // Dedicated POS ringer (order_alert_${rid} — object payload like food_update)
+  const handleOrderAlertChannelEvent = useCallback((...args) => {
+    console.log('[useSocketEvents] order-alert channel event:', args);
+    handleOrderAlert(args, { getOrderById: actionsRef.current.getOrderById });
+  }, []);
+
   // CR-106: Aggregator order channel handler (Swiggy/Zomato via UrbanPiper)
   const handleAggregatorChannelEvent = useCallback((...args) => {
     const eventName = args[0];
@@ -241,14 +287,17 @@ export const useSocketEvents = () => {
     const foodUpdateChannel = getFoodUpdateChannel(restaurantId);
     // CR-106: Subscribe to aggregator order channel (Swiggy/Zomato)
     const aggregatorChannel = getAggregatorChannel(restaurantId);
+    // Dedicated POS ringer (publish.js /order-alert)
+    const orderAlertChannel = getOrderAlertChannel(restaurantId);
     
-    console.log(`[useSocketEvents] Subscribing to channels for restaurant ${restaurantId}: ${orderChannel}, ${tableChannel}, ${orderEngageChannel}, ${foodUpdateChannel}, ${aggregatorChannel}`);
+    console.log(`[useSocketEvents] Subscribing to channels for restaurant ${restaurantId}: ${orderChannel}, ${tableChannel}, ${orderEngageChannel}, ${foodUpdateChannel}, ${aggregatorChannel}, ${orderAlertChannel}`);
     
     const unsubscribeOrder = subscribe(orderChannel, handleOrderChannelEvent);
     const unsubscribeTable = subscribe(tableChannel, handleTableChannelEvent);
     const unsubscribeOrderEngage = subscribe(orderEngageChannel, handleOrderEngageChannelEvent);
     const unsubscribeFoodUpdate = subscribe(foodUpdateChannel, handleFoodUpdateChannelEvent);
     const unsubscribeAggregator = subscribe(aggregatorChannel, handleAggregatorChannelEvent); // CR-106
+    const unsubscribeOrderAlert = subscribe(orderAlertChannel, handleOrderAlertChannelEvent);
     
     if (unsubscribeOrder) {
       console.log(`[useSocketEvents] Subscribed to order channel successfully`);
@@ -280,6 +329,12 @@ export const useSocketEvents = () => {
     } else {
       console.warn('[useSocketEvents] Aggregator channel subscription failed');
     }
+
+    if (unsubscribeOrderAlert) {
+      console.log('[useSocketEvents] Subscribed to order-alert channel successfully');
+    } else {
+      console.warn('[useSocketEvents] order-alert channel subscription failed');
+    }
     
     // Cleanup on unmount or when restaurantId changes
     return () => {
@@ -289,6 +344,7 @@ export const useSocketEvents = () => {
       unsubscribeOrderEngage && unsubscribeOrderEngage();
       unsubscribeFoodUpdate && unsubscribeFoodUpdate();
       unsubscribeAggregator && unsubscribeAggregator(); // CR-106
+      unsubscribeOrderAlert && unsubscribeOrderAlert();
     };
   }, [
     isConnected,
@@ -299,6 +355,7 @@ export const useSocketEvents = () => {
     handleOrderEngageChannelEvent,
     handleFoodUpdateChannelEvent,
     handleAggregatorChannelEvent, // CR-106
+    handleOrderAlertChannelEvent,
   ]);
 
   // Return connection status and restaurantId for UI feedback

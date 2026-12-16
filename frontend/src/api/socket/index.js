@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Socket Module - Main exports
 // Central export point for all socket-related modules
 
@@ -20,6 +21,7 @@ export {
   getOrderChannel,
   getTableChannel,
   getAggregatorChannel,
+  getOrderAlertChannel,
 } from './socketEvents';
 
 // Handlers
@@ -31,6 +33,7 @@ export {
   handleScanNewOrder,
   handleDeliveryAssignOrder,
   handleUpdateTable,
+  handleOrderAlert,
   getHandler,
   isAsyncHandler,
 } from './socketHandlers';

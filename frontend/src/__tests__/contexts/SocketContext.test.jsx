@@ -21,6 +21,8 @@ jest.mock('../../api/socket/socketService', () => ({
     connect: jest.fn(),
     disconnect: jest.fn(),
     isConnected: jest.fn(() => false),
+    // CR-568: SocketContext now reads getStatus() on tab-visible to force-recover ERROR
+    getStatus: jest.fn(() => 'disconnected'),
     onStatusChange: jest.fn(() => jest.fn()),
     on: jest.fn(() => jest.fn()),
     getDebugInfo: jest.fn(() => ({})),

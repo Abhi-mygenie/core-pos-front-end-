@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // API Constants - Endpoints, Status Mappings, Field Aliases
 
 // =============================================================================
@@ -117,6 +118,7 @@ export const API_ENDPOINTS = {
   // CR-019: Restaurant Settings (Self-Onboarding Wizard)
   RESTAURANT_SETTINGS_LIST: '/api/v2/vendoremployee/restaurant-settings/settings-list',
   RESTAURANT_SETTINGS_UPDATE: '/api/v2/vendoremployee/restaurant-settings/update-settings',
+  ORDER_ALERT_TONE: '/api/v2/vendoremployee/restaurant-settings/order-alert-tone',
   PRINTER_AGENT_CONFIG: '/api/v2/vendoremployee/restaurant-settings/printer-agent-config', // CR-133
   STATION_CONFIG_AREA_OPTIONS: '/api/v2/vendoremployee/restaurant-settings/printer-config/area-options',  // CR-167/CR-161
   PRINTER_MAPPING:     '/api/v2/vendoremployee/restaurant-settings/printer-mapping',       // CR-160

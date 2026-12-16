@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Socket Event Constants
 // All socket event names in one place to prevent typos and enable autocomplete
 
@@ -58,6 +59,14 @@ export const getOrderEngageChannel = (restaurantId) => `order-engage_${restauran
  */
 export const getFoodUpdateChannel = (restaurantId) => `food_update_${restaurantId}`;
 
+/**
+ * Dedicated POS ringer channel (publish.js POST /order-alert).
+ * Envelope: args[0] = { type, order_id, restaurant_id, alert_kind, sound, source }
+ * @param {number} restaurantId
+ * @returns {string} e.g., 'order_alert_69'
+ */
+export const getOrderAlertChannel = (restaurantId) => `order_alert_${restaurantId}`;
+
 // =============================================================================
 // EVENT NAMES (sent within the channel message)
 // =============================================================================
@@ -69,6 +78,10 @@ export const SOCKET_EVENTS = {
   UPDATE_ORDER_STATUS: 'update-order-status',
   SCAN_NEW_ORDER: 'scan-new-order',
   DELIVERY_ASSIGN_ORDER: 'delivery-assign-order',
+
+  // Dedicated ringer — Socket.IO event name is the channel (order_alert_${rid});
+  // payload.type is 'order-alert'.
+  ORDER_ALERT: 'order-alert',
 
   // v2 order data events (April 2026) - come through new_order_${restaurantId} channel
   UPDATE_ORDER_TARGET: 'update-order-target',

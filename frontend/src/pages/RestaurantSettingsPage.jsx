@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // CR-132: Restaurant Settings Wizard — 8-step rewrite
 // Steps: Basic → Printer → Channels & Info → Tax → Order & Kitchen → Online → Inventory → Room
 import { useState, useEffect, useCallback } from "react";
@@ -9,7 +10,7 @@ import {
   ChevronRight, AlertCircle, Printer, Globe, Building2,
 } from "lucide-react";
 import { COLORS, GENIE_LOGO_URL } from "../constants"; // CR-491: added GENIE_LOGO_URL
-import { getSettings, updateSettings } from "../api/services/restaurantSettingsService";
+import { getSettings, updateSettings, uploadOrderAlertTone, clearOrderAlertTone } from "../api/services/restaurantSettingsService";
 import { getProfile } from "../api/services/profileService"; // BUG-337
 import { useToast } from "../hooks/use-toast";
 import { StationsTab }    from "../components/panels/settings/localPrinter/StationsTab";    // CR-352
@@ -73,6 +74,7 @@ const INITIAL_FORM = {
     voiceInKds: true, realTimeOrderStatus: true,
     orderConfirmForWeb: true, showScanPopup: true,
     confirmOrderShowTab: false, confirmOrderTone: 'default', locationSelection: 'scanner',
+    orderAlertCustomUrl: null, orderAlertRingUntilAccept: false, orderAlertRingMaxSeconds: 300,
     searchBy: [],
     aggregatorOrderTone: 'buzzer', aggregatorAutoKot: false, aggregatorAutoBill: false,
     aggregatorAutoBillStage: 'Ready', defaultPrepTime: 15, prepTimeCountMethod: 'quantity',
@@ -230,6 +232,7 @@ const RestaurantSettingsPage = () => {
   const [step2Tab, setStep2Tab]         = useState('basic');        // CR-352: Step 2 active tab
   const [billState, setBillState]       = useState(null);           // CR-352: shared bill config state
   const handleBillStateChange = useCallback((s) => setBillState(s), []); // CR-352
+  const [toneUploading, setToneUploading] = useState(false);
 
   // Effective steps: step 8 only shown when room is ON
   const roomEnabled = formState.step3.room;
@@ -253,6 +256,34 @@ const RestaurantSettingsPage = () => {
     setFormState((prev) => ({ ...prev, [stepKey]: { ...prev[stepKey], [field]: value } }));
     setErrors((prev) => { const n = { ...prev }; delete n[`${stepKey}.${field}`]; return n; });
   }, []);
+
+  const handleOrderAlertToneUpload = useCallback(async (file) => {
+    if (!file) return;
+    setToneUploading(true);
+    try {
+      const res = await uploadOrderAlertTone(file);
+      const url = res?.data?.order_alert_custom_url || res?.data?.orderAlertCustomUrl || null;
+      updateStep('step5', 'orderAlertCustomUrl', url);
+      toast({ title: 'Custom ringtone uploaded' });
+    } catch (err) {
+      toast({ title: 'Upload failed', description: err?.message || 'Could not upload tone', variant: 'destructive' });
+    } finally {
+      setToneUploading(false);
+    }
+  }, [toast, updateStep]);
+
+  const handleOrderAlertToneClear = useCallback(async () => {
+    setToneUploading(true);
+    try {
+      await clearOrderAlertTone();
+      updateStep('step5', 'orderAlertCustomUrl', null);
+      toast({ title: 'Custom ringtone cleared' });
+    } catch (err) {
+      toast({ title: 'Clear failed', description: err?.message || 'Could not clear tone', variant: 'destructive' });
+    } finally {
+      setToneUploading(false);
+    }
+  }, [toast, updateStep]);
 
   const validateStep = (step) => {
     const errs = {};
@@ -702,6 +733,59 @@ const RestaurantSettingsPage = () => {
                 <div className="grid grid-cols-2 gap-4 mt-3">
                   <SelectInput label="Confirm Order Tone" value={s5.confirmOrderTone} onChange={(v) => updateStep('step5', 'confirmOrderTone', v)} options={[{ value: 'default', label: 'Default' }, { value: 'buzzer', label: 'Buzzer' }, { value: 'chime', label: 'Chime' }, { value: 'silent', label: 'Silent' }]} testId="select-confirm-order-tone" />
                   <SelectInput label="Location Selection" value={s5.locationSelection} onChange={(v) => updateStep('step5', 'locationSelection', v)} options={[{ value: 'scanner', label: 'Scanner (QR)' }, { value: 'manual', label: 'Manual' }]} testId="select-location-selection" />
+                </div>
+              </SectionCard>
+              <SectionCard title="Order alert (shared)" desc="Custom ringtone for all order alerts (YTC + aggregator). Existing tone presets stay as fallback.">
+                <div className="flex flex-col gap-3" data-testid="order-alert-shared-settings">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <label className="inline-flex items-center gap-2 px-3.5 py-2 border-2 rounded-lg text-sm font-medium cursor-pointer"
+                      style={{ borderColor: COLORS.borderGray, color: COLORS.darkText }}>
+                      <Upload size={14} />
+                      {toneUploading ? 'Uploading…' : 'Upload ringtone'}
+                      <input
+                        type="file"
+                        accept="audio/mpeg,audio/wav,audio/ogg,.mp3,.wav,.ogg"
+                        className="hidden"
+                        disabled={toneUploading}
+                        onChange={(e) => {
+                          const f = e.target.files?.[0];
+                          e.target.value = '';
+                          handleOrderAlertToneUpload(f);
+                        }}
+                        data-testid="input-order-alert-tone"
+                      />
+                    </label>
+                    {s5.orderAlertCustomUrl && (
+                      <>
+                        <a href={s5.orderAlertCustomUrl} target="_blank" rel="noreferrer" className="text-sm underline" style={{ color: COLORS.primaryGreen }} data-testid="link-order-alert-tone">
+                          Preview current
+                        </a>
+                        <button type="button" disabled={toneUploading} onClick={handleOrderAlertToneClear}
+                          className="text-sm font-medium px-3 py-2 border rounded-lg"
+                          style={{ borderColor: COLORS.borderGray, color: '#b91c1c' }}
+                          data-testid="btn-clear-order-alert-tone">
+                          Clear custom
+                        </button>
+                      </>
+                    )}
+                  </div>
+                  <Toggle
+                    label="Ring until accepted"
+                    hint="Loop the alert until accept/silent (or max seconds below). Off = one-shot like today."
+                    checked={!!s5.orderAlertRingUntilAccept}
+                    onChange={(v) => updateStep('step5', 'orderAlertRingUntilAccept', v)}
+                    testId="toggle-order-alert-ring-until-accept"
+                  />
+                  {s5.orderAlertRingUntilAccept && (
+                    <TextInput
+                      label="Max ring seconds (safety stop)"
+                      type="number"
+                      value={String(s5.orderAlertRingMaxSeconds ?? 300)}
+                      onChange={(v) => updateStep('step5', 'orderAlertRingMaxSeconds', Math.min(1800, Math.max(30, parseInt(v, 10) || 300)))}
+                      hint="30–1800 seconds. Default 300."
+                      testId="input-order-alert-ring-max-seconds"
+                    />
+                  )}
                 </div>
               </SectionCard>
               <SectionCard title="Search By" desc="Fields staff can use to search for orders">

@@ -1,5 +1,8 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Axios instance with interceptors for API calls
 import axios from 'axios';
+import { beginStampFromApi, resolveStamp, cancelStamp } from '../utils/localAlertMute';
+import { getOriginDevice, ORIGIN_DEVICE_HEADER } from '../utils/originDevice';
 
 // Base URL for MyGenie API
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
@@ -29,6 +32,16 @@ api.interceptors.request.use(
         config.headers.Authorization = `Bearer ${token}`;
       }
     }
+    // CR-568: tell the backend which tab acts, so alerts it causes carry origin_device back to us.
+    try {
+      const url = String(config.url || '');
+      const isAbsolute = /^https?:\/\//i.test(url);
+      if (!isAbsolute || url.startsWith(API_BASE_URL)) {
+        config.headers[ORIGIN_DEVICE_HEADER] = getOriginDevice();
+      }
+    } catch { /* header is best-effort */ }
+    // Legacy fallback stamp (used only when the backend does not send origin_device).
+    try { config.__muteStamp = beginStampFromApi(config); } catch { /* local mute is best-effort */ }
     return config;
   },
   (error) => {
@@ -39,9 +52,12 @@ api.interceptors.request.use(
 // Response interceptor - Handle errors
 api.interceptors.response.use(
   (response) => {
+    try { resolveStamp((response.config || {}).__muteStamp, response.data); } catch { /* local mute is best-effort */ }
     return response;
   },
   (error) => {
+    // CR-568: a failed request produced no alert; drop its legacy stamp.
+    try { cancelStamp(error?.config?.__muteStamp); } catch { /* ignore */ }
     // Handle 401 Unauthorized - Token expired or invalid
     if (error.response?.status === 401) {
       // CR-166 BUG2: Skip ALL local-state cleanup + redirect during intentional logout.

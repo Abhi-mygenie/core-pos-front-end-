@@ -105,3 +105,15 @@ These dated entries were moved verbatim from PRD.md on 2026-09-28 to keep that f
 - Plan/annex/current registry/status/evidence pointers/PRD/ROADMAP synchronized. No source/tooling/original scripts/manifests/binary assets/env/dependency/business-data changes; no browser/API/discovery/capture/integration or application test performed.
 - **Next agent presents first and waits. Gate 3 OPEN; no Gate 4 GO.** Handover checks: 58 initial passes plus required-reference recheck PASS (known missing credential prerequisite explicitly excluded); 59 conditions satisfied, 72 original binary assets unchanged. No discovery/live access or application QA. Details in the Gate 3 ledger.
 
+
+## 2026-12-16 - CR-568 order alert system (web): retroactive registration + full gate flow
+- Registered CR-568 (P1, HIGH, `Aggregator / Sockets`, `dec_sprint`, ALL / Abhishek). Code existed on branch `order-alert-dual-write` (remote `core`) before the ID; Code Reality FULL; Gate 4 GO retroactive, owner-directed. Web app only; backend consumed as a contract; Android out of scope.
+- Scope: socket + FCM dual-write alerts, piggyback first-gesture unlock, one banner per event (8 s shared claim) with restaurant sequential order id, custom tone ring-until-accept with max time (30-1800 s, default 300), acting-device mute, cancel as banner-only, dashboard resume sync (visibility / focus / pageshow + ERROR reconnect + rehydrate), SW tray alert, `REACT_APP_DISABLE_FCM` test switch.
+- Artifacts: intake amended, `impact/CR-568_IMPACT_ANALYSIS.md`, `plans/CR-568_IMPLEMENTATION_PLAN.md`, `handover/QA_HANDOVER_2026-12-16.md`, `handover/SESSION_HANDOVER_2026-12-16.md`; registry, `CR_REGISTRY.md`, `FILE_OWNERSHIP.md` synced; `// CR-568` markers in all 24 frontend files.
+- EXIT GATE 5/5. Alert-related unit suites green after fixing the `SocketContext.test.jsx` mock (`getStatus`); build compiles; ESLint 0 errors. Pre-existing unrelated failure: `profileTransform.test.js` (`roomGstSlabs`, 3 tests).
+- Status `GATE_5A_IMPLEMENTED`. QA (two real devices) and owner smoke pending. Nothing marked QA-passed or closed.
+
+## 2026-12-16 - CR-568 addendum: origin-tagged acting-device mute (loophole removed)
+- Replaced the 8 s timer / blanket acting-device mute with an origin tag: web sends `X-Origin-Device` (per tab); backend echoes `origin_device` on the `order_alert_${rid}` socket payload and FCM data; a tab mutes only alerts whose origin is itself. Empty origin (aggregator, scheduler) always rings; a second order one second later rings. Old backend (key absent) -> strict per-order fallback (no blanket window; exact `new_order` for Place in flight, 3 s max; failed request leaves no stamp).
+- Backend (5 files, see brief): `api.php` order-alert-tone routes restored (had been wiped), `helpers.php`, `SendFirebaseNotificationJob.php`, `OrderController.php` (cancel carries real order id), `publish.js` relay forwards `origin_device`.
+- 16 new unit tests PASS; related suites 12/12 suites, 112 tests PASS; ESLint 0 errors. QA (T19-T25) pending on real devices.
