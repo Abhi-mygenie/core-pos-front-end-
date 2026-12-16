@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Shown after login when Notification.permission is not granted so FCM can register a device token.
 import { Bell } from 'lucide-react';
 import { useNotifications } from '../../contexts/NotificationContext';

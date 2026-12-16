@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // useSocketEvents Hook
 // Wires socket events to handlers and context updates
 // 

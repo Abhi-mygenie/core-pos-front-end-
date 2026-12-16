@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // playOrderAlert — shared ringer entry for socket (and later FCM cutover).
 // Honors soundManager Silent Mode + autoplay unlock; no React imports.
 // Additive: sound_url + ring_until_accept / ring_max_seconds (default = one-shot).

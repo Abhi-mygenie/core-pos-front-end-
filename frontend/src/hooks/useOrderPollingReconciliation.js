@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // useOrderPollingReconciliation — Order Polling Reconciliation Hook
 // CR: ORDER_POLLING_RECONCILIATION (May-2026)
 // Scope: silent background reconciliation against employee-orders-list every

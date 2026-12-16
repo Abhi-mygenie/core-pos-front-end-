@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Profile Transform - Vendor Profile API response mapping
 
 import { YES_NO_MAP, F_ORDER_STATUS_API } from '../constants';

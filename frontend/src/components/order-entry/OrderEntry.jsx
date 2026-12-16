@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { HAS_POINTER_DEVICE } from "../../constants/keyboardShortcuts"; // CR-482
 import { useKeyboardShortcuts, isTypingTarget, isKbdModalOpen, clickIfEnabled } from "../../hooks/useKeyboardShortcuts"; // CR-482 P3

@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // CR-132: Restaurant Settings Wizard — 8-step rewrite
 // Steps: Basic → Printer → Channels & Info → Tax → Order & Kitchen → Online → Inventory → Room
 import { useState, useEffect, useCallback } from "react";

@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Firebase Messaging Service Worker
 // Handles background push notifications when the app is not in focus
 

@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 import { useState } from "react";
 import {
   X, ArrowLeft, Store, Clock, Receipt, CreditCard, Percent,

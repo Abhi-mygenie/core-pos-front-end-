@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Screen Wake Lock — keep POS tab awake so socket order-alert HTMLAudio keeps working
 // on Android when the device would otherwise turn the screen off / freeze the page.
 // Preference is device-local (localStorage); default ON.

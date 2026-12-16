@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Axios instance with interceptors for API calls
 import axios from 'axios';
 import { stampFromApi } from '../utils/localAlertMute';

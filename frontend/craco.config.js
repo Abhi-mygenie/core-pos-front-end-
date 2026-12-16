@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // craco.config.js
 const path = require("path");
 require("dotenv").config();

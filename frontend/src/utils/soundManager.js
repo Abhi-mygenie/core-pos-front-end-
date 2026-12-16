@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // SoundManager - Manages notification audio playback
 // Plays chimes and ringers from /public/sounds/
 // Silent notification stops any currently playing sound

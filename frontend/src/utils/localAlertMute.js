@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Device-local mute: the POS that just placed / ready / served / cancelled must not ring
 // or show the matching banner for that action. Other devices have no stamp.
 

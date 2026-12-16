@@ -105,3 +105,10 @@ These dated entries were moved verbatim from PRD.md on 2026-09-28 to keep that f
 - Plan/annex/current registry/status/evidence pointers/PRD/ROADMAP synchronized. No source/tooling/original scripts/manifests/binary assets/env/dependency/business-data changes; no browser/API/discovery/capture/integration or application test performed.
 - **Next agent presents first and waits. Gate 3 OPEN; no Gate 4 GO.** Handover checks: 58 initial passes plus required-reference recheck PASS (known missing credential prerequisite explicitly excluded); 59 conditions satisfied, 72 original binary assets unchanged. No discovery/live access or application QA. Details in the Gate 3 ledger.
 
+
+## 2026-12-16 - CR-568 order alert system (web): retroactive registration + full gate flow
+- Registered CR-568 (P1, HIGH, `Aggregator / Sockets`, `dec_sprint`, ALL / Abhishek). Code existed on branch `order-alert-dual-write` (remote `core`) before the ID; Code Reality FULL; Gate 4 GO retroactive, owner-directed. Web app only; backend consumed as a contract; Android out of scope.
+- Scope: socket + FCM dual-write alerts, piggyback first-gesture unlock, one banner per event (8 s shared claim) with restaurant sequential order id, custom tone ring-until-accept with max time (30-1800 s, default 300), acting-device mute, cancel as banner-only, dashboard resume sync (visibility / focus / pageshow + ERROR reconnect + rehydrate), SW tray alert, `REACT_APP_DISABLE_FCM` test switch.
+- Artifacts: intake amended, `impact/CR-568_IMPACT_ANALYSIS.md`, `plans/CR-568_IMPLEMENTATION_PLAN.md`, `handover/QA_HANDOVER_2026-12-16.md`, `handover/SESSION_HANDOVER_2026-12-16.md`; registry, `CR_REGISTRY.md`, `FILE_OWNERSHIP.md` synced; `// CR-568` markers in all 24 frontend files.
+- EXIT GATE 5/5. Alert-related unit suites green after fixing the `SocketContext.test.jsx` mock (`getStatus`); build compiles; ESLint 0 errors. Pre-existing unrelated failure: `profileTransform.test.js` (`roomGstSlabs`, 3 tests).
+- Status `GATE_5A_IMPLEMENTED`. QA (two real devices) and owner smoke pending. Nothing marked QA-passed or closed.

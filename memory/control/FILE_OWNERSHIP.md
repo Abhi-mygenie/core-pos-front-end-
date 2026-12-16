@@ -2628,3 +2628,33 @@ NOT touched: `orderService.js`/`confirmOrder` · `toAPI.updateOrderStatus` · `p
 | `frontend/src/pages/reports-module/CancellationsMockup.jsx` | BUG-743: map `cancelItemNote: i.cancel_item_note` (L283); render `cancelItemNote \|\| notes` in Reason/Notes cell (L999-1002); export Note column (L420). Marker `// BUG-743` | BUG-743 IMPL 2026-11-21 |
 | `frontend/src/pages/reports-module/CancelDetailMockup.jsx` | BUG-743: Note column — table `<th>`/`<td>` (L158/L169), export col (L106), empty-row colSpan 7→8 (L175), tfoot filler colSpan 3→4 (L181). Marker `// BUG-743` | BUG-743 IMPL 2026-11-21 |
 | `frontend/src/pages/reports-module/OrderNotesMockup.jsx` | BUG-743 (scope widened): analytics `withNotes` maps `noteText: cancel_item_note\|\|notes` + filters on it (L73); export col key `noteText` (L83); render `item.noteText` (L130). Marker `// BUG-743` | BUG-743 IMPL 2026-11-21 |
+
+## CR-568 - Order alert system (web), retroactive registration 2026-12-16
+
+| File | Change | Owner | ID | Date |
+|---|---|---|---|---|
+| `frontend/craco.config.js` | dev server `allowedHosts: "all"` (LAN testing, dev only). Marker `// CR-568` | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/public/firebase-messaging-sw.js` | per-order notification `tag`, `renotify`, vibrate; `requireInteraction` off for silent. BUG-621 message listener kept | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/api/axios.js` | request/response interceptors call `stampFromApi` (acting-device mute) | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/api/constants.js` | `ORDER_ALERT_TONE` endpoint | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/api/services/restaurantSettingsService.js` | `uploadOrderAlertTone`, `clearOrderAlertTone` | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/api/socket/index.js` | export `getOrderAlertChannel`, `handleOrderAlert` | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/api/socket/socketEvents.js` | `getOrderAlertChannel(rid)` = `order_alert_${rid}`, `ORDER_ALERT` event | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/api/socket/socketHandlers.js` | `handleOrderAlert(message, { getOrderById })`: ring, resolve `orderNumber`, dispatch `mygenie:order-alert-banner` | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/api/socket/useSocketEvents.js` | subscribe `order_alert_${rid}`; disconnect clock kept through ERROR; rehydrate on RECONNECTING/ERROR -> CONNECTED (blip < 1500 ms skipped) | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/api/transforms/profileTransform.js` | `orderAlertCustomUrl`, `orderAlertRingUntilAccept`, `orderAlertRingMaxSeconds` | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/api/transforms/restaurantSettingsTransform.js` | order-alert tone settings mapping | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/components/notifications/NotificationPermissionBanner.jsx` | NEW - OS notification permission prompt | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/components/notifications/SoundUnlockBanner.jsx` | stacked layout + browser-sound hint; handlers and test ids unchanged | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/components/order-entry/OrderEntry.jsx` | removed acting-device "Order Cancelled" toast only (~L1664) | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/components/panels/SettingsPanel.jsx` | "Order Alerts" tab mounting `OrderAlertToneView` | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/components/panels/settings/OrderAlertToneView.jsx` | NEW - tone upload/clear, ring-until-accept toggle, max seconds | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/contexts/NotificationContext.jsx` | `claimDualAlertBanner` (8 s), `dualAlertKindFromFcm/Socket`, socket banner listener, FCM dual gating, acting-device mute, `REACT_APP_DISABLE_FCM`, piggyback unlock wiring | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/contexts/SocketContext.jsx` | visible + ERROR -> `disconnect()` + `connect()` | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/hooks/useOrderPollingReconciliation.js` | resume kicks on visibility / focus / pageshow, shared 500 ms debounce | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/pages/RestaurantSettingsPage.jsx` | order-alert tone settings section | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/utils/localAlertMute.js` | NEW - 8 s acting-device stamps, `markAlertPlayed` / `wasAlertPlayed` | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/utils/playOrderAlert.js` | NEW - shared ringer entry: 2 s dedupe, mute, unlock gate, loop + max clamp 30-1800 s (default 300) | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/utils/screenWakeLock.js` | NEW - Screen Wake Lock, key `mygenie_keep_screen_awake` | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/utils/soundManager.js` | `playUrl`, `_armMaxTimer`, `probeAudibleAutoplay`; BUG-453 / BUG-747 API unchanged | IMPLEMENTATION | CR-568 | 2026-12-16 |
+| `frontend/src/__tests__/contexts/SocketContext.test.jsx` | test mock gained `getStatus` (SocketContext now reads it on tab-visible) | IMPLEMENTATION | CR-568 | 2026-12-16 |

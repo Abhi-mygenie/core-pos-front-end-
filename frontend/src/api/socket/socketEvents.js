@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Socket Event Constants
 // All socket event names in one place to prevent typos and enable autocomplete
 

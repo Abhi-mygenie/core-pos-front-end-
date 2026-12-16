@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // SoundUnlockBanner — compact bar when an order alert arrives while ringer is locked
 // (Tap to enable / autoplay blocked). Intentional Silent Mode does NOT show this.
 // "Turn on ringer" unlocks audio; "Keep it silent" uses existing sidebar Silent Mode.

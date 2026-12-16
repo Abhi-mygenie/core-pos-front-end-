@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Restaurant Settings Service — CR-019
 // Self-onboarding wizard API calls
 

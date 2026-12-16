@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Socket Context - React context for socket state and methods
 // Provides socket connection status and methods to all components
 

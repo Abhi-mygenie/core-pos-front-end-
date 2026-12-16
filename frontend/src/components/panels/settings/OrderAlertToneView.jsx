@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // Order Alerts — shared custom ringtone + ring-until-accepted (Settings tile)
 import { useCallback, useEffect, useState } from "react";
 import { Loader2, Upload } from "lucide-react";

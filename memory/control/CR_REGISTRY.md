@@ -1404,3 +1404,15 @@ Source: `Audit_Report_Feedback_and_Enhancement_Requirements.docx` (owner@palmfor
 | **CR-567** | Audit Report — Expandable Order Activity Logs (click row to expand full audit history inline) | **P2** | MEDIUM | GATE_1_INTAKE |
 
 Duplicate checks: all DISTINCT (CR-556 is CancellationsMockup filters; CR-524/554 are CancellationsMockup columns; CR-509 is Order Beta page). AuditLogMockup.jsx target for all 5. Next: Planning Gate 2 (batch IA session recommended).
+
+---
+
+**CURRENT 2026-12-16 - RETROACTIVE REGISTRATION: CR-568 (Order alert system, web app).**
+
+Code existed on branch `order-alert-dual-write` (core remote) before an ID was assigned. Registered via the CLOSURE Phase B pattern (Code Reality FULL), sprint `dec_sprint`, assignee Abhishek, client ALL. Gate 4 GO recorded as retroactive, owner-directed. Web app only; backend is a consumed contract, Android is out of scope.
+
+| ID | Title | Sev | Risk | Status | Artifacts |
+|---|---|---|---|---|---|
+| **CR-568** | Order alert system (web) - socket + FCM dual-write, piggyback unlock, one banner per event with restaurant sequential order id, custom tone ring-until-accept with max time, acting-device mute, cancel banner-only, dashboard resume sync. Related: CR-440, CR-562, BUG-453, BUG-747, BUG-749, BUG-750, BUG-752, BUG-760, BUG-600. | **P1** | **HIGH** | **GATE_5A_IMPLEMENTED 2026-12-16** - 24 frontend files (19 modified + 5 new). QA + owner smoke pending. | `change_requests/ORDER_ALERT_DUAL_WRITE_SOCKET_FCM_INTAKE.md` · `impact/CR-568_IMPACT_ANALYSIS.md` · `plans/CR-568_IMPLEMENTATION_PLAN.md` · `handover/QA_HANDOVER_2026-12-16.md` |
+
+Duplicate check: RELATED (not duplicate) to the FCM Phase 1-3 pack items above. Next: QA on two real devices, then owner smoke (Gate 6).

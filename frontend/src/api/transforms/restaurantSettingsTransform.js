@@ -1,3 +1,4 @@
+// CR-568: order alert system (socket + FCM dual-write, piggyback unlock, banners, ring-until-accept)
 // CR-132: Restaurant Settings Transform — 8-step wizard rewrite
 // Wizard: step1=Basic, step2=Printer, step3=Channels&Info, step4=Tax,
 //         step5=Order&Kitchen, step6=Online, step7=Inventory, step8=Room

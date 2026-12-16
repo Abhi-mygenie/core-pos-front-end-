@@ -1,15 +1,48 @@
-# INTAKE: Order alert system (web app) - socket + FCM dual-write, piggyback unlock, banners, custom ring-until-accept
+# INTAKE: CR-568 - Order alert system (web app) - socket + FCM dual-write, piggyback unlock, banners, custom ring-until-accept
 
 | Field | Value |
 |---|---|
-| Registry ID | To be assigned by owner (not registered in `CR_REGISTRY.md` / `registry.json` by this change) |
+| Registry ID | **CR-568** (retroactive registration 2026-12-16, CLOSURE Phase B pattern: code existed before the ID) |
+| Type | CR |
 | Branch | `order-alert-dual-write` (cut from `socket-ring-ytc`) |
 | Remote | `core` = `https://github.com/Abhi-mygenie/core-pos-front-end-.git` |
-| Status | IMPLEMENTED on UAT / localhost; owner QA pending |
+| Status | `GATE_5A_IMPLEMENTED 2026-12-16`; owner QA / smoke pending |
 | Surface | POS web app (React), browser / PWA |
 | Date | 2026-12-16 |
+| Severity | P1 (alerts are the order-capture notification path; failure means missed or duplicated orders, no workaround on a locked/hidden device) |
+| Risk | **HIGH** - triggers: sockets, FCM notifications, localStorage keys, order-flow side effects. Not CRITICAL: no money, tax, settlement or print logic is touched. Fast Lane: NO |
+| Area | `Aggregator / Sockets` (sockets, FCM notifications, buzzer) |
+| Client | ALL |
+| Assignee | Abhishek (auto-routed: area is not Old POS / Printer / Inventory / PMS, and the item is not blocked at backend) |
+| Sprint | `dec_sprint` |
+| Code reality | **FULL** at registration (code written before the ID; see Impact Analysis and Implementation Plan) |
+| Duplicate check | **RELATED** (not duplicate): CR-440 (banner toggle), CR-562 (FCM messaging-ready), BUG-453 (mute / ringer race), BUG-454 (superseded by BUG-747), BUG-747 (autoplay unlock + SoundUnlockBanner), BUG-749 (device token re-registration), BUG-750 / BUG-752 (buzzer stop on update / accept), BUG-760 (mute button vs next ring), BUG-600 (aggregator tone) |
+| Blast radius | LARGE: 24 frontend files (19 modified + 5 new); hotspots touched: `NotificationContext.jsx`, `OrderEntry.jsx` (R5). Several R5/R16-adjacent files are shared with the FCM Phase 1-3 pack (CR-562, BUG-747/749/750/751/752) |
+| Gate 4 GO | Retroactive, owner-directed (the owner requested and iterated this build in-session). Recorded here per the Owner Approval Matrix |
+| Plan docs | `impact/CR-568_IMPACT_ANALYSIS.md`, `plans/CR-568_IMPLEMENTATION_PLAN.md`, `handover/QA_HANDOVER_2026-12-16.md` |
 
 > **Scope.** This document covers the **web app only** (`pos-react-main/frontend`). The backend is referenced only as the contract the web app consumes (sections 2 and 6). Native Android work is out of scope and is not described here.
+
+## Evidence
+
+- Screenshot: owner-provided in-session screenshots of the duplicate "Order Cancelled" banners, the DB-id banner text, and the duplicate Ready / Serve banners (not stored as files; descriptions captured in sections 5, 8 and 9).
+- Steps to reproduce: owner-provided in-session (two POS devices on the same restaurant: act on device A, observe device B; open / return to the app and watch the dashboard).
+- Curl output: not applicable (frontend-only; backend contract described in section 2).
+- Source: OWNER-REPORTED
+- Confidence: CONFIRMED (owner reproduced each symptom; fixes verified on UAT / localhost by the owner informally; formal QA pending)
+
+## Sub-scope (all under CR-568)
+
+| # | Item | Section |
+|---|---|---|
+| a | Socket + FCM dual-write alert consumer, ring ownership, dedupe | 3 |
+| b | Piggyback first-gesture unlock, audible autoplay probe, permission banner, wake lock | 4 |
+| c | Banners: one per event, restaurant sequential order id | 5 |
+| d | Custom tone: ring until accept, bounded by max seconds | 6 |
+| e | Acting-device mute | 7 |
+| f | Cancel = stop ring + one banner, no sound | 8 |
+| g | Dashboard resume sync (stale status on open, ~30 s) | 9 |
+| h | Service worker tray alert + `REACT_APP_DISABLE_FCM` test switch | 10 |
 
 ---
 
@@ -132,8 +165,8 @@ Browsers block audio until a user gesture. Staff do not always tap "enable".
 - `handleOrderAlert` passes `soundUrl`, `ringUntilAccept`, `ringMaxSeconds` to `playOrderAlert`.
 - `playOrderAlert`: `loop = ringUntilAccept`; max duration = `ring_max_seconds` clamped to **30-1800 s**, default **300 s**. One-shot when `ring_until_accept` is false.
 - `soundManager.playUrl(url, { loop, maxMs })` plays the custom file; on failure it falls back to the preset sound. `_armMaxTimer(maxMs)` force-stops after the cap.
-- **Stops on accept**: `ScanOrderPopOut` accept/snooze and the OrderEntry / Dashboard accept paths call `soundManager.stop()`. A `silent` alert (e.g. confirm ack, cancel) from another device also stops the ring.
-- Settings UI: `OrderAlertToneView.jsx` (new) and `RestaurantSettingsPage.jsx`: upload/clear tone, toggle ring-until-accept, set max seconds. `uploadOrderAlertTone` / `clearOrderAlertTone` in `restaurantSettingsService.js` call the `ORDER_ALERT_TONE` endpoint. Values are read back via `profileTransform.js` and `restaurantSettingsTransform.js`.
+- **Stops on accept**: the existing `ScanOrderPopOut` accept/snooze and OrderEntry / Dashboard accept paths (BUG-750, BUG-752; not modified here) call `soundManager.stop()`. A `silent` alert (e.g. confirm ack, cancel) from another device also stops the ring.
+- Settings UI: `OrderAlertToneView.jsx` (new, mounted as the "Order Alerts" tab in `SettingsPanel.jsx`) and `RestaurantSettingsPage.jsx`: upload/clear tone, toggle ring-until-accept, set max seconds. `uploadOrderAlertTone` / `clearOrderAlertTone` in `restaurantSettingsService.js` call the `ORDER_ALERT_TONE` endpoint. Values are read back via `profileTransform.js` and `restaurantSettingsTransform.js`.
 
 ---
 
@@ -209,7 +242,7 @@ Modified:
 - `frontend/src/api/socket/index.js`, `socketEvents.js`, `socketHandlers.js`, `useSocketEvents.js`
 - `frontend/src/api/transforms/profileTransform.js`, `restaurantSettingsTransform.js`
 - `frontend/src/components/notifications/SoundUnlockBanner.jsx`
-- `frontend/src/components/order-entry/OrderEntry.jsx`
+- `frontend/src/components/order-entry/OrderEntry.jsx` (removed the acting-device cancel toast only)
 - `frontend/src/components/panels/SettingsPanel.jsx`
 - `frontend/src/contexts/NotificationContext.jsx`, `SocketContext.jsx`
 - `frontend/src/hooks/useOrderPollingReconciliation.js`
