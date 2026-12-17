@@ -1,3 +1,6 @@
+**CURRENT 2026-12-17 - INTAKE: BUG-765 REGISTERED (GATE_1_INTAKE, P0 owner override / CRITICAL, dec_sprint).** Credit payment (Record Payment) and Change Payment Method show only hard-coded Cash / Card / UPI, so newly added payment methods cannot be used. Confirmed in code: `components/credit/CreditClearanceModal.jsx` L19-22 `ALL_METHODS`; `components/reports/PaymentMethodPicker.jsx` L32-34. Evidence: `evidence/BUG-765/credit_record_payment_hardcoded_methods.png`. Related: BUG-342, CR-483. Client ALL, Assignee Abhishek. Open: does the settle / change-payment API accept custom method names? Intake: `change_requests/DEC_SPRINT_BATCH_INTAKE_2026-12-17.md`.
+
+
 **CURRENT 2026-12-01 — FAST LANE IMPLEMENTED: BUG-764 → GATE_5A_IMPLEMENTED.** Room Bill (Order View) double-count fix. `OrderCard.jsx` L116: added `getOrderById` to `useOrders()` destructure. L268-269: `const orderForPrint = getOrderById(orderId) || order;` — mirrors `TableCard.handlePrintBill` exactly. Compile: 0 new warnings. EXIT GATE 5/5 PASS. Owner approved Fast Lane (R5 hotspot exception, print path, 1 file, 2 lines). **Next: QA spot-check on preprod** — room order Bill from Order View: Grand Total = food + transfers + roomBal (not doubled). Table View regression check. Owner smoke → CLOSURE.
 
 

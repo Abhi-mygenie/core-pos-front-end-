@@ -1416,3 +1416,23 @@ Code existed on branch `order-alert-dual-write` (core remote) before an ID was a
 | **CR-568** | Order alert system (web) - socket + FCM dual-write, piggyback unlock, one banner per event with restaurant sequential order id, custom tone ring-until-accept with max time, acting-device mute, cancel banner-only, dashboard resume sync. Related: CR-440, CR-562, BUG-453, BUG-747, BUG-749, BUG-750, BUG-752, BUG-760, BUG-600. | **P1** | **HIGH** | **GATE_5A_IMPLEMENTED 2026-12-16** - 24 frontend files (19 modified + 5 new). QA + owner smoke pending. | `change_requests/ORDER_ALERT_DUAL_WRITE_SOCKET_FCM_INTAKE.md` · `impact/CR-568_IMPACT_ANALYSIS.md` · `plans/CR-568_IMPLEMENTATION_PLAN.md` · `handover/QA_HANDOVER_2026-12-16.md` |
 
 Duplicate check: RELATED (not duplicate) to the FCM Phase 1-3 pack items above. Next: QA on two real devices, then owner smoke (Gate 6).
+
+
+---
+
+**CURRENT 2026-12-17 - DEC SPRINT BATCH INTAKE (8 new CRs + 1 BUG; 2 updated).** All P0 (owner: release this week), client ALL, sprint `dec_sprint`. Intake: `change_requests/DEC_SPRINT_BATCH_INTAKE_2026-12-17.md`.
+
+| ID | Title | Sev | Risk | Status | Assignee |
+|---|---|---|---|---|---|
+| **CR-071** | REOPENED: role gating parity with old Flutter APK + messy hyperlink clean-up (awaiting owner Flutter doc) | **P0** | CRITICAL | GATE_1_INTAKE (reopened) | Abhishek |
+| **CR-421** | UPDATED: Inventory Purchase Orders - backend brief received (11 endpoints) at `evidence/CR-421/purchase-order-api-frontend.md` | **P0** | CRITICAL | GATE_1_INTAKE, ready for Gate 2 | Abhishek (was Parth) |
+| **CR-569** | Order Report + Order Report Beta: exact-order search | **P0** | MEDIUM | GATE_1_INTAKE | Abhishek |
+| **CR-570** | Inventory SKU ID + FEFO consumption | **P0** | HIGH | GATE_1_INTAKE - BACKEND-BLOCKED | Parth |
+| **CR-571** | Order entry: multi-select item cancel | **P0** | HIGH | GATE_1_INTAKE | Abhishek |
+| **CR-572** | Order entry: selective KOT print (related CR-547) | **P0** | CRITICAL | GATE_1_INTAKE | Abhishek |
+| **CR-573** | WhatsApp on check-in and other ops through CRM (related CR-367, CR-427) | **P0** | HIGH | GATE_1_INTAKE - BACKEND-BLOCKED | Parth |
+| **CR-574** | Tab account with multiple diners: choose whose orders a payment clears (FIFO only today) | **P0** | CRITICAL | GATE_1_INTAKE - BACKEND-BLOCKED | Gyan |
+| **CR-575** | Clear credit with discount | **P0** | CRITICAL | GATE_1_INTAKE - BACKEND-BLOCKED | Gyan |
+| **CR-576** | Multi-menu report: split by food menu | **P0** | HIGH | GATE_1_INTAKE - BACKEND-BLOCKED | Gyan |
+
+BUG-765 (hard-coded Cash/Card/UPI in credit payment + Change Payment Method) is in `BUG_TRACKER.md`. Next: Planning Gate 2, frontend-ready items first (BUG-765, CR-569, CR-572, CR-571, CR-421).
