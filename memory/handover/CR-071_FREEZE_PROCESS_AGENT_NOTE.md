@@ -37,7 +37,7 @@ For each item (for example a conflict C-xx):
    - Update the row in section 4.1 "Decision tracker" (decision text, status FROZEN and date).
    - Add any new key to "New keys for the backend team (running list)" in section 13.
    - Add every backend ask to the backend brief (new key rows in section 2, other asks in section 3, questions in section 4) and add a line to its change log.
-7. **Rebuild the HTML** and check both pages return 200.
+7. **Rebuild the HTML** and check both pages return 200. (Pending owner request: also generate a per-item page for the item and link it from the decision tracker; see the session handover.)
 8. **Reply with a short summary** of what was frozen, the running list of new backend keys, and ask whether to move to the next item.
 
 If the owner raises something new in the middle (a screenshot, a new requirement):
