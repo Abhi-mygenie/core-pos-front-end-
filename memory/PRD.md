@@ -53,3 +53,7 @@ Deploy the existing React frontend repo directly into /app and run it as-is, wit
 - P1: Deploy to production (publish)
 - P1: Confirm Google Maps feature working in POS
 - P2: Set up CI/CD for future branch deploys
+
+
+## ACTIVE WORK (2026-12-18): CR-071 role gating investigation, freeze in progress
+Before doing anything on CR-071, read `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md`. It holds the process, file paths, frozen decisions and the next item (C-02).
