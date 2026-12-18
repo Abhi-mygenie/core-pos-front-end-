@@ -28,16 +28,11 @@
 ## Still open from earlier (ask when relevant)
 - N-01 device clock until server time; one-time grant of new keys vs manual role setup; names of the agent-chosen new keys.
 
-## First task for the next agent (owner request, 2026-12-18)
-Per-item review pages. Today there are none; every decision lives only in the main report (section 13 freeze log).
-1. Make one HTML + MD page per decided or parked item: C-01, N-01, N-02, C-02, C-03 (and every item frozen later). Generate them from that item's block in section 13, e.g. `frontend/public/CR-071_C-03_2026_12_18.html` and `.md`. Extend `memory/investigations/build_cr071_html.py`; never hand-edit HTML.
-2. In the main report's decision tracker (section 4.1), add a link on each item ID to its page. Just a link.
-3. Section 13 stays the single source; the item pages are generated copies.
-4. Add this step to the process note (section 2, step 7) so every future item gets its page and link.
-5. Rebuild, check every page returns 200, push to `20261218_054317`, share the URLs.
+## Per-item review pages — DONE 2026-12-18
+Pages for P-1, C-01, C-02, C-03, N-01, N-02 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
 
 ## Next item
 C-04 — `TableCard` ignores permissions. Follow the process note, one item per turn.
 
 ## Review pages (public, remove before production deploy)
-`<REACT_APP_BACKEND_URL>/CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html` and `<REACT_APP_BACKEND_URL>/CR-071_BACKEND_BRIEF_2026_12_18.html`. Rebuild with `python3 /app/memory/investigations/build_cr071_html.py` (needs `pip install markdown`).
+`<REACT_APP_BACKEND_URL>/CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html`, `<REACT_APP_BACKEND_URL>/CR-071_BACKEND_BRIEF_2026_12_18.html` and one page per item `<REACT_APP_BACKEND_URL>/CR-071_<ID>_2026_12_18.html`. Rebuild with `python3 /app/memory/investigations/build_cr071_html.py` (needs `pip install markdown`).

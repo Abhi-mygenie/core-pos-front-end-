@@ -86,9 +86,9 @@ These are places where React already gates something but the gate disagrees with
 
 | Conflict | Topic | Decision | Status |
 |---|---|---|---|
-| C-01 | Sidebar uses `pos` | Each section gets its own key: `order`, `day_closure` (new), `sattle_report`, `expence`, `expense_setup` (new), `credit_management` (new), `pms` (new). Stays on `pos` until the new key exists. | **FROZEN 2026-12-18** |
-| C-02 | `print_icon` vs `printer` | Proposal on the table, not decided: `printer` for bill, new `kot_print` for KOT, new `bill_reprint` for reprint; React stops using `print_icon`. | **PARKED 2026-12-18** (owner will take later) |
-| C-03 | `clear_payment` meaning | `clear_payment` is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit. `bill` is Flutter-only; React stops using it. | **FROZEN 2026-12-18** (all 4 confirmations answered) |
+| [C-01](CR-071_C-01_2026_12_18.html) | Sidebar uses `pos` | Each section gets its own key: `order`, `day_closure` (new), `sattle_report`, `expence`, `expense_setup` (new), `credit_management` (new), `pms` (new). Stays on `pos` until the new key exists. | **FROZEN 2026-12-18** |
+| [C-02](CR-071_C-02_2026_12_18.html) | `print_icon` vs `printer` | Proposal on the table, not decided: `printer` for bill, new `kot_print` for KOT, new `bill_reprint` for reprint; React stops using `print_icon`. | **PARKED 2026-12-18** (owner will take later) |
+| [C-03](CR-071_C-03_2026_12_18.html) | `clear_payment` meaning | `clear_payment` is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit. `bill` is Flutter-only; React stops using it. | **FROZEN 2026-12-18** (all 4 confirmations answered) |
 | C-04 | `TableCard` ignores permissions | — | Pending |
 | C-05 | Role form key case (`ready`, `loyalty`) | — | Pending |
 | C-06 | Role form missing keys | — | Pending |
@@ -101,7 +101,7 @@ These are places where React already gates something but the gate disagrees with
 | C-13 | `gst_status` type | — | Pending |
 | C-14 | Registry says done, code says not | — | Pending |
 
-Other frozen items: rule P-1 (one function, one permission) and N-01 (day lock). Parked: N-02 (actions inside the remaining sidebar sections). Details in section 13.
+Other frozen items: rule [P-1](CR-071_P-1_2026_12_18.html) (one function, one permission) and [N-01](CR-071_N-01_2026_12_18.html) (day lock). Parked: [N-02](CR-071_N-02_2026_12_18.html) (actions inside the remaining sidebar sections). Details in section 13.
 
 Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([open the brief](CR-071_BACKEND_BRIEF_2026_12_18.html)).
 

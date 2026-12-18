@@ -13,7 +13,7 @@
 | Backend brief (master) | `memory/backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` | Edit this, never the HTML |
 | HTML builder | `memory/investigations/build_cr071_html.py` | Run after every change to either master |
 | Flutter handover from the owner | `memory/evidence/CR-071/flutter_vendor_profile_access_gates.md` | Reference for Flutter behaviour |
-| Review pages (generated) | `frontend/public/CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html` and `.md`, `frontend/public/CR-071_BACKEND_BRIEF_2026_12_18.html` and `.md` | Generated output. Do not edit by hand |
+| Review pages (generated) | `frontend/public/CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html` and `.md`, `frontend/public/CR-071_BACKEND_BRIEF_2026_12_18.html` and `.md`, item pages `frontend/public/CR-071_<ID>_2026_12_18.html` and `.md` | Generated output. Do not edit by hand |
 
 Review URLs: `<REACT_APP_BACKEND_URL>/CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html` and `<REACT_APP_BACKEND_URL>/CR-071_BACKEND_BRIEF_2026_12_18.html`. Read the URL from `frontend/.env`; it changes when the job is forked.
 
@@ -37,7 +37,10 @@ For each item (for example a conflict C-xx):
    - Update the row in section 4.1 "Decision tracker" (decision text, status FROZEN and date).
    - Add any new key to "New keys for the backend team (running list)" in section 13.
    - Add every backend ask to the backend brief (new key rows in section 2, other asks in section 3, questions in section 4) and add a line to its change log.
-7. **Rebuild the HTML** and check both pages return 200. (Pending owner request: also generate a per-item page for the item and link it from the decision tracker; see the session handover.)
+7. **Rebuild the HTML** and check every page returns 200 (main report, backend brief and every item page).
+   - **Item page.** The builder makes one page per item from its block in section 13: `frontend/public/CR-071_<ID>_2026_12_18.html` and `.md`. The block heading must start `### <ID>:` (for example `### C-04: ...`); several blocks with the same ID go on one page. Never hand-edit the HTML.
+   - **Tracker link.** Make the item ID in section 4.1 a link to its page, e.g. `[C-04](CR-071_C-04_2026_12_18.html)`. Just a link. Items not in the tracker table (P-x, N-xx) get the link in the line under the table.
+   - Give the owner the item page URL with the report URL.
 8. **Reply with a short summary** of what was frozen, the running list of new backend keys, and ask whether to move to the next item.
 
 If the owner raises something new in the middle (a screenshot, a new requirement):
@@ -92,7 +95,7 @@ Earlier owner decisions superseded by P-1 and C-01: OD-01, OD-21 and the Credit 
 
 ## 6. Cautions
 
-- The review pages are in `frontend/public/`, so **anyone with the link can open them and they ship with a deploy**. They describe ungated routes. Remove the four generated files before any production deploy, or when the owner finishes the review.
+- The review pages are in `frontend/public/`, so **anyone with the link can open them and they ship with a deploy**. They describe ungated routes. Remove all generated `CR-071_*` files from `frontend/public/` before any production deploy, or when the owner finishes the review.
 - Never print `frontend/.env` or `backend/.env`; they hold secrets. Read only the `REACT_APP_BACKEND_URL` line.
 - Do not call the testing agent for this work: it is documentation only.
 - When the whole document is frozen: update the registry entry for CR-071, then hand over to INTAKE to re-scope CR-071, then PLANNING Gate 2. Risk is CRITICAL, so no planning skip.

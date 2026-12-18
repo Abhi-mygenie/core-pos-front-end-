@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>CR-071 N-02</title><style>
+:root{--ink:#1c1b19;--mute:#6b665e;--line:#e3ddd2;--bg:#faf7f2;--card:#fff;--acc:#c2410c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 Georgia,'Iowan Old Style',serif;color:var(--ink);background:var(--bg)}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1500px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);font:13px/1.5 system-ui,sans-serif}
+nav .t{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--acc);margin-bottom:10px}
+nav ul{list-style:none;margin:0;padding-left:0}nav ul ul{padding-left:12px}nav li{margin:3px 0}
+nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--acc)}
+main{padding:40px 44px 100px;min-width:0}
+h1{font-size:30px;line-height:1.25;margin:0 0 14px}h2{font-size:22px;margin:46px 0 12px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:17px;margin:28px 0 8px;color:var(--acc)}
+code{font:12.5px ui-monospace,Menlo,monospace;background:#f1ece3;padding:1px 5px;border-radius:3px}
+pre{background:#1c1b19;color:#f3efe7;padding:16px;border-radius:6px;overflow:auto}pre code{background:none;color:inherit}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font:13px/1.45 system-ui,sans-serif}
+th{background:#1c1b19;color:#fff;text-align:left;padding:8px 10px;white-space:nowrap;position:sticky;top:0}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fcfaf6}
+td.ok{background:#e7f5ea!important}td.part{background:#fff4d6!important}td.miss{background:#fde5e1!important}td.na{background:#eee!important}
+.legend{font:13px system-ui,sans-serif;display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.legend span{padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+@media(max-width:900px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 16px}}
+@media print{nav{display:none}.wrap{display:block}th{position:static}}
+</style></head><body><div class="wrap">
+<nav data-testid="report-toc"><div class="t">Contents</div><div class="toc">
+<ul>
+<li><a href="#n-02-remaining-sidebar-sections-noted-2026-12-18-to-be-taken-later">N-02: Remaining sidebar sections — NOTED 2026-12-18, to be taken later</a></li>
+</ul>
+</div>
+</nav>
+<main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_N-02_2026_12_18.md">Markdown file</a></div><h1 id="cr-071-n-02-review-page">CR-071 — N-02 review page</h1>
+<p><strong>Generated copy</strong> of the N-02 entry in section 13 (Freeze log) of the <a href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">investigation report</a>. Section 13 is the source; do not edit this page.</p>
+<hr />
+<h2 id="n-02-remaining-sidebar-sections-noted-2026-12-18-to-be-taken-later">N-02: Remaining sidebar sections — NOTED 2026-12-18, to be taken later</h2>
+<p>Owner sent the sidebar (11 sections). C-01 froze Dashboard, Day Closure, Expenses, Credit Management and Rooms &amp; Reservations at section level. The other six are separate gating topics, parked for later.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Covered in this document</th>
+<th>Not yet covered (gap)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menu Management</td>
+<td>Section key <code>menu</code> (5.5 G-46, 5.10, 5.11)</td>
+<td>Actions inside the screen: add, edit, delete, bulk edit, price change, stock on/off</td>
+</tr>
+<tr>
+<td>Daily Report</td>
+<td><code>report</code>, <code>show_daily_report</code>; per-report proposal (5.4, OD-06)</td>
+<td>Needs redoing under rule P-1: one key per report</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>Parent and child keys (5.5 G-52 to G-55, 5.11)</td>
+<td>The 13 tiles inside All Settings (tax, payment methods, discount types, cancellation reasons, service charge and others); edit rights inside each</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>Section key <code>inventory</code> (5.5 G-48, 5.10)</td>
+<td>Its screens one by one: setup, receive, purchase, smart purchase, stock audit, current stock, sub-recipe stock, recipes, intelligence; edit and delete inside each</td>
+</tr>
+<tr>
+<td>Insights</td>
+<td><code>report</code>; per-report proposal (5.4, OD-06)</td>
+<td>Needs redoing under rule P-1 for about 47 report links</td>
+</tr>
+<tr>
+<td>Aggregator</td>
+<td>Section key <code>aggregator</code> (5.4 G-44, 5.10, 5.11)</td>
+<td>Actions inside Aggregator Setup</td>
+</tr>
+<tr>
+<td>Rooms &amp; Reservations (frozen at section level)</td>
+<td><code>pms</code></td>
+<td>The 13 screens and their actions</td>
+</tr>
+<tr>
+<td>Expenses, Credit, Day Closure (frozen at section level)</td>
+<td>C-01</td>
+<td>Actions inside each screen (see N-01 for edit / delete)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Overall gap: the document covers who can open each section. It does not yet list the add / edit / delete actions inside back-office screens. Under rule P-1 that needs a second inventory pass, section by section.</p></main></div></body></html>
