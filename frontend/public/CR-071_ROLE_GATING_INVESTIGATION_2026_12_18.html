@@ -1,0 +1,2204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>CR-071 Role Gating Investigation</title><style>
+:root{--ink:#1c1b19;--mute:#6b665e;--line:#e3ddd2;--bg:#faf7f2;--card:#fff;--acc:#c2410c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 Georgia,'Iowan Old Style',serif;color:var(--ink);background:var(--bg)}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1500px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);font:13px/1.5 system-ui,sans-serif}
+nav .t{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--acc);margin-bottom:10px}
+nav ul{list-style:none;margin:0;padding-left:0}nav ul ul{padding-left:12px}nav li{margin:3px 0}
+nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--acc)}
+main{padding:40px 44px 100px;min-width:0}
+h1{font-size:30px;line-height:1.25;margin:0 0 14px}h2{font-size:22px;margin:46px 0 12px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:17px;margin:28px 0 8px;color:var(--acc)}
+code{font:12.5px ui-monospace,Menlo,monospace;background:#f1ece3;padding:1px 5px;border-radius:3px}
+pre{background:#1c1b19;color:#f3efe7;padding:16px;border-radius:6px;overflow:auto}pre code{background:none;color:inherit}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font:13px/1.45 system-ui,sans-serif}
+th{background:#1c1b19;color:#fff;text-align:left;padding:8px 10px;white-space:nowrap;position:sticky;top:0}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fcfaf6}
+td.ok{background:#e7f5ea!important}td.part{background:#fff4d6!important}td.miss{background:#fde5e1!important}td.na{background:#eee!important}
+.legend{font:13px system-ui,sans-serif;display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.legend span{padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+@media(max-width:900px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 16px}}
+@media print{nav{display:none}.wrap{display:block}th{position:static}}
+</style></head><body><div class="wrap">
+<nav data-testid="report-toc"><div class="t">Contents</div><div class="toc">
+<ul>
+<li><a href="#1-summary">1. Summary</a></li>
+<li><a href="#2-sources">2. Sources</a></li>
+<li><a href="#3-how-gating-works-today">3. How gating works today</a><ul>
+<li><a href="#31-flutter">3.1 Flutter</a></li>
+<li><a href="#32-react">3.2 React</a></li>
+</ul>
+</li>
+<li><a href="#4-conflicts-in-the-existing-react-gating">4. Conflicts in the existing React gating</a></li>
+<li><a href="#5-master-gate-matrix">5. Master gate matrix</a><ul>
+<li><a href="#51-routes-and-identity-10">5.1 Routes and identity (10)</a></li>
+<li><a href="#52-order-actions-17">5.2 Order actions (17)</a></li>
+<li><a href="#53-money-print-and-discount-4">5.3 Money, print and discount (4)</a></li>
+<li><a href="#54-reports-14">5.4 Reports (14)</a></li>
+<li><a href="#55-back-office-12">5.5 Back office (12)</a></li>
+<li><a href="#56-keys-react-uses-that-are-not-in-the-flutter-document-6">5.6 Keys React uses that are not in the Flutter document (6)</a></li>
+<li><a href="#57-employee-level-fields-10">5.7 Employee-level fields (10)</a></li>
+<li><a href="#58-restaurant-and-settings-switches">5.8 Restaurant and settings switches</a></li>
+<li><a href="#59-landing-screen-after-login">5.9 Landing screen after login</a></li>
+<li><a href="#510-route-guards-appjs">5.10 Route guards (App.js)</a></li>
+<li><a href="#511-sidebar">5.11 Sidebar</a></li>
+</ul>
+</li>
+<li><a href="#6-bug-and-cr-map">6. Bug and CR map</a></li>
+<li><a href="#7-messy-hyperlink-clean-up-what-it-means">7. "Messy hyperlink clean-up": what it means</a></li>
+<li><a href="#8-backend-points-to-confirm">8. Backend points to confirm</a></li>
+<li><a href="#9-owner-decisions-needed-to-freeze">9. Owner decisions needed to freeze</a></li>
+<li><a href="#10-retroactive-candidates-and-registry-drift">10. Retroactive candidates and registry drift</a></li>
+<li><a href="#11-size-and-risk-if-all-proposals-are-accepted">11. Size and risk if all proposals are accepted</a></li>
+<li><a href="#12-handover">12. Handover</a></li>
+</ul>
+</div>
+</nav>
+<main data-testid="report-body"><div class="legend"><span style="background:#e7f5ea">✅ same as Flutter</span><span style="background:#fff4d6">🟡 partly / differently</span><span style="background:#fde5e1">❌ not gated</span><span style="background:#eee">➖ not applicable</span></div><h1 id="cr-071-role-gating-parity-with-the-flutter-pos-investigation-report">CR-071 — Role gating parity with the Flutter POS — Investigation Report</h1>
+<p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
+<strong>Status:</strong> DRAFT FOR OWNER FREEZE. Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
+<hr />
+<h2 id="1-summary">1. Summary</h2>
+<ul>
+<li>The Flutter POS checks <strong>57 permission strings</strong>, <strong>10 employee fields</strong> and about <strong>55 restaurant switches</strong>. The React POS checks <strong>19 permission strings</strong>: 15 in components and 4 more in the sidebar only (<code>pos</code>, <code>menu</code>, <code>inventory</code>, <code>restaurant_settings</code>).</li>
+<li>Of the 57 Flutter permission strings: <strong>9 are gated in React in the same sense</strong>, <strong>9 are gated but differently or only partly</strong>, <strong>28 are not gated at all</strong>, and <strong>11 do not apply</strong> because React has no such screen (KDS, token display, delivery-boy app, buffet, beach billing).</li>
+<li><strong>Route protection is the largest gap.</strong> Only the report routes check a permission. <code>/menu</code>, <code>/settings</code>, <code>/restaurant-settings</code>, <code>/employees</code>, <code>/inventory-*</code>, <code>/recipes</code>, <code>/expenses</code>, <code>/credit</code>, <code>/day-closure</code>, <code>/aggregator/setup</code>, <code>/delivery-management</code>, <code>/local-printer-setup</code> and all <code>/pms/*</code> open for any logged-in user who types the URL (BUG-720, still open).</li>
+<li><strong>There are 14 conflicts inside the current React gating</strong> (section 4). The most serious: React uses <code>print_icon</code> for every print where Flutter uses <code>printer</code>; the sidebar uses <code>pos</code> where Flutter uses <code>order</code>, <code>expence</code> and others; the Add Role form saves <code>ready</code> and <code>loyalty</code> while the backend key is <code>Ready</code> and <code>Loyalty</code>; and the table-view cards (<code>TableCard</code>) ignore every permission passed to them.</li>
+<li><strong>Landing screen:</strong> React sends every user to <code>/dashboard</code>. Flutter sends a user without <code>order</code> to reports and a billing user to billing.</li>
+<li><strong>22 owner decisions</strong> are listed in section 9. The document cannot be frozen until those are answered.</li>
+</ul>
+<p>Confidence: HIGH for what React does today (read from code, file and line given). HIGH for what Flutter does (taken from the owner's handover; the Flutter source was not available to me). Nothing was tested at runtime with a low-rights login.</p>
+<hr />
+<h2 id="2-sources">2. Sources</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flutter handover (owner, 2026-12-18)</td>
+<td><code>evidence/CR-071/flutter_vendor_profile_access_gates.md</code></td>
+</tr>
+<tr>
+<td>Live profile responses (role arrays)</td>
+<td><code>evidence/BATCH-A-IA/probes_2026_11_14/02_profile.json</code>, <code>.../cr495_palmhouse/01_profile.json</code>, <code>evidence/BUG-523-PROBE/profile_response.json</code></td>
+</tr>
+<tr>
+<td>Live role catalog (<code>all-role-list</code>)</td>
+<td><code>evidence/BATCH-A-IA/probes_2026_11_14/07_all_role_list.json</code></td>
+</tr>
+<tr>
+<td>CR-071 earlier impact analysis</td>
+<td><code>impact/CR-071_IMPACT_ANALYSIS.md</code></td>
+</tr>
+<tr>
+<td>Team brief for route keys (unanswered)</td>
+<td><code>backend_briefs/TEAM_BRIEF_2026_11_19_BUG-720_RESTRICTED_PAGE_GATING.md</code></td>
+</tr>
+<tr>
+<td>Batch 1 permissions handover</td>
+<td><code>SESSION_HANDOVER_2026-11-20_BATCH1_PERMISSIONS.md</code></td>
+</tr>
+<tr>
+<td>Dec sprint intakes</td>
+<td><code>change_requests/DEC_SPRINT_BATCH_INTAKE_2026-12-17.md</code>, <code>..._INTAKE_2_2026-12-18.md</code></td>
+</tr>
+<tr>
+<td>React code</td>
+<td><code>frontend/src/</code> (files and lines cited per row)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bugs and CRs reviewed (21):</strong> CR-041, CR-068, CR-069, CR-070, CR-071, CR-096, CR-396, CR-489, CR-490, CR-492, CR-515, CR-578, CR-579, BUG-286, BUG-330, BUG-470, BUG-538 (with 595, 606, 614, 619), BUG-628, BUG-711, BUG-720, BUG-721, BUG-766.</p>
+<hr />
+<h2 id="3-how-gating-works-today">3. How gating works today</h2>
+<h3 id="31-flutter">3.1 Flutter</h3>
+<ul>
+<li>One list, <code>role</code>, on the profile response. Each screen calls <code>role.contains('exact-string')</code>. Case-sensitive.</li>
+<li>Restaurant switches on <code>restaurants[0]</code> and <code>restaurants[0].settings</code>, compared as <code>'Yes'</code> / <code>'No'</code>.</li>
+<li>Several gates need both a switch and a role (discount, edit lock, delivery assign, post-serve cancel).</li>
+</ul>
+<h3 id="32-react">3.2 React</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>File</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Permission list</td>
+<td><code>api/transforms/profileTransform.js</code> L84</td>
+<td><code>permissions = api.role</code> (same list as Flutter, unchanged)</td>
+</tr>
+<tr>
+<td>Store</td>
+<td><code>contexts/AuthContext.jsx</code> L11, L50-56</td>
+<td>Kept in state and <code>sessionStorage['permissions']</code></td>
+</tr>
+<tr>
+<td>Check</td>
+<td><code>AuthContext.jsx</code> L59-71</td>
+<td><code>hasPermission</code>, <code>hasAnyPermission</code>, <code>hasAllPermissions</code>. Exact, case-sensitive match</td>
+</tr>
+<tr>
+<td>Route guard</td>
+<td><code>components/guards/PermissionRoute.jsx</code></td>
+<td>Redirects to <code>/dashboard</code> when the user lacks any of <code>requiredAny</code></td>
+</tr>
+<tr>
+<td>Login guard</td>
+<td><code>components/guards/ProtectedRoute.jsx</code></td>
+<td>Checks login only</td>
+</tr>
+<tr>
+<td>Element guard</td>
+<td><code>components/guards/PermissionGate.jsx</code></td>
+<td>Hides children. <strong>Not used anywhere in the app</strong></td>
+</tr>
+<tr>
+<td>Sidebar map</td>
+<td><code>components/layout/Sidebar.jsx</code> L41-52</td>
+<td>One permission per top-level section. Children are not checked</td>
+</tr>
+<tr>
+<td>Role form</td>
+<td><code>constants/permissionCatalog.js</code></td>
+<td>Static list of 53 keys shown in Add Role</td>
+</tr>
+</tbody>
+</table></div>
+<p>The live role array for an owner login has 50-51 strings. <code>role[0]</code> is the role type (<code>Manager</code> in all three samples). The backend catalog lists 55 assignable keys and 6 role types: <code>STATION</code>, <code>Waiter</code>, <code>Manager</code>, <code>Billing</code>, <code>Buffet</code> (shown as "Server Waiter"), <code>Delivery</code>.</p>
+<hr />
+<h2 id="4-conflicts-in-the-existing-react-gating">4. Conflicts in the existing React gating</h2>
+<p>These are places where React already gates something but the gate disagrees with Flutter, with the backend, or with another part of React.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Conflict</th>
+<th>Evidence</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C-01</strong></td>
+<td>Sidebar uses <code>pos</code> for Dashboard, Day Closure, Expenses, Credit and PMS. Flutter never checks <code>pos</code> as a permission; it uses <code>order</code> for order screens and <code>expence</code> for expenses.</td>
+<td><code>Sidebar.jsx</code> L42-51</td>
+<td>A user with <code>pos</code> sees Expenses and Day Closure without <code>expence</code> / <code>sattle_report</code>.</td>
+</tr>
+<tr>
+<td><strong>C-02</strong></td>
+<td>React gates <strong>every</strong> print (KOT, bill, reprint) on <code>print_icon</code>. In Flutter <code>printer</code> is the print gate and <code>print_icon</code> is only an extra icon on scheduled orders. React never checks <code>printer</code>.</td>
+<td><code>OrderEntry.jsx</code> L363, L2912; <code>CartPanel.jsx</code> L1357, L1422; <code>OrderCard.jsx</code> L1101; <code>OrderReportBetaPage.jsx</code> L806</td>
+<td>A role set up for Flutter with <code>printer</code> but no <code>print_icon</code> cannot print in React, and the reverse. OD-515-C parked this question.</td>
+</tr>
+<tr>
+<td><strong>C-03</strong></td>
+<td><code>clear_payment</code> gates "Collect" on pay-later/TAB rows in Orders (Beta). In Flutter it gates the clear/reset-payment control on checkout, and collect is gated by <code>bill</code>.</td>
+<td><code>OrderReportBetaPage.jsx</code> L841</td>
+<td>Same key, two meanings.</td>
+</tr>
+<tr>
+<td><strong>C-04</strong></td>
+<td><code>TableCard</code> ignores permissions. <code>ChannelColumn</code> passes <code>canCancelOrder</code>, <code>canPrintBill</code>, <code>canBill</code>, <code>canMergeOrder</code> and the rest, but <code>TableCard</code> does not read any of them. <code>OrderCard</code> does.</td>
+<td><code>ChannelColumn.jsx</code> L361-400; <code>TableCard.jsx</code> L55 (prop list), L470, L552, L582, L667, L683, L753, L765</td>
+<td>In table view, Cancel, Print KOT, Collect Bill and Settle show for everyone. In order view the same buttons are gated. BUG-721 covers print and cancel only; bill, settle and collect are a new finding.</td>
+</tr>
+<tr>
+<td><strong>C-05</strong></td>
+<td>Add Role form key case. The form offers <code>ready</code> and <code>loyalty</code>. The backend keys are <code>Ready</code> and <code>Loyalty</code>, and Flutter checks those exact strings.</td>
+<td><code>permissionCatalog.js</code> L20, L31; <code>07_all_role_list.json</code></td>
+<td>Ticking these in React saves a key nothing recognises.</td>
+</tr>
+<tr>
+<td><strong>C-06</strong></td>
+<td>Add Role form is missing <code>order_edit_access</code> and <code>swiggy_zomato_price</code>, which the backend offers. <code>order_edit_access</code> is the key CR-489 depends on.</td>
+<td><code>permissionCatalog.js</code>; <code>07_all_role_list.json</code></td>
+<td>The CR-489 override cannot be granted from React. BUG-766 covers the general problem.</td>
+</tr>
+<tr>
+<td><strong>C-07</strong></td>
+<td><code>canCustomerManage</code> is computed and never used.</td>
+<td><code>OrderEntry.jsx</code> L360 (only occurrence)</td>
+<td><code>customer_management</code> looks gated in the registry but gates nothing.</td>
+</tr>
+<tr>
+<td><strong>C-08</strong></td>
+<td>API <code>role_name</code> parameter. React sends <code>permissions[0]</code> (falls back to <code>Manager</code>). Flutter sends <code>Manager</code> if the list contains <code>Manager</code>, otherwise <code>Waiter</code>.</td>
+<td><code>LoadingPage.jsx</code> L557; <code>DashboardPage.jsx</code> L1417, L1679, L1704; <code>OrderEntry.jsx</code> L1651; <code>OrderCard.jsx</code> L333; <code>TableCard.jsx</code> L136</td>
+<td>For a <code>Billing</code>, <code>STATION</code>, <code>Delivery</code> or <code>Buffet</code> role React sends that word, which Flutter never sends. Some callers pass nothing and default to <code>Manager</code> (<code>useSocketEvents.js</code> L106, L134; <code>AllOrdersReportPage.jsx</code> L227; <code>reportService.js</code> L632), so a waiter can receive the manager's order list.</td>
+</tr>
+<tr>
+<td><strong>C-09</strong></td>
+<td>Sidebar children are not checked. Settings is gated on <code>restaurant_settings</code>, but its children include Employee Management, Table Management, Printers and Delivery Management, each of which has its own Flutter key.</td>
+<td><code>Sidebar.jsx</code> L113-125, L364-367</td>
+<td>A user with <code>employee</code> but not <code>restaurant_settings</code> cannot reach Employees from the menu; a user with <code>restaurant_settings</code> but not <code>employee</code> can.</td>
+</tr>
+<tr>
+<td><strong>C-10</strong></td>
+<td>Sidebar and routes disagree. The sidebar hides Menu, Settings and Inventory without the key, but the routes behind them check login only.</td>
+<td><code>Sidebar.jsx</code> L41-52 vs <code>App.js</code> L242-289</td>
+<td>Hidden link, open URL. This is BUG-720.</td>
+</tr>
+<tr>
+<td><strong>C-11</strong></td>
+<td>Aggregator section has no sidebar permission at all and its route is login-only. Flutter gates it on <code>aggregator</code>.</td>
+<td><code>Sidebar.jsx</code> L205 (no entry in L41-52); <code>App.js</code> L250</td>
+<td>Visible to everyone.</td>
+</tr>
+<tr>
+<td><strong>C-12</strong></td>
+<td>Empty <code>search_by</code>. React treats an empty list as "search all four fields" (BUG-586). Flutter shows no search field for a missing entry.</td>
+<td><code>profileTransform.js</code> L241; <code>DashboardPage.jsx</code> L1249</td>
+<td>Deliberate React choice; listed so the owner can confirm it.</td>
+</tr>
+<tr>
+<td><strong>C-13</strong></td>
+<td><code>gst_status</code> type. React accepts only boolean <code>true</code>. Flutter compares with the string <code>'true'</code>.</td>
+<td><code>profileTransform.js</code> L189</td>
+<td>If the backend sends the string, React turns GST validation off. Not a role gate, but a parity risk.</td>
+</tr>
+<tr>
+<td><strong>C-14</strong></td>
+<td>Registry says done, code says not. BUG-470 (edit without <code>order_edit</code>) and CR-396 are at "Gate 6 awaiting owner smoke" on a backend report, yet React has no <code>order_edit</code> check anywhere.</td>
+<td><code>registry.json</code>; search for <code>order_edit</code> in <code>src</code> returns only <code>order_edit_access</code></td>
+<td>The owner smoke would fail on the frontend.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-master-gate-matrix">5. Master gate matrix</h2>
+<p><strong>Status:</strong> ✅ same as Flutter | 🟡 gated, but partly or differently | ❌ not gated | ➖ not applicable in React.
+<strong>Proposed behaviour:</strong> <strong>Hide</strong> (element not rendered) | <strong>Disable</strong> (visible, greyed, "No permission" toast) | <strong>Redirect</strong> (route sends the user away). These are proposals for the owner to accept or change at freeze.</p>
+<h3 id="51-routes-and-identity-10">5.1 Routes and identity (10)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Token</th>
+<th>Flutter</th>
+<th>React today</th>
+<th>Status</th>
+<th>Proposed gate in React</th>
+<th>Behaviour</th>
+<th>Linked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-01</td>
+<td><code>STATION</code></td>
+<td>Opens KDS (or token display)</td>
+<td>No KDS screen. Not checked.</td>
+<td class="na">➖</td>
+<td>None. Decide what a <code>STATION</code> login sees in React (OD-03).</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-02</td>
+<td><code>token_display</code></td>
+<td>With <code>STATION</code>, opens token display</td>
+<td>No token display screen. Key is in the role form only.</td>
+<td class="na">➖</td>
+<td>None</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-03</td>
+<td><code>Delivery</code></td>
+<td>Delivery-boy dashboard</td>
+<td>No such screen</td>
+<td class="na">➖</td>
+<td>None (OD-03)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-04</td>
+<td><code>Billing</code></td>
+<td>Billing dashboard; offline printers only</td>
+<td>No billing dashboard. No printer filter (<code>profileTransform.js</code> L308-318 keeps all printers).</td>
+<td class="na">➖ / ❌</td>
+<td>Landing rule in 5.9. Printer filter is OD-04.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-05</td>
+<td><code>Waiter</code></td>
+<td>Splash branch and logo</td>
+<td>Not checked</td>
+<td class="na">➖</td>
+<td>None</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-06</td>
+<td><code>Manager</code></td>
+<td>All orders, <code>role_name=Manager</code> on APIs</td>
+<td><code>permissions[0]</code> sent instead (C-08)</td>
+<td class="part">🟡</td>
+<td>Send <code>Manager</code> if the list contains <code>Manager</code>, else <code>Waiter</code>, in one shared helper used by every caller</td>
+<td>n/a (API)</td>
+<td>BUG-628</td>
+</tr>
+<tr>
+<td>G-07</td>
+<td><code>Owner</code></td>
+<td>Logo only</td>
+<td>Not checked</td>
+<td class="na">➖</td>
+<td>None</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-08</td>
+<td><code>order</code></td>
+<td>Main "can take orders" gate. Without it: reports home, no product load, no order tiles</td>
+<td>Not checked. Add Order (<code>Header.jsx</code> L799), Place Order (<code>CartPanel.jsx</code> L1700) and the dashboard are open to all. Sidebar uses <code>pos</code> instead (C-01).</td>
+<td class="miss">❌</td>
+<td>(a) Landing rule 5.9. (b) Add Order and Place Order need <code>order</code>. (c) Sidebar Dashboard entry: <code>order</code> (OD-01).</td>
+<td>Hide Add Order; Disable Place Order</td>
+<td>BUG-470, CR-396</td>
+</tr>
+<tr>
+<td>G-09</td>
+<td><code>bill</code></td>
+<td>Collect / pay / bill buttons</td>
+<td><code>OrderCard.jsx</code> L1281, <code>CartPanel.jsx</code> L1717, <code>OrderEntry.jsx</code> L361. <strong>Not</strong> in <code>TableCard</code> (C-04).</td>
+<td class="part">🟡</td>
+<td>Add to <code>TableCard</code> collect-bill, collect and settle buttons (L667, L753, L765)</td>
+<td>Hide</td>
+<td>BUG-721</td>
+</tr>
+<tr>
+<td>G-10</td>
+<td><code>Buffet</code></td>
+<td>Buffet station filtering</td>
+<td>No buffet screens</td>
+<td class="na">➖</td>
+<td>None</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52-order-actions-17">5.2 Order actions (17)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Token</th>
+<th>Flutter</th>
+<th>React today</th>
+<th>Status</th>
+<th>Proposed gate in React</th>
+<th>Behaviour</th>
+<th>Linked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-11</td>
+<td><code>order_edit</code></td>
+<td>Edit button while the order is not served (status 2 needs <code>order</code>)</td>
+<td>Not checked anywhere. Opening a running order, adding items and changing quantity are open.</td>
+<td class="miss">❌</td>
+<td>Opening a placed order for edit, add item to a placed order, quantity change and item price edit need <code>order_edit</code>. New orders need only <code>order</code>.</td>
+<td>Disable with toast</td>
+<td>BUG-470, C-14</td>
+</tr>
+<tr>
+<td>G-12</td>
+<td><code>order_edit_access</code></td>
+<td>Edit after bill print, only when <code>settings.order_edit_access</code> is Yes</td>
+<td><code>OrderEntry.jsx</code> L367-370; <code>OrderCard.jsx</code> L128; <code>TableCard.jsx</code> L147</td>
+<td class="ok">✅</td>
+<td>Keep. Add the key to the role form (C-06).</td>
+<td>Disable with toast (as today)</td>
+<td>CR-489</td>
+</tr>
+<tr>
+<td>G-13</td>
+<td><code>order_cancel</code></td>
+<td>Cancel order and item. Blocked when a payment link was sent or the order is a child order</td>
+<td><code>OrderEntry.jsx</code> L355-356, L376-386; <code>OrderCard.jsx</code> L1115. <code>TableCard</code> cancel at L470 not gated. Payment-link and child-order blocks not found.</td>
+<td class="part">🟡</td>
+<td>Add to <code>TableCard</code>. Payment-link / child-order rule is OD-10.</td>
+<td>Hide</td>
+<td>CR-068, CR-515, BUG-721</td>
+</tr>
+<tr>
+<td>G-14</td>
+<td><code>confirm_order</code></td>
+<td>See and confirm unconfirmed orders</td>
+<td>Not checked. Accept / confirm buttons (<code>OrderCard</code> accept-btn L1061, pos-confirm-btn L1084; <code>TableCard</code> confirm-btn L479; scan pop-out) open to all.</td>
+<td class="miss">❌</td>
+<td>Accept / Confirm / Reject need <code>confirm_order</code></td>
+<td>Hide buttons; order stays visible read-only (OD-11)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-15</td>
+<td><code>Ready</code></td>
+<td>Ready action</td>
+<td>Not checked. <code>ready-btn</code> (<code>OrderCard</code> L1182, <code>TableCard</code> L564) open.</td>
+<td class="miss">❌</td>
+<td>Ready button needs <code>Ready</code> (capital R)</td>
+<td>Hide</td>
+<td>C-05</td>
+</tr>
+<tr>
+<td>G-16</td>
+<td><code>merge_table</code></td>
+<td>Merge control</td>
+<td><code>OrderEntry.jsx</code> L358, L2124; <code>OrderCard.jsx</code> L620</td>
+<td class="ok">✅</td>
+<td>Keep</td>
+<td>Hide (as today)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-17</td>
+<td><code>transfer_table</code></td>
+<td>Move order to another table</td>
+<td><code>OrderEntry.jsx</code> L357, L2112; <code>OrderCard.jsx</code> L637</td>
+<td class="ok">✅</td>
+<td>Keep. Flutter disables, React hides: accept the difference (OD-12).</td>
+<td>Hide (as today)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-18</td>
+<td><code>food_transfer</code></td>
+<td>Move items between orders</td>
+<td><code>OrderEntry.jsx</code> L359, L3030; <code>CartPanel.jsx</code> L69; <code>OrderCard.jsx</code> L787</td>
+<td class="ok">✅</td>
+<td>Keep</td>
+<td>Hide (as today)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-19</td>
+<td><code>delivery_man</code></td>
+<td>With <code>delivery_assign</code> Yes, show only orders assigned to this employee</td>
+<td>Not checked. No filtering by employee.</td>
+<td class="miss">❌</td>
+<td>When <code>deliveryAssign</code> is on and the user has <code>delivery_man</code>, show only delivery orders where rider = this employee</td>
+<td>Filter list</td>
+<td>CR-579 (related idea)</td>
+</tr>
+<tr>
+<td>G-20</td>
+<td><code>show_online_order</code></td>
+<td>With <code>delivery_assign</code> Yes, also see unassigned online orders</td>
+<td>Not checked</td>
+<td class="miss">❌</td>
+<td>Applies with G-19</td>
+<td>Filter list</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-21</td>
+<td><code>assign_online_order</code></td>
+<td>With <code>delivery_assign</code> Yes, needed to edit / collect a delivery order</td>
+<td>Not checked. Assign / Dispatch buttons open (<code>OrderCard</code> L1197-1271, <code>TableCard</code> L595-710).</td>
+<td class="miss">❌</td>
+<td>When <code>deliveryAssign</code> is on: edit, collect and assign-rider on a delivery order need this key</td>
+<td>Hide</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-22</td>
+<td><code>table_view</code></td>
+<td>Fetch table list and live table updates</td>
+<td>Not checked</td>
+<td class="miss">❌</td>
+<td>Table view toggle and table grid need <code>table_view</code>; without it the user gets order view only (OD-13)</td>
+<td>Hide toggle</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-23</td>
+<td><code>order_unpaid</code></td>
+<td>Unpaid actions on paid / tab / room</td>
+<td><code>AllOrdersReportPage.jsx</code> L607; <code>OrderReportBetaPage.jsx</code> L790; <code>RoomOrdersReportPage.jsx</code> L385; <code>CreditCustomerDetailSheet.jsx</code> L224</td>
+<td class="ok">✅</td>
+<td>Keep</td>
+<td>Hide (as today)</td>
+<td>CR-515, CR-526</td>
+</tr>
+<tr>
+<td>G-24</td>
+<td><code>update_payment</code></td>
+<td>Change payment on a paid order</td>
+<td><code>AllOrdersReportPage.jsx</code> L606; <code>OrderReportBetaPage.jsx</code> L780</td>
+<td class="ok">✅</td>
+<td>Keep</td>
+<td>Hide (as today)</td>
+<td>CR-515</td>
+</tr>
+<tr>
+<td>G-25</td>
+<td><code>print_icon</code></td>
+<td>Extra print icon on scheduled orders only</td>
+<td>Used as the gate for all printing (C-02)</td>
+<td class="part">🟡</td>
+<td>See G-28 and OD-02</td>
+<td>—</td>
+<td>CR-515, BUG-711</td>
+</tr>
+<tr>
+<td>G-26</td>
+<td><code>whatsapp_icon</code></td>
+<td>WhatsApp share on the order card</td>
+<td>Not checked. Button gated only by <code>settings.whatsappMessage</code> (<code>OrderCard.jsx</code> L149, L1128).</td>
+<td class="miss">❌</td>
+<td>Require <code>whatsapp_icon</code> in addition to the setting</td>
+<td>Hide</td>
+<td>CR-017</td>
+</tr>
+<tr>
+<td>G-27</td>
+<td><code>BAR</code></td>
+<td>KDS label "Making"</td>
+<td>No KDS</td>
+<td class="na">➖</td>
+<td>None</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="53-money-print-and-discount-4">5.3 Money, print and discount (4)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Token</th>
+<th>Flutter</th>
+<th>React today</th>
+<th>Status</th>
+<th>Proposed gate in React</th>
+<th>Behaviour</th>
+<th>Linked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-28</td>
+<td><code>printer</code></td>
+<td>Print bill, KOT and receipt</td>
+<td>Not checked (C-02)</td>
+<td class="miss">❌</td>
+<td>Recommended: KOT, bill and reprint need <code>printer</code>; keep <code>print_icon</code> only for the print icon on order cards (OD-02)</td>
+<td>Hide</td>
+<td>CR-515, BUG-711, BUG-721, BUG-286</td>
+</tr>
+<tr>
+<td>G-29</td>
+<td><code>clear_payment</code></td>
+<td>Clear / reset payment on checkout (also shown with <code>bill</code>)</td>
+<td>Used for "Collect" on pay-later rows (C-03). No clear-payment control gated in <code>CollectPaymentPanel</code>.</td>
+<td class="part">🟡</td>
+<td>OD-05: keep React meaning, or move Collect to <code>bill</code> and use <code>clear_payment</code> for clearing a payment</td>
+<td>Hide</td>
+<td>CR-515</td>
+</tr>
+<tr>
+<td>G-30</td>
+<td><code>discount</code></td>
+<td>Needed only when <code>role_base_discount</code> is Yes</td>
+<td><code>CollectPaymentPanel.jsx</code> L92-93, L1566, L1670</td>
+<td class="ok">✅</td>
+<td>Keep</td>
+<td>Hide (as today)</td>
+<td>BUG-538, 595, 606, 614, 619</td>
+</tr>
+<tr>
+<td>G-31</td>
+<td><code>complementary_food</code></td>
+<td>Complimentary controls on payment screens</td>
+<td><code>CollectPaymentPanel.jsx</code> L90, L2193, L2233, L2587, L2629. Existing comp lines read-only (OD-492-A).</td>
+<td class="ok">✅</td>
+<td>Keep. QA still blocked on a test account.</td>
+<td>Hide / read-only (as today)</td>
+<td>CR-492</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="54-reports-14">5.4 Reports (14)</h3>
+<p>React has two report keys in use: <code>report</code> (everything) and <code>show_daily_report</code> (Order Report only, CR-490). No per-report key is checked.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Token</th>
+<th>Flutter section</th>
+<th>React screen it would map to</th>
+<th>Status</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-32</td>
+<td><code>report</code></td>
+<td>Main report entry</td>
+<td>Reports and Insights sections; all report routes</td>
+<td class="ok">✅</td>
+<td>Hide + Redirect (as today)</td>
+</tr>
+<tr>
+<td>G-33</td>
+<td><code>report_summery</code></td>
+<td>Report summary</td>
+<td>Sales Summary <code>/reports/summary</code>; Insights Dashboard</td>
+<td class="miss">❌</td>
+<td>Hide + Redirect</td>
+</tr>
+<tr>
+<td>G-34</td>
+<td><code>revenue_report</code></td>
+<td>Revenue report row</td>
+<td>Insights &gt; Sales group (Sales Overview, Daily, Hourly, Day-of-Week, Channel)</td>
+<td class="miss">❌</td>
+<td>Hide + Redirect</td>
+</tr>
+<tr>
+<td>G-35</td>
+<td><code>revenue_report_average</code></td>
+<td>Average revenue block</td>
+<td>Average tiles inside Insights Dashboard / Sales</td>
+<td class="miss">❌</td>
+<td>Hide block</td>
+</tr>
+<tr>
+<td>G-36</td>
+<td><code>sales_report</code></td>
+<td>Sales charts</td>
+<td>Items Ledger, Item Sales, Variation &amp; Addon, Sales Audit</td>
+<td class="miss">❌</td>
+<td>Hide + Redirect</td>
+</tr>
+<tr>
+<td>G-37</td>
+<td><code>cancellation_report</code></td>
+<td>Cancellation block</td>
+<td>Cancellations, Item Cancel Detail</td>
+<td class="miss">❌</td>
+<td>Hide + Redirect</td>
+</tr>
+<tr>
+<td>G-38</td>
+<td><code>consumption_report</code></td>
+<td>Consumption block</td>
+<td>Consumption Report, Item Consumption, Ingredient Movement</td>
+<td class="miss">❌</td>
+<td>Hide + Redirect</td>
+</tr>
+<tr>
+<td>G-39</td>
+<td><code>waiter_revenue_report</code></td>
+<td>Waiter-wise revenue</td>
+<td>Server Performance, Cashier Activity</td>
+<td class="miss">❌</td>
+<td>Hide + Redirect</td>
+</tr>
+<tr>
+<td>G-40</td>
+<td><code>wastage_report</code></td>
+<td>Wastage</td>
+<td>No wastage report screen found</td>
+<td class="na">➖</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-41</td>
+<td><code>pl_report</code></td>
+<td>Profit and loss</td>
+<td>P&amp;L Report <code>/reports-module/profit-loss</code></td>
+<td class="miss">❌</td>
+<td>Hide + Redirect</td>
+</tr>
+<tr>
+<td>G-42</td>
+<td><code>sattle_report</code></td>
+<td>Settlement / day-settle</td>
+<td>Settlement Report, Cashier Settlement, Day Closure <code>/day-closure</code> (today on <code>pos</code>)</td>
+<td class="miss">❌</td>
+<td>Hide + Redirect</td>
+</tr>
+<tr>
+<td>G-43</td>
+<td><code>expence</code></td>
+<td>Expense module</td>
+<td>Expenses, Expense Setup (today on <code>pos</code>), Expense Report</td>
+<td class="part">🟡</td>
+<td>Hide + Redirect</td>
+</tr>
+<tr>
+<td>G-44</td>
+<td><code>aggregator</code></td>
+<td>Aggregator orders, menu, reports</td>
+<td>Aggregator section, <code>/aggregator/setup</code>, aggregator orders on the dashboard</td>
+<td class="miss">❌</td>
+<td>Hide + Redirect; order fetch is OD-14</td>
+</tr>
+<tr>
+<td>G-45</td>
+<td><code>swiggy_zomato_price</code></td>
+<td>Amount on Swiggy / Zomato cards</td>
+<td>Item price on aggregator cards. Code has a "permission guard placeholder" comment (<code>OrderCard.jsx</code> L809).</td>
+<td class="miss">❌</td>
+<td>Hide price</td>
+</tr>
+</tbody>
+</table></div>
+<p>The React report-to-key mapping above is my proposal. React has about 45 report screens and Flutter has about 12 sections, so the mapping is a judgement call. <strong>OD-06</strong> asks the owner to confirm it or to keep the simple two-key model.</p>
+<h3 id="55-back-office-12">5.5 Back office (12)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Token</th>
+<th>Flutter</th>
+<th>React today</th>
+<th>Status</th>
+<th>Proposed gate in React</th>
+<th>Behaviour</th>
+<th>Linked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-46</td>
+<td><code>menu</code></td>
+<td>Menu management</td>
+<td>Sidebar ✅ (<code>Sidebar.jsx</code> L45). Route <code>/menu</code> login-only.</td>
+<td class="part">🟡</td>
+<td>Route guard</td>
+<td>Redirect</td>
+<td>BUG-720</td>
+</tr>
+<tr>
+<td>G-47</td>
+<td><code>employee</code></td>
+<td>Employee management</td>
+<td>Sidebar child under Settings (parent key only). Route <code>/employees</code> login-only.</td>
+<td class="miss">❌</td>
+<td>Sidebar child + route guard</td>
+<td>Hide + Redirect</td>
+<td>BUG-720 (PII)</td>
+</tr>
+<tr>
+<td>G-48</td>
+<td><code>inventory</code></td>
+<td>Inventory module</td>
+<td>Sidebar ✅ (L49). Routes <code>/inventory-*</code>, <code>/recipes</code> login-only.</td>
+<td class="part">🟡</td>
+<td>Route guard on all inventory routes and <code>/recipes</code></td>
+<td>Redirect</td>
+<td>BUG-720, CR-421, CR-570</td>
+</tr>
+<tr>
+<td>G-49</td>
+<td><code>customer_management</code></td>
+<td>CRM / customers</td>
+<td>Declared, unused (C-07). No standalone customer screen in the sidebar.</td>
+<td class="miss">❌</td>
+<td>Customer add / edit in order entry needs the key (OD-15)</td>
+<td>Disable</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-50</td>
+<td><code>coupon</code></td>
+<td>Coupon setup</td>
+<td>No coupon setup screen found (only reports and settings toggles)</td>
+<td class="na">➖</td>
+<td>Gate if a screen is added</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-51</td>
+<td><code>Loyalty</code></td>
+<td>Loyalty setup</td>
+<td>No loyalty setup screen found</td>
+<td class="na">➖</td>
+<td>Gate if a screen is added. Fix key case (C-05).</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-52</td>
+<td><code>restaurant_settings</code></td>
+<td>Restaurant settings</td>
+<td>Sidebar ✅ (L48). Routes <code>/settings</code>, <code>/restaurant-settings</code>, <code>/visibility/status-config</code> login-only.</td>
+<td class="part">🟡</td>
+<td>Route guard</td>
+<td>Redirect</td>
+<td>BUG-720</td>
+</tr>
+<tr>
+<td>G-53</td>
+<td><code>delivery_management</code></td>
+<td>Delivery management</td>
+<td>Sidebar child, not checked. Route login-only.</td>
+<td class="miss">❌</td>
+<td>Sidebar child + route guard</td>
+<td>Hide + Redirect</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-54</td>
+<td><code>printer_management</code></td>
+<td>Printer management</td>
+<td>Sidebar child "Printers", not checked. <code>/local-printer-setup</code> login-only.</td>
+<td class="miss">❌</td>
+<td>Sidebar child + route guard + Printers tile inside Settings</td>
+<td>Hide + Redirect</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-55</td>
+<td><code>table_management</code></td>
+<td>Table management</td>
+<td>Sidebar child, not checked. Lives inside <code>/settings</code>.</td>
+<td class="miss">❌</td>
+<td>Sidebar child + Table Management tile inside Settings</td>
+<td>Hide</td>
+<td>CR-060</td>
+</tr>
+<tr>
+<td>G-56</td>
+<td><code>virtual_wallet</code></td>
+<td>Wallet controls in customer management</td>
+<td>Not checked</td>
+<td class="miss">❌</td>
+<td>Wallet top-up / adjust controls need the key (OD-15)</td>
+<td>Hide</td>
+<td>—</td>
+</tr>
+<tr>
+<td>G-57</td>
+<td><code>physicalqty_master</code></td>
+<td>Physical-quantity fields on add stock; sent on the stock POST</td>
+<td>Sent when a physical quantity is entered, regardless of role (<code>inventoryTransform.js</code> L221-228)</td>
+<td class="miss">❌</td>
+<td>Show physical-quantity fields and send <code>true</code> only with the key</td>
+<td>Hide fields</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="56-keys-react-uses-that-are-not-in-the-flutter-document-6">5.6 Keys React uses that are not in the Flutter document (6)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Key</th>
+<th>Where React uses it</th>
+<th>Backend sends it?</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-01</td>
+<td><code>pos</code></td>
+<td>Sidebar gate for 5 sections (C-01)</td>
+<td>Yes (role list and a root <code>pos</code> field)</td>
+<td>Flutter does not gate on it</td>
+</tr>
+<tr>
+<td>R-02</td>
+<td><code>food</code></td>
+<td>Role form only. Was the item-cancel gate until CR-515 moved it to <code>order_cancel</code>.</td>
+<td>Yes</td>
+<td>Not used</td>
+</tr>
+<tr>
+<td>R-03</td>
+<td><code>serve</code></td>
+<td>Role form only. Serve buttons are open (<code>OrderCard</code> L1245, <code>TableCard</code> L651).</td>
+<td>Yes</td>
+<td>Proposed: Serve button needs <code>serve</code> (OD-16)</td>
+</tr>
+<tr>
+<td>R-04</td>
+<td><code>restaurant_setup</code></td>
+<td>Role form only</td>
+<td>Yes</td>
+<td>Proposed: gate "Restaurant Setup" <code>/restaurant-settings</code> (OD-17)</td>
+</tr>
+<tr>
+<td>R-05</td>
+<td><code>room_report</code></td>
+<td>Role form only</td>
+<td>Yes</td>
+<td>Proposed: gate Room Orders report and Room Transfers</td>
+</tr>
+<tr>
+<td>R-06</td>
+<td><code>show_daily_report</code></td>
+<td>Sidebar and <code>/reports/audit</code></td>
+<td>Yes (module 106)</td>
+<td>CR-490, working</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="57-employee-level-fields-10">5.7 Employee-level fields (10)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Field</th>
+<th>Flutter</th>
+<th>React today</th>
+<th>Status</th>
+<th>Proposal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-01</td>
+<td><code>role</code></td>
+<td>The permission list</td>
+<td><code>permissions</code></td>
+<td class="ok">✅</td>
+<td>Keep</td>
+</tr>
+<tr>
+<td>E-02</td>
+<td><code>role_name</code></td>
+<td>KDS station identity</td>
+<td>Display only (<code>Sidebar.jsx</code> L910)</td>
+<td class="na">➖</td>
+<td>None (no KDS)</td>
+</tr>
+<tr>
+<td>E-03</td>
+<td><code>station_role</code></td>
+<td>Buffet station list</td>
+<td>Not read</td>
+<td class="na">➖</td>
+<td>None</td>
+</tr>
+<tr>
+<td>E-04</td>
+<td><code>default_user</code></td>
+<td>With <code>printing_option</code> Fixed, this user prints</td>
+<td>Parsed as <code>isDefaultUser</code> (<code>profileTransform.js</code> L96), <strong>zero consumers</strong></td>
+<td class="miss">❌</td>
+<td>OD-07: React prints through printer agents, so this may not apply</td>
+</tr>
+<tr>
+<td>E-05</td>
+<td><code>bill_user_view</code></td>
+<td>Billing experience without the <code>Billing</code> role</td>
+<td>Only in the employee edit form</td>
+<td class="miss">❌</td>
+<td>Landing rule 5.9</td>
+</tr>
+<tr>
+<td>E-06</td>
+<td><code>edc_user</code></td>
+<td>Pine Labs on-device payment</td>
+<td>Not read</td>
+<td class="na">➖</td>
+<td>None unless EDC is planned for React</td>
+</tr>
+<tr>
+<td>E-07</td>
+<td><code>emp_id</code></td>
+<td>Limits orders, prints and delivery to this person</td>
+<td>Sent in payloads. No visibility filter found.</td>
+<td class="part">🟡</td>
+<td>Needed for G-19 to G-21</td>
+</tr>
+<tr>
+<td>E-08</td>
+<td><code>category_ids</code></td>
+<td>Only these menu categories are shown</td>
+<td>Not applied to the POS menu</td>
+<td class="miss">❌</td>
+<td>Filter the category panel by <code>category_ids</code> (OD-08: an empty list hides everything in Flutter)</td>
+</tr>
+<tr>
+<td>E-09</td>
+<td><code>auto_kot_id</code></td>
+<td>Only listed employees auto-print aggregator KOT / bill</td>
+<td>Config screen only. The runtime pop-out reads the restaurant flags and not the allow-list (<code>AggregatorOrderPopOut.jsx</code> L69).</td>
+<td class="miss">❌</td>
+<td>Auto-print only when <code>auto_kot_id</code> contains this employee (OD-09)</td>
+</tr>
+<tr>
+<td>E-10</td>
+<td><code>employee_last_order_id</code></td>
+<td>Offline order numbering</td>
+<td>Not read</td>
+<td class="na">➖</td>
+<td>None (no offline orders)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="58-restaurant-and-settings-switches">5.8 Restaurant and settings switches</h3>
+<p>"Used" means the value reaches a runtime decision in React. "Settings screen only" means it can be edited in React but nothing reads it at runtime.</p>
+<p><strong>Navigation and order modes</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Key</th>
+<th>React today</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-01</td>
+<td><code>restaurant_type</code> (buffet)</td>
+<td>Not read</td>
+<td class="na">➖ no buffet</td>
+</tr>
+<tr>
+<td>S-02</td>
+<td><code>order_payment_type</code></td>
+<td>Settings screen only</td>
+<td class="miss">❌ (landing rule 5.9)</td>
+</tr>
+<tr>
+<td>S-03</td>
+<td><code>dine_in</code></td>
+<td>Used (<code>Header.jsx</code> L83, <code>DashboardPage</code>)</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-04</td>
+<td><code>delivery</code></td>
+<td>Used</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-05</td>
+<td><code>take_away</code></td>
+<td>Used</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-06</td>
+<td><code>def_ord_status</code></td>
+<td>Used (<code>defaultOrderStatus</code>)</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-07</td>
+<td><code>confirm_order_show_tab</code></td>
+<td>Settings screen only. The dashboard always has a "confirm" filter (<code>DashboardPage.jsx</code> L1231).</td>
+<td class="miss">❌</td>
+</tr>
+<tr>
+<td>S-08</td>
+<td><code>search_by</code></td>
+<td>Used; empty-list default differs (C-12)</td>
+<td class="part">🟡</td>
+</tr>
+<tr>
+<td>S-09</td>
+<td><code>settelment_report</code></td>
+<td>Settings screen only. Day Closure shows on <code>pos</code>.</td>
+<td class="miss">❌</td>
+</tr>
+<tr>
+<td>S-10</td>
+<td><code>show_popular_category</code></td>
+<td>Used</td>
+<td class="ok">✅</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Who sees which orders</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Key</th>
+<th>React today</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-11</td>
+<td><code>delivery_assign</code></td>
+<td>Switches the button label Assign / Dispatch only (<code>OrderCard.jsx</code> L132)</td>
+<td class="part">🟡 (see G-19 to G-21)</td>
+</tr>
+<tr>
+<td>S-12</td>
+<td><code>cancle_post_serve</code></td>
+<td>Used with <code>order_cancel</code> (<code>OrderEntry.jsx</code> L384)</td>
+<td class="ok">✅ BUG-330</td>
+</tr>
+<tr>
+<td>S-13</td>
+<td><code>billing_emp</code></td>
+<td>Not read</td>
+<td class="na">➖ no billing home</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Printing</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Key</th>
+<th>React today</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-14</td>
+<td><code>printing_option</code></td>
+<td>Station config screen only</td>
+<td class="na">➖ / OD-07</td>
+</tr>
+<tr>
+<td>S-15</td>
+<td><code>print_kot</code></td>
+<td>Used (<code>autoKot</code>)</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-16</td>
+<td><code>billing_auto_bill_print</code></td>
+<td>Used (<code>autoBill</code>)</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-17</td>
+<td><code>show_address_on_bill</code></td>
+<td>Not found at runtime</td>
+<td class="miss">❌ (print payload, not a role gate)</td>
+</tr>
+<tr>
+<td>S-18</td>
+<td><code>list_serve_item</code></td>
+<td>Settings screen only</td>
+<td class="na">➖ layout only</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Payment</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Key</th>
+<th>React today</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-19</td>
+<td><code>pay_upi</code>, <code>pay_cash</code>, <code>pay_cc</code>, <code>pay_tab</code></td>
+<td>Used</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-20</td>
+<td><code>payment_types</code> (prepaid / postpaid)</td>
+<td>Used (BUG-672)</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-21</td>
+<td><code>dynamic_upi_value</code></td>
+<td>Settings screen only</td>
+<td class="miss">❌</td>
+</tr>
+<tr>
+<td>S-22</td>
+<td><code>show_user_gst</code></td>
+<td>Used only in room check-in</td>
+<td class="part">🟡</td>
+</tr>
+<tr>
+<td>S-23</td>
+<td><code>gst_status</code></td>
+<td>Used; type differs (C-13)</td>
+<td class="part">🟡</td>
+</tr>
+<tr>
+<td>S-24</td>
+<td><code>total_round</code></td>
+<td>Used</td>
+<td class="ok">✅</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Charges, rooms, check-in</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Key</th>
+<th>React today</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-25</td>
+<td><code>tip</code></td>
+<td>Used (<code>CollectPaymentPanel.jsx</code> L483)</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-26</td>
+<td><code>surcharge</code></td>
+<td>Not read</td>
+<td class="miss">❌</td>
+</tr>
+<tr>
+<td>S-27</td>
+<td><code>service_charge</code>, <code>auto_service_charge</code></td>
+<td>Used</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-28</td>
+<td><code>complementary</code></td>
+<td>Not read (OD-492-C still open)</td>
+<td class="miss">❌</td>
+</tr>
+<tr>
+<td>S-29</td>
+<td><code>room</code></td>
+<td>Used</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-30</td>
+<td><code>guest_details</code>, <code>booking_details</code>, <code>room_gst_applicable</code></td>
+<td>Used (<code>checkInFlags</code>)</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-31</td>
+<td><code>member_id</code></td>
+<td>Not read</td>
+<td class="miss">❌</td>
+</tr>
+<tr>
+<td>S-32</td>
+<td><code>show_ac_non_menu</code></td>
+<td>Settings screen only</td>
+<td class="miss">❌</td>
+</tr>
+<tr>
+<td>S-33</td>
+<td><code>food_level_notes</code></td>
+<td>Settings screen only at restaurant level</td>
+<td class="miss">❌</td>
+</tr>
+<tr>
+<td>S-34</td>
+<td><code>show_food_varriance</code></td>
+<td>Settings screen only</td>
+<td class="miss">❌</td>
+</tr>
+<tr>
+<td>S-35</td>
+<td><code>inventory</code>, <code>inventory_negative</code></td>
+<td>Not sent from a runtime decision</td>
+<td class="miss">❌</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>settings</code> object</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Key</th>
+<th>React today</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-36</td>
+<td><code>role_base_discount</code></td>
+<td>Used</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-37</td>
+<td><code>is_coupon</code></td>
+<td>Used</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-38</td>
+<td><code>is_loyality</code></td>
+<td>Used (also behind an internal flag)</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-39</td>
+<td><code>is_customer_wallet</code></td>
+<td>Used</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-40</td>
+<td><code>aggregator_auto_kot</code>, <code>aggregator_auto_bill</code>, <code>..._stage</code></td>
+<td>Used, without the employee allow-list (E-09)</td>
+<td class="part">🟡</td>
+</tr>
+<tr>
+<td>S-41</td>
+<td><code>auto_dispatch</code></td>
+<td>Sent on place order</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-42</td>
+<td><code>auto_paid</code></td>
+<td>Settings screen only</td>
+<td class="miss">❌</td>
+</tr>
+<tr>
+<td>S-43</td>
+<td><code>use_token</code></td>
+<td>Used</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-44</td>
+<td><code>cancel_note_mandatory</code></td>
+<td>Used</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-45</td>
+<td><code>order_edit_access</code></td>
+<td>Used</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-46</td>
+<td><code>restaurant_for</code></td>
+<td>Used</td>
+<td class="ok">✅</td>
+</tr>
+<tr>
+<td>S-47</td>
+<td><code>short_code</code></td>
+<td>Settings screen only</td>
+<td class="miss">❌</td>
+</tr>
+<tr>
+<td>S-48</td>
+<td><code>kot_language</code></td>
+<td>Settings screen only</td>
+<td class="miss">❌</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ❌ rows in 5.8 are feature switches, not role gates. They are listed because the owner asked for full parity. <strong>OD-18</strong> asks whether they stay inside CR-071 or become a separate CR, since each one changes a different screen.</p>
+<h3 id="59-landing-screen-after-login">5.9 Landing screen after login</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Flutter sign-in</th>
+<th>Flutter splash (reload)</th>
+<th>React today</th>
+<th>Proposal for React</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STATION</code> (+ <code>token_display</code>)</td>
+<td>KDS / token display</td>
+<td>KDS / token display</td>
+<td><code>/dashboard</code></td>
+<td>OD-03</td>
+</tr>
+<tr>
+<td><code>Delivery</code></td>
+<td>Delivery dashboard</td>
+<td>Delivery dashboard</td>
+<td><code>/dashboard</code></td>
+<td>OD-03</td>
+</tr>
+<tr>
+<td><code>Billing</code> or <code>bill_user_view</code> Yes</td>
+<td>Billing dashboard</td>
+<td>Beach billing (also for prepaid)</td>
+<td><code>/dashboard</code></td>
+<td>OD-19: React has no billing dashboard</td>
+</tr>
+<tr>
+<td>No <code>order</code></td>
+<td>Reports (<code>PrintReport</code>)</td>
+<td>Reports</td>
+<td><code>/dashboard</code></td>
+<td>Send to the first report the user may open. If none, show a "no access" page</td>
+</tr>
+<tr>
+<td>Has <code>order</code></td>
+<td>Table view</td>
+<td>Table view</td>
+<td><code>/dashboard</code></td>
+<td><code>/dashboard</code></td>
+</tr>
+<tr>
+<td>Buffet restaurant</td>
+<td>Buffet home</td>
+<td>Buffet home (wins over role)</td>
+<td><code>/dashboard</code></td>
+<td class="na">➖</td>
+</tr>
+</tbody>
+</table></div>
+<p>React code: <code>LoginPage.jsx</code> L89 always goes to <code>/loading</code>; <code>LoadingPage.jsx</code> L170-175 always goes to <code>/dashboard</code> or the URL the user asked for. <code>PermissionRoute</code> also redirects to <code>/dashboard</code>. So a user without <code>order</code> has nowhere else to go today.</p>
+<p><strong>Flutter inconsistencies, for owner decision (not copied):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Inconsistency</th>
+<th>Proposal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-1</td>
+<td>Sign-in and splash check roles in a different order</td>
+<td>React has one path (login and reload both pass through <code>/loading</code>). Use one rule.</td>
+</tr>
+<tr>
+<td>F-2</td>
+<td>Password reset ignores <code>token_display</code> and never sends a no-<code>order</code> user to reports</td>
+<td>Use the same single rule after password reset</td>
+</tr>
+<tr>
+<td>F-3</td>
+<td>Splash opens billing for <code>order_payment_type = prepaid</code>; sign-in does not</td>
+<td>OD-19</td>
+</tr>
+<tr>
+<td>F-4</td>
+<td>Admin "login as restaurant" has its own order</td>
+<td>React restaurant picker goes through <code>/loading</code>, so the single rule applies</td>
+</tr>
+<tr>
+<td>F-5</td>
+<td>Splash requires <code>Waiter</code> or <code>Manager</code>; sign-in does not</td>
+<td>Do not require them</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="510-route-guards-appjs">5.10 Route guards (App.js)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Today</th>
+<th>Proposed key(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/dashboard</code></td>
+<td>Login only</td>
+<td><code>order</code> (see 5.9)</td>
+</tr>
+<tr>
+<td><code>/reports/audit</code></td>
+<td><code>report</code> or <code>show_daily_report</code></td>
+<td>Keep</td>
+</tr>
+<tr>
+<td><code>/reports/summary</code>, <code>/reports/rooms</code>, <code>/reports-module/*</code></td>
+<td><code>report</code></td>
+<td>Keep, plus per-report keys if OD-06 = yes</td>
+</tr>
+<tr>
+<td><code>/menu</code></td>
+<td>Login only</td>
+<td><code>menu</code></td>
+</tr>
+<tr>
+<td><code>/settings</code></td>
+<td>Login only</td>
+<td>any of <code>restaurant_settings</code>, <code>table_management</code>, <code>printer_management</code> (tiles gated inside)</td>
+</tr>
+<tr>
+<td><code>/restaurant-settings</code></td>
+<td>Login only</td>
+<td><code>restaurant_settings</code> (or <code>restaurant_setup</code>, OD-17)</td>
+</tr>
+<tr>
+<td><code>/visibility/status-config</code></td>
+<td>Login only</td>
+<td><code>restaurant_settings</code></td>
+</tr>
+<tr>
+<td><code>/delivery-management</code></td>
+<td>Login only</td>
+<td><code>delivery_management</code></td>
+</tr>
+<tr>
+<td><code>/local-printer-setup</code></td>
+<td>Login only</td>
+<td><code>printer_management</code></td>
+</tr>
+<tr>
+<td><code>/aggregator/setup</code></td>
+<td>Login only</td>
+<td><code>aggregator</code></td>
+</tr>
+<tr>
+<td><code>/employees</code></td>
+<td>Login only</td>
+<td><code>employee</code></td>
+</tr>
+<tr>
+<td><code>/expenses</code>, <code>/expense-setup</code></td>
+<td>Login only</td>
+<td><code>expence</code></td>
+</tr>
+<tr>
+<td><code>/credit</code></td>
+<td>Login only</td>
+<td>OD-20 (no Flutter key; today sidebar <code>pos</code>)</td>
+</tr>
+<tr>
+<td><code>/day-closure</code></td>
+<td>Login only</td>
+<td><code>sattle_report</code> (and <code>settelment_report</code> switch, OD-21)</td>
+</tr>
+<tr>
+<td><code>/inventory-*</code>, <code>/recipes</code></td>
+<td>Login only</td>
+<td><code>inventory</code></td>
+</tr>
+<tr>
+<td><code>/pms/*</code> (13 routes)</td>
+<td>Login only</td>
+<td>OD-20 (no Flutter key; today sidebar <code>pos</code> + <code>features.room</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>This table answers the unanswered team brief for BUG-720, using the Flutter keys.</p>
+<h3 id="511-sidebar">5.11 Sidebar</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Today</th>
+<th>Proposed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard</td>
+<td><code>pos</code></td>
+<td><code>order</code></td>
+</tr>
+<tr>
+<td>Day Closure</td>
+<td><code>pos</code></td>
+<td><code>sattle_report</code></td>
+</tr>
+<tr>
+<td>Expenses</td>
+<td><code>pos</code></td>
+<td><code>expence</code></td>
+</tr>
+<tr>
+<td>Menu Management</td>
+<td><code>menu</code></td>
+<td>Keep</td>
+</tr>
+<tr>
+<td>Credit Management</td>
+<td><code>pos</code></td>
+<td>OD-20</td>
+</tr>
+<tr>
+<td>Daily Report (parent)</td>
+<td><code>report</code> or <code>show_daily_report</code></td>
+<td>Keep; children by per-report key if OD-06 = yes</td>
+</tr>
+<tr>
+<td>Settings (parent)</td>
+<td><code>restaurant_settings</code></td>
+<td>Show if the user has any child's key</td>
+</tr>
+<tr>
+<td>— Restaurant Setup</td>
+<td>parent only</td>
+<td><code>restaurant_settings</code> / <code>restaurant_setup</code></td>
+</tr>
+<tr>
+<td>— Delivery Management</td>
+<td>parent only</td>
+<td><code>delivery_management</code></td>
+</tr>
+<tr>
+<td>— Table Management</td>
+<td>parent only</td>
+<td><code>table_management</code></td>
+</tr>
+<tr>
+<td>— Printers</td>
+<td>parent only</td>
+<td><code>printer_management</code></td>
+</tr>
+<tr>
+<td>— Employee Management</td>
+<td>parent only</td>
+<td><code>employee</code></td>
+</tr>
+<tr>
+<td>— Dashboard Display, All Settings</td>
+<td>parent only</td>
+<td><code>restaurant_settings</code></td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td><code>inventory</code></td>
+<td>Keep</td>
+</tr>
+<tr>
+<td>Insights</td>
+<td><code>report</code></td>
+<td>Keep; children by per-report key if OD-06 = yes</td>
+</tr>
+<tr>
+<td>Aggregator</td>
+<td>none</td>
+<td><code>aggregator</code></td>
+</tr>
+<tr>
+<td>Rooms &amp; Reservations</td>
+<td><code>pos</code> + room feature</td>
+<td>OD-20</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-bug-and-cr-map">6. Bug and CR map</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Registry status</th>
+<th>What the code shows</th>
+<th>Gates</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CR-071</strong></td>
+<td>Reopened, Gate 1</td>
+<td>Partial</td>
+<td>All</td>
+<td>This document</td>
+</tr>
+<tr>
+<td>CR-068 cancel rights</td>
+<td>Closed</td>
+<td>In place, except <code>TableCard</code></td>
+<td>G-13</td>
+<td>Covered by BUG-721</td>
+</tr>
+<tr>
+<td>CR-069 / CR-070 role CRUD</td>
+<td>QA pass</td>
+<td>In place; catalog static</td>
+<td>C-05, C-06</td>
+<td>BUG-766</td>
+</tr>
+<tr>
+<td>CR-489 edit lock</td>
+<td>QA pass</td>
+<td>In place</td>
+<td>G-12</td>
+<td>Add key to role form</td>
+</tr>
+<tr>
+<td>CR-490 daily report only</td>
+<td>QA pass</td>
+<td>In place</td>
+<td>G-32, R-06</td>
+<td>None</td>
+</tr>
+<tr>
+<td>CR-492 comp rights</td>
+<td>QA blocked</td>
+<td>In place</td>
+<td>G-31</td>
+<td>Needs a test login</td>
+</tr>
+<tr>
+<td>CR-515 Orders (Beta) rights</td>
+<td>QA blocked</td>
+<td>In place; reprint key parked</td>
+<td>G-23, G-24, G-25, G-29</td>
+<td>OD-02, OD-05</td>
+</tr>
+<tr>
+<td>BUG-711 reprint without right</td>
+<td>QA blocked</td>
+<td>Visible reprint gated; collect-drawer print path has no check (<code>CollectBillPanelDrawer.jsx</code>, no permission read)</td>
+<td>G-28</td>
+<td>Fold into G-28</td>
+</tr>
+<tr>
+<td>BUG-538 (+595, 606, 614, 619) role discount</td>
+<td>QA pass</td>
+<td>In place</td>
+<td>G-30</td>
+<td>None</td>
+</tr>
+<tr>
+<td>BUG-330 post-serve cancel</td>
+<td>QA pass</td>
+<td>In place</td>
+<td>S-12</td>
+<td>None</td>
+</tr>
+<tr>
+<td>BUG-286 aggregator print bypass</td>
+<td>QA pass</td>
+<td>Aggregator prints skip the print key by design</td>
+<td>G-28</td>
+<td>Keep the bypass</td>
+</tr>
+<tr>
+<td><strong>BUG-470</strong> edit without right</td>
+<td>Gate 6 smoke</td>
+<td><strong>No frontend gate exists</strong></td>
+<td>G-11</td>
+<td>Registry drift (C-14)</td>
+</tr>
+<tr>
+<td><strong>CR-396</strong> waiter scoped serve</td>
+<td>Gate 6 smoke</td>
+<td>No frontend code</td>
+<td>G-19, R-03</td>
+<td>Registry drift (C-14)</td>
+</tr>
+<tr>
+<td><strong>BUG-720</strong> route bypass</td>
+<td>Gate 1, blocked on key mapping</td>
+<td>Open</td>
+<td>5.10</td>
+<td>Unblocked by 5.10 once frozen</td>
+</tr>
+<tr>
+<td><strong>BUG-721</strong> TableCard print / cancel</td>
+<td>Gate 1</td>
+<td>Open, and wider than reported (C-04)</td>
+<td>G-09, G-13, G-28</td>
+<td>Widen scope</td>
+</tr>
+<tr>
+<td><strong>BUG-766</strong> role form not dynamic</td>
+<td>Gate 1</td>
+<td>Open</td>
+<td>C-05, C-06</td>
+<td>Fix before or with CR-071, otherwise roles cannot be configured correctly</td>
+</tr>
+<tr>
+<td>BUG-628 dispatch <code>role_name</code></td>
+<td>Implemented</td>
+<td>Uses <code>permissions[0]</code></td>
+<td>C-08, G-06</td>
+<td>Recheck under G-06</td>
+</tr>
+<tr>
+<td>CR-578 price column by role</td>
+<td>Gate 1</td>
+<td>No code</td>
+<td>New key needed</td>
+<td>Outside Flutter parity</td>
+</tr>
+<tr>
+<td>CR-579 waiter area</td>
+<td>Gate 1, backend blocked</td>
+<td>No code</td>
+<td>Related to G-19</td>
+<td>Outside Flutter parity</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7-messy-hyperlink-clean-up-what-it-means">7. "Messy hyperlink clean-up": what it means</h2>
+<p>The owner asked for this to be explained. The phrase was recorded in the 17 Dec intake as part of CR-071 with the question "which links count as messy?" and was never defined. No list of links exists anywhere in memory.</p>
+<p>My reading, from the code, is that it refers to the <strong>sidebar links</strong>, which have these problems:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H-1</td>
+<td>Links shown to users who cannot use them (hidden section, open URL, or the reverse)</td>
+<td>Section 5.10 and 5.11</td>
+</tr>
+<tr>
+<td>H-2</td>
+<td>Several links open the same page</td>
+<td>Table Management, Printers and All Settings all open <code>/settings</code></td>
+</tr>
+<tr>
+<td>H-3</td>
+<td>Old and beta versions listed side by side</td>
+<td>Order Report and Orders (Beta); Food Court and Food Court Beta; Customer Intelligence and its Beta; Guest vs Registered and its Beta; Front Desk and Front Desk (Beta)</td>
+</tr>
+<tr>
+<td>H-4</td>
+<td>A very long Insights list with unclear status</td>
+<td>47 sidebar links open <code>/reports-module/*</code>. Most render components named <code>*Mockup</code>; CR-011 records them as built on live endpoints, but I did not check each one for real data</td>
+</tr>
+<tr>
+<td>H-5</td>
+<td>The same report under two sections</td>
+<td>Settlement Report sits under Daily Report but its route is under Insights; Expense Report likewise</td>
+</tr>
+<tr>
+<td>H-6</td>
+<td>Redirect-only and preview routes left in the router</td>
+<td><code>/reports</code>, <code>/reports/all-orders</code>, <code>/inventory-purchase</code>, <code>/inventory-physical</code>, and 11 <code>/reports-module/*/preview</code> routes</td>
+</tr>
+</tbody>
+</table></div>
+<p>H-1 is role gating and is covered by this document. H-2 to H-6 are navigation tidy-up and do not depend on roles. <strong>OD-22</strong> asks the owner to confirm this reading and decide whether H-2 to H-6 stay in CR-071 or become a separate CR.</p>
+<hr />
+<h2 id="8-backend-points-to-confirm">8. Backend points to confirm</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B-1</td>
+<td>Does the backend enforce these permissions on its APIs, or is the frontend the only gate?</td>
+<td>CR-492 found <code>complementary_food</code> is not enforced server-side. If the same holds elsewhere, hidden buttons are the only protection and a direct API call bypasses them.</td>
+</tr>
+<tr>
+<td>B-2</td>
+<td>Exact <code>role_name</code> values the order APIs accept (<code>Manager</code> / <code>Waiter</code> only?)</td>
+<td>C-08</td>
+</tr>
+<tr>
+<td>B-3</td>
+<td>Is <code>gst_status</code> sent as a boolean or the string <code>'true'</code>?</td>
+<td>C-13</td>
+</tr>
+<tr>
+<td>B-4</td>
+<td>Is there a permission key for Credit, PMS and Purchase Orders, or should new keys be added?</td>
+<td>OD-20</td>
+</tr>
+<tr>
+<td>B-5</td>
+<td>Does <code>order_edit_access</code> exist in every restaurant's catalog? Owner logins in the samples do not have it.</td>
+<td>When the setting is switched on, the owner is locked out of editing printed orders.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-owner-decisions-needed-to-freeze">9. Owner decisions needed to freeze</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Options</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OD-01</strong></td>
+<td>Sidebar and Dashboard: replace <code>pos</code> with the Flutter keys?</td>
+<td>a) Replace b) Keep <code>pos</code> c) Require both</td>
+<td>a</td>
+</tr>
+<tr>
+<td><strong>OD-02</strong></td>
+<td>Print gate</td>
+<td>a) <code>printer</code> for all printing, <code>print_icon</code> only for the card icon (Flutter) b) Keep <code>print_icon</code> for everything c) Either key allows printing</td>
+<td>c for one release, then a. Roles set up for either app keep working.</td>
+</tr>
+<tr>
+<td><strong>OD-03</strong></td>
+<td><code>STATION</code>, <code>Delivery</code>, <code>Buffet</code> logins in React</td>
+<td>a) Block with "use the mobile app" b) Let them in as today</td>
+<td>a</td>
+</tr>
+<tr>
+<td><strong>OD-04</strong></td>
+<td>Billing users see offline printers only</td>
+<td>a) Copy b) Skip (React uses printer agents)</td>
+<td>b</td>
+</tr>
+<tr>
+<td><strong>OD-05</strong></td>
+<td><code>clear_payment</code> meaning</td>
+<td>a) Flutter meaning; Collect moves to <code>bill</code> b) Keep React meaning</td>
+<td>a</td>
+</tr>
+<tr>
+<td><strong>OD-06</strong></td>
+<td>Per-report keys</td>
+<td>a) Apply the mapping in 5.4 b) Keep <code>report</code> + <code>show_daily_report</code> only</td>
+<td>a, after the owner checks the mapping</td>
+</tr>
+<tr>
+<td><strong>OD-07</strong></td>
+<td><code>default_user</code> and <code>printing_option</code></td>
+<td>a) Not applicable b) Implement</td>
+<td>a</td>
+</tr>
+<tr>
+<td><strong>OD-08</strong></td>
+<td><code>category_ids</code> empty list</td>
+<td>a) Hide all categories (Flutter) b) Show all</td>
+<td>b. Safer: an unconfigured employee can still sell.</td>
+</tr>
+<tr>
+<td><strong>OD-09</strong></td>
+<td>Aggregator auto-print allow-list (<code>auto_kot_id</code>)</td>
+<td>a) Implement b) Skip</td>
+<td>a. Prevents duplicate prints on several devices.</td>
+</tr>
+<tr>
+<td><strong>OD-10</strong></td>
+<td>Cancel blocked when a payment link was sent or the order is a child</td>
+<td>a) Copy b) Skip</td>
+<td>a</td>
+</tr>
+<tr>
+<td><strong>OD-11</strong></td>
+<td>Unconfirmed orders without <code>confirm_order</code></td>
+<td>a) Hidden b) Visible, buttons hidden</td>
+<td>b</td>
+</tr>
+<tr>
+<td><strong>OD-12</strong></td>
+<td>Transfer table: Flutter disables, React hides</td>
+<td>a) Keep hide b) Disable</td>
+<td>a</td>
+</tr>
+<tr>
+<td><strong>OD-13</strong></td>
+<td>No <code>table_view</code></td>
+<td>a) Order view only b) Ignore the key</td>
+<td>a</td>
+</tr>
+<tr>
+<td><strong>OD-14</strong></td>
+<td>No <code>aggregator</code>: also stop loading aggregator orders?</td>
+<td>a) Yes b) Hide the setup screen only</td>
+<td>a</td>
+</tr>
+<tr>
+<td><strong>OD-15</strong></td>
+<td><code>customer_management</code> and <code>virtual_wallet</code> in order entry</td>
+<td>a) Gate customer add/edit and wallet b) Leave open</td>
+<td>a</td>
+</tr>
+<tr>
+<td><strong>OD-16</strong></td>
+<td><code>serve</code> key (not in Flutter doc) gates the Serve button</td>
+<td>a) Yes b) No</td>
+<td>a</td>
+</tr>
+<tr>
+<td><strong>OD-17</strong></td>
+<td><code>restaurant_setup</code> vs <code>restaurant_settings</code></td>
+<td>a) <code>restaurant_setup</code> for Restaurant Setup, <code>restaurant_settings</code> for the rest b) One key for both</td>
+<td>a</td>
+</tr>
+<tr>
+<td><strong>OD-18</strong></td>
+<td>Restaurant switches not yet used in React (5.8 ❌ rows)</td>
+<td>a) Separate CR b) Inside CR-071</td>
+<td>a. They are features, not role gates.</td>
+</tr>
+<tr>
+<td><strong>OD-19</strong></td>
+<td>Landing for <code>Billing</code> / <code>bill_user_view</code> / prepaid</td>
+<td>a) Dashboard (no billing screen in React) b) Build a billing landing</td>
+<td>a</td>
+</tr>
+<tr>
+<td><strong>OD-20</strong></td>
+<td>Credit and PMS have no Flutter key</td>
+<td>a) Ask backend for new keys b) Credit on <code>bill</code>, PMS on <code>order</code> c) Keep <code>pos</code></td>
+<td>a, with c until the keys exist</td>
+</tr>
+<tr>
+<td><strong>OD-21</strong></td>
+<td>Day Closure</td>
+<td>a) <code>sattle_report</code> and <code>settelment_report</code> switch b) <code>sattle_report</code> only</td>
+<td>a</td>
+</tr>
+<tr>
+<td><strong>OD-22</strong></td>
+<td>Messy hyperlinks</td>
+<td>Confirm the reading in section 7; a) separate CR for H-2 to H-6 b) inside CR-071</td>
+<td>a</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Default behaviour when a permission is missing (owner to accept or change per gate in section 5):</strong>
+- Navigation entries, action buttons and report tiles: <strong>Hide</strong>.
+- Actions inside an open order where the user can see the control's context (edit, place order, customer edit): <strong>Disable</strong> with a "No permission" toast, matching the CR-489 lock.
+- Routes: <strong>Redirect</strong> to the user's landing screen, not always <code>/dashboard</code>.</p>
+<hr />
+<h2 id="10-retroactive-candidates-and-registry-drift">10. Retroactive candidates and registry drift</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Finding</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BUG-470</td>
+<td>Registry at Gate 6 smoke; no <code>order_edit</code> gate in the frontend</td>
+<td>Move back to open; covered by G-11</td>
+</tr>
+<tr>
+<td>CR-396</td>
+<td>Registry at Gate 6 smoke; no frontend code</td>
+<td>Move back to open or mark backend-only</td>
+</tr>
+<tr>
+<td>BUG-721</td>
+<td>Scope too narrow</td>
+<td>Add bill, collect and settle on <code>TableCard</code></td>
+</tr>
+<tr>
+<td>CR-071 impact analysis (14 Nov)</td>
+<td>Lists <code>food</code> as a consumed key and item cancel on <code>food</code></td>
+<td>Out of date since CR-515</td>
+</tr>
+<tr>
+<td>17 Dec intake</td>
+<td>"35 <code>hasPermission(</code> call sites"</td>
+<td>Count not re-verified; what matters is 15 distinct keys in components (19 with the sidebar)</td>
+</tr>
+</tbody>
+</table></div>
+<p>No item was found where code is complete but the registry still says not started.</p>
+<hr />
+<h2 id="11-size-and-risk-if-all-proposals-are-accepted">11. Size and risk if all proposals are accepted</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Files</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Route guards</td>
+<td><code>App.js</code></td>
+<td>HIGH (can lock users out)</td>
+</tr>
+<tr>
+<td>Sidebar</td>
+<td><code>Sidebar.jsx</code></td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Landing rule</td>
+<td><code>LoadingPage.jsx</code>, <code>PermissionRoute.jsx</code></td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>Order cards</td>
+<td><code>OrderCard.jsx</code>, <code>TableCard.jsx</code>, <code>ChannelColumn.jsx</code>, <code>DashboardPage.jsx</code></td>
+<td>HIGH (hotspots)</td>
+</tr>
+<tr>
+<td>Order entry</td>
+<td><code>OrderEntry.jsx</code>, <code>CartPanel.jsx</code>, <code>CollectPaymentPanel.jsx</code>, <code>Header.jsx</code></td>
+<td>CRITICAL (billing, discount)</td>
+</tr>
+<tr>
+<td>Reports</td>
+<td><code>OrderReportBetaPage.jsx</code>, <code>CollectBillPanelDrawer.jsx</code>, report routes</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>Role form</td>
+<td><code>permissionCatalog.js</code>, <code>RoleFormView.jsx</code>, <code>roleService.js</code></td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>API role parameter</td>
+<td>7 call sites</td>
+<td>HIGH</td>
+</tr>
+<tr>
+<td>Other</td>
+<td><code>inventoryTransform.js</code>, <code>AggregatorOrderPopOut.jsx</code>, category panel</td>
+<td>MEDIUM</td>
+</tr>
+</tbody>
+</table></div>
+<p>About 20 files. The largest release risk is that existing roles were built in the React role form with React's key choices (<code>pos</code>, <code>print_icon</code>). Switching to Flutter keys can remove access from working users on the day of release. Each restaurant's roles should be checked against the new gates before go-live, and OD-02 option c exists to soften this.</p>
+<hr />
+<h2 id="12-handover">12. Handover</h2>
+<pre><code>Root cause: React fully gates 9 of the 57 Flutter permission strings and partly gates 9 more; routes, sidebar children, TableCard and landing are largely ungated; 14 conflicts in existing gates.
+Classification: FE_BUG (missing consumer wiring) + OWNER_DECISION (22 items)
+Confidence: HIGH (code traced; not runtime-tested with a low-rights login)
+FE fix: yes, about 20 files. Backend ask: yes, section 8 (5 questions).
+Planning skip eligible: NO (CRITICAL, hotspots, financial). Full gate cycle.
+Retroactive candidates: none. Registry drift: BUG-470, CR-396, BUG-721.
+Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-scope CR-071) and PLANNING Gate 2.
+</code></pre></main></div></body></html>
