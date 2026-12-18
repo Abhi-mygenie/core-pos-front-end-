@@ -65,6 +65,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#n-02-remaining-sidebar-sections-noted-2026-12-18-to-be-taken-later">N-02: Remaining sidebar sections — NOTED 2026-12-18, to be taken later</a></li>
 <li><a href="#n-01-day-lock-frozen-2026-12-18">N-01: Day lock — FROZEN 2026-12-18</a></li>
 <li><a href="#c-02-print-permission-parked-2026-12-18">C-02: print permission — PARKED 2026-12-18</a></li>
+<li><a href="#c-03-clear_payment-frozen-2026-12-18">C-03: clear_payment — FROZEN 2026-12-18</a></li>
 </ul>
 </li>
 </ul>
@@ -74,7 +75,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01 frozen; C-02 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-03 frozen; C-02 parked; C-04 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -318,8 +319,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>C-03</td>
 <td><code>clear_payment</code> meaning</td>
-<td>—</td>
-<td>Pending</td>
+<td><code>clear_payment</code> is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit. <code>bill</code> is Flutter-only; React stops using it.</td>
+<td><strong>FROZEN 2026-12-18</strong> (4 confirmations open, see section 13)</td>
 </tr>
 <tr>
 <td>C-04</td>
@@ -2592,4 +2593,55 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 1. Three keys as above, one key <code>printer</code> for everything, or another split.
 2. Changeover for bill printing: accept either <code>print_icon</code> or <code>printer</code> for one release, or <code>printer</code> only from day one.
 3. Aggregator prints: keep skipping the permission check (BUG-286) or gate them.
-4. Automatic prints (auto KOT, auto bill): always print, or follow the user's permission. Not yet checked what React does today when the user has no print permission.</p></main></div></body></html>
+4. Automatic prints (auto KOT, auto bill): always print, or follow the user's permission. Not yet checked what React does today when the user has no print permission.</p>
+<h3 id="c-03-clear_payment-frozen-2026-12-18">C-03: <code>clear_payment</code> — FROZEN 2026-12-18</h3>
+<p>Owner decision: <code>bill</code> is a Flutter-only permission and will not be used in React. One key gates collecting / clearing any payment in React, wherever it happens. The owner wrote the key as "clear_bill"; the existing backend key is <code>clear_payment</code>, so the agent recorded <code>clear_payment</code> (existing key, no backend change). Owner to confirm.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Where in React</th>
+<th>Gate today</th>
+<th>Gate after C-03</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Collect payment on a running order (POS order screen)</td>
+<td><code>OrderEntry.jsx</code> L361 <code>canBill</code></td>
+<td><code>bill</code></td>
+<td><code>clear_payment</code></td>
+</tr>
+<tr>
+<td>Bill / collect button on dashboard cards</td>
+<td><code>DashboardPage.jsx</code> L2291, L2327, L2357; <code>ChannelColumn.jsx</code> L368, L400; <code>OrderCard.jsx</code> L1281</td>
+<td><code>bill</code></td>
+<td><code>clear_payment</code></td>
+</tr>
+<tr>
+<td>Collect on hold / pay-later / TAB rows, Orders (Beta)</td>
+<td><code>OrderReportBetaPage.jsx</code> L841</td>
+<td><code>clear_payment</code></td>
+<td><code>clear_payment</code> (no change)</td>
+</tr>
+<tr>
+<td>Collect Bill, Order Report</td>
+<td><code>AllOrdersReportPage.jsx</code></td>
+<td>none</td>
+<td><code>clear_payment</code></td>
+</tr>
+<tr>
+<td>Record Payment and Bulk Settle, Credit Management</td>
+<td><code>RecordPaymentModal.jsx</code> and Credit Management page</td>
+<td>none (only section access)</td>
+<td><code>clear_payment</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The day lock (N-01) still applies on top: a locked business day cannot be collected or cleared in the app.</p>
+<p>Risk: today a role with <code>bill</code> but without <code>clear_payment</code> can take payment on the POS. After the change that role cannot. Roles must be checked before release.</p>
+<p>Open confirmations for the owner:
+1. Key name: use the existing <code>clear_payment</code> (agent's reading of "clear_bill"), or does the owner want a new key named <code>clear_bill</code>?
+2. Changeover: for one release, accept <code>bill</code> OR <code>clear_payment</code> on the POS and dashboard, or <code>clear_payment</code> only from day one (backend grants <code>clear_payment</code> to every role that has <code>bill</code> today)?
+3. "Any kind of payment" also covers PMS guest-folio payments (<code>GuestFolioPage.jsx</code>)? Not yet inspected.
+4. React's role form label for <code>clear_payment</code> says "Clear or void a payment" (<code>permissionCatalog.js</code> L18). Rename to "Collect / clear payment"?</p></main></div></body></html>

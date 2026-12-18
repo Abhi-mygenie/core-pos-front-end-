@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01 frozen; C-02 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-03 frozen; C-02 parked; C-04 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -88,7 +88,7 @@ These are places where React already gates something but the gate disagrees with
 |---|---|---|---|
 | C-01 | Sidebar uses `pos` | Each section gets its own key: `order`, `day_closure` (new), `sattle_report`, `expence`, `expense_setup` (new), `credit_management` (new), `pms` (new). Stays on `pos` until the new key exists. | **FROZEN 2026-12-18** |
 | C-02 | `print_icon` vs `printer` | Proposal on the table, not decided: `printer` for bill, new `kot_print` for KOT, new `bill_reprint` for reprint; React stops using `print_icon`. | **PARKED 2026-12-18** (owner will take later) |
-| C-03 | `clear_payment` meaning | — | Pending |
+| C-03 | `clear_payment` meaning | `clear_payment` is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit. `bill` is Flutter-only; React stops using it. | **FROZEN 2026-12-18** (4 confirmations open, see section 13) |
 | C-04 | `TableCard` ignores permissions | — | Pending |
 | C-05 | Role form key case (`ready`, `loyalty`) | — | Pending |
 | C-06 | Role form missing keys | — | Pending |
@@ -619,3 +619,25 @@ Questions still open for the owner:
 2. Changeover for bill printing: accept either `print_icon` or `printer` for one release, or `printer` only from day one.
 3. Aggregator prints: keep skipping the permission check (BUG-286) or gate them.
 4. Automatic prints (auto KOT, auto bill): always print, or follow the user's permission. Not yet checked what React does today when the user has no print permission.
+
+### C-03: `clear_payment` — FROZEN 2026-12-18
+
+Owner decision: `bill` is a Flutter-only permission and will not be used in React. One key gates collecting / clearing any payment in React, wherever it happens. The owner wrote the key as "clear_bill"; the existing backend key is `clear_payment`, so the agent recorded `clear_payment` (existing key, no backend change). Owner to confirm.
+
+| Function | Where in React | Gate today | Gate after C-03 |
+|---|---|---|---|
+| Collect payment on a running order (POS order screen) | `OrderEntry.jsx` L361 `canBill` | `bill` | `clear_payment` |
+| Bill / collect button on dashboard cards | `DashboardPage.jsx` L2291, L2327, L2357; `ChannelColumn.jsx` L368, L400; `OrderCard.jsx` L1281 | `bill` | `clear_payment` |
+| Collect on hold / pay-later / TAB rows, Orders (Beta) | `OrderReportBetaPage.jsx` L841 | `clear_payment` | `clear_payment` (no change) |
+| Collect Bill, Order Report | `AllOrdersReportPage.jsx` | none | `clear_payment` |
+| Record Payment and Bulk Settle, Credit Management | `RecordPaymentModal.jsx` and Credit Management page | none (only section access) | `clear_payment` |
+
+The day lock (N-01) still applies on top: a locked business day cannot be collected or cleared in the app.
+
+Risk: today a role with `bill` but without `clear_payment` can take payment on the POS. After the change that role cannot. Roles must be checked before release.
+
+Open confirmations for the owner:
+1. Key name: use the existing `clear_payment` (agent's reading of "clear_bill"), or does the owner want a new key named `clear_bill`?
+2. Changeover: for one release, accept `bill` OR `clear_payment` on the POS and dashboard, or `clear_payment` only from day one (backend grants `clear_payment` to every role that has `bill` today)?
+3. "Any kind of payment" also covers PMS guest-folio payments (`GuestFolioPage.jsx`)? Not yet inspected.
+4. React's role form label for `clear_payment` says "Clear or void a payment" (`permissionCatalog.js` L18). Rename to "Collect / clear payment"?

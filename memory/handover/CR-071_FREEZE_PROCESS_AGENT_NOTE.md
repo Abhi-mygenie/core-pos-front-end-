@@ -1,6 +1,6 @@
 # CR-071 Role gating — process note for any agent continuing this work
 
-**Read this first.** It is the working method the owner set on 2026-12-18. Follow it exactly.
+**Read this first.** Latest stop point: `memory/handover/SESSION_HANDOVER_2026-12-18_CR-071_FREEZE.md`. It is the working method the owner set on 2026-12-18. Follow it exactly.
 **Role:** INVESTIGATION (Role 6 in `control/AGENT_PROMPT_ALPHA.md`). No app code changes. No planning or intake until the owner freezes the whole document.
 
 ---
@@ -51,6 +51,7 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 
 - **P-1, one function, one permission.** Every screen and every sensitive action gets its own key. Reuse an existing Flutter / backend key when it has the same meaning. Otherwise ask the backend for a new key, lowercase with underscores. `pos` is no longer a gate in React. The Add Role form must load its list from the backend (BUG-766).
 - **Transition.** Until the backend adds a new key, the function stays on its current gate so nobody loses access.
+- **C-03, payments.** `clear_payment` is the single gate for collecting or clearing any payment in React. `bill` is not used in React.
 - **N-01, day lock.** A day locks when the backend reports it closed, or at the restaurant's business-day start the next day (default 6 am IST) if it does not. One rule for orders, expenses, purchases and credit. Edit, delete and back-dated add are blocked. Override only through support.
 - **Missing-permission behaviour** is proposed per gate in section 5 of the report (hide, disable with a message, or redirect) and decided by the owner at freeze.
 - **Flutter inconsistencies** are listed as owner decisions, not copied.
@@ -67,7 +68,8 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | N-01 day lock | FROZEN 2026-12-18 |
 | N-02 actions inside the remaining sidebar sections | PARKED, owner will take later. Needs a second inventory pass of add / edit / delete inside each back-office screen |
 | C-02 print permission | PARKED 2026-12-18. Proposal and 4 open questions are in section 13 of the report. Bring it back after C-14 |
-| C-03 to C-14 | PENDING. **Next item: C-03 (`clear_payment` meaning)** |
+| C-03 `clear_payment` | FROZEN 2026-12-18. `clear_payment` gates every collect / clear payment (POS running order, hold, pay-later / TAB, credit). `bill` is Flutter-only; React stops using it. 4 confirmations open (section 13 of the report) |
+| C-04 to C-14 | PENDING. **Next item: C-04 (`TableCard` ignores permissions)**. Ask the 4 open C-03 confirmations first |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
 Open confirmations waiting on the owner:

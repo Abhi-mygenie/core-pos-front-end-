@@ -177,6 +177,16 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>When the restaurant setting is on, an owner without the key cannot edit a printed order.</td>
 </tr>
 <tr>
+<td>Q-6</td>
+<td>Is <code>clear_payment</code> in every restaurant's role catalog, and can it be granted once to every role that has <code>bill</code> today?</td>
+<td>C-03: React will gate every collect / clear payment on <code>clear_payment</code> and stop using <code>bill</code>. Roles with <code>bill</code> only would lose payment collection.</td>
+</tr>
+<tr>
+<td>Q-7</td>
+<td>Do the payment-collect APIs (order collect, credit record payment, bulk settle) check <code>clear_payment</code> on the server?</td>
+<td>Same reason as Q-1.</td>
+</tr>
+<tr>
 <td>Q-5</td>
 <td>Catalog key case: are <code>Ready</code> and <code>Loyalty</code> (capital first letter) the final strings?</td>
 <td>The React role form currently saves <code>ready</code> and <code>loyalty</code>.</td>
@@ -196,6 +206,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>2026-12-18</td>
 <td>Created. Asks from P-1, C-01 and N-01.</td>
+</tr>
+<tr>
+<td>2026-12-18</td>
+<td>C-03 frozen: questions Q-6 and Q-7 added. No new key.</td>
 </tr>
 </tbody>
 </table></div></main></div></body></html>
