@@ -83,8 +83,8 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 Open confirmations waiting on the owner:
 1. N-01 point 6: the fallback uses the device clock (converted to IST) until the backend sends server time. Owner's wording was brief; confirm.
 2. Backend brief section 2: one-time grant of the new keys to roles that have `pos` / `expence` today, or set roles by hand per restaurant.
-4. Loyalty (C-05): owner said "take it separately"; confirm whether it becomes note N-03.
 3. Names of the new keys (`day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`) were chosen by the agent; owner may rename.
+4. Loyalty (C-05): owner said "take it separately"; confirm whether it becomes note N-03.
 
 Earlier owner decisions superseded by P-1 and C-01: OD-01, OD-21 and the Credit / PMS part of OD-20. When reaching section 9, re-read each OD against P-1 before presenting it.
 
