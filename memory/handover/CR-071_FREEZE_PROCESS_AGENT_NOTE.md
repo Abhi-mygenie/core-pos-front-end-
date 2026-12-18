@@ -1,0 +1,98 @@
+# CR-071 Role gating — process note for any agent continuing this work
+
+**Read this first.** Latest stop point: `memory/handover/SESSION_HANDOVER_2026-12-18_CR-071_FREEZE.md`. It is the working method the owner set on 2026-12-18. Follow it exactly.
+**Role:** INVESTIGATION (Role 6 in `control/AGENT_PROMPT_ALPHA.md`). No app code changes. No planning or intake until the owner freezes the whole document.
+
+---
+
+## 1. Files
+
+| What | Path | Note |
+|---|---|---|
+| Investigation report (master) | `memory/investigations/CR-071_ROLE_GATING_INVESTIGATION_REPORT_2026_12_18.md` | Edit this, never the HTML |
+| Backend brief (master) | `memory/backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` | Edit this, never the HTML |
+| HTML builder | `memory/investigations/build_cr071_html.py` | Run after every change to either master |
+| Flutter handover from the owner | `memory/evidence/CR-071/flutter_vendor_profile_access_gates.md` | Reference for Flutter behaviour |
+| Review pages (generated) | `frontend/public/CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html` and `.md`, `frontend/public/CR-071_BACKEND_BRIEF_2026_12_18.html` and `.md` | Generated output. Do not edit by hand |
+
+Review URLs: `<REACT_APP_BACKEND_URL>/CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html` and `<REACT_APP_BACKEND_URL>/CR-071_BACKEND_BRIEF_2026_12_18.html`. Read the URL from `frontend/.env`; it changes when the job is forked.
+
+To rebuild: `pip install markdown` (if missing), then `python3 /app/memory/investigations/build_cr071_html.py`. The builder reads its page style from the existing investigation HTML, so do not delete that file.
+
+---
+
+## 2. The process, one item at a time
+
+The owner reviews the report section by section. Inside a section, take **one item per turn**, in order. Do not batch items and do not skip ahead.
+
+For each item (for example a conflict C-xx):
+
+1. **Explain it in plain English.** What React does today, what Flutter does, and why that is a problem. Use a small table when comparing. Give a concrete example of the effect on a real user.
+2. **Suggest how to handle it**, following the frozen rules in section 3. Name the exact permission key for each function and say whether it exists or is new.
+3. **State the risk** of the suggestion (who could lose access, what could break).
+4. **Ask for the decision** with lettered options and your recommendation. Then stop and wait.
+5. **When the owner answers, summarise your understanding back** before recording it. The owner often replies by voice and briefly; if any part is unclear, list your doubts as numbered questions with options. Never guess silently. If you had to interpret something, say so and ask for confirmation.
+6. **Record the decision** once it is clear:
+   - Add a block to section 13 "Freeze log" of the report: `### <ID>: <topic> — FROZEN <date>` with the decision.
+   - Update the row in section 4.1 "Decision tracker" (decision text, status FROZEN and date).
+   - Add any new key to "New keys for the backend team (running list)" in section 13.
+   - Add every backend ask to the backend brief (new key rows in section 2, other asks in section 3, questions in section 4) and add a line to its change log.
+7. **Rebuild the HTML** and check both pages return 200.
+8. **Reply with a short summary** of what was frozen, the running list of new backend keys, and ask whether to move to the next item.
+
+If the owner raises something new in the middle (a screenshot, a new requirement):
+- Investigate it in the code first. Report what the code really does, even when it differs from what the owner assumes.
+- Record it as a note `N-xx` in section 13, with status NOTED, PARKED or FROZEN.
+- Then return to the item that was in progress.
+
+---
+
+## 3. Rules already frozen (do not reopen unless the owner does)
+
+- **P-1, one function, one permission.** Every screen and every sensitive action gets its own key. Reuse an existing Flutter / backend key when it has the same meaning. Otherwise ask the backend for a new key, lowercase with underscores. `pos` is no longer a gate in React. The Add Role form must load its list from the backend (BUG-766).
+- **Transition.** Until the backend adds a new key, the function stays on its current gate so nobody loses access.
+- **C-03, payments.** `clear_payment` is the single gate for collecting or clearing any payment in React. `bill` is not used in React.
+- **N-01, day lock.** A day locks when the backend reports it closed, or at the restaurant's business-day start the next day (default 6 am IST) if it does not. One rule for orders, expenses, purchases and credit. Edit, delete and back-dated add are blocked. Override only through support.
+- **Missing-permission behaviour** is proposed per gate in section 5 of the report (hide, disable with a message, or redirect) and decided by the owner at freeze.
+- **Flutter inconsistencies** are listed as owner decisions, not copied.
+- **Flutter-only screens** (KDS, token display, delivery-boy app, buffet, beach billing) are listed as "not applicable in React" with the reason.
+
+---
+
+## 4. Where things stand (update this section when you stop)
+
+| Item | Status |
+|---|---|
+| P-1 rule | FROZEN 2026-12-18 |
+| C-01 sidebar `pos` | FROZEN 2026-12-18 |
+| N-01 day lock | FROZEN 2026-12-18 |
+| N-02 actions inside the remaining sidebar sections | PARKED, owner will take later. Needs a second inventory pass of add / edit / delete inside each back-office screen |
+| C-02 print permission | PARKED 2026-12-18. Proposal and 4 open questions are in section 13 of the report. Bring it back after C-14 |
+| C-03 `clear_payment` | FROZEN 2026-12-18. `clear_payment` gates every collect / clear payment (POS running order, hold, pay-later / TAB, credit). `bill` is Flutter-only; React stops using it. 4 confirmations open (section 13 of the report) |
+| C-04 to C-14 | PENDING. **Next item: C-04 (`TableCard` ignores permissions)**. Ask the 4 open C-03 confirmations first |
+| Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
+
+Open confirmations waiting on the owner:
+1. N-01 point 6: the fallback uses the device clock (converted to IST) until the backend sends server time. Owner's wording was brief; confirm.
+2. Backend brief section 2: one-time grant of the new keys to roles that have `pos` / `expence` today, or set roles by hand per restaurant.
+3. Names of the new keys (`day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`) were chosen by the agent; owner may rename.
+
+Earlier owner decisions superseded by P-1 and C-01: OD-01, OD-21 and the Credit / PMS part of OD-20. When reaching section 9, re-read each OD against P-1 before presenting it.
+
+---
+
+## 5. How to write for this owner
+
+- Plain English, short sentences, no jargon. Lead with the point.
+- Tables for comparisons; lettered options for decisions; always give a recommendation.
+- Say clearly what was checked in code and what was not. Nothing in this investigation has been tested by logging in as a low-rights user.
+- Always give the review URL after an update.
+
+---
+
+## 6. Cautions
+
+- The review pages are in `frontend/public/`, so **anyone with the link can open them and they ship with a deploy**. They describe ungated routes. Remove the four generated files before any production deploy, or when the owner finishes the review.
+- Never print `frontend/.env` or `backend/.env`; they hold secrets. Read only the `REACT_APP_BACKEND_URL` line.
+- Do not call the testing agent for this work: it is documentation only.
+- When the whole document is frozen: update the registry entry for CR-071, then hand over to INTAKE to re-scope CR-071, then PLANNING Gate 2. Risk is CRITICAL, so no planning skip.

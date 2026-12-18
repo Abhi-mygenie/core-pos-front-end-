@@ -1,0 +1,76 @@
+# Backend brief — CR-071 Role gating (React POS)
+
+**Date:** 2026-12-18 | **From:** React POS frontend | **To:** Backend team
+**Status:** LIVING DOCUMENT. It contains only what the owner has frozen so far (rule P-1, conflict C-01, day lock N-01). More asks will be added as conflicts C-02 to C-14 are frozen.
+**Source:** `investigations/CR-071_ROLE_GATING_INVESTIGATION_REPORT_2026_12_18.md`, section 13.
+
+---
+
+## 1. Background
+
+The owner has frozen this rule for the React POS: **one function, one permission.** Every screen and every sensitive action gets its own permission key. React reuses an existing key where one exists and needs a new key where none exists. React will stop using `pos` as a gate.
+
+React reads permissions from the `role` array of the profile response and matches each string exactly (case-sensitive). The Add Role form will read its list from `all-role-list`.
+
+---
+
+## 2. Ask A — new permission keys
+
+Please add these keys to the role module catalog (`all-role-list`) so they can be ticked on a role and are returned in the profile `role` array.
+
+| # | Key | What it allows | Replaces in React today | Frozen in |
+|---|---|---|---|---|
+| A-1 | `day_closure` | Open Day Closure and close the day | `pos` | C-01 |
+| A-2 | `expense_setup` | Open Expense Setup (expense master: items, categories, prices) | `pos` | C-01 |
+| A-3 | `credit_management` | Open Credit Management | `pos` | C-01 |
+| A-4 | `pms` | Open Rooms & Reservations | `pos` | C-01 |
+| A-5 | `expense_edit` | Edit a saved expense | no check today | N-01 |
+| A-6 | `expense_delete` | Delete a saved expense | no check today | N-01 |
+
+Existing keys React will now use for these sections (no backend change): `order` (Dashboard / order screen), `sattle_report` (Settlement Report), `expence` (entering expenses).
+
+**Please confirm for each key:**
+1. The exact string you will send. React matches case exactly, so `day_closure` and `Day_Closure` are different keys.
+2. The catalog category it will sit in (`frontend`, `backend` or `report`).
+3. The module ID.
+
+**Existing roles (proposal, owner to confirm):** until a new key exists, React keeps that section on `pos`. When the keys go live, any role that has `pos` but not the new key loses the section. To avoid that, we propose a one-time grant of A-1 to A-4 to every role that has `pos` today, and of A-5 and A-6 to every role that has `expence`.
+
+---
+
+## 3. Ask B — day closed status
+
+Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edited, deleted or back-dated. This covers orders (change payment, mark unpaid), expenses, purchases and credit.
+
+| # | Ask | Detail |
+|---|---|---|
+| B-1 | Return a "day closed" status per business date | React needs to ask "is business date X closed for this restaurant?". Either a field on the profile / settlement response or a small endpoint. React found no such status in any response it reads today. |
+| B-2 | Tell us what action closes a day | The Day Closure screen settles cash per waiter (`get-settlement-report`, `settlement`, `self-settlement`). Is there a separate "close day" action, or is the day closed when all waiters are settled? |
+| B-3 | Enforce the lock on the server | Reject edit, delete and back-dated create for a closed business date on these APIs: order payment change, mark unpaid, expense create / update / delete, purchase create, credit entry removal. A frontend-only lock can be bypassed by a direct API call. |
+| B-4 | Send server time (IST) | If the day was not closed, React locks it at the restaurant's business-day start on the next day (default 6 am IST). Without server time React must trust the device clock. |
+| B-5 | Support override | The owner wants a locked day to be changeable only through support. Please confirm how support will do this. |
+
+**Fallback if B-1 is not available:** React applies only the time rule (business-day start next day, default 6 am IST).
+
+---
+
+## 4. Questions
+
+| # | Question | Why we ask |
+|---|---|---|
+| Q-1 | Does the backend enforce `role` permissions on its APIs, or is the frontend the only gate? | CR-492 found `complementary_food` is not enforced server-side. |
+| Q-2 | Which `role_name` values do the order APIs accept? Only `Manager` and `Waiter`? | React sends the first entry of the role list; Flutter sends `Manager` or `Waiter`. |
+| Q-3 | Is `gst_status` sent as a boolean or as the string `'true'`? | React accepts only boolean `true`. |
+| Q-4 | Is `order_edit_access` in every restaurant's catalog? Owner logins in our samples do not have it. | When the restaurant setting is on, an owner without the key cannot edit a printed order. |
+| Q-6 | Is `clear_payment` in every restaurant's role catalog, and can it be granted once to every role that has `bill` today? | C-03: React will gate every collect / clear payment on `clear_payment` and stop using `bill`. Roles with `bill` only would lose payment collection. |
+| Q-7 | Do the payment-collect APIs (order collect, credit record payment, bulk settle) check `clear_payment` on the server? | Same reason as Q-1. |
+| Q-5 | Catalog key case: are `Ready` and `Loyalty` (capital first letter) the final strings? | The React role form currently saves `ready` and `loyalty`. |
+
+---
+
+## 5. Change log
+
+| Date | Change |
+|---|---|
+| 2026-12-18 | Created. Asks from P-1, C-01 and N-01. |
+| 2026-12-18 | C-03 frozen: questions Q-6 and Q-7 added. No new key. |
