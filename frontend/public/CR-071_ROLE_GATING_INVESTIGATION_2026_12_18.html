@@ -58,6 +58,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#rule-p-1-one-function-one-permission-frozen-2026-12-18">Rule P-1: one function, one permission — FROZEN 2026-12-18</a></li>
 <li><a href="#c-01-sidebar-pos-frozen-2026-12-18">C-01: sidebar pos — FROZEN 2026-12-18</a></li>
 <li><a href="#new-keys-for-the-backend-team-running-list">New keys for the backend team (running list)</a></li>
+<li><a href="#n-01-day-closure-lock-on-edits-noted-2026-12-18-decision-pending">N-01: Day-closure lock on edits — NOTED 2026-12-18, decision pending</a></li>
 </ul>
 </li>
 </ul>
@@ -2297,4 +2298,56 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 <td>C-01</td>
 </tr>
 </tbody>
-</table></div></main></div></body></html>
+</table></div>
+<h3 id="n-01-day-closure-lock-on-edits-noted-2026-12-18-decision-pending">N-01: Day-closure lock on edits — NOTED 2026-12-18, decision pending</h3>
+<p>Owner requirement: edit and delete of expenses and purchases must be allowed only until the day is closed, the same way order payment changes are locked.</p>
+<p>Findings:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Edit / delete today</th>
+<th>Permission check</th>
+<th>Date lock</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order Report, Orders (Beta), Room Orders: change payment, mark unpaid</td>
+<td>Yes</td>
+<td><code>update_payment</code>, <code>order_unpaid</code></td>
+<td><strong>Calendar window only</strong>: allowed when the selected date is today or yesterday on the device clock (<code>utils/businessDay.js</code> L124-132). Not linked to Day Closure.</td>
+</tr>
+<tr>
+<td>Expenses: edit and delete a saved expense</td>
+<td>Yes (<code>ExpenseEntryPanel.jsx</code>, <code>expense-edit-btn-*</code>, <code>expense-delete-btn-*</code>)</td>
+<td>None</td>
+<td>None. The date picker (L781) accepts any past date.</td>
+</tr>
+<tr>
+<td>Expense Setup: edit / delete items, categories, prices, bulk delete</td>
+<td>Yes (<code>ExpenseSetupPanel.jsx</code>, <code>ExpenseBulkEditor.jsx</code>)</td>
+<td>None</td>
+<td>None (master data; a day lock may not apply)</td>
+</tr>
+<tr>
+<td>Purchase Entry</td>
+<td>Only removing a row from the unsaved form. No edit or delete of a saved purchase was found. Purchase date field accepts any date (<code>PurchaseEntryPanel.jsx</code> L143).</td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Credit: remove a credit entry (<code>credit-remove-btn-*</code>)</td>
+<td>Yes</td>
+<td><code>order_unpaid</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Inventory setup: wastage edit / delete, ingredient and vendor delete</td>
+<td>Yes (<code>InventorySetupPanel.jsx</code>)</td>
+<td>None</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p>No "day is closed" flag was found anywhere in React. The Day Closure screen settles cash per waiter; it does not mark a day as closed, and no API read by React returns such a status.</p></main></div></body></html>

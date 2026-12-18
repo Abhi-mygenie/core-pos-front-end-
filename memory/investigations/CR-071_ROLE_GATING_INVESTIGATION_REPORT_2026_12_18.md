@@ -521,3 +521,20 @@ Until the backend adds a new key, the section stays on `pos`. This supersedes OD
 | `expense_setup` | Expense Setup (expense master) | C-01 |
 | `credit_management` | Credit Management | C-01 |
 | `pms` | Rooms & Reservations section | C-01 |
+
+### N-01: Day-closure lock on edits — NOTED 2026-12-18, decision pending
+
+Owner requirement: edit and delete of expenses and purchases must be allowed only until the day is closed, the same way order payment changes are locked.
+
+Findings:
+
+| Area | Edit / delete today | Permission check | Date lock |
+|---|---|---|---|
+| Order Report, Orders (Beta), Room Orders: change payment, mark unpaid | Yes | `update_payment`, `order_unpaid` | **Calendar window only**: allowed when the selected date is today or yesterday on the device clock (`utils/businessDay.js` L124-132). Not linked to Day Closure. |
+| Expenses: edit and delete a saved expense | Yes (`ExpenseEntryPanel.jsx`, `expense-edit-btn-*`, `expense-delete-btn-*`) | None | None. The date picker (L781) accepts any past date. |
+| Expense Setup: edit / delete items, categories, prices, bulk delete | Yes (`ExpenseSetupPanel.jsx`, `ExpenseBulkEditor.jsx`) | None | None (master data; a day lock may not apply) |
+| Purchase Entry | Only removing a row from the unsaved form. No edit or delete of a saved purchase was found. Purchase date field accepts any date (`PurchaseEntryPanel.jsx` L143). | None | None |
+| Credit: remove a credit entry (`credit-remove-btn-*`) | Yes | `order_unpaid` | None |
+| Inventory setup: wastage edit / delete, ingredient and vendor delete | Yes (`InventorySetupPanel.jsx`) | None | None |
+
+No "day is closed" flag was found anywhere in React. The Day Closure screen settles cash per waiter; it does not mark a day as closed, and no API read by React returns such a status.
