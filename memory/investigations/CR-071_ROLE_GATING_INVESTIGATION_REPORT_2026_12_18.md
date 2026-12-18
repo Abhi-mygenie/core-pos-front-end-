@@ -487,3 +487,37 @@ Planning skip eligible: NO (CRITICAL, hotspots, financial). Full gate cycle.
 Retroactive candidates: none. Registry drift: BUG-470, CR-396, BUG-721.
 Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-scope CR-071) and PLANNING Gate 2.
 ```
+
+---
+
+## 13. Freeze log (owner decisions, recorded as they are made)
+
+### Rule P-1: one function, one permission — FROZEN 2026-12-18
+1. Every screen and every sensitive action gets its own permission key.
+2. Where Flutter or the backend already has a key with the same meaning, React uses it.
+3. Where no key exists, the backend creates one (lowercase with underscores).
+4. No master key. `pos` stays in the backend but React stops gating on it.
+5. The Add Role form must load its list from the backend (BUG-766), so new keys can be ticked.
+
+### C-01: sidebar `pos` — FROZEN 2026-12-18
+
+| Section | Key | Existing or new |
+|---|---|---|
+| Dashboard / order screen | `order` | Existing |
+| Day Closure | `day_closure` | **New** |
+| Settlement Report | `sattle_report` | Existing |
+| Expenses (entering expenses) | `expence` | Existing |
+| Expense Setup (expense master) | `expense_setup` | **New** |
+| Credit Management | `credit_management` | **New** |
+| Rooms & Reservations | `pms` | **New** (per-screen keys to be decided in 5.10) |
+
+Until the backend adds a new key, the section stays on `pos`. This supersedes OD-01, OD-21 and the Credit/PMS part of OD-20.
+
+### New keys for the backend team (running list)
+
+| Key | Gates | From |
+|---|---|---|
+| `day_closure` | Day Closure screen and closing the day | C-01 |
+| `expense_setup` | Expense Setup (expense master) | C-01 |
+| `credit_management` | Credit Management | C-01 |
+| `pms` | Rooms & Reservations section | C-01 |
