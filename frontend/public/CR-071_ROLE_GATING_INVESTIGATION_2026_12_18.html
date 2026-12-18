@@ -58,8 +58,9 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#rule-p-1-one-function-one-permission-frozen-2026-12-18">Rule P-1: one function, one permission — FROZEN 2026-12-18</a></li>
 <li><a href="#c-01-sidebar-pos-frozen-2026-12-18">C-01: sidebar pos — FROZEN 2026-12-18</a></li>
 <li><a href="#new-keys-for-the-backend-team-running-list">New keys for the backend team (running list)</a></li>
-<li><a href="#n-01-day-closure-lock-on-edits-noted-2026-12-18-decision-pending">N-01: Day-closure lock on edits — NOTED 2026-12-18, decision pending</a></li>
+<li><a href="#n-01-day-closure-lock-on-edits-findings-decision-frozen-below">N-01: Day-closure lock on edits — findings (decision frozen below)</a></li>
 <li><a href="#n-02-remaining-sidebar-sections-noted-2026-12-18-to-be-taken-later">N-02: Remaining sidebar sections — NOTED 2026-12-18, to be taken later</a></li>
+<li><a href="#n-01-day-lock-frozen-2026-12-18">N-01: Day lock — FROZEN 2026-12-18</a></li>
 </ul>
 </li>
 </ul>
@@ -2298,9 +2299,19 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 <td>Rooms &amp; Reservations section</td>
 <td>C-01</td>
 </tr>
+<tr>
+<td><code>expense_edit</code></td>
+<td>Edit a saved expense</td>
+<td>N-01</td>
+</tr>
+<tr>
+<td><code>expense_delete</code></td>
+<td>Delete a saved expense</td>
+<td>N-01</td>
+</tr>
 </tbody>
 </table></div>
-<h3 id="n-01-day-closure-lock-on-edits-noted-2026-12-18-decision-pending">N-01: Day-closure lock on edits — NOTED 2026-12-18, decision pending</h3>
+<h3 id="n-01-day-closure-lock-on-edits-findings-decision-frozen-below">N-01: Day-closure lock on edits — findings (decision frozen below)</h3>
 <p>Owner requirement: edit and delete of expenses and purchases must be allowed only until the day is closed, the same way order payment changes are locked.</p>
 <p>Findings:</p>
 <div class="tw"><table>
@@ -2405,4 +2416,36 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tr>
 </tbody>
 </table></div>
-<p>Overall gap: the document covers who can open each section. It does not yet list the add / edit / delete actions inside back-office screens. Under rule P-1 that needs a second inventory pass, section by section.</p></main></div></body></html>
+<p>Overall gap: the document covers who can open each section. It does not yet list the add / edit / delete actions inside back-office screens. Under rule P-1 that needs a second inventory pass, section by section.</p>
+<h3 id="n-01-day-lock-frozen-2026-12-18">N-01: Day lock — FROZEN 2026-12-18</h3>
+<ol>
+<li><strong>When a day locks:</strong> when the backend reports the day as closed. If the backend does not send that status, or the day was never closed, it locks at the restaurant's business-day start on the next day (default 6 am). Times are in IST.</li>
+<li><strong>Scope:</strong> one rule for orders (change payment, mark unpaid), expenses, purchases and credit. It replaces the current today-and-yesterday rule on orders.</li>
+<li><strong>What is blocked on a locked day:</strong> edit, delete, and adding a new back-dated entry.</li>
+<li><strong>Override:</strong> none in the app. A locked day can be changed only through support.</li>
+<li><strong>Permissions:</strong> new keys <code>expense_edit</code>, <code>expense_delete</code> (same pattern for purchases when edit / delete exists). The lock ships without waiting for them; until they exist, everyone who can open the screen can edit and delete inside the open window.</li>
+</ol>
+<p>Backend asks from N-01:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ask</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Return a "day closed" status per business date</td>
+<td>Primary trigger for the lock</td>
+</tr>
+<tr>
+<td>Add <code>expense_edit</code>, <code>expense_delete</code></td>
+<td>Rule P-1</td>
+</tr>
+<tr>
+<td>Enforce the lock on the server too</td>
+<td>A frontend-only lock can be bypassed by a direct API call or a wrong device clock</td>
+</tr>
+</tbody>
+</table></div>
+<p>Open point: the fallback compares against the current time. Until the backend sends server time, React can only use the device clock (converted to IST).</p></main></div></body></html>

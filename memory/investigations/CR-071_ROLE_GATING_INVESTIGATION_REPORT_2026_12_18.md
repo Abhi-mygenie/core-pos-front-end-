@@ -521,8 +521,10 @@ Until the backend adds a new key, the section stays on `pos`. This supersedes OD
 | `expense_setup` | Expense Setup (expense master) | C-01 |
 | `credit_management` | Credit Management | C-01 |
 | `pms` | Rooms & Reservations section | C-01 |
+| `expense_edit` | Edit a saved expense | N-01 |
+| `expense_delete` | Delete a saved expense | N-01 |
 
-### N-01: Day-closure lock on edits — NOTED 2026-12-18, decision pending
+### N-01: Day-closure lock on edits — findings (decision frozen below)
 
 Owner requirement: edit and delete of expenses and purchases must be allowed only until the day is closed, the same way order payment changes are locked.
 
@@ -555,3 +557,21 @@ Owner sent the sidebar (11 sections). C-01 froze Dashboard, Day Closure, Expense
 | Expenses, Credit, Day Closure (frozen at section level) | C-01 | Actions inside each screen (see N-01 for edit / delete) |
 
 Overall gap: the document covers who can open each section. It does not yet list the add / edit / delete actions inside back-office screens. Under rule P-1 that needs a second inventory pass, section by section.
+
+### N-01: Day lock — FROZEN 2026-12-18
+
+1. **When a day locks:** when the backend reports the day as closed. If the backend does not send that status, or the day was never closed, it locks at the restaurant's business-day start on the next day (default 6 am). Times are in IST.
+2. **Scope:** one rule for orders (change payment, mark unpaid), expenses, purchases and credit. It replaces the current today-and-yesterday rule on orders.
+3. **What is blocked on a locked day:** edit, delete, and adding a new back-dated entry.
+4. **Override:** none in the app. A locked day can be changed only through support.
+5. **Permissions:** new keys `expense_edit`, `expense_delete` (same pattern for purchases when edit / delete exists). The lock ships without waiting for them; until they exist, everyone who can open the screen can edit and delete inside the open window.
+
+Backend asks from N-01:
+
+| Ask | Why |
+|---|---|
+| Return a "day closed" status per business date | Primary trigger for the lock |
+| Add `expense_edit`, `expense_delete` | Rule P-1 |
+| Enforce the lock on the server too | A frontend-only lock can be bypassed by a direct API call or a wrong device clock |
+
+Open point: the fallback compares against the current time. Until the backend sends server time, React can only use the device clock (converted to IST).
