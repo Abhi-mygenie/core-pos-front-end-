@@ -32,7 +32,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#32-react">3.2 React</a></li>
 </ul>
 </li>
-<li><a href="#4-conflicts-in-the-existing-react-gating">4. Conflicts in the existing React gating</a></li>
+<li><a href="#4-conflicts-in-the-existing-react-gating">4. Conflicts in the existing React gating</a><ul>
+<li><a href="#41-decision-tracker">4.1 Decision tracker</a></li>
+</ul>
+</li>
 <li><a href="#5-master-gate-matrix">5. Master gate matrix</a><ul>
 <li><a href="#51-routes-and-identity-10">5.1 Routes and identity (10)</a></li>
 <li><a href="#52-order-actions-17">5.2 Order actions (17)</a></li>
@@ -66,9 +69,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </ul>
 </div>
 </nav>
-<main data-testid="report-body"><div class="legend"><span style="background:#e7f5ea">✅ same as Flutter</span><span style="background:#fff4d6">🟡 partly / differently</span><span style="background:#fde5e1">❌ not gated</span><span style="background:#eee">➖ not applicable</span></div><h1 id="cr-071-role-gating-parity-with-the-flutter-pos-investigation-report">CR-071 — Role gating parity with the Flutter POS — Investigation Report</h1>
+<main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a></div><div class="legend"><span style="background:#e7f5ea">✅ same as Flutter</span><span style="background:#fff4d6">🟡 partly / differently</span><span style="background:#fde5e1">❌ not gated</span><span style="background:#eee">➖ not applicable</span></div><h1 id="cr-071-role-gating-parity-with-the-flutter-pos-investigation-report">CR-071 — Role gating parity with the Flutter POS — Investigation Report</h1>
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
-<strong>Status:</strong> DRAFT FOR OWNER FREEZE. Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01 frozen; C-02 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -286,6 +290,105 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tr>
 </tbody>
 </table></div>
+<h3 id="41-decision-tracker">4.1 Decision tracker</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conflict</th>
+<th>Topic</th>
+<th>Decision</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-01</td>
+<td>Sidebar uses <code>pos</code></td>
+<td>Each section gets its own key: <code>order</code>, <code>day_closure</code> (new), <code>sattle_report</code>, <code>expence</code>, <code>expense_setup</code> (new), <code>credit_management</code> (new), <code>pms</code> (new). Stays on <code>pos</code> until the new key exists.</td>
+<td><strong>FROZEN 2026-12-18</strong></td>
+</tr>
+<tr>
+<td>C-02</td>
+<td><code>print_icon</code> vs <code>printer</code></td>
+<td>—</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>C-03</td>
+<td><code>clear_payment</code> meaning</td>
+<td>—</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>C-04</td>
+<td><code>TableCard</code> ignores permissions</td>
+<td>—</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>C-05</td>
+<td>Role form key case (<code>ready</code>, <code>loyalty</code>)</td>
+<td>—</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>C-06</td>
+<td>Role form missing keys</td>
+<td>—</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>C-07</td>
+<td><code>customer_management</code> unused</td>
+<td>—</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>C-08</td>
+<td>API <code>role_name</code></td>
+<td>—</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>C-09</td>
+<td>Sidebar children not checked</td>
+<td>—</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>C-10</td>
+<td>Sidebar and routes disagree</td>
+<td>—</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>C-11</td>
+<td>Aggregator ungated</td>
+<td>—</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>C-12</td>
+<td>Empty <code>search_by</code></td>
+<td>—</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>C-13</td>
+<td><code>gst_status</code> type</td>
+<td>—</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>C-14</td>
+<td>Registry says done, code says not</td>
+<td>—</td>
+<td>Pending</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other frozen items: rule P-1 (one function, one permission) and N-01 (day lock). Parked: N-02 (actions inside the remaining sidebar sections). Details in section 13.</p>
+<p>Backend brief: <code>backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md</code> (<a href="CR-071_BACKEND_BRIEF_2026_12_18.html">open the brief</a>).</p>
 <hr />
 <h2 id="5-master-gate-matrix">5. Master gate matrix</h2>
 <p><strong>Status:</strong> ✅ same as Flutter | 🟡 gated, but partly or differently | ❌ not gated | ➖ not applicable in React.

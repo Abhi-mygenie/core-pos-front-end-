@@ -1,7 +1,8 @@
 # CR-071 — Role gating parity with the Flutter POS — Investigation Report
 
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
-**Status:** DRAFT FOR OWNER FREEZE. Nothing moves to Intake or Planning until the owner freezes this document.
+**Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01 frozen; C-02 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -79,6 +80,29 @@ These are places where React already gates something but the gate disagrees with
 | **C-12** | Empty `search_by`. React treats an empty list as "search all four fields" (BUG-586). Flutter shows no search field for a missing entry. | `profileTransform.js` L241; `DashboardPage.jsx` L1249 | Deliberate React choice; listed so the owner can confirm it. |
 | **C-13** | `gst_status` type. React accepts only boolean `true`. Flutter compares with the string `'true'`. | `profileTransform.js` L189 | If the backend sends the string, React turns GST validation off. Not a role gate, but a parity risk. |
 | **C-14** | Registry says done, code says not. BUG-470 (edit without `order_edit`) and CR-396 are at "Gate 6 awaiting owner smoke" on a backend report, yet React has no `order_edit` check anywhere. | `registry.json`; search for `order_edit` in `src` returns only `order_edit_access` | The owner smoke would fail on the frontend. |
+
+### 4.1 Decision tracker
+
+| Conflict | Topic | Decision | Status |
+|---|---|---|---|
+| C-01 | Sidebar uses `pos` | Each section gets its own key: `order`, `day_closure` (new), `sattle_report`, `expence`, `expense_setup` (new), `credit_management` (new), `pms` (new). Stays on `pos` until the new key exists. | **FROZEN 2026-12-18** |
+| C-02 | `print_icon` vs `printer` | — | Pending |
+| C-03 | `clear_payment` meaning | — | Pending |
+| C-04 | `TableCard` ignores permissions | — | Pending |
+| C-05 | Role form key case (`ready`, `loyalty`) | — | Pending |
+| C-06 | Role form missing keys | — | Pending |
+| C-07 | `customer_management` unused | — | Pending |
+| C-08 | API `role_name` | — | Pending |
+| C-09 | Sidebar children not checked | — | Pending |
+| C-10 | Sidebar and routes disagree | — | Pending |
+| C-11 | Aggregator ungated | — | Pending |
+| C-12 | Empty `search_by` | — | Pending |
+| C-13 | `gst_status` type | — | Pending |
+| C-14 | Registry says done, code says not | — | Pending |
+
+Other frozen items: rule P-1 (one function, one permission) and N-01 (day lock). Parked: N-02 (actions inside the remaining sidebar sections). Details in section 13.
+
+Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([open the brief](CR-071_BACKEND_BRIEF_2026_12_18.html)).
 
 ---
 
