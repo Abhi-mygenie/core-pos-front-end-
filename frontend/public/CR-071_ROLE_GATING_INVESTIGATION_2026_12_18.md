@@ -87,7 +87,7 @@ These are places where React already gates something but the gate disagrees with
 | Conflict | Topic | Decision | Status |
 |---|---|---|---|
 | C-01 | Sidebar uses `pos` | Each section gets its own key: `order`, `day_closure` (new), `sattle_report`, `expence`, `expense_setup` (new), `credit_management` (new), `pms` (new). Stays on `pos` until the new key exists. | **FROZEN 2026-12-18** |
-| C-02 | `print_icon` vs `printer` | — | Pending |
+| C-02 | `print_icon` vs `printer` | Proposal on the table, not decided: `printer` for bill, new `kot_print` for KOT, new `bill_reprint` for reprint; React stops using `print_icon`. | **PARKED 2026-12-18** (owner will take later) |
 | C-03 | `clear_payment` meaning | — | Pending |
 | C-04 | `TableCard` ignores permissions | — | Pending |
 | C-05 | Role form key case (`ready`, `loyalty`) | — | Pending |
@@ -600,3 +600,22 @@ Backend asks from N-01:
 | Enforce the lock on the server too | A frontend-only lock can be bypassed by a direct API call or a wrong device clock |
 
 Open point: the fallback compares against the current time. Until the backend sends server time, React can only use the device clock (converted to IST).
+
+### C-02: print permission — PARKED 2026-12-18
+
+Explained to the owner; owner parked it without a decision. Nothing goes to the backend brief yet.
+
+Proposal presented:
+
+| Function | Key | Existing or new |
+|---|---|---|
+| Print bill | `printer` | Existing (Flutter meaning) |
+| Print KOT | `kot_print` | New |
+| Reprint a bill from the order reports | `bill_reprint` | New (CR-515 parked reprint right, BUG-711) |
+| `print_icon` | React stops using it | Flutter-only |
+
+Questions still open for the owner:
+1. Three keys as above, one key `printer` for everything, or another split.
+2. Changeover for bill printing: accept either `print_icon` or `printer` for one release, or `printer` only from day one.
+3. Aggregator prints: keep skipping the permission check (BUG-286) or gate them.
+4. Automatic prints (auto KOT, auto bill): always print, or follow the user's permission. Not yet checked what React does today when the user has no print permission.

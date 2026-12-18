@@ -64,6 +64,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#n-01-day-closure-lock-on-edits-findings-decision-frozen-below">N-01: Day-closure lock on edits — findings (decision frozen below)</a></li>
 <li><a href="#n-02-remaining-sidebar-sections-noted-2026-12-18-to-be-taken-later">N-02: Remaining sidebar sections — NOTED 2026-12-18, to be taken later</a></li>
 <li><a href="#n-01-day-lock-frozen-2026-12-18">N-01: Day lock — FROZEN 2026-12-18</a></li>
+<li><a href="#c-02-print-permission-parked-2026-12-18">C-02: print permission — PARKED 2026-12-18</a></li>
 </ul>
 </li>
 </ul>
@@ -311,8 +312,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>C-02</td>
 <td><code>print_icon</code> vs <code>printer</code></td>
-<td>—</td>
-<td>Pending</td>
+<td>Proposal on the table, not decided: <code>printer</code> for bill, new <code>kot_print</code> for KOT, new <code>bill_reprint</code> for reprint; React stops using <code>print_icon</code>.</td>
+<td><strong>PARKED 2026-12-18</strong> (owner will take later)</td>
 </tr>
 <tr>
 <td>C-03</td>
@@ -2552,4 +2553,43 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tr>
 </tbody>
 </table></div>
-<p>Open point: the fallback compares against the current time. Until the backend sends server time, React can only use the device clock (converted to IST).</p></main></div></body></html>
+<p>Open point: the fallback compares against the current time. Until the backend sends server time, React can only use the device clock (converted to IST).</p>
+<h3 id="c-02-print-permission-parked-2026-12-18">C-02: print permission — PARKED 2026-12-18</h3>
+<p>Explained to the owner; owner parked it without a decision. Nothing goes to the backend brief yet.</p>
+<p>Proposal presented:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Key</th>
+<th>Existing or new</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Print bill</td>
+<td><code>printer</code></td>
+<td>Existing (Flutter meaning)</td>
+</tr>
+<tr>
+<td>Print KOT</td>
+<td><code>kot_print</code></td>
+<td>New</td>
+</tr>
+<tr>
+<td>Reprint a bill from the order reports</td>
+<td><code>bill_reprint</code></td>
+<td>New (CR-515 parked reprint right, BUG-711)</td>
+</tr>
+<tr>
+<td><code>print_icon</code></td>
+<td>React stops using it</td>
+<td>Flutter-only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Questions still open for the owner:
+1. Three keys as above, one key <code>printer</code> for everything, or another split.
+2. Changeover for bill printing: accept either <code>print_icon</code> or <code>printer</code> for one release, or <code>printer</code> only from day one.
+3. Aggregator prints: keep skipping the permission check (BUG-286) or gate them.
+4. Automatic prints (auto KOT, auto bill): always print, or follow the user's permission. Not yet checked what React does today when the user has no print permission.</p></main></div></body></html>

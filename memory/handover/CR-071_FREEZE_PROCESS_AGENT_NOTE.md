@@ -66,7 +66,8 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | C-01 sidebar `pos` | FROZEN 2026-12-18 |
 | N-01 day lock | FROZEN 2026-12-18 |
 | N-02 actions inside the remaining sidebar sections | PARKED, owner will take later. Needs a second inventory pass of add / edit / delete inside each back-office screen |
-| C-02 to C-14 | PENDING. **Next item: C-02 (`print_icon` vs `printer`)** |
+| C-02 print permission | PARKED 2026-12-18. Proposal and 4 open questions are in section 13 of the report. Bring it back after C-14 |
+| C-03 to C-14 | PENDING. **Next item: C-03 (`clear_payment` meaning)** |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
 Open confirmations waiting on the owner:
