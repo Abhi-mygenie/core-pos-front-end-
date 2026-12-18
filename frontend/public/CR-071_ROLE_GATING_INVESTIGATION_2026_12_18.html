@@ -320,7 +320,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>C-03</td>
 <td><code>clear_payment</code> meaning</td>
 <td><code>clear_payment</code> is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit. <code>bill</code> is Flutter-only; React stops using it.</td>
-<td><strong>FROZEN 2026-12-18</strong> (4 confirmations open, see section 13)</td>
+<td><strong>FROZEN 2026-12-18</strong> (all 4 confirmations answered)</td>
 </tr>
 <tr>
 <td>C-04</td>
@@ -2644,4 +2644,37 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 1. Key name: use the existing <code>clear_payment</code> (agent's reading of "clear_bill"), or does the owner want a new key named <code>clear_bill</code>?
 2. Changeover: for one release, accept <code>bill</code> OR <code>clear_payment</code> on the POS and dashboard, or <code>clear_payment</code> only from day one (backend grants <code>clear_payment</code> to every role that has <code>bill</code> today)?
 3. "Any kind of payment" also covers PMS guest-folio payments (<code>GuestFolioPage.jsx</code>)? Not yet inspected.
-4. React's role form label for <code>clear_payment</code> says "Clear or void a payment" (<code>permissionCatalog.js</code> L18). Rename to "Collect / clear payment"?</p></main></div></body></html>
+4. React's role form label for <code>clear_payment</code> says "Clear or void a payment" (<code>permissionCatalog.js</code> L18). Rename to "Collect / clear payment"?</p>
+<h4 id="c-03-confirmations-answered-2026-12-18">C-03 confirmations — answered 2026-12-18</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Owner answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Key name</td>
+<td>Use the existing key <code>clear_payment</code>. No new key.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Changeover</td>
+<td>For one release, React accepts <code>bill</code> OR <code>clear_payment</code> on the POS order screen and dashboard cards. After that, <code>clear_payment</code> only.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>PMS guest-folio payments</td>
+<td>Not part of C-03. They keep the permissions they use today (owner: "no, same permissions"). Agent's reading; PMS actions are reviewed again in N-02.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Role form label</td>
+<td>Rename "Clear or void a payment" to <strong>"Collect payment"</strong> (<code>permissionCatalog.js</code> L18).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Report Collect Bill and Credit Record Payment / Bulk Settle have no gate today, so they go straight to <code>clear_payment</code> (no <code>bill</code> fallback needed).</p></main></div></body></html>

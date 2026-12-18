@@ -19,12 +19,14 @@
 - C-02 print permission (proposal + 4 questions in report section 13). Bring back after C-14.
 - N-02 action-level pass inside Menu Management, Daily Report, Settings, Inventory, Insights, Aggregator and other back-office screens.
 
-## Ask the owner first (before C-04)
-1. C-03: owner wrote "clear_bill". Recorded as existing key `clear_payment`. Confirm, or is a new `clear_bill` key wanted?
-2. C-03: changeover — accept `bill` OR `clear_payment` for one release, or `clear_payment` only (backend grants it to every role that has `bill`)?
-3. C-03: does "any kind of payment" include PMS guest-folio payments (`GuestFolioPage.jsx`, not yet inspected)?
-4. C-03: rename role-form label for `clear_payment` from "Clear or void a payment" to "Collect / clear payment"?
-5. Still open from earlier: N-01 device clock until server time; one-time grant of new keys vs manual role setup; names of the agent-chosen new keys.
+## C-03 confirmations (answered 2026-12-18)
+1. Key: existing `clear_payment`.
+2. Changeover: `bill` OR `clear_payment` for one release on the POS order screen and dashboard cards, then `clear_payment` only.
+3. PMS guest-folio payments: outside C-03, keep their current permissions (agent's reading of "no, same permissions"; revisit in N-02).
+4. Role-form label for `clear_payment`: "Collect payment".
+
+## Still open from earlier (ask when relevant)
+- N-01 device clock until server time; one-time grant of new keys vs manual role setup; names of the agent-chosen new keys.
 
 ## Next item
 C-04 — `TableCard` ignores permissions. Follow the process note, one item per turn.

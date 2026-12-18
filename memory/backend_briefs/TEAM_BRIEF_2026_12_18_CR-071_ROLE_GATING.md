@@ -62,7 +62,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | Q-2 | Which `role_name` values do the order APIs accept? Only `Manager` and `Waiter`? | React sends the first entry of the role list; Flutter sends `Manager` or `Waiter`. |
 | Q-3 | Is `gst_status` sent as a boolean or as the string `'true'`? | React accepts only boolean `true`. |
 | Q-4 | Is `order_edit_access` in every restaurant's catalog? Owner logins in our samples do not have it. | When the restaurant setting is on, an owner without the key cannot edit a printed order. |
-| Q-6 | Is `clear_payment` in every restaurant's role catalog, and can it be granted once to every role that has `bill` today? | C-03: React will gate every collect / clear payment on `clear_payment` and stop using `bill`. Roles with `bill` only would lose payment collection. |
+| Q-6 | Is `clear_payment` in every restaurant's role catalog, and can it be granted once to every role that has `bill` today? | C-03: React accepts `bill` OR `clear_payment` for one release, then `clear_payment` only. Roles with `bill` only must get `clear_payment` before that release ends. Please also change the catalog label to "Collect payment" if the label comes from the backend. |
 | Q-7 | Do the payment-collect APIs (order collect, credit record payment, bulk settle) check `clear_payment` on the server? | Same reason as Q-1. |
 | Q-5 | Catalog key case: are `Ready` and `Loyalty` (capital first letter) the final strings? | The React role form currently saves `ready` and `loyalty`. |
 
@@ -74,3 +74,4 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 |---|---|
 | 2026-12-18 | Created. Asks from P-1, C-01 and N-01. |
 | 2026-12-18 | C-03 frozen: questions Q-6 and Q-7 added. No new key. |
+| 2026-12-18 | C-03 confirmations: one-release `bill` OR `clear_payment` changeover; label "Collect payment". |

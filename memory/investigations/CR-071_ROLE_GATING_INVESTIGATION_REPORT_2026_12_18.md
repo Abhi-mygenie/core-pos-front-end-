@@ -88,7 +88,7 @@ These are places where React already gates something but the gate disagrees with
 |---|---|---|---|
 | C-01 | Sidebar uses `pos` | Each section gets its own key: `order`, `day_closure` (new), `sattle_report`, `expence`, `expense_setup` (new), `credit_management` (new), `pms` (new). Stays on `pos` until the new key exists. | **FROZEN 2026-12-18** |
 | C-02 | `print_icon` vs `printer` | Proposal on the table, not decided: `printer` for bill, new `kot_print` for KOT, new `bill_reprint` for reprint; React stops using `print_icon`. | **PARKED 2026-12-18** (owner will take later) |
-| C-03 | `clear_payment` meaning | `clear_payment` is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit. `bill` is Flutter-only; React stops using it. | **FROZEN 2026-12-18** (4 confirmations open, see section 13) |
+| C-03 | `clear_payment` meaning | `clear_payment` is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit. `bill` is Flutter-only; React stops using it. | **FROZEN 2026-12-18** (all 4 confirmations answered) |
 | C-04 | `TableCard` ignores permissions | — | Pending |
 | C-05 | Role form key case (`ready`, `loyalty`) | — | Pending |
 | C-06 | Role form missing keys | — | Pending |
@@ -641,3 +641,14 @@ Open confirmations for the owner:
 2. Changeover: for one release, accept `bill` OR `clear_payment` on the POS and dashboard, or `clear_payment` only from day one (backend grants `clear_payment` to every role that has `bill` today)?
 3. "Any kind of payment" also covers PMS guest-folio payments (`GuestFolioPage.jsx`)? Not yet inspected.
 4. React's role form label for `clear_payment` says "Clear or void a payment" (`permissionCatalog.js` L18). Rename to "Collect / clear payment"?
+
+#### C-03 confirmations — answered 2026-12-18
+
+| # | Question | Owner answer |
+|---|---|---|
+| 1 | Key name | Use the existing key `clear_payment`. No new key. |
+| 2 | Changeover | For one release, React accepts `bill` OR `clear_payment` on the POS order screen and dashboard cards. After that, `clear_payment` only. |
+| 3 | PMS guest-folio payments | Not part of C-03. They keep the permissions they use today (owner: "no, same permissions"). Agent's reading; PMS actions are reviewed again in N-02. |
+| 4 | Role form label | Rename "Clear or void a payment" to **"Collect payment"** (`permissionCatalog.js` L18). |
+
+Report Collect Bill and Credit Record Payment / Bulk Settle have no gate today, so they go straight to `clear_payment` (no `bill` fallback needed).
