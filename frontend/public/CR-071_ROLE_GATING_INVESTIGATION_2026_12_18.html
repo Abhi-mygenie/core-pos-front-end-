@@ -64,8 +64,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#n-01-day-closure-lock-on-edits-findings-decision-frozen-below">N-01: Day-closure lock on edits — findings (decision frozen below)</a></li>
 <li><a href="#n-02-remaining-sidebar-sections-noted-2026-12-18-to-be-taken-later">N-02: Remaining sidebar sections — NOTED 2026-12-18, to be taken later</a></li>
 <li><a href="#n-01-day-lock-frozen-2026-12-18">N-01: Day lock — FROZEN 2026-12-18</a></li>
-<li><a href="#c-02-print-permission-parked-2026-12-18">C-02: print permission — PARKED 2026-12-18</a></li>
+<li><a href="#c-02-print-permission-parked-2026-12-18-frozen-later-the-same-day-see-below">C-02: print permission — PARKED 2026-12-18 (frozen later the same day, see below)</a></li>
 <li><a href="#c-03-clear_payment-frozen-2026-12-18">C-03: clear_payment — FROZEN 2026-12-18</a></li>
+<li><a href="#c-02-print-permission-frozen-2026-12-18">C-02: print permission — FROZEN 2026-12-18</a></li>
+<li><a href="#c-04-table-view-ignores-permissions-frozen-2026-12-18">C-04: table view ignores permissions — FROZEN 2026-12-18</a></li>
 </ul>
 </li>
 </ul>
@@ -75,7 +77,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-03 frozen; C-02 parked; C-04 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04 frozen; N-02 parked; C-05 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -227,8 +229,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tr>
 <tr>
 <td><strong>C-04</strong></td>
-<td><code>TableCard</code> ignores permissions. <code>ChannelColumn</code> passes <code>canCancelOrder</code>, <code>canPrintBill</code>, <code>canBill</code>, <code>canMergeOrder</code> and the rest, but <code>TableCard</code> does not read any of them. <code>OrderCard</code> does.</td>
-<td><code>ChannelColumn.jsx</code> L361-400; <code>TableCard.jsx</code> L55 (prop list), L470, L552, L582, L667, L683, L753, L765</td>
+<td><code>TableCard</code> ignores permissions. <code>OrderCard</code> receives <code>canCancelOrder</code>, <code>canPrintBill</code>, <code>canBill</code> and the rest; <code>TableCard</code> receives none of them (corrected 2026-12-18: none of its 4 render sites passes a permission) and checks nothing itself.</td>
+<td><code>ChannelColumn.jsx</code> L322 vs L361-400; <code>DashboardPage.jsx</code> L2223; <code>TableSection.jsx</code> L47; <code>TableCard.jsx</code> L55 (prop list), L470, L552, L582, L667, L683, L753, L765</td>
 <td>In table view, Cancel, Print KOT, Collect Bill and Settle show for everyone. In order view the same buttons are gated. BUG-721 covers print and cancel only; bill, settle and collect are a new finding.</td>
 </tr>
 <tr>
@@ -313,8 +315,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td><a href="CR-071_C-02_2026_12_18.html">C-02</a></td>
 <td><code>print_icon</code> vs <code>printer</code></td>
-<td>Proposal on the table, not decided: <code>printer</code> for bill, new <code>kot_print</code> for KOT, new <code>bill_reprint</code> for reprint; React stops using <code>print_icon</code>.</td>
-<td><strong>PARKED 2026-12-18</strong> (owner will take later)</td>
+<td>One key <code>printer</code> for every print (KOT, bill, Print Bill on the payment screen, report reprint). <code>printer</code> OR <code>print_icon</code> for one release, then <code>printer</code> only. Aggregator and auto prints unchanged.</td>
+<td><strong>FROZEN 2026-12-18</strong> (parked earlier the same day)</td>
 </tr>
 <tr>
 <td><a href="CR-071_C-03_2026_12_18.html">C-03</a></td>
@@ -323,10 +325,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>FROZEN 2026-12-18</strong> (all 4 confirmations answered)</td>
 </tr>
 <tr>
-<td>C-04</td>
+<td><a href="CR-071_C-04_2026_12_18.html">C-04</a></td>
 <td><code>TableCard</code> ignores permissions</td>
-<td>—</td>
-<td>Pending</td>
+<td>Table view and order view use the same gate per button: cancel <code>order_cancel</code>, Collect Bill / Settle <code>clear_payment</code> (C-03), all prints <code>printer</code> (C-02). Card tap not gated; the payment screen's collect needs <code>clear_payment</code>. BUG-721 widened.</td>
+<td><strong>FROZEN 2026-12-18</strong></td>
 </tr>
 <tr>
 <td>C-05</td>
@@ -2417,6 +2419,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tr>
 </tbody>
 </table></div>
+<p>C-02, C-03 and C-04 use existing keys only (<code>printer</code>, <code>clear_payment</code>, <code>order_cancel</code>).</p>
 <h3 id="n-01-day-closure-lock-on-edits-findings-decision-frozen-below">N-01: Day-closure lock on edits — findings (decision frozen below)</h3>
 <p>Owner requirement: edit and delete of expenses and purchases must be allowed only until the day is closed, the same way order payment changes are locked.</p>
 <p>Findings:</p>
@@ -2555,8 +2558,8 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tbody>
 </table></div>
 <p>Open point: the fallback compares against the current time. Until the backend sends server time, React can only use the device clock (converted to IST).</p>
-<h3 id="c-02-print-permission-parked-2026-12-18">C-02: print permission — PARKED 2026-12-18</h3>
-<p>Explained to the owner; owner parked it without a decision. Nothing goes to the backend brief yet.</p>
+<h3 id="c-02-print-permission-parked-2026-12-18-frozen-later-the-same-day-see-below">C-02: print permission — PARKED 2026-12-18 (frozen later the same day, see below)</h3>
+<p>Explained to the owner; owner parked it without a decision. Brought forward because C-04 depends on it.</p>
 <p>Proposal presented:</p>
 <div class="tw"><table>
 <thead>
@@ -2677,4 +2680,147 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tr>
 </tbody>
 </table></div>
-<p>Report Collect Bill and Credit Record Payment / Bulk Settle have no gate today, so they go straight to <code>clear_payment</code> (no <code>bill</code> fallback needed).</p></main></div></body></html>
+<p>Report Collect Bill and Credit Record Payment / Bulk Settle have no gate today, so they go straight to <code>clear_payment</code> (no <code>bill</code> fallback needed).</p>
+<h3 id="c-02-print-permission-frozen-2026-12-18">C-02: print permission — FROZEN 2026-12-18</h3>
+<p>Print buttons in React today (checked in code):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Prints</th>
+<th>Gate today</th>
+<th>Gate after C-02</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order screen: cart KOT print, Re-print button</td>
+<td>KOT / bill</td>
+<td><code>print_icon</code> (<code>CartPanel.jsx</code> L1357, L1422; <code>OrderEntry.jsx</code> L2912)</td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Order view card: Print KOT</td>
+<td>KOT</td>
+<td><code>print_icon</code> (<code>OrderCard.jsx</code> L1101)</td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Order view card: Bill, On The Way</td>
+<td>Bill</td>
+<td><code>bill</code> (<code>OrderCard.jsx</code> L1281)</td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Table view card: Print KOT, Bill, C/Out, On The Way</td>
+<td>KOT / bill</td>
+<td>none (C-04)</td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Payment screen: Print Bill</td>
+<td>Bill</td>
+<td>none (<code>CollectPaymentPanel.jsx</code> L1510)</td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Orders (Beta): Reprint</td>
+<td>Paid bill</td>
+<td><code>print_icon</code> (<code>OrderReportBetaPage.jsx</code> L806)</td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Order detail sheet: Print Bill</td>
+<td>Paid bill</td>
+<td>none (<code>OrderDetailSheet.jsx</code> L620)</td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Audit report, Paid tab: Print Bill</td>
+<td>Paid bill</td>
+<td>none (<code>AllOrdersReportPage.jsx</code> L832)</td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Auto KOT / auto bill</td>
+<td>KOT / bill</td>
+<td>restaurant setting only (<code>OrderEntry.jsx</code> L1745)</td>
+<td>no change</td>
+</tr>
+<tr>
+<td>Aggregator KOT / bill</td>
+<td>KOT / bill</td>
+<td>none, by design (BUG-286)</td>
+<td>no change</td>
+</tr>
+</tbody>
+</table></div>
+<p>Owner decision:
+1. <strong>One key, <code>printer</code></strong> (existing, Flutter meaning), gates every print in React: KOT, bill, Print Bill on the payment screen, reprint of a paid bill in the reports. No new keys (<code>kot_print</code> and <code>bill_reprint</code> dropped).
+2. <strong>Changeover:</strong> React accepts <code>printer</code> OR <code>print_icon</code> for one release after go-live, then <code>printer</code> only. React then stops using <code>print_icon</code> (Flutter-only).
+3. <strong>Aggregator prints:</strong> keep skipping the permission check (BUG-286).
+4. <strong>Auto prints</strong> (auto KOT, auto bill): always print, following only the restaurant setting.</p>
+<p>Backend ask: one-time grant of <code>printer</code> to every role that has <code>print_icon</code> today, before the changeover release ends.</p>
+<p>Risk: a role with <code>print_icon</code> but no <code>printer</code> loses printing after the changeover release unless the grant is done. A role with neither key can print today from table view, the payment screen and two reports; after C-02 it cannot.</p>
+<h3 id="c-04-table-view-ignores-permissions-frozen-2026-12-18">C-04: table view ignores permissions — FROZEN 2026-12-18</h3>
+<p>Finding (corrected): <code>TableCard</code> receives no permission props at any of its 4 render sites (<code>DashboardPage.jsx</code> L2223, <code>TableSection.jsx</code> L47 used twice, <code>ChannelColumn.jsx</code> L322) and checks none itself. <code>OrderCard</code> receives <code>canCancelOrder</code>, <code>canPrintBill</code>, <code>canBill</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Button on the card</th>
+<th>Order view today</th>
+<th>Table view today</th>
+<th>Both views after C-04</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cancel (unconfirmed order)</td>
+<td><code>order_cancel</code></td>
+<td>none</td>
+<td><code>order_cancel</code></td>
+</tr>
+<tr>
+<td>Print KOT</td>
+<td><code>print_icon</code></td>
+<td>none</td>
+<td><code>printer</code> (C-02)</td>
+</tr>
+<tr>
+<td>Bill, C/Out, On The Way (print the bill)</td>
+<td><code>bill</code></td>
+<td>none</td>
+<td><code>printer</code> (C-02)</td>
+</tr>
+<tr>
+<td>Collect Bill, Settle</td>
+<td><code>bill</code></td>
+<td>none</td>
+<td><code>clear_payment</code> (C-03; <code>bill</code> also accepted for one release)</td>
+</tr>
+<tr>
+<td>Card tap that opens the payment screen</td>
+<td>none</td>
+<td>none</td>
+<td>no gate on the tap</td>
+</tr>
+<tr>
+<td>Confirm, Ready, Serve, Assign / Dispatch</td>
+<td>none</td>
+<td>none</td>
+<td>no change now; decided in section 5 (G-14, G-15, R-03, G-21) and then applied to both views</td>
+</tr>
+<tr>
+<td>Aggregator prints</td>
+<td>none (BUG-286)</td>
+<td>none</td>
+<td>no change</td>
+</tr>
+</tbody>
+</table></div>
+<p>Owner decision:
+1. <strong>Rule:</strong> each button uses the same gate in table view and order view.
+2. Keys as in the table above. No new keys.
+3. <strong>Card tap:</strong> not gated. The tap may open the payment screen, but collecting or clearing the payment there needs <code>clear_payment</code>. Today the payment screen's collect action has no check (<code>CollectPaymentPanel.jsx</code>; the tap path <code>DashboardPage.jsx</code> L1662-1664 skips the cart's Collect gate at <code>CartPanel.jsx</code> L1717). This is covered by C-03 ("<code>clear_payment</code> gates every collect").
+4. <strong>Bug:</strong> BUG-721 scope widens from print and cancel to every button in the table above and the payment-screen collect.</p>
+<p>Risk: users who work in table view and lack a key lose that button. They already cannot do it in order view, so the views now match. Not tested with a low-rights login.</p></main></div></body></html>

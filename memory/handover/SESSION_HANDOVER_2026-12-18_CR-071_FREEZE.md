@@ -13,10 +13,11 @@
 | P-1 | One function, one permission. `pos` is no longer a gate in React. Add Role form must load keys from the backend (BUG-766). |
 | C-01 | Sidebar: `order`, `day_closure` (new), `sattle_report`, `expence`, `expense_setup` (new), `credit_management` (new), `pms` (new). Stays on `pos` until the backend sends the new key. |
 | N-01 | Day lock for orders, expenses, purchases, credit: locks when backend says the day is closed, else at next business-day start (default 6 am IST). Blocks edit, delete, back-dated add. Support-only override. New keys `expense_edit`, `expense_delete`. |
+| C-02 | One key `printer` for every print (KOT, bill, payment-screen Print Bill, report reprint). `printer` OR `print_icon` for one release. Aggregator and auto prints unchanged. |
+| C-04 | Table view and order view use the same gate per button: `order_cancel`, `clear_payment`, `printer`. Card tap not gated; payment-screen collect needs `clear_payment`. BUG-721 widened. |
 | C-03 | `clear_payment` gates every collect / clear payment: running order on the POS, dashboard card bill button, hold, pay-later / TAB, Order Report Collect Bill, Credit Record Payment / Bulk Settle. `bill` is Flutter-only; React stops using it. |
 
 ## Parked
-- C-02 print permission (proposal + 4 questions in report section 13). Bring back after C-14.
 - N-02 action-level pass inside Menu Management, Daily Report, Settings, Inventory, Insights, Aggregator and other back-office screens.
 
 ## C-03 confirmations (answered 2026-12-18)
@@ -29,10 +30,10 @@
 - N-01 device clock until server time; one-time grant of new keys vs manual role setup; names of the agent-chosen new keys.
 
 ## Per-item review pages — DONE 2026-12-18
-Pages for P-1, C-01, C-02, C-03, N-01, N-02 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
+Pages for P-1, C-01, C-02, C-03, C-04, N-01, N-02 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
 
 ## Next item
-C-04 — `TableCard` ignores permissions. Follow the process note, one item per turn.
+C-05 — Add Role form key case (`ready` / `loyalty` vs backend `Ready` / `Loyalty`). Follow the process note, one item per turn.
 
 ## Review pages (public, remove before production deploy)
 `<REACT_APP_BACKEND_URL>/CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html`, `<REACT_APP_BACKEND_URL>/CR-071_BACKEND_BRIEF_2026_12_18.html` and one page per item `<REACT_APP_BACKEND_URL>/CR-071_<ID>_2026_12_18.html`. Rebuild with `python3 /app/memory/investigations/build_cr071_html.py` (needs `pip install markdown`).

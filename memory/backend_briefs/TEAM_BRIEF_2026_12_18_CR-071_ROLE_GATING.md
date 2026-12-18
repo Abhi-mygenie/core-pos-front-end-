@@ -1,7 +1,7 @@
 # Backend brief — CR-071 Role gating (React POS)
 
 **Date:** 2026-12-18 | **From:** React POS frontend | **To:** Backend team
-**Status:** LIVING DOCUMENT. It contains only what the owner has frozen so far (rule P-1, conflict C-01, day lock N-01). More asks will be added as conflicts C-02 to C-14 are frozen.
+**Status:** LIVING DOCUMENT. It contains only what the owner has frozen so far (rule P-1, conflicts C-01 to C-04, day lock N-01). More asks will be added as conflicts C-05 to C-14 are frozen.
 **Source:** `investigations/CR-071_ROLE_GATING_INVESTIGATION_REPORT_2026_12_18.md`, section 13.
 
 ---
@@ -64,6 +64,8 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | Q-4 | Is `order_edit_access` in every restaurant's catalog? Owner logins in our samples do not have it. | When the restaurant setting is on, an owner without the key cannot edit a printed order. |
 | Q-6 | Is `clear_payment` in every restaurant's role catalog, and can it be granted once to every role that has `bill` today? | C-03: React accepts `bill` OR `clear_payment` for one release, then `clear_payment` only. Roles with `bill` only must get `clear_payment` before that release ends. Please also change the catalog label to "Collect payment" if the label comes from the backend. |
 | Q-7 | Do the payment-collect APIs (order collect, credit record payment, bulk settle) check `clear_payment` on the server? | Same reason as Q-1. |
+| Q-8 | Can `printer` be granted once to every role that has `print_icon` today? | C-02: React gates every print on `printer`. For one release it also accepts `print_icon`, then `printer` only. Roles with `print_icon` only lose printing after that release unless granted. |
+| Q-9 | Do the print APIs check `printer` on the server? | Same reason as Q-1. C-02 and C-04 move every print in React (KOT, bill, report reprint) to `printer`. |
 | Q-5 | Catalog key case: are `Ready` and `Loyalty` (capital first letter) the final strings? | The React role form currently saves `ready` and `loyalty`. |
 
 ---
@@ -75,3 +77,5 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | Created. Asks from P-1, C-01 and N-01. |
 | 2026-12-18 | C-03 frozen: questions Q-6 and Q-7 added. No new key. |
 | 2026-12-18 | C-03 confirmations: one-release `bill` OR `clear_payment` changeover; label "Collect payment". |
+| 2026-12-18 | C-02 frozen: one key `printer` for every print; Q-8 (one-time grant from `print_icon`) and Q-9 added. No new key. |
+| 2026-12-18 | C-04 frozen: table view uses the same gates as order view (`order_cancel`, `clear_payment`, `printer`). No new key, no new ask. |

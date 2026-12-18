@@ -54,6 +54,8 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 
 - **P-1, one function, one permission.** Every screen and every sensitive action gets its own key. Reuse an existing Flutter / backend key when it has the same meaning. Otherwise ask the backend for a new key, lowercase with underscores. `pos` is no longer a gate in React. The Add Role form must load its list from the backend (BUG-766).
 - **Transition.** Until the backend adds a new key, the function stays on its current gate so nobody loses access.
+- **C-02, printing.** `printer` gates every print in React. `printer` OR `print_icon` for one release, then `printer` only. Aggregator prints (BUG-286) and auto prints are not gated.
+- **C-04, views.** Table view and order view use the same gate for each button.
 - **C-03, payments.** `clear_payment` is the single gate for collecting or clearing any payment in React. `bill` is not used in React after one release where `bill` OR `clear_payment` is accepted. PMS folio payments are outside C-03.
 - **N-01, day lock.** A day locks when the backend reports it closed, or at the restaurant's business-day start the next day (default 6 am IST) if it does not. One rule for orders, expenses, purchases and credit. Edit, delete and back-dated add are blocked. Override only through support.
 - **Missing-permission behaviour** is proposed per gate in section 5 of the report (hide, disable with a message, or redirect) and decided by the owner at freeze.
@@ -70,9 +72,10 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | C-01 sidebar `pos` | FROZEN 2026-12-18 |
 | N-01 day lock | FROZEN 2026-12-18 |
 | N-02 actions inside the remaining sidebar sections | PARKED, owner will take later. Needs a second inventory pass of add / edit / delete inside each back-office screen |
-| C-02 print permission | PARKED 2026-12-18. Proposal and 4 open questions are in section 13 of the report. Bring it back after C-14 |
+| C-02 print permission | FROZEN 2026-12-18 (brought forward for C-04). One key `printer` for every print; `printer` OR `print_icon` for one release; aggregator and auto prints unchanged |
 | C-03 `clear_payment` | FROZEN 2026-12-18. `clear_payment` gates every collect / clear payment (POS running order, hold, pay-later / TAB, credit). `bill` is Flutter-only. Changeover: `bill` OR `clear_payment` for one release. PMS folio keeps its own permissions. Role-form label "Collect payment". All confirmations answered |
-| C-04 to C-14 | PENDING. **Next item: C-04 (`TableCard` ignores permissions)** |
+| C-04 `TableCard` | FROZEN 2026-12-18. Same gate per button in table and order view: `order_cancel`, `clear_payment`, `printer`. Card tap not gated; payment-screen collect needs `clear_payment`. BUG-721 widened |
+| C-05 to C-14 | PENDING. **Next item: C-05 (Add Role form key case `ready`, `loyalty`)** |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
 Open confirmations waiting on the owner:

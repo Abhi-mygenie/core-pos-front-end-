@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-03 frozen; C-02 parked; C-04 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04 frozen; N-02 parked; C-05 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -70,7 +70,7 @@ These are places where React already gates something but the gate disagrees with
 | **C-01** | Sidebar uses `pos` for Dashboard, Day Closure, Expenses, Credit and PMS. Flutter never checks `pos` as a permission; it uses `order` for order screens and `expence` for expenses. | `Sidebar.jsx` L42-51 | A user with `pos` sees Expenses and Day Closure without `expence` / `sattle_report`. |
 | **C-02** | React gates **every** print (KOT, bill, reprint) on `print_icon`. In Flutter `printer` is the print gate and `print_icon` is only an extra icon on scheduled orders. React never checks `printer`. | `OrderEntry.jsx` L363, L2912; `CartPanel.jsx` L1357, L1422; `OrderCard.jsx` L1101; `OrderReportBetaPage.jsx` L806 | A role set up for Flutter with `printer` but no `print_icon` cannot print in React, and the reverse. OD-515-C parked this question. |
 | **C-03** | `clear_payment` gates "Collect" on pay-later/TAB rows in Orders (Beta). In Flutter it gates the clear/reset-payment control on checkout, and collect is gated by `bill`. | `OrderReportBetaPage.jsx` L841 | Same key, two meanings. |
-| **C-04** | `TableCard` ignores permissions. `ChannelColumn` passes `canCancelOrder`, `canPrintBill`, `canBill`, `canMergeOrder` and the rest, but `TableCard` does not read any of them. `OrderCard` does. | `ChannelColumn.jsx` L361-400; `TableCard.jsx` L55 (prop list), L470, L552, L582, L667, L683, L753, L765 | In table view, Cancel, Print KOT, Collect Bill and Settle show for everyone. In order view the same buttons are gated. BUG-721 covers print and cancel only; bill, settle and collect are a new finding. |
+| **C-04** | `TableCard` ignores permissions. `OrderCard` receives `canCancelOrder`, `canPrintBill`, `canBill` and the rest; `TableCard` receives none of them (corrected 2026-12-18: none of its 4 render sites passes a permission) and checks nothing itself. | `ChannelColumn.jsx` L322 vs L361-400; `DashboardPage.jsx` L2223; `TableSection.jsx` L47; `TableCard.jsx` L55 (prop list), L470, L552, L582, L667, L683, L753, L765 | In table view, Cancel, Print KOT, Collect Bill and Settle show for everyone. In order view the same buttons are gated. BUG-721 covers print and cancel only; bill, settle and collect are a new finding. |
 | **C-05** | Add Role form key case. The form offers `ready` and `loyalty`. The backend keys are `Ready` and `Loyalty`, and Flutter checks those exact strings. | `permissionCatalog.js` L20, L31; `07_all_role_list.json` | Ticking these in React saves a key nothing recognises. |
 | **C-06** | Add Role form is missing `order_edit_access` and `swiggy_zomato_price`, which the backend offers. `order_edit_access` is the key CR-489 depends on. | `permissionCatalog.js`; `07_all_role_list.json` | The CR-489 override cannot be granted from React. BUG-766 covers the general problem. |
 | **C-07** | `canCustomerManage` is computed and never used. | `OrderEntry.jsx` L360 (only occurrence) | `customer_management` looks gated in the registry but gates nothing. |
@@ -87,9 +87,9 @@ These are places where React already gates something but the gate disagrees with
 | Conflict | Topic | Decision | Status |
 |---|---|---|---|
 | [C-01](CR-071_C-01_2026_12_18.html) | Sidebar uses `pos` | Each section gets its own key: `order`, `day_closure` (new), `sattle_report`, `expence`, `expense_setup` (new), `credit_management` (new), `pms` (new). Stays on `pos` until the new key exists. | **FROZEN 2026-12-18** |
-| [C-02](CR-071_C-02_2026_12_18.html) | `print_icon` vs `printer` | Proposal on the table, not decided: `printer` for bill, new `kot_print` for KOT, new `bill_reprint` for reprint; React stops using `print_icon`. | **PARKED 2026-12-18** (owner will take later) |
+| [C-02](CR-071_C-02_2026_12_18.html) | `print_icon` vs `printer` | One key `printer` for every print (KOT, bill, Print Bill on the payment screen, report reprint). `printer` OR `print_icon` for one release, then `printer` only. Aggregator and auto prints unchanged. | **FROZEN 2026-12-18** (parked earlier the same day) |
 | [C-03](CR-071_C-03_2026_12_18.html) | `clear_payment` meaning | `clear_payment` is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit. `bill` is Flutter-only; React stops using it. | **FROZEN 2026-12-18** (all 4 confirmations answered) |
-| C-04 | `TableCard` ignores permissions | — | Pending |
+| [C-04](CR-071_C-04_2026_12_18.html) | `TableCard` ignores permissions | Table view and order view use the same gate per button: cancel `order_cancel`, Collect Bill / Settle `clear_payment` (C-03), all prints `printer` (C-02). Card tap not gated; the payment screen's collect needs `clear_payment`. BUG-721 widened. | **FROZEN 2026-12-18** |
 | C-05 | Role form key case (`ready`, `loyalty`) | — | Pending |
 | C-06 | Role form missing keys | — | Pending |
 | C-07 | `customer_management` unused | — | Pending |
@@ -549,6 +549,8 @@ Until the backend adds a new key, the section stays on `pos`. This supersedes OD
 | `expense_edit` | Edit a saved expense | N-01 |
 | `expense_delete` | Delete a saved expense | N-01 |
 
+C-02, C-03 and C-04 use existing keys only (`printer`, `clear_payment`, `order_cancel`).
+
 ### N-01: Day-closure lock on edits — findings (decision frozen below)
 
 Owner requirement: edit and delete of expenses and purchases must be allowed only until the day is closed, the same way order payment changes are locked.
@@ -601,9 +603,9 @@ Backend asks from N-01:
 
 Open point: the fallback compares against the current time. Until the backend sends server time, React can only use the device clock (converted to IST).
 
-### C-02: print permission — PARKED 2026-12-18
+### C-02: print permission — PARKED 2026-12-18 (frozen later the same day, see below)
 
-Explained to the owner; owner parked it without a decision. Nothing goes to the backend brief yet.
+Explained to the owner; owner parked it without a decision. Brought forward because C-04 depends on it.
 
 Proposal presented:
 
@@ -652,3 +654,52 @@ Open confirmations for the owner:
 | 4 | Role form label | Rename "Clear or void a payment" to **"Collect payment"** (`permissionCatalog.js` L18). |
 
 Report Collect Bill and Credit Record Payment / Bulk Settle have no gate today, so they go straight to `clear_payment` (no `bill` fallback needed).
+
+### C-02: print permission — FROZEN 2026-12-18
+
+Print buttons in React today (checked in code):
+
+| Where | Prints | Gate today | Gate after C-02 |
+|---|---|---|---|
+| Order screen: cart KOT print, Re-print button | KOT / bill | `print_icon` (`CartPanel.jsx` L1357, L1422; `OrderEntry.jsx` L2912) | `printer` |
+| Order view card: Print KOT | KOT | `print_icon` (`OrderCard.jsx` L1101) | `printer` |
+| Order view card: Bill, On The Way | Bill | `bill` (`OrderCard.jsx` L1281) | `printer` |
+| Table view card: Print KOT, Bill, C/Out, On The Way | KOT / bill | none (C-04) | `printer` |
+| Payment screen: Print Bill | Bill | none (`CollectPaymentPanel.jsx` L1510) | `printer` |
+| Orders (Beta): Reprint | Paid bill | `print_icon` (`OrderReportBetaPage.jsx` L806) | `printer` |
+| Order detail sheet: Print Bill | Paid bill | none (`OrderDetailSheet.jsx` L620) | `printer` |
+| Audit report, Paid tab: Print Bill | Paid bill | none (`AllOrdersReportPage.jsx` L832) | `printer` |
+| Auto KOT / auto bill | KOT / bill | restaurant setting only (`OrderEntry.jsx` L1745) | no change |
+| Aggregator KOT / bill | KOT / bill | none, by design (BUG-286) | no change |
+
+Owner decision:
+1. **One key, `printer`** (existing, Flutter meaning), gates every print in React: KOT, bill, Print Bill on the payment screen, reprint of a paid bill in the reports. No new keys (`kot_print` and `bill_reprint` dropped).
+2. **Changeover:** React accepts `printer` OR `print_icon` for one release after go-live, then `printer` only. React then stops using `print_icon` (Flutter-only).
+3. **Aggregator prints:** keep skipping the permission check (BUG-286).
+4. **Auto prints** (auto KOT, auto bill): always print, following only the restaurant setting.
+
+Backend ask: one-time grant of `printer` to every role that has `print_icon` today, before the changeover release ends.
+
+Risk: a role with `print_icon` but no `printer` loses printing after the changeover release unless the grant is done. A role with neither key can print today from table view, the payment screen and two reports; after C-02 it cannot.
+
+### C-04: table view ignores permissions — FROZEN 2026-12-18
+
+Finding (corrected): `TableCard` receives no permission props at any of its 4 render sites (`DashboardPage.jsx` L2223, `TableSection.jsx` L47 used twice, `ChannelColumn.jsx` L322) and checks none itself. `OrderCard` receives `canCancelOrder`, `canPrintBill`, `canBill`.
+
+| Button on the card | Order view today | Table view today | Both views after C-04 |
+|---|---|---|---|
+| Cancel (unconfirmed order) | `order_cancel` | none | `order_cancel` |
+| Print KOT | `print_icon` | none | `printer` (C-02) |
+| Bill, C/Out, On The Way (print the bill) | `bill` | none | `printer` (C-02) |
+| Collect Bill, Settle | `bill` | none | `clear_payment` (C-03; `bill` also accepted for one release) |
+| Card tap that opens the payment screen | none | none | no gate on the tap |
+| Confirm, Ready, Serve, Assign / Dispatch | none | none | no change now; decided in section 5 (G-14, G-15, R-03, G-21) and then applied to both views |
+| Aggregator prints | none (BUG-286) | none | no change |
+
+Owner decision:
+1. **Rule:** each button uses the same gate in table view and order view.
+2. Keys as in the table above. No new keys.
+3. **Card tap:** not gated. The tap may open the payment screen, but collecting or clearing the payment there needs `clear_payment`. Today the payment screen's collect action has no check (`CollectPaymentPanel.jsx`; the tap path `DashboardPage.jsx` L1662-1664 skips the cart's Collect gate at `CartPanel.jsx` L1717). This is covered by C-03 ("`clear_payment` gates every collect").
+4. **Bug:** BUG-721 scope widens from print and cancel to every button in the table above and the payment-screen collect.
+
+Risk: users who work in table view and lack a key lose that button. They already cannot do it in order view, so the views now match. Not tested with a low-rights login.

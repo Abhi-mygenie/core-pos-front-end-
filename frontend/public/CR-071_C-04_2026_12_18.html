@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>CR-071 C-04</title><style>
+:root{--ink:#1c1b19;--mute:#6b665e;--line:#e3ddd2;--bg:#faf7f2;--card:#fff;--acc:#c2410c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 Georgia,'Iowan Old Style',serif;color:var(--ink);background:var(--bg)}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1500px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);font:13px/1.5 system-ui,sans-serif}
+nav .t{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--acc);margin-bottom:10px}
+nav ul{list-style:none;margin:0;padding-left:0}nav ul ul{padding-left:12px}nav li{margin:3px 0}
+nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--acc)}
+main{padding:40px 44px 100px;min-width:0}
+h1{font-size:30px;line-height:1.25;margin:0 0 14px}h2{font-size:22px;margin:46px 0 12px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:17px;margin:28px 0 8px;color:var(--acc)}
+code{font:12.5px ui-monospace,Menlo,monospace;background:#f1ece3;padding:1px 5px;border-radius:3px}
+pre{background:#1c1b19;color:#f3efe7;padding:16px;border-radius:6px;overflow:auto}pre code{background:none;color:inherit}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font:13px/1.45 system-ui,sans-serif}
+th{background:#1c1b19;color:#fff;text-align:left;padding:8px 10px;white-space:nowrap;position:sticky;top:0}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fcfaf6}
+td.ok{background:#e7f5ea!important}td.part{background:#fff4d6!important}td.miss{background:#fde5e1!important}td.na{background:#eee!important}
+.legend{font:13px system-ui,sans-serif;display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.legend span{padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+@media(max-width:900px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 16px}}
+@media print{nav{display:none}.wrap{display:block}th{position:static}}
+</style></head><body><div class="wrap">
+<nav data-testid="report-toc"><div class="t">Contents</div><div class="toc">
+<ul>
+<li><a href="#c-04-table-view-ignores-permissions-frozen-2026-12-18">C-04: table view ignores permissions — FROZEN 2026-12-18</a></li>
+</ul>
+</div>
+</nav>
+<main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_C-04_2026_12_18.md">Markdown file</a></div><h1 id="cr-071-c-04-review-page">CR-071 — C-04 review page</h1>
+<p><strong>Generated copy</strong> of the C-04 entry in section 13 (Freeze log) of the <a href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">investigation report</a>. Section 13 is the source; do not edit this page.</p>
+<hr />
+<h2 id="c-04-table-view-ignores-permissions-frozen-2026-12-18">C-04: table view ignores permissions — FROZEN 2026-12-18</h2>
+<p>Finding (corrected): <code>TableCard</code> receives no permission props at any of its 4 render sites (<code>DashboardPage.jsx</code> L2223, <code>TableSection.jsx</code> L47 used twice, <code>ChannelColumn.jsx</code> L322) and checks none itself. <code>OrderCard</code> receives <code>canCancelOrder</code>, <code>canPrintBill</code>, <code>canBill</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Button on the card</th>
+<th>Order view today</th>
+<th>Table view today</th>
+<th>Both views after C-04</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cancel (unconfirmed order)</td>
+<td><code>order_cancel</code></td>
+<td>none</td>
+<td><code>order_cancel</code></td>
+</tr>
+<tr>
+<td>Print KOT</td>
+<td><code>print_icon</code></td>
+<td>none</td>
+<td><code>printer</code> (C-02)</td>
+</tr>
+<tr>
+<td>Bill, C/Out, On The Way (print the bill)</td>
+<td><code>bill</code></td>
+<td>none</td>
+<td><code>printer</code> (C-02)</td>
+</tr>
+<tr>
+<td>Collect Bill, Settle</td>
+<td><code>bill</code></td>
+<td>none</td>
+<td><code>clear_payment</code> (C-03; <code>bill</code> also accepted for one release)</td>
+</tr>
+<tr>
+<td>Card tap that opens the payment screen</td>
+<td>none</td>
+<td>none</td>
+<td>no gate on the tap</td>
+</tr>
+<tr>
+<td>Confirm, Ready, Serve, Assign / Dispatch</td>
+<td>none</td>
+<td>none</td>
+<td>no change now; decided in section 5 (G-14, G-15, R-03, G-21) and then applied to both views</td>
+</tr>
+<tr>
+<td>Aggregator prints</td>
+<td>none (BUG-286)</td>
+<td>none</td>
+<td>no change</td>
+</tr>
+</tbody>
+</table></div>
+<p>Owner decision:
+1. <strong>Rule:</strong> each button uses the same gate in table view and order view.
+2. Keys as in the table above. No new keys.
+3. <strong>Card tap:</strong> not gated. The tap may open the payment screen, but collecting or clearing the payment there needs <code>clear_payment</code>. Today the payment screen's collect action has no check (<code>CollectPaymentPanel.jsx</code>; the tap path <code>DashboardPage.jsx</code> L1662-1664 skips the cart's Collect gate at <code>CartPanel.jsx</code> L1717). This is covered by C-03 ("<code>clear_payment</code> gates every collect").
+4. <strong>Bug:</strong> BUG-721 scope widens from print and cancel to every button in the table above and the payment-screen collect.</p>
+<p>Risk: users who work in table view and lack a key lose that button. They already cannot do it in order view, so the views now match. Not tested with a low-rights login.</p></main></div></body></html>
