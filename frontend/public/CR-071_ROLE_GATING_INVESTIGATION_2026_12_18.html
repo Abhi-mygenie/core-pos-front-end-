@@ -59,6 +59,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-01-sidebar-pos-frozen-2026-12-18">C-01: sidebar pos — FROZEN 2026-12-18</a></li>
 <li><a href="#new-keys-for-the-backend-team-running-list">New keys for the backend team (running list)</a></li>
 <li><a href="#n-01-day-closure-lock-on-edits-noted-2026-12-18-decision-pending">N-01: Day-closure lock on edits — NOTED 2026-12-18, decision pending</a></li>
+<li><a href="#n-02-remaining-sidebar-sections-noted-2026-12-18-to-be-taken-later">N-02: Remaining sidebar sections — NOTED 2026-12-18, to be taken later</a></li>
 </ul>
 </li>
 </ul>
@@ -2350,4 +2351,58 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tr>
 </tbody>
 </table></div>
-<p>No "day is closed" flag was found anywhere in React. The Day Closure screen settles cash per waiter; it does not mark a day as closed, and no API read by React returns such a status.</p></main></div></body></html>
+<p>No "day is closed" flag was found anywhere in React. The Day Closure screen settles cash per waiter; it does not mark a day as closed, and no API read by React returns such a status.</p>
+<h3 id="n-02-remaining-sidebar-sections-noted-2026-12-18-to-be-taken-later">N-02: Remaining sidebar sections — NOTED 2026-12-18, to be taken later</h3>
+<p>Owner sent the sidebar (11 sections). C-01 froze Dashboard, Day Closure, Expenses, Credit Management and Rooms &amp; Reservations at section level. The other six are separate gating topics, parked for later.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Covered in this document</th>
+<th>Not yet covered (gap)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menu Management</td>
+<td>Section key <code>menu</code> (5.5 G-46, 5.10, 5.11)</td>
+<td>Actions inside the screen: add, edit, delete, bulk edit, price change, stock on/off</td>
+</tr>
+<tr>
+<td>Daily Report</td>
+<td><code>report</code>, <code>show_daily_report</code>; per-report proposal (5.4, OD-06)</td>
+<td>Needs redoing under rule P-1: one key per report</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>Parent and child keys (5.5 G-52 to G-55, 5.11)</td>
+<td>The 13 tiles inside All Settings (tax, payment methods, discount types, cancellation reasons, service charge and others); edit rights inside each</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>Section key <code>inventory</code> (5.5 G-48, 5.10)</td>
+<td>Its screens one by one: setup, receive, purchase, smart purchase, stock audit, current stock, sub-recipe stock, recipes, intelligence; edit and delete inside each</td>
+</tr>
+<tr>
+<td>Insights</td>
+<td><code>report</code>; per-report proposal (5.4, OD-06)</td>
+<td>Needs redoing under rule P-1 for about 47 report links</td>
+</tr>
+<tr>
+<td>Aggregator</td>
+<td>Section key <code>aggregator</code> (5.4 G-44, 5.10, 5.11)</td>
+<td>Actions inside Aggregator Setup</td>
+</tr>
+<tr>
+<td>Rooms &amp; Reservations (frozen at section level)</td>
+<td><code>pms</code></td>
+<td>The 13 screens and their actions</td>
+</tr>
+<tr>
+<td>Expenses, Credit, Day Closure (frozen at section level)</td>
+<td>C-01</td>
+<td>Actions inside each screen (see N-01 for edit / delete)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Overall gap: the document covers who can open each section. It does not yet list the add / edit / delete actions inside back-office screens. Under rule P-1 that needs a second inventory pass, section by section.</p></main></div></body></html>

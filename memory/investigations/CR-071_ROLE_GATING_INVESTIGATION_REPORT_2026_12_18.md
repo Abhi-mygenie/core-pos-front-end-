@@ -538,3 +538,20 @@ Findings:
 | Inventory setup: wastage edit / delete, ingredient and vendor delete | Yes (`InventorySetupPanel.jsx`) | None | None |
 
 No "day is closed" flag was found anywhere in React. The Day Closure screen settles cash per waiter; it does not mark a day as closed, and no API read by React returns such a status.
+
+### N-02: Remaining sidebar sections — NOTED 2026-12-18, to be taken later
+
+Owner sent the sidebar (11 sections). C-01 froze Dashboard, Day Closure, Expenses, Credit Management and Rooms & Reservations at section level. The other six are separate gating topics, parked for later.
+
+| Section | Covered in this document | Not yet covered (gap) |
+|---|---|---|
+| Menu Management | Section key `menu` (5.5 G-46, 5.10, 5.11) | Actions inside the screen: add, edit, delete, bulk edit, price change, stock on/off |
+| Daily Report | `report`, `show_daily_report`; per-report proposal (5.4, OD-06) | Needs redoing under rule P-1: one key per report |
+| Settings | Parent and child keys (5.5 G-52 to G-55, 5.11) | The 13 tiles inside All Settings (tax, payment methods, discount types, cancellation reasons, service charge and others); edit rights inside each |
+| Inventory | Section key `inventory` (5.5 G-48, 5.10) | Its screens one by one: setup, receive, purchase, smart purchase, stock audit, current stock, sub-recipe stock, recipes, intelligence; edit and delete inside each |
+| Insights | `report`; per-report proposal (5.4, OD-06) | Needs redoing under rule P-1 for about 47 report links |
+| Aggregator | Section key `aggregator` (5.4 G-44, 5.10, 5.11) | Actions inside Aggregator Setup |
+| Rooms & Reservations (frozen at section level) | `pms` | The 13 screens and their actions |
+| Expenses, Credit, Day Closure (frozen at section level) | C-01 | Actions inside each screen (see N-01 for edit / delete) |
+
+Overall gap: the document covers who can open each section. It does not yet list the add / edit / delete actions inside back-office screens. Under rule P-1 that needs a second inventory pass, section by section.
