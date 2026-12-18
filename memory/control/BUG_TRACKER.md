@@ -2465,3 +2465,14 @@ Break point: `ChannelColumn.jsx` L349 — `const order = item.order || item` ext
 
 IA: `impact/BUG-758_IMPACT_ANALYSIS.md` · Plan: `plans/BUG-758_IMPLEMENTATION_PLAN.md`
 Fix: `OrderCard.jsx` L17-25 (`formatElapsed`) — add days branch (+4 lines). Awaiting Gate 4 GO.
+
+
+---
+
+**2026-12-18 — BUG-766 GATE_1_INTAKE (Dec Sprint Batch #2).**
+
+| ID | Title | Sev | Risk | Status | Assignee |
+|---|---|---|---|---|---|
+| **BUG-766** | Add Role form: permission modules not dynamic — rendered from a frozen static catalog (`src/constants/permissionCatalog.js`, 52/53 keys), so modules the backend adds never appear. `RoleFormView.jsx` imports the static list; `roleService` fetches only roleTypes/master list. CONFIRMED in code + owner screenshot. | **P1** | **HIGH** | GATE_1_INTAKE 2026-12-18 | Abhishek |
+
+Evidence: `evidence/BUG-766/add_role_static_permissions.png` · Intake: `change_requests/DEC_SPRINT_BATCH_INTAKE_2_2026-12-18.md` · Related: CR-069, CR-071. Next: Gate 2 (confirm backend exposes a dynamic permission catalog).

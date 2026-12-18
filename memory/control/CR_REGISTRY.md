@@ -1436,3 +1436,18 @@ Duplicate check: RELATED (not duplicate) to the FCM Phase 1-3 pack items above. 
 | **CR-576** | Multi-menu report: split by food menu | **P0** | HIGH | GATE_1_INTAKE - BACKEND-BLOCKED | Gyan |
 
 BUG-765 (hard-coded Cash/Card/UPI in credit payment + Change Payment Method) is in `BUG_TRACKER.md`. Next: Planning Gate 2, frontend-ready items first (BUG-765, CR-569, CR-572, CR-571, CR-421).
+
+
+---
+
+**CURRENT 2026-12-18 — DEC SPRINT BATCH INTAKE #2 (5 new CRs + 1 BUG).** Sprint `dec_sprint`, client ALL (CR-581 = Aarva). Agent-classified severity, owner confirmation pending. Intake: `change_requests/DEC_SPRINT_BATCH_INTAKE_2_2026-12-18.md`.
+
+| ID | Title | Sev | Risk | Status | Assignee |
+|---|---|---|---|---|---|
+| **CR-577** | Reverse gram calculation — enter price, weight derived (and vice versa) for weight-based items | P2 | HIGH | GATE_1_INTAKE | Abhishek |
+| **CR-578** | Item-wise sales report: qty sold + role-based price visibility | P2 | HIGH | GATE_1_INTAKE | Abhishek |
+| **CR-579** | Role-based table area — waiter sees/operates only assigned area | P1 | HIGH | GATE_1_INTAKE — BACKEND-BLOCKED | Gyan |
+| **CR-580** | Table reservation for a customer at a specified time (related CR-385) | P2 | MEDIUM | GATE_1_INTAKE — BACKEND-BLOCKED | Gyan |
+| **CR-581** | POS feedback / order-source capture (Aarva): mandatory before bill, per order, source report by date/outlet, repeat-customer handling | P1 | HIGH | GATE_1_INTAKE — BACKEND-BLOCKED | Gyan |
+
+BUG-766 (Add Role permissions not dynamic — frozen static catalog) is in `BUG_TRACKER.md`. Next: owner severity confirmation + Gate 2, frontend-ready first (BUG-766, CR-577, CR-578).
