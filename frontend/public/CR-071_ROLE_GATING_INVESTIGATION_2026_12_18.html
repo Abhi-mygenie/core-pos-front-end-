@@ -68,6 +68,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-03-clear_payment-frozen-2026-12-18">C-03: clear_payment — FROZEN 2026-12-18</a></li>
 <li><a href="#c-02-print-permission-frozen-2026-12-18">C-02: print permission — FROZEN 2026-12-18</a></li>
 <li><a href="#c-04-table-view-ignores-permissions-frozen-2026-12-18">C-04: table view ignores permissions — FROZEN 2026-12-18</a></li>
+<li><a href="#c-05-role-form-key-case-ready-and-serve-buttons-frozen-2026-12-18">C-05: role form key case; Ready and Serve buttons — FROZEN 2026-12-18</a></li>
 </ul>
 </li>
 </ul>
@@ -77,7 +78,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04 frozen; N-02 parked; C-05 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05 frozen; N-02 parked; C-06 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -331,10 +332,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>FROZEN 2026-12-18</strong></td>
 </tr>
 <tr>
-<td>C-05</td>
+<td><a href="CR-071_C-05_2026_12_18.html">C-05</a></td>
 <td>Role form key case (<code>ready</code>, <code>loyalty</code>)</td>
-<td>—</td>
-<td>Pending</td>
+<td>Keys and spelling come from the backend (BUG-766): <code>Ready</code>, <code>serve</code>. Ready buttons need <code>Ready</code>, Serve buttons need <code>serve</code>, per-item circle the same; hide when missing. Aggregator unchanged. Backend counts and renames saved lowercase roles. Loyalty taken separately.</td>
+<td><strong>FROZEN 2026-12-18</strong> (Loyalty open)</td>
 </tr>
 <tr>
 <td>C-06</td>
@@ -576,7 +577,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Ready action</td>
 <td>Not checked. <code>ready-btn</code> (<code>OrderCard</code> L1182, <code>TableCard</code> L564) open.</td>
 <td class="miss">❌</td>
-<td>Ready button needs <code>Ready</code> (capital R)</td>
+<td>Ready button and per-item ready need <code>Ready</code> (capital R). <strong>Frozen in C-05</strong></td>
 <td>Hide</td>
 <td>C-05</td>
 </tr>
@@ -1056,7 +1057,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><code>serve</code></td>
 <td>Role form only. Serve buttons are open (<code>OrderCard</code> L1245, <code>TableCard</code> L651).</td>
 <td>Yes</td>
-<td>Proposed: Serve button needs <code>serve</code> (OD-16)</td>
+<td>Serve button and per-item served need <code>serve</code>. <strong>Frozen in C-05</strong> (answers OD-16)</td>
 </tr>
 <tr>
 <td>R-04</td>
@@ -2167,7 +2168,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-16</strong></td>
 <td><code>serve</code> key (not in Flutter doc) gates the Serve button</td>
 <td>a) Yes b) No</td>
-<td>a</td>
+<td>a. <strong>Decided in C-05: a</strong></td>
 </tr>
 <tr>
 <td><strong>OD-17</strong></td>
@@ -2419,7 +2420,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tr>
 </tbody>
 </table></div>
-<p>C-02, C-03 and C-04 use existing keys only (<code>printer</code>, <code>clear_payment</code>, <code>order_cancel</code>).</p>
+<p>C-02 to C-05 use existing keys only (<code>printer</code>, <code>clear_payment</code>, <code>order_cancel</code>, <code>Ready</code>, <code>serve</code>).</p>
 <h3 id="n-01-day-closure-lock-on-edits-findings-decision-frozen-below">N-01: Day-closure lock on edits — findings (decision frozen below)</h3>
 <p>Owner requirement: edit and delete of expenses and purchases must be allowed only until the day is closed, the same way order payment changes are locked.</p>
 <p>Findings:</p>
@@ -2808,7 +2809,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 <td>Confirm, Ready, Serve, Assign / Dispatch</td>
 <td>none</td>
 <td>none</td>
-<td>no change now; decided in section 5 (G-14, G-15, R-03, G-21) and then applied to both views</td>
+<td>Ready and Serve decided in C-05. Confirm and Assign decided in section 5 (G-14, G-21); then applied to both views</td>
 </tr>
 <tr>
 <td>Aggregator prints</td>
@@ -2823,4 +2824,83 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 2. Keys as in the table above. No new keys.
 3. <strong>Card tap:</strong> not gated. The tap may open the payment screen, but collecting or clearing the payment there needs <code>clear_payment</code>. Today the payment screen's collect action has no check (<code>CollectPaymentPanel.jsx</code>; the tap path <code>DashboardPage.jsx</code> L1662-1664 skips the cart's Collect gate at <code>CartPanel.jsx</code> L1717). This is covered by C-03 ("<code>clear_payment</code> gates every collect").
 4. <strong>Bug:</strong> BUG-721 scope widens from print and cancel to every button in the table above and the payment-screen collect.</p>
-<p>Risk: users who work in table view and lack a key lose that button. They already cannot do it in order view, so the views now match. Not tested with a low-rights login.</p></main></div></body></html>
+<p>Risk: users who work in table view and lack a key lose that button. They already cannot do it in order view, so the views now match. Not tested with a low-rights login.</p>
+<h3 id="c-05-role-form-key-case-ready-and-serve-buttons-frozen-2026-12-18">C-05: role form key case; Ready and Serve buttons — FROZEN 2026-12-18</h3>
+<p>Findings:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Spelling</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend role list</td>
+<td><code>Ready</code> (id 43, frontend), <code>serve</code> (id 14, frontend), <code>Loyalty</code> (id 44, backend)</td>
+<td><code>07_all_role_list.json</code> L97-98, L178, L387</td>
+</tr>
+<tr>
+<td>Live profiles (3 samples)</td>
+<td><code>Ready</code>, <code>Loyalty</code></td>
+<td><code>02_profile.json</code>, <code>cr495_palmhouse/01_profile.json</code>, <code>BUG-523-PROBE/profile_response.json</code></td>
+</tr>
+<tr>
+<td>Flutter</td>
+<td>checks <code>Ready</code>; does not check <code>serve</code></td>
+<td>Flutter handover 5.2</td>
+</tr>
+<tr>
+<td>React role form</td>
+<td>saves <code>ready</code>, <code>loyalty</code></td>
+<td><code>permissionCatalog.js</code> L20, L31</td>
+</tr>
+<tr>
+<td>Role form, editing a role</td>
+<td>keys the form does not list (for example <code>Ready</code> from Flutter) are kept and saved back, but not shown, so they cannot be unticked</td>
+<td><code>RoleFormView.jsx</code> L15-21</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ready and Serve buttons today (no check anywhere):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Where</th>
+<th>Gate after C-05</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ready (whole order)</td>
+<td><code>OrderCard.jsx</code> L1182, <code>TableCard.jsx</code> L564</td>
+<td><code>Ready</code></td>
+</tr>
+<tr>
+<td>Serve (whole order)</td>
+<td><code>OrderCard.jsx</code> L1245, <code>TableCard.jsx</code> L651</td>
+<td><code>serve</code></td>
+</tr>
+<tr>
+<td>Per-item ready / served circle</td>
+<td><code>OrderCard.jsx</code> L845 (<code>item-action-btn</code>)</td>
+<td><code>Ready</code> for ready, <code>serve</code> for served</td>
+</tr>
+<tr>
+<td>Aggregator Ready</td>
+<td><code>OrderCard.jsx</code> L1148, <code>TableCard.jsx</code> L510</td>
+<td>no change</td>
+</tr>
+</tbody>
+</table></div>
+<p>Owner decision:
+1. <strong>Spelling comes from the backend.</strong> The role form's fixed list goes away (BUG-766, rule P-1); React uses the backend's exact strings <code>Ready</code> and <code>serve</code> and keeps exact matching.
+2. <strong>Ready buttons need <code>Ready</code>; Serve buttons need <code>serve</code>.</strong> The per-item circle follows the same keys. Both keys already exist in the backend. Applies in order view and table view (C-04). This decides G-15 and R-03 / OD-16.
+3. <strong>Aggregator Ready:</strong> no change.
+4. <strong>Missing key:</strong> hide the button.
+5. <strong>Roles saved with lowercase <code>ready</code> / <code>loyalty</code>:</strong> the backend counts them and renames them to <code>Ready</code> / <code>Loyalty</code> if any exist. The backend handles this.
+6. <strong>Loyalty:</strong> taken separately later. Not decided (owner answer "6 c" did not match an option; agent recorded it as "separate, later", owner to confirm whether it becomes note N-03).</p>
+<p>Added to BUG-766 scope (agent recommendation, presented with question 2 of the earlier turn; owner did not object): the role form shows every key a role has, including keys it does not list, so they can be seen and unticked.</p>
+<p>Risk: a role without <code>Ready</code> / <code>serve</code> loses the Ready / Serve buttons in React. Kitchen and waiter roles must be checked before release. Roles saved with lowercase <code>ready</code> lose Ready until the backend rename.</p></main></div></body></html>

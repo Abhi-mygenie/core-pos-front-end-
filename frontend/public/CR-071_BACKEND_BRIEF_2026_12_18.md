@@ -1,7 +1,7 @@
 # Backend brief — CR-071 Role gating (React POS)
 
 **Date:** 2026-12-18 | **From:** React POS frontend | **To:** Backend team
-**Status:** LIVING DOCUMENT. It contains only what the owner has frozen so far (rule P-1, conflicts C-01 to C-04, day lock N-01). More asks will be added as conflicts C-05 to C-14 are frozen.
+**Status:** LIVING DOCUMENT. It contains only what the owner has frozen so far (rule P-1, conflicts C-01 to C-05, day lock N-01). More asks will be added as conflicts C-06 to C-14 are frozen.
 **Source:** `investigations/CR-071_ROLE_GATING_INVESTIGATION_REPORT_2026_12_18.md`, section 13.
 
 ---
@@ -66,6 +66,8 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | Q-7 | Do the payment-collect APIs (order collect, credit record payment, bulk settle) check `clear_payment` on the server? | Same reason as Q-1. |
 | Q-8 | Can `printer` be granted once to every role that has `print_icon` today? | C-02: React gates every print on `printer`. For one release it also accepts `print_icon`, then `printer` only. Roles with `print_icon` only lose printing after that release unless granted. |
 | Q-9 | Do the print APIs check `printer` on the server? | Same reason as Q-1. C-02 and C-04 move every print in React (KOT, bill, report reprint) to `printer`. |
+| Q-10 | Roles saved with lowercase `ready` / `loyalty`: please count them and, if any exist, rename them once to `Ready` / `Loyalty`. | C-05: the old React role form saved the lowercase spelling, which neither Flutter nor React recognises. React will gate the Ready button on `Ready` and the Serve button on `serve`. |
+| Q-11 | Do the mark-ready and mark-served APIs (order and item) check `Ready` / `serve` on the server? | Same reason as Q-1. |
 | Q-5 | Catalog key case: are `Ready` and `Loyalty` (capital first letter) the final strings? | The React role form currently saves `ready` and `loyalty`. |
 
 ---
@@ -78,4 +80,5 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-03 frozen: questions Q-6 and Q-7 added. No new key. |
 | 2026-12-18 | C-03 confirmations: one-release `bill` OR `clear_payment` changeover; label "Collect payment". |
 | 2026-12-18 | C-02 frozen: one key `printer` for every print; Q-8 (one-time grant from `print_icon`) and Q-9 added. No new key. |
+| 2026-12-18 | C-05 frozen: Ready buttons on `Ready`, Serve buttons on `serve` (both existing). Q-10 (count and rename lowercase roles) and Q-11 added. No new key. |
 | 2026-12-18 | C-04 frozen: table view uses the same gates as order view (`order_cancel`, `clear_payment`, `printer`). No new key, no new ask. |

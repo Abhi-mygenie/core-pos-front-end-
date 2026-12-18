@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04 frozen; N-02 parked; C-05 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05 frozen; N-02 parked; C-06 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -90,7 +90,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-02](CR-071_C-02_2026_12_18.html) | `print_icon` vs `printer` | One key `printer` for every print (KOT, bill, Print Bill on the payment screen, report reprint). `printer` OR `print_icon` for one release, then `printer` only. Aggregator and auto prints unchanged. | **FROZEN 2026-12-18** (parked earlier the same day) |
 | [C-03](CR-071_C-03_2026_12_18.html) | `clear_payment` meaning | `clear_payment` is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit. `bill` is Flutter-only; React stops using it. | **FROZEN 2026-12-18** (all 4 confirmations answered) |
 | [C-04](CR-071_C-04_2026_12_18.html) | `TableCard` ignores permissions | Table view and order view use the same gate per button: cancel `order_cancel`, Collect Bill / Settle `clear_payment` (C-03), all prints `printer` (C-02). Card tap not gated; the payment screen's collect needs `clear_payment`. BUG-721 widened. | **FROZEN 2026-12-18** |
-| C-05 | Role form key case (`ready`, `loyalty`) | — | Pending |
+| [C-05](CR-071_C-05_2026_12_18.html) | Role form key case (`ready`, `loyalty`) | Keys and spelling come from the backend (BUG-766): `Ready`, `serve`. Ready buttons need `Ready`, Serve buttons need `serve`, per-item circle the same; hide when missing. Aggregator unchanged. Backend counts and renames saved lowercase roles. Loyalty taken separately. | **FROZEN 2026-12-18** (Loyalty open) |
 | C-06 | Role form missing keys | — | Pending |
 | C-07 | `customer_management` unused | — | Pending |
 | C-08 | API `role_name` | — | Pending |
@@ -135,7 +135,7 @@ Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([op
 | G-12 | `order_edit_access` | Edit after bill print, only when `settings.order_edit_access` is Yes | `OrderEntry.jsx` L367-370; `OrderCard.jsx` L128; `TableCard.jsx` L147 | ✅ | Keep. Add the key to the role form (C-06). | Disable with toast (as today) | CR-489 |
 | G-13 | `order_cancel` | Cancel order and item. Blocked when a payment link was sent or the order is a child order | `OrderEntry.jsx` L355-356, L376-386; `OrderCard.jsx` L1115. `TableCard` cancel at L470 not gated. Payment-link and child-order blocks not found. | 🟡 | Add to `TableCard`. Payment-link / child-order rule is OD-10. | Hide | CR-068, CR-515, BUG-721 |
 | G-14 | `confirm_order` | See and confirm unconfirmed orders | Not checked. Accept / confirm buttons (`OrderCard` accept-btn L1061, pos-confirm-btn L1084; `TableCard` confirm-btn L479; scan pop-out) open to all. | ❌ | Accept / Confirm / Reject need `confirm_order` | Hide buttons; order stays visible read-only (OD-11) | — |
-| G-15 | `Ready` | Ready action | Not checked. `ready-btn` (`OrderCard` L1182, `TableCard` L564) open. | ❌ | Ready button needs `Ready` (capital R) | Hide | C-05 |
+| G-15 | `Ready` | Ready action | Not checked. `ready-btn` (`OrderCard` L1182, `TableCard` L564) open. | ❌ | Ready button and per-item ready need `Ready` (capital R). **Frozen in C-05** | Hide | C-05 |
 | G-16 | `merge_table` | Merge control | `OrderEntry.jsx` L358, L2124; `OrderCard.jsx` L620 | ✅ | Keep | Hide (as today) | — |
 | G-17 | `transfer_table` | Move order to another table | `OrderEntry.jsx` L357, L2112; `OrderCard.jsx` L637 | ✅ | Keep. Flutter disables, React hides: accept the difference (OD-12). | Hide (as today) | — |
 | G-18 | `food_transfer` | Move items between orders | `OrderEntry.jsx` L359, L3030; `CartPanel.jsx` L69; `OrderCard.jsx` L787 | ✅ | Keep | Hide (as today) | — |
@@ -204,7 +204,7 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 |---|---|---|---|---|
 | R-01 | `pos` | Sidebar gate for 5 sections (C-01) | Yes (role list and a root `pos` field) | Flutter does not gate on it |
 | R-02 | `food` | Role form only. Was the item-cancel gate until CR-515 moved it to `order_cancel`. | Yes | Not used |
-| R-03 | `serve` | Role form only. Serve buttons are open (`OrderCard` L1245, `TableCard` L651). | Yes | Proposed: Serve button needs `serve` (OD-16) |
+| R-03 | `serve` | Role form only. Serve buttons are open (`OrderCard` L1245, `TableCard` L651). | Yes | Serve button and per-item served need `serve`. **Frozen in C-05** (answers OD-16) |
 | R-04 | `restaurant_setup` | Role form only | Yes | Proposed: gate "Restaurant Setup" `/restaurant-settings` (OD-17) |
 | R-05 | `room_report` | Role form only | Yes | Proposed: gate Room Orders report and Room Transfers |
 | R-06 | `show_daily_report` | Sidebar and `/reports/audit` | Yes (module 106) | CR-490, working |
@@ -454,7 +454,7 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 | **OD-13** | No `table_view` | a) Order view only b) Ignore the key | a |
 | **OD-14** | No `aggregator`: also stop loading aggregator orders? | a) Yes b) Hide the setup screen only | a |
 | **OD-15** | `customer_management` and `virtual_wallet` in order entry | a) Gate customer add/edit and wallet b) Leave open | a |
-| **OD-16** | `serve` key (not in Flutter doc) gates the Serve button | a) Yes b) No | a |
+| **OD-16** | `serve` key (not in Flutter doc) gates the Serve button | a) Yes b) No | a. **Decided in C-05: a** |
 | **OD-17** | `restaurant_setup` vs `restaurant_settings` | a) `restaurant_setup` for Restaurant Setup, `restaurant_settings` for the rest b) One key for both | a |
 | **OD-18** | Restaurant switches not yet used in React (5.8 ❌ rows) | a) Separate CR b) Inside CR-071 | a. They are features, not role gates. |
 | **OD-19** | Landing for `Billing` / `bill_user_view` / prepaid | a) Dashboard (no billing screen in React) b) Build a billing landing | a |
@@ -549,7 +549,7 @@ Until the backend adds a new key, the section stays on `pos`. This supersedes OD
 | `expense_edit` | Edit a saved expense | N-01 |
 | `expense_delete` | Delete a saved expense | N-01 |
 
-C-02, C-03 and C-04 use existing keys only (`printer`, `clear_payment`, `order_cancel`).
+C-02 to C-05 use existing keys only (`printer`, `clear_payment`, `order_cancel`, `Ready`, `serve`).
 
 ### N-01: Day-closure lock on edits — findings (decision frozen below)
 
@@ -693,7 +693,7 @@ Finding (corrected): `TableCard` receives no permission props at any of its 4 re
 | Bill, C/Out, On The Way (print the bill) | `bill` | none | `printer` (C-02) |
 | Collect Bill, Settle | `bill` | none | `clear_payment` (C-03; `bill` also accepted for one release) |
 | Card tap that opens the payment screen | none | none | no gate on the tap |
-| Confirm, Ready, Serve, Assign / Dispatch | none | none | no change now; decided in section 5 (G-14, G-15, R-03, G-21) and then applied to both views |
+| Confirm, Ready, Serve, Assign / Dispatch | none | none | Ready and Serve decided in C-05. Confirm and Assign decided in section 5 (G-14, G-21); then applied to both views |
 | Aggregator prints | none (BUG-286) | none | no change |
 
 Owner decision:
@@ -703,3 +703,36 @@ Owner decision:
 4. **Bug:** BUG-721 scope widens from print and cancel to every button in the table above and the payment-screen collect.
 
 Risk: users who work in table view and lack a key lose that button. They already cannot do it in order view, so the views now match. Not tested with a low-rights login.
+
+### C-05: role form key case; Ready and Serve buttons — FROZEN 2026-12-18
+
+Findings:
+
+| Source | Spelling | Evidence |
+|---|---|---|
+| Backend role list | `Ready` (id 43, frontend), `serve` (id 14, frontend), `Loyalty` (id 44, backend) | `07_all_role_list.json` L97-98, L178, L387 |
+| Live profiles (3 samples) | `Ready`, `Loyalty` | `02_profile.json`, `cr495_palmhouse/01_profile.json`, `BUG-523-PROBE/profile_response.json` |
+| Flutter | checks `Ready`; does not check `serve` | Flutter handover 5.2 |
+| React role form | saves `ready`, `loyalty` | `permissionCatalog.js` L20, L31 |
+| Role form, editing a role | keys the form does not list (for example `Ready` from Flutter) are kept and saved back, but not shown, so they cannot be unticked | `RoleFormView.jsx` L15-21 |
+
+Ready and Serve buttons today (no check anywhere):
+
+| Button | Where | Gate after C-05 |
+|---|---|---|
+| Ready (whole order) | `OrderCard.jsx` L1182, `TableCard.jsx` L564 | `Ready` |
+| Serve (whole order) | `OrderCard.jsx` L1245, `TableCard.jsx` L651 | `serve` |
+| Per-item ready / served circle | `OrderCard.jsx` L845 (`item-action-btn`) | `Ready` for ready, `serve` for served |
+| Aggregator Ready | `OrderCard.jsx` L1148, `TableCard.jsx` L510 | no change |
+
+Owner decision:
+1. **Spelling comes from the backend.** The role form's fixed list goes away (BUG-766, rule P-1); React uses the backend's exact strings `Ready` and `serve` and keeps exact matching.
+2. **Ready buttons need `Ready`; Serve buttons need `serve`.** The per-item circle follows the same keys. Both keys already exist in the backend. Applies in order view and table view (C-04). This decides G-15 and R-03 / OD-16.
+3. **Aggregator Ready:** no change.
+4. **Missing key:** hide the button.
+5. **Roles saved with lowercase `ready` / `loyalty`:** the backend counts them and renames them to `Ready` / `Loyalty` if any exist. The backend handles this.
+6. **Loyalty:** taken separately later. Not decided (owner answer "6 c" did not match an option; agent recorded it as "separate, later", owner to confirm whether it becomes note N-03).
+
+Added to BUG-766 scope (agent recommendation, presented with question 2 of the earlier turn; owner did not object): the role form shows every key a role has, including keys it does not list, so they can be seen and unticked.
+
+Risk: a role without `Ready` / `serve` loses the Ready / Serve buttons in React. Kitchen and waiter roles must be checked before release. Roles saved with lowercase `ready` lose Ready until the backend rename.

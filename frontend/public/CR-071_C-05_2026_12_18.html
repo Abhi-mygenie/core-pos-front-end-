@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>CR-071 C-05</title><style>
+:root{--ink:#1c1b19;--mute:#6b665e;--line:#e3ddd2;--bg:#faf7f2;--card:#fff;--acc:#c2410c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 Georgia,'Iowan Old Style',serif;color:var(--ink);background:var(--bg)}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1500px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);font:13px/1.5 system-ui,sans-serif}
+nav .t{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--acc);margin-bottom:10px}
+nav ul{list-style:none;margin:0;padding-left:0}nav ul ul{padding-left:12px}nav li{margin:3px 0}
+nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--acc)}
+main{padding:40px 44px 100px;min-width:0}
+h1{font-size:30px;line-height:1.25;margin:0 0 14px}h2{font-size:22px;margin:46px 0 12px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:17px;margin:28px 0 8px;color:var(--acc)}
+code{font:12.5px ui-monospace,Menlo,monospace;background:#f1ece3;padding:1px 5px;border-radius:3px}
+pre{background:#1c1b19;color:#f3efe7;padding:16px;border-radius:6px;overflow:auto}pre code{background:none;color:inherit}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font:13px/1.45 system-ui,sans-serif}
+th{background:#1c1b19;color:#fff;text-align:left;padding:8px 10px;white-space:nowrap;position:sticky;top:0}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fcfaf6}
+td.ok{background:#e7f5ea!important}td.part{background:#fff4d6!important}td.miss{background:#fde5e1!important}td.na{background:#eee!important}
+.legend{font:13px system-ui,sans-serif;display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.legend span{padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+@media(max-width:900px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 16px}}
+@media print{nav{display:none}.wrap{display:block}th{position:static}}
+</style></head><body><div class="wrap">
+<nav data-testid="report-toc"><div class="t">Contents</div><div class="toc">
+<ul>
+<li><a href="#c-05-role-form-key-case-ready-and-serve-buttons-frozen-2026-12-18">C-05: role form key case; Ready and Serve buttons — FROZEN 2026-12-18</a></li>
+</ul>
+</div>
+</nav>
+<main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_C-05_2026_12_18.md">Markdown file</a></div><h1 id="cr-071-c-05-review-page">CR-071 — C-05 review page</h1>
+<p><strong>Generated copy</strong> of the C-05 entry in section 13 (Freeze log) of the <a href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">investigation report</a>. Section 13 is the source; do not edit this page.</p>
+<hr />
+<h2 id="c-05-role-form-key-case-ready-and-serve-buttons-frozen-2026-12-18">C-05: role form key case; Ready and Serve buttons — FROZEN 2026-12-18</h2>
+<p>Findings:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Spelling</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend role list</td>
+<td><code>Ready</code> (id 43, frontend), <code>serve</code> (id 14, frontend), <code>Loyalty</code> (id 44, backend)</td>
+<td><code>07_all_role_list.json</code> L97-98, L178, L387</td>
+</tr>
+<tr>
+<td>Live profiles (3 samples)</td>
+<td><code>Ready</code>, <code>Loyalty</code></td>
+<td><code>02_profile.json</code>, <code>cr495_palmhouse/01_profile.json</code>, <code>BUG-523-PROBE/profile_response.json</code></td>
+</tr>
+<tr>
+<td>Flutter</td>
+<td>checks <code>Ready</code>; does not check <code>serve</code></td>
+<td>Flutter handover 5.2</td>
+</tr>
+<tr>
+<td>React role form</td>
+<td>saves <code>ready</code>, <code>loyalty</code></td>
+<td><code>permissionCatalog.js</code> L20, L31</td>
+</tr>
+<tr>
+<td>Role form, editing a role</td>
+<td>keys the form does not list (for example <code>Ready</code> from Flutter) are kept and saved back, but not shown, so they cannot be unticked</td>
+<td><code>RoleFormView.jsx</code> L15-21</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ready and Serve buttons today (no check anywhere):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Where</th>
+<th>Gate after C-05</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ready (whole order)</td>
+<td><code>OrderCard.jsx</code> L1182, <code>TableCard.jsx</code> L564</td>
+<td><code>Ready</code></td>
+</tr>
+<tr>
+<td>Serve (whole order)</td>
+<td><code>OrderCard.jsx</code> L1245, <code>TableCard.jsx</code> L651</td>
+<td><code>serve</code></td>
+</tr>
+<tr>
+<td>Per-item ready / served circle</td>
+<td><code>OrderCard.jsx</code> L845 (<code>item-action-btn</code>)</td>
+<td><code>Ready</code> for ready, <code>serve</code> for served</td>
+</tr>
+<tr>
+<td>Aggregator Ready</td>
+<td><code>OrderCard.jsx</code> L1148, <code>TableCard.jsx</code> L510</td>
+<td>no change</td>
+</tr>
+</tbody>
+</table></div>
+<p>Owner decision:
+1. <strong>Spelling comes from the backend.</strong> The role form's fixed list goes away (BUG-766, rule P-1); React uses the backend's exact strings <code>Ready</code> and <code>serve</code> and keeps exact matching.
+2. <strong>Ready buttons need <code>Ready</code>; Serve buttons need <code>serve</code>.</strong> The per-item circle follows the same keys. Both keys already exist in the backend. Applies in order view and table view (C-04). This decides G-15 and R-03 / OD-16.
+3. <strong>Aggregator Ready:</strong> no change.
+4. <strong>Missing key:</strong> hide the button.
+5. <strong>Roles saved with lowercase <code>ready</code> / <code>loyalty</code>:</strong> the backend counts them and renames them to <code>Ready</code> / <code>Loyalty</code> if any exist. The backend handles this.
+6. <strong>Loyalty:</strong> taken separately later. Not decided (owner answer "6 c" did not match an option; agent recorded it as "separate, later", owner to confirm whether it becomes note N-03).</p>
+<p>Added to BUG-766 scope (agent recommendation, presented with question 2 of the earlier turn; owner did not object): the role form shows every key a role has, including keys it does not list, so they can be seen and unticked.</p>
+<p>Risk: a role without <code>Ready</code> / <code>serve</code> loses the Ready / Serve buttons in React. Kitchen and waiter roles must be checked before release. Roles saved with lowercase <code>ready</code> lose Ready until the backend rename.</p></main></div></body></html>

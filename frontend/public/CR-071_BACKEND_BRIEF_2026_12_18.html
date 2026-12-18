@@ -35,7 +35,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </nav>
 <main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_BACKEND_BRIEF_2026_12_18.md">Markdown file</a></div><h1 id="backend-brief-cr-071-role-gating-react-pos">Backend brief — CR-071 Role gating (React POS)</h1>
 <p><strong>Date:</strong> 2026-12-18 | <strong>From:</strong> React POS frontend | <strong>To:</strong> Backend team
-<strong>Status:</strong> LIVING DOCUMENT. It contains only what the owner has frozen so far (rule P-1, conflicts C-01 to C-04, day lock N-01). More asks will be added as conflicts C-05 to C-14 are frozen.
+<strong>Status:</strong> LIVING DOCUMENT. It contains only what the owner has frozen so far (rule P-1, conflicts C-01 to C-05, day lock N-01). More asks will be added as conflicts C-06 to C-14 are frozen.
 <strong>Source:</strong> <code>investigations/CR-071_ROLE_GATING_INVESTIGATION_REPORT_2026_12_18.md</code>, section 13.</p>
 <hr />
 <h2 id="1-background">1. Background</h2>
@@ -197,6 +197,16 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Same reason as Q-1. C-02 and C-04 move every print in React (KOT, bill, report reprint) to <code>printer</code>.</td>
 </tr>
 <tr>
+<td>Q-10</td>
+<td>Roles saved with lowercase <code>ready</code> / <code>loyalty</code>: please count them and, if any exist, rename them once to <code>Ready</code> / <code>Loyalty</code>.</td>
+<td>C-05: the old React role form saved the lowercase spelling, which neither Flutter nor React recognises. React will gate the Ready button on <code>Ready</code> and the Serve button on <code>serve</code>.</td>
+</tr>
+<tr>
+<td>Q-11</td>
+<td>Do the mark-ready and mark-served APIs (order and item) check <code>Ready</code> / <code>serve</code> on the server?</td>
+<td>Same reason as Q-1.</td>
+</tr>
+<tr>
 <td>Q-5</td>
 <td>Catalog key case: are <code>Ready</code> and <code>Loyalty</code> (capital first letter) the final strings?</td>
 <td>The React role form currently saves <code>ready</code> and <code>loyalty</code>.</td>
@@ -228,6 +238,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>2026-12-18</td>
 <td>C-02 frozen: one key <code>printer</code> for every print; Q-8 (one-time grant from <code>print_icon</code>) and Q-9 added. No new key.</td>
+</tr>
+<tr>
+<td>2026-12-18</td>
+<td>C-05 frozen: Ready buttons on <code>Ready</code>, Serve buttons on <code>serve</code> (both existing). Q-10 (count and rename lowercase roles) and Q-11 added. No new key.</td>
 </tr>
 <tr>
 <td>2026-12-18</td>

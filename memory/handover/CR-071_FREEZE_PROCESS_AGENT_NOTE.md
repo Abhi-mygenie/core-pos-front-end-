@@ -56,6 +56,7 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 - **Transition.** Until the backend adds a new key, the function stays on its current gate so nobody loses access.
 - **C-02, printing.** `printer` gates every print in React. `printer` OR `print_icon` for one release, then `printer` only. Aggregator prints (BUG-286) and auto prints are not gated.
 - **C-04, views.** Table view and order view use the same gate for each button.
+- **C-05, Ready / Serve.** Ready buttons need `Ready`, Serve buttons need `serve` (backend spelling, exact match). Missing key hides the button.
 - **C-03, payments.** `clear_payment` is the single gate for collecting or clearing any payment in React. `bill` is not used in React after one release where `bill` OR `clear_payment` is accepted. PMS folio payments are outside C-03.
 - **N-01, day lock.** A day locks when the backend reports it closed, or at the restaurant's business-day start the next day (default 6 am IST) if it does not. One rule for orders, expenses, purchases and credit. Edit, delete and back-dated add are blocked. Override only through support.
 - **Missing-permission behaviour** is proposed per gate in section 5 of the report (hide, disable with a message, or redirect) and decided by the owner at freeze.
@@ -75,12 +76,14 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | C-02 print permission | FROZEN 2026-12-18 (brought forward for C-04). One key `printer` for every print; `printer` OR `print_icon` for one release; aggregator and auto prints unchanged |
 | C-03 `clear_payment` | FROZEN 2026-12-18. `clear_payment` gates every collect / clear payment (POS running order, hold, pay-later / TAB, credit). `bill` is Flutter-only. Changeover: `bill` OR `clear_payment` for one release. PMS folio keeps its own permissions. Role-form label "Collect payment". All confirmations answered |
 | C-04 `TableCard` | FROZEN 2026-12-18. Same gate per button in table and order view: `order_cancel`, `clear_payment`, `printer`. Card tap not gated; payment-screen collect needs `clear_payment`. BUG-721 widened |
-| C-05 to C-14 | PENDING. **Next item: C-05 (Add Role form key case `ready`, `loyalty`)** |
+| C-05 role form case; Ready / Serve | FROZEN 2026-12-18. Backend spelling (`Ready`, `serve`); Ready buttons need `Ready`, Serve buttons need `serve`, per-item too; hide. Aggregator unchanged. Backend renames lowercase roles. Loyalty open, taken separately |
+| C-06 to C-14 | PENDING. **Next item: C-06 (Add Role form missing `order_edit_access`, `swiggy_zomato_price`)** |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
 Open confirmations waiting on the owner:
 1. N-01 point 6: the fallback uses the device clock (converted to IST) until the backend sends server time. Owner's wording was brief; confirm.
 2. Backend brief section 2: one-time grant of the new keys to roles that have `pos` / `expence` today, or set roles by hand per restaurant.
+4. Loyalty (C-05): owner said "take it separately"; confirm whether it becomes note N-03.
 3. Names of the new keys (`day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`) were chosen by the agent; owner may rename.
 
 Earlier owner decisions superseded by P-1 and C-01: OD-01, OD-21 and the Credit / PMS part of OD-20. When reaching section 9, re-read each OD against P-1 before presenting it.
