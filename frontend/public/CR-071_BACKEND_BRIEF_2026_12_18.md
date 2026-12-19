@@ -59,7 +59,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | # | Question | Why we ask |
 |---|---|---|
 | Q-1 | Does the backend enforce `role` permissions on its APIs, or is the frontend the only gate? | CR-492 found `complementary_food` is not enforced server-side. |
-| Q-2 | Which `role_name` values do the order APIs accept? Only `Manager` and `Waiter`? | React sends the first entry of the role list; Flutter sends `Manager` or `Waiter`. |
+| Q-2 | *(Merged into Q-12 on 2026-12-19.)* | |
 | Q-3 | Is `gst_status` sent as a boolean or as the string `'true'`? | React accepts only boolean `true`. |
 | Q-4 | Is `order_edit_access` in every restaurant's catalog? Owner logins in our samples do not have it. | When the restaurant setting is on, an owner without the key cannot edit a printed order. C-06 / OQ-1 (owner, 2026-12-19): React only binds the key via BUG-766. Please confirm the key is in every catalog and that Owner and Manager roles hold it; if not, grant it once. |
 | Q-6 | Is `clear_payment` in every restaurant's role catalog, and can it be granted once to every role that has `bill` today? | C-03: React accepts `bill` OR `clear_payment` for one release, then `clear_payment` only. Roles with `bill` only must get `clear_payment` before that release ends. Please also change the catalog label to "Collect payment" if the label comes from the backend. OQ-4 (2026-12-19): PMS guest-folio checkout also needs `clear_payment`, so hotel front-desk roles must hold it too; please include them in the grant. |
@@ -68,7 +68,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | Q-9 | Do the print APIs check `printer` on the server? | Same reason as Q-1. C-02 and C-04 move every print in React (KOT, bill, report reprint) to `printer`. |
 | Q-10 | Roles saved with lowercase `ready` / `loyalty`: please count them and, if any exist, rename them once to `Ready` / `Loyalty`. | C-05: the old React role form saved the lowercase spelling, which neither Flutter nor React recognises. React will gate the Ready button on `Ready` and the Serve button on `serve`. |
 | Q-11 | Do the mark-ready and mark-served APIs (order and item) check `Ready` / `serve` on the server? | Same reason as Q-1. |
-| Q-12 | Order APIs `role_name` (running orders, confirm, cancel, ready, serve, dispatch): please reconfirm that only `Manager` and `Waiter` are expected. What does the backend do today when it receives `Billing`, `STATION`, `Delivery` or `Buffet`? | C-08: React will send `Manager` if the user's list contains `Manager`, otherwise `Waiter`, the same as Flutter. Billing cashiers without `Manager` will then see only their own orders. |
+| Q-12 | Order APIs `role_name` (running orders, confirm, cancel, ready, serve, dispatch). We understand the backend accepts all 6 role types: `STATION`, `Waiter`, `Manager`, `Billing`, `Buffet`, `Delivery`. For each type and each of these APIs, what does the backend return or allow (for example all orders or only the user's own orders)? What should React send for a user whose role list has no role type? | C-08 (changed 2026-12-19, OQ-8): React will send the user's own role type from one shared helper, for every caller (including socket reload, order-screen reload, reports and dispatch). We need this answer to confirm the rule is safe. |
 | Q-5 | Catalog key case: are `Ready` and `Loyalty` (capital first letter) the final strings? | The React role form currently saves `ready` and `loyalty`. |
 
 ---
@@ -85,6 +85,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | OQ-8 confirmed: C-08 rule changed to the user's own role type for every caller; Q-2 merged into Q-12, which now asks how each of the 6 role types behaves on each API. |
 | 2026-12-19 | OQ-7 confirmed: the six key names in section 2 are final. |
 | 2026-12-19 | OQ-6 confirmed: one-time backend grant of A-1 to A-4 to every role with `pos`, and of A-5 / A-6 to every role with `expence`. |
 | 2026-12-19 | OQ-5 confirmed: the whole day lock waits for the backend. B-1, B-3, B-4 are required; no device-clock fallback. |

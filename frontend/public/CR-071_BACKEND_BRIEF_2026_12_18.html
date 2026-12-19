@@ -163,8 +163,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tr>
 <tr>
 <td>Q-2</td>
-<td>Which <code>role_name</code> values do the order APIs accept? Only <code>Manager</code> and <code>Waiter</code>?</td>
-<td>React sends the first entry of the role list; Flutter sends <code>Manager</code> or <code>Waiter</code>.</td>
+<td><em>(Merged into Q-12 on 2026-12-19.)</em></td>
+<td></td>
 </tr>
 <tr>
 <td>Q-3</td>
@@ -208,8 +208,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tr>
 <tr>
 <td>Q-12</td>
-<td>Order APIs <code>role_name</code> (running orders, confirm, cancel, ready, serve, dispatch): please reconfirm that only <code>Manager</code> and <code>Waiter</code> are expected. What does the backend do today when it receives <code>Billing</code>, <code>STATION</code>, <code>Delivery</code> or <code>Buffet</code>?</td>
-<td>C-08: React will send <code>Manager</code> if the user's list contains <code>Manager</code>, otherwise <code>Waiter</code>, the same as Flutter. Billing cashiers without <code>Manager</code> will then see only their own orders.</td>
+<td>Order APIs <code>role_name</code> (running orders, confirm, cancel, ready, serve, dispatch). We understand the backend accepts all 6 role types: <code>STATION</code>, <code>Waiter</code>, <code>Manager</code>, <code>Billing</code>, <code>Buffet</code>, <code>Delivery</code>. For each type and each of these APIs, what does the backend return or allow (for example all orders or only the user's own orders)? What should React send for a user whose role list has no role type?</td>
+<td>C-08 (changed 2026-12-19, OQ-8): React will send the user's own role type from one shared helper, for every caller (including socket reload, order-screen reload, reports and dispatch). We need this answer to confirm the rule is safe.</td>
 </tr>
 <tr>
 <td>Q-5</td>
@@ -259,6 +259,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>2026-12-18</td>
 <td>C-06 frozen: no change now. <code>order_edit_access</code> stays as built; <code>swiggy_zomato_price</code> Flutter only. Q-4 grant open. No new key.</td>
+</tr>
+<tr>
+<td>2026-12-19</td>
+<td>OQ-8 confirmed: C-08 rule changed to the user's own role type for every caller; Q-2 merged into Q-12, which now asks how each of the 6 role types behaves on each API.</td>
 </tr>
 <tr>
 <td>2026-12-19</td>

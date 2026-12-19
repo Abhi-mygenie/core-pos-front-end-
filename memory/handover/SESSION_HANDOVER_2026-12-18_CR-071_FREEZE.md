@@ -17,7 +17,7 @@
 | C-02 | One key `printer` for every print (KOT, bill, payment-screen Print Bill, report reprint). `printer` OR `print_icon` for one release. Aggregator and auto prints unchanged. |
 | C-04 | Table view and order view use the same gate per button: `order_cancel`, `clear_payment`, `printer`. Card tap not gated; payment-screen collect needs `clear_payment`. BUG-721 widened. |
 | C-09 (partly) | Settings items on their own existing keys (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown with any; All Settings tabs Printers / Tables / Delivery on their own key. Open: Dashboard Display key, missing-key behaviour, check for more items (OQ-11 to OQ-13). |
-| C-08 | `role_name` on order APIs: `Manager` if the list contains `Manager`, else `Waiter`, one shared rule for every caller. Billing and other types get `Waiter`. Backend to reconfirm (Q-12). |
+| C-08 | `role_name` on order APIs: user's own role type, one shared rule for every caller (changed 2026-12-19, OQ-8; earlier rule `Manager` else `Waiter` superseded). Backend to describe each of the 6 types (Q-12). |
 | C-07 | The 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions stay open. Unused `canCustomerManage` line removed. |
 | C-06 | No change now. `order_edit_access` check stays (CR-489); form gets both keys through BUG-766; `swiggy_zomato_price` Flutter only. OQ-1 confirmed 2026-12-19: no React change; backend confirms key and Owner / Manager grant (Q-4). |
 | C-05 | Keys and spelling from the backend. Ready buttons (order, item) need `Ready`; Serve buttons need `serve`; hide when missing. Aggregator Ready unchanged. Backend counts and renames lowercase `ready` / `loyalty` roles. Loyalty later, with wallet. |
@@ -33,13 +33,14 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
+- C-08 / OQ-8 confirmed 2026-12-19: backend accepts all 6 types; rule changed to the user's own role type; Q-2 merged into Q-12.
 - C-01 / OQ-7 confirmed 2026-12-19: the 6 new key names are final.
 - C-01 / OQ-6 confirmed 2026-12-19: one-time backend grant of the new keys (A-1 to A-4 to roles with `pos`; A-5 / A-6 to roles with `expence`).
 - N-01 / OQ-5 confirmed 2026-12-19: whole day lock waits for backend (closed-day status, server time, server enforcement); no device-clock fallback.
 - C-03 / OQ-4 confirmed 2026-12-19: PMS guest-folio checkout needs `clear_payment`.
 - C-05 / OQ-3 confirmed 2026-12-19: role form shows every key a role holds (BUG-766).
 - N-04 parked (2026-12-19): Wallet (`virtual_wallet`) and Loyalty together, after C-14 and sections 5-9.
-- C-08: backend reconfirmation of accepted `role_name` values (Q-12).
+- C-08: backend to describe how each of the 6 role types behaves on each order API (Q-12; Q-2 merged).
 - N-03 parked: one key per report in Insights and Daily Report; later investigation.
 - (closed 2026-12-19, OQ-1) `order_edit_access` grant: backend confirms key and grants once if missing (Q-4).
 - (N-01 device clock: closed 2026-12-19, OQ-5: whole day lock waits for backend B-1, B-3, B-4)

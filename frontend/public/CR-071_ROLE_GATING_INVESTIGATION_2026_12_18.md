@@ -93,7 +93,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-05](CR-071_C-05_2026_12_18.html) | Role form key case (`ready`, `loyalty`) | Keys and spelling come from the backend (BUG-766): `Ready`, `serve`. Ready buttons need `Ready`, Serve buttons need `serve`, per-item circle the same; hide when missing. Aggregator unchanged. Backend counts and renames saved lowercase roles. Loyalty taken separately. | **FROZEN 2026-12-18** (Loyalty open) |
 | [C-06](CR-071_C-06_2026_12_18.html) | Role form missing keys | No change now. `order_edit_access` check stays (CR-489); the form gets both keys through BUG-766. `swiggy_zomato_price` is Flutter only for now. `order_edit_access`: no React change, form binds the backend key via BUG-766; backend confirms key and Owner / Manager grant (Q-4); owner confirmed 2026-12-19. | **FROZEN 2026-12-18** (OQ-1 confirmed 2026-12-19) |
 | [C-07](CR-071_C-07_2026_12_18.html) | `customer_management` unused | The 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions stay open (as Flutter). Unused line removed. Future customer edit in these reports gets a new key. Wallet and Loyalty later, together. | **FROZEN 2026-12-18** |
-| [C-08](CR-071_C-08_2026_12_18.html) | API `role_name` | Same as Flutter: `Manager` if the list contains `Manager`, else `Waiter`, one shared rule for every caller; no silent `Manager` fallback. Billing and other types get `Waiter` unless they hold `Manager`. Backend to reconfirm (Q-12). | **FROZEN 2026-12-18** (backend reconfirm) |
+| [C-08](CR-071_C-08_2026_12_18.html) | API `role_name` | **Changed 2026-12-19 (OQ-8):** one shared rule for every caller sends the user's own role type (`Manager`, `Waiter`, `Billing`, `STATION`, `Delivery`, `Buffet`); the backend accepts all 6. Backend to describe what each type returns (Q-12). *(Earlier rule, superseded: `Manager` else `Waiter`, as Flutter.)* | **FROZEN 2026-12-18**, changed 2026-12-19 (backend behaviour question open) |
 | [C-09](CR-071_C-09_2026_12_18.html) | Sidebar children not checked | Each Settings item gets its own existing key (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key, other tabs `restaurant_settings`. Open: Dashboard Display key, missing-key behaviour, check for more items. | **PARTLY FROZEN 2026-12-18** (3 open) |
 | C-10 | Sidebar and routes disagree | — | Pending |
 | C-11 | Aggregator ungated | — | Pending |
@@ -121,7 +121,7 @@ Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([op
 | G-03 | `Delivery` | Delivery-boy dashboard | No such screen | ➖ | None (OD-03) | — | — |
 | G-04 | `Billing` | Billing dashboard; offline printers only | No billing dashboard. No printer filter (`profileTransform.js` L308-318 keeps all printers). | ➖ / ❌ | Landing rule in 5.9. Printer filter is OD-04. | — | — |
 | G-05 | `Waiter` | Splash branch and logo | Not checked | ➖ | None | — | — |
-| G-06 | `Manager` | All orders, `role_name=Manager` on APIs | `permissions[0]` sent instead (C-08) | 🟡 | Send `Manager` if the list contains `Manager`, else `Waiter`, in one shared helper used by every caller. **Frozen in C-08** | n/a (API) | BUG-628 |
+| G-06 | `Manager` | All orders, `role_name=Manager` on APIs | `permissions[0]` sent instead (C-08) | 🟡 | Send the user's own role type from one shared helper used by every caller (changed 2026-12-19, OQ-8; earlier rule `Manager` else `Waiter` superseded). **Frozen in C-08** | n/a (API) | BUG-628 |
 | G-07 | `Owner` | Logo only | Not checked | ➖ | None | — | — |
 | G-08 | `order` | Main "can take orders" gate. Without it: reports home, no product load, no order tiles | Not checked. Add Order (`Header.jsx` L799), Place Order (`CartPanel.jsx` L1700) and the dashboard are open to all. Sidebar uses `pos` instead (C-01). | ❌ | (a) Landing rule 5.9. (b) Add Order and Place Order need `order`. (c) Sidebar Dashboard entry: `order` (OD-01). | Hide Add Order; Disable Place Order | BUG-470, CR-396 |
 | G-09 | `bill` | Collect / pay / bill buttons | `OrderCard.jsx` L1281, `CartPanel.jsx` L1717, `OrderEntry.jsx` L361. **Not** in `TableCard` (C-04). | 🟡 | Add to `TableCard` collect-bill, collect and settle buttons (L667, L753, L765) | Hide | BUG-721 |
@@ -873,6 +873,17 @@ What is known now:
 
 Nothing changes in React or the backend for this note now.
 
+### C-08: API `role_name` parameter — confirmation 2026-12-19 (rule changed)
+
+Open question OQ-8. The owner reported that **the backend accepts all 6 role types** (`STATION`, `Waiter`, `Manager`, `Billing`, `Buffet`, `Delivery`). That differs from the frozen rule (only `Manager` and `Waiter`), so the owner was asked again and chose **option b**.
+
+New decision:
+1. **`role_name` is the user's own role type**, from one shared helper used by every caller. No role is mapped to `Manager` or `Waiter` any more.
+2. **Callers that hard-code `Manager` today move to the same helper:** socket reload (`useSocketEvents.js` L106, L134), reload after placing / changing an order (`OrderEntry.jsx` L1545, L1558, L3356; `OrderContext.jsx` L36), running orders in reports (`AllOrdersReportPage.jsx` L227, `reportService.js` L632). Callers that already send `permissions[0]` use the helper too, and dispatch (BUG-628) moves to it.
+3. **Still unverified:** that each type returns the right order list and accepts the action (running orders, confirm, cancel, ready, serve, dispatch). The owner will ask the backend in one brief question (Q-12): how each of the 6 role types behaves on each of these APIs. Q-2 is merged into Q-12 (OQ-8 merge: owner asked for one question).
+4. **Open point for the backend answer:** what to send for a user whose list has no role type. The earlier "no silent `Manager` fallback" idea needs the backend's view; not decided.
+5. **Risk:** a waiter's list that switched to all orders after a socket reload (hard-coded `Manager`) will now stay on the waiter's own orders. A `Billing` or `STATION` user gets whatever the backend returns for that type. If Q-12 shows a type behaves badly, this rule is reopened.
+
 ### C-08: API `role_name` parameter — FROZEN 2026-12-18
 
 Findings:
@@ -889,7 +900,7 @@ Findings:
 
 Effect: a waiter's list can switch to all orders after a socket update or after placing an order. `Billing`, `STATION`, `Delivery` and `Buffet` roles send words Flutter never sends.
 
-Owner decision:
+Owner decision (**points 1 and 2 superseded 2026-12-19, see the confirmation block below; points 3 and 4 still apply**):
 1. **Same rule as Flutter:** `role_name` = `Manager` if the user's list contains `Manager`, otherwise `Waiter`. One shared rule used by every caller above, including socket reload, order-screen reload and reports. No silent `Manager` fallback.
 2. **Billing and the other role types** get `Waiter` unless their list contains `Manager`. A cashier who must see all orders needs `Manager` in the role.
 3. **Dispatch** (BUG-628) moves to the same rule.

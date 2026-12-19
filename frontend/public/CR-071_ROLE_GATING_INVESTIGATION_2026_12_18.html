@@ -79,6 +79,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-07-customer_management-computed-and-never-used-frozen-2026-12-18">C-07: customer_management computed and never used — FROZEN 2026-12-18</a></li>
 <li><a href="#n-03-one-key-per-report-in-insights-and-daily-report-parked-2026-12-18">N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18</a></li>
 <li><a href="#n-04-wallet-virtual_wallet-and-loyalty-loyalty-parked-2026-12-19">N-04: Wallet (virtual_wallet) and Loyalty (Loyalty) — PARKED 2026-12-19</a></li>
+<li><a href="#c-08-api-role_name-parameter-confirmation-2026-12-19-rule-changed">C-08: API role_name parameter — confirmation 2026-12-19 (rule changed)</a></li>
 <li><a href="#c-08-api-role_name-parameter-frozen-2026-12-18">C-08: API role_name parameter — FROZEN 2026-12-18</a></li>
 <li><a href="#c-09-settings-sidebar-children-not-checked-partly-frozen-2026-12-18">C-09: Settings sidebar children not checked — PARTLY FROZEN 2026-12-18</a></li>
 </ul>
@@ -364,8 +365,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td><a href="CR-071_C-08_2026_12_18.html">C-08</a></td>
 <td>API <code>role_name</code></td>
-<td>Same as Flutter: <code>Manager</code> if the list contains <code>Manager</code>, else <code>Waiter</code>, one shared rule for every caller; no silent <code>Manager</code> fallback. Billing and other types get <code>Waiter</code> unless they hold <code>Manager</code>. Backend to reconfirm (Q-12).</td>
-<td><strong>FROZEN 2026-12-18</strong> (backend reconfirm)</td>
+<td><strong>Changed 2026-12-19 (OQ-8):</strong> one shared rule for every caller sends the user's own role type (<code>Manager</code>, <code>Waiter</code>, <code>Billing</code>, <code>STATION</code>, <code>Delivery</code>, <code>Buffet</code>); the backend accepts all 6. Backend to describe what each type returns (Q-12). <em>(Earlier rule, superseded: <code>Manager</code> else <code>Waiter</code>, as Flutter.)</em></td>
+<td><strong>FROZEN 2026-12-18</strong>, changed 2026-12-19 (backend behaviour question open)</td>
 </tr>
 <tr>
 <td><a href="CR-071_C-09_2026_12_18.html">C-09</a></td>
@@ -482,7 +483,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>All orders, <code>role_name=Manager</code> on APIs</td>
 <td><code>permissions[0]</code> sent instead (C-08)</td>
 <td class="part">🟡</td>
-<td>Send <code>Manager</code> if the list contains <code>Manager</code>, else <code>Waiter</code>, in one shared helper used by every caller. <strong>Frozen in C-08</strong></td>
+<td>Send the user's own role type from one shared helper used by every caller (changed 2026-12-19, OQ-8; earlier rule <code>Manager</code> else <code>Waiter</code> superseded). <strong>Frozen in C-08</strong></td>
 <td>n/a (API)</td>
 <td>BUG-628</td>
 </tr>
@@ -3098,6 +3099,14 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 - <strong>Loyalty:</strong> React has no loyalty setup screen. There is a <code>Loyalty</code> toggle in the Settings form (<code>ViewEditViews.jsx</code> L281, L289) and a loyalty column in a discount report. The form saves <code>loyalty</code> in lowercase; the backend key is <code>Loyalty</code>. The spelling fix is frozen in C-05. Gate matrix row G-51.
 - Related: C-05 (spelling), C-07 (customer actions stay open), brief Q-5 / Q-10.</p>
 <p>Nothing changes in React or the backend for this note now.</p>
+<h3 id="c-08-api-role_name-parameter-confirmation-2026-12-19-rule-changed">C-08: API <code>role_name</code> parameter — confirmation 2026-12-19 (rule changed)</h3>
+<p>Open question OQ-8. The owner reported that <strong>the backend accepts all 6 role types</strong> (<code>STATION</code>, <code>Waiter</code>, <code>Manager</code>, <code>Billing</code>, <code>Buffet</code>, <code>Delivery</code>). That differs from the frozen rule (only <code>Manager</code> and <code>Waiter</code>), so the owner was asked again and chose <strong>option b</strong>.</p>
+<p>New decision:
+1. <strong><code>role_name</code> is the user's own role type</strong>, from one shared helper used by every caller. No role is mapped to <code>Manager</code> or <code>Waiter</code> any more.
+2. <strong>Callers that hard-code <code>Manager</code> today move to the same helper:</strong> socket reload (<code>useSocketEvents.js</code> L106, L134), reload after placing / changing an order (<code>OrderEntry.jsx</code> L1545, L1558, L3356; <code>OrderContext.jsx</code> L36), running orders in reports (<code>AllOrdersReportPage.jsx</code> L227, <code>reportService.js</code> L632). Callers that already send <code>permissions[0]</code> use the helper too, and dispatch (BUG-628) moves to it.
+3. <strong>Still unverified:</strong> that each type returns the right order list and accepts the action (running orders, confirm, cancel, ready, serve, dispatch). The owner will ask the backend in one brief question (Q-12): how each of the 6 role types behaves on each of these APIs. Q-2 is merged into Q-12 (OQ-8 merge: owner asked for one question).
+4. <strong>Open point for the backend answer:</strong> what to send for a user whose list has no role type. The earlier "no silent <code>Manager</code> fallback" idea needs the backend's view; not decided.
+5. <strong>Risk:</strong> a waiter's list that switched to all orders after a socket reload (hard-coded <code>Manager</code>) will now stay on the waiter's own orders. A <code>Billing</code> or <code>STATION</code> user gets whatever the backend returns for that type. If Q-12 shows a type behaves badly, this rule is reopened.</p>
 <h3 id="c-08-api-role_name-parameter-frozen-2026-12-18">C-08: API <code>role_name</code> parameter — FROZEN 2026-12-18</h3>
 <p>Findings:
 - Every role's list starts with its role type (<code>roleTransform.js</code> prepends it). Backend role types: <code>STATION</code>, <code>Waiter</code>, <code>Manager</code>, <code>Billing</code>, <code>Buffet</code>, <code>Delivery</code> (<code>07_all_role_list.json</code>). All 3 saved Owner logins start with <code>Manager</code>.
@@ -3139,7 +3148,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tbody>
 </table></div>
 <p>Effect: a waiter's list can switch to all orders after a socket update or after placing an order. <code>Billing</code>, <code>STATION</code>, <code>Delivery</code> and <code>Buffet</code> roles send words Flutter never sends.</p>
-<p>Owner decision:
+<p>Owner decision (<strong>points 1 and 2 superseded 2026-12-19, see the confirmation block below; points 3 and 4 still apply</strong>):
 1. <strong>Same rule as Flutter:</strong> <code>role_name</code> = <code>Manager</code> if the user's list contains <code>Manager</code>, otherwise <code>Waiter</code>. One shared rule used by every caller above, including socket reload, order-screen reload and reports. No silent <code>Manager</code> fallback.
 2. <strong>Billing and the other role types</strong> get <code>Waiter</code> unless their list contains <code>Manager</code>. A cashier who must see all orders needs <code>Manager</code> in the role.
 3. <strong>Dispatch</strong> (BUG-628) moves to the same rule.
