@@ -1,6 +1,7 @@
 # Session handover — CR-071 role gating freeze (2026-12-18)
 
 **Read first:** `memory/handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (the method). This file says where the session stopped.
+**Handover for the next agent:** `memory/handover/CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md`. Freeze the open questions OQ-1 to OQ-10 with the owner first, then C-09.
 **Role:** INVESTIGATION. Documentation only. No app code has been changed for CR-071. Do not plan, intake or implement until the owner freezes the whole report.
 
 ## Branch
@@ -41,7 +42,7 @@
 Pages for P-1, C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, N-01, N-03, N-02 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
 
 ## Next item
-C-09 — sidebar children are not checked (Settings children: Employees, Tables, Printers, Delivery). Follow the process note, one item per turn.
+First the open questions OQ-1 to OQ-10 (see `CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md`), one per turn. Then C-09 — sidebar children are not checked (Settings children: Employees, Tables, Printers, Delivery). Follow the process note, one item per turn.
 
 ## Review pages (public, remove before production deploy)
 `<REACT_APP_BACKEND_URL>/CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html`, `<REACT_APP_BACKEND_URL>/CR-071_BACKEND_BRIEF_2026_12_18.html` and one page per item `<REACT_APP_BACKEND_URL>/CR-071_<ID>_2026_12_18.html`. Rebuild with `python3 /app/memory/investigations/build_cr071_html.py` (needs `pip install markdown`).

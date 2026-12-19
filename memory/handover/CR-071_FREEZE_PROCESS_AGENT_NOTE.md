@@ -1,6 +1,7 @@
 # CR-071 Role gating — process note for any agent continuing this work
 
 **Read this first.** Latest stop point: `memory/handover/SESSION_HANDOVER_2026-12-18_CR-071_FREEZE.md`. It is the working method the owner set on 2026-12-18. Follow it exactly.
+**Handover for the next agent:** `memory/handover/CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md`. Freeze the open questions OQ-1 to OQ-10 with the owner first, then C-09.
 **Role:** INVESTIGATION (Role 6 in `control/AGENT_PROMPT_ALPHA.md`). No app code changes. No planning or intake until the owner freezes the whole document.
 
 ---
@@ -84,7 +85,8 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | C-07 `customer_management` | FROZEN 2026-12-18. 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions open. Unused line removed |
 | N-03 one key per report | PARKED 2026-12-18. Every Insights and Daily Report report gets its own key; later investigation |
 | C-08 API `role_name` | FROZEN 2026-12-18. `Manager` if the list contains `Manager`, else `Waiter`, every caller; Billing etc. get `Waiter`. Backend to reconfirm (Q-12) |
-| C-09 to C-14 | PENDING. **Next item: C-09 (sidebar children not checked)** |
+| Open questions OQ-1 to OQ-10 | PENDING. **Next: freeze them with the owner first** (next-agent handover section 4) |
+| C-09 to C-14 | PENDING. C-09 (sidebar children not checked) after the open questions |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
 Open confirmations waiting on the owner:

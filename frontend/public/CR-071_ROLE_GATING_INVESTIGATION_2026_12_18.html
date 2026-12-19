@@ -2424,7 +2424,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tr>
 </tbody>
 </table></div>
-<p>C-02 to C-07 use existing keys only (<code>printer</code>, <code>clear_payment</code>, <code>order_cancel</code>, <code>Ready</code>, <code>serve</code>).</p>
+<p>C-02 to C-07 use existing keys only (<code>printer</code>, <code>clear_payment</code>, <code>order_cancel</code>, <code>Ready</code>, <code>serve</code>, <code>customer_management</code>). C-08 is not a key.</p>
 <h3 id="n-01-day-closure-lock-on-edits-findings-decision-frozen-below">N-01: Day-closure lock on edits — findings (decision frozen below)</h3>
 <p>Owner requirement: edit and delete of expenses and purchases must be allowed only until the day is closed, the same way order payment changes are locked.</p>
 <p>Findings:</p>
@@ -2905,7 +2905,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 3. <strong>Aggregator Ready:</strong> no change.
 4. <strong>Missing key:</strong> hide the button.
 5. <strong>Roles saved with lowercase <code>ready</code> / <code>loyalty</code>:</strong> the backend counts them and renames them to <code>Ready</code> / <code>Loyalty</code> if any exist. The backend handles this.
-6. <strong>Loyalty:</strong> taken separately later. Not decided (owner answer "6 c" did not match an option; agent recorded it as "separate, later", owner to confirm whether it becomes note N-03).</p>
+6. <strong>Loyalty:</strong> taken separately later. Not decided (owner answer "6 c" did not match an option; agent recorded it as "separate, later", owner to confirm whether it becomes note N-03). <em>Update in C-07: Loyalty goes with wallet, later, together; N-03 is used for one key per report. Open question OQ-2 in the next-agent handover.</em></p>
 <p>Added to BUG-766 scope (agent recommendation, presented with question 2 of the earlier turn; owner did not object): the role form shows every key a role has, including keys it does not list, so they can be seen and unticked.</p>
 <p>Risk: a role without <code>Ready</code> / <code>serve</code> loses the Ready / Serve buttons in React. Kitchen and waiter roles must be checked before release. Roles saved with lowercase <code>ready</code> lose Ready until the backend rename.</p>
 <h3 id="c-06-role-form-missing-order_edit_access-and-swiggy_zomato_price-frozen-2026-12-18">C-06: role form missing <code>order_edit_access</code> and <code>swiggy_zomato_price</code> — FROZEN 2026-12-18</h3>
