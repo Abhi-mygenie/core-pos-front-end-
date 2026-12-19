@@ -86,6 +86,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-12-empty-search_by-frozen-2026-12-19">C-12: empty search_by — FROZEN 2026-12-19</a></li>
 <li><a href="#c-13-gst_status-type-frozen-2026-12-19">C-13: gst_status type — FROZEN 2026-12-19</a></li>
 <li><a href="#c-14-registry-says-done-code-says-not-frozen-2026-12-19">C-14: registry says done, code says not — FROZEN 2026-12-19</a></li>
+<li><a href="#n-07-delivery-orders-visible-only-to-the-assigned-employee-parked-2026-12-19">N-07: Delivery orders visible only to the assigned employee — PARKED 2026-12-19</a></li>
 <li><a href="#n-06-user-defined-landing-page-parked-2026-12-19">N-06: User-defined landing page — PARKED 2026-12-19</a></li>
 <li><a href="#n-05-move-the-local-dashboard-settings-to-server-side-settings-parked-2026-12-19">N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19</a></li>
 <li><a href="#c-08-api-role_name-parameter-confirmation-2026-12-19-rule-changed">C-08: API role_name parameter — confirmation 2026-12-19 (rule changed)</a></li>
@@ -103,7 +104,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: G-19 / G-20 / E-07 (delivery-order visibility by employee), G-57 (<code>physicalqty_master</code>), R-05 (<code>room_report</code>). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; parked: N-07 (delivery-order visibility by employee, G-19 / G-20 / E-07); not yet taken: G-57 (<code>physicalqty_master</code>), R-05 (<code>room_report</code>). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -113,7 +114,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><strong>Route protection is the largest gap.</strong> Only the report routes check a permission. <code>/menu</code>, <code>/settings</code>, <code>/restaurant-settings</code>, <code>/employees</code>, <code>/inventory-*</code>, <code>/recipes</code>, <code>/expenses</code>, <code>/credit</code>, <code>/day-closure</code>, <code>/aggregator/setup</code>, <code>/delivery-management</code>, <code>/local-printer-setup</code> and all <code>/pms/*</code> open for any logged-in user who types the URL (BUG-720, still open).</li>
 <li><strong>There are 14 conflicts inside the current React gating</strong> (section 4). The most serious: React uses <code>print_icon</code> for every print where Flutter uses <code>printer</code>; the sidebar uses <code>pos</code> where Flutter uses <code>order</code>, <code>expence</code> and others; the Add Role form saves <code>ready</code> and <code>loyalty</code> while the backend key is <code>Ready</code> and <code>Loyalty</code>; and the table-view cards (<code>TableCard</code>) ignore every permission passed to them.</li>
 <li><strong>Landing screen:</strong> React sends every user to <code>/dashboard</code>. Flutter sends a user without <code>order</code> to reports and a billing user to billing.</li>
-<li><strong>22 owner decisions</strong> are listed in section 9. <strong>State at 2026-12-19:</strong> 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. <strong>4 are pending, waiting for the owner's team or the backend:</strong> OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered. <strong>Also not yet taken (found in the 2026-12-19 revalidation, rows still without a decision):</strong> G-19 / G-20 / E-07 (delivery-order visibility by employee, <code>delivery_man</code> and <code>show_online_order</code>), G-57 (<code>physicalqty_master</code>, physical-quantity fields on stock) and R-05 (<code>room_report</code>).</li>
+<li><strong>22 owner decisions</strong> are listed in section 9. <strong>State at 2026-12-19:</strong> 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. <strong>4 are pending, waiting for the owner's team or the backend:</strong> OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered. <strong>Also found in the 2026-12-19 revalidation:</strong> G-19 / G-20 / E-07 (delivery-order visibility by employee) are parked as note N-07; G-57 (<code>physicalqty_master</code>, physical-quantity fields on stock) and R-05 (<code>room_report</code>) are not yet taken.</li>
 </ul>
 <p>Confidence: HIGH for what React does today (read from code, file and line given). HIGH for what Flutter does (taken from the owner's handover; the Flutter source was not available to me). Nothing was tested at runtime with a low-rights login.</p>
 <hr />
@@ -418,7 +419,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tr>
 </tbody>
 </table></div>
-<p>Other frozen items: rule <a href="CR-071_P-1_2026_12_18.html">P-1</a> (one function, one permission) and <a href="CR-071_N-01_2026_12_18.html">N-01</a> (day lock). Parked: <a href="CR-071_N-02_2026_12_18.html">N-02</a> (actions inside the remaining sidebar sections) <a href="CR-071_N-03_2026_12_18.html">N-03</a> (one key per report in Insights and Daily Report) and <a href="CR-071_N-04_2026_12_18.html">N-04</a> (Wallet and Loyalty) and <a href="CR-071_N-05_2026_12_18.html">N-05</a> (move local dashboard settings to the server; separate CR) and <a href="CR-071_N-06_2026_12_18.html">N-06</a> (user-defined landing page). Details in section 13.</p>
+<p>Other frozen items: rule <a href="CR-071_P-1_2026_12_18.html">P-1</a> (one function, one permission) and <a href="CR-071_N-01_2026_12_18.html">N-01</a> (day lock). Parked: <a href="CR-071_N-02_2026_12_18.html">N-02</a> (actions inside the remaining sidebar sections) <a href="CR-071_N-03_2026_12_18.html">N-03</a> (one key per report in Insights and Daily Report) and <a href="CR-071_N-04_2026_12_18.html">N-04</a> (Wallet and Loyalty) and <a href="CR-071_N-05_2026_12_18.html">N-05</a> (move local dashboard settings to the server; separate CR) <a href="CR-071_N-06_2026_12_18.html">N-06</a> (user-defined landing page) and <a href="CR-071_N-07_2026_12_18.html">N-07</a> (delivery orders visible only to the assigned employee). Details in section 13.</p>
 <p>Backend brief: <code>backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md</code> (<a href="CR-071_BACKEND_BRIEF_2026_12_18.html">open the brief</a>).</p>
 <p>Printer discussion brief for the owner's team: <code>backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md</code> (<a href="CR-071_PRINTER_TEAM_BRIEF_2026_12_19.html">open the printer brief</a>). Current handover for the next agent: <code>handover/CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md</code>. Process note: <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code>.</p>
 <hr />
@@ -645,7 +646,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td class="miss">❌</td>
 <td>When <code>deliveryAssign</code> is on and the user has <code>delivery_man</code>, show only delivery orders where rider = this employee</td>
 <td>Filter list</td>
-<td>CR-579 (related idea) <strong>NOT YET TAKEN (2026-12-19): delivery-order visibility by employee, with G-20 and E-07. Out of scope of G-21.</strong></td>
+<td>CR-579 (related idea) <strong>Parked 2026-12-19 (owner, option b): note N-07, next phase.</strong></td>
 </tr>
 <tr>
 <td>G-20</td>
@@ -655,7 +656,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td class="miss">❌</td>
 <td>Applies with G-19</td>
 <td>Filter list</td>
-<td>— <strong>NOT YET TAKEN (2026-12-19): see G-19.</strong></td>
+<td>— <strong>Parked 2026-12-19: N-07 (see G-19).</strong></td>
 </tr>
 <tr>
 <td>G-21</td>
@@ -1175,7 +1176,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Limits orders, prints and delivery to this person</td>
 <td>Sent in payloads. No visibility filter found.</td>
 <td class="part">🟡</td>
-<td>Needed for G-19 to G-21 <strong>NOT YET TAKEN (2026-12-19): see G-19.</strong></td>
+<td>Needed for G-19 to G-21 <strong>Parked 2026-12-19: N-07 (see G-19).</strong></td>
 </tr>
 <tr>
 <td>E-08</td>
@@ -2351,7 +2352,7 @@ Confidence: HIGH (code traced; not runtime-tested with a low-rights login)
 FE fix: yes, about 20 files (section 11 lists the additions of 2026-12-19). Backend ask: yes, brief Q-1 to Q-18 and the printer brief.
 Planning skip eligible: NO (CRITICAL, hotspots, financial). Full gate cycle.
 Retroactive candidates: none. Registry drift: BUG-470, CR-396, BUG-721.
-Next: the 3 untaken gate rows (G-19 / G-20 / E-07, G-57, R-05) are decided with the owner, the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
+Next: the 2 untaken gate rows (G-57, R-05) are decided with the owner, the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
 </code></pre>
 <hr />
 <h2 id="13-freeze-log-owner-decisions-recorded-as-they-are-made">13. Freeze log (owner decisions, recorded as they are made)</h2>
@@ -3284,6 +3285,10 @@ OD-19 (Billing / prepaid landing) stays as in section 5.9; no billing screen exi
 2. <strong>CR-396</strong> is marked "backend done, frontend open", covered by the delivery and serve rows (G-19, R-03).
 3. <strong>BUG-721</strong> stays open with its widened scope (C-04).
 4. The registry is edited only when the whole document is frozen (handover: update the CR-071 registry entry, then INTAKE re-scopes CR-071, then PLANNING Gate 2). This block is the note for that step. No registry change is made now.</p>
+<h3 id="n-07-delivery-orders-visible-only-to-the-assigned-employee-parked-2026-12-19">N-07: Delivery orders visible only to the assigned employee — PARKED 2026-12-19</h3>
+<p>Owner decision (option b, rows G-19, G-20, E-07): not now; taken in the next phase. The owner added that the delivery-man app is the Flutter app, but still considers filtering by assigned employee the right behaviour for the future.</p>
+<p>What is known (code checked 2026-12-19): in Flutter, when <code>delivery_assign</code> is on, a user with <code>delivery_man</code> sees only the delivery orders assigned to them (rider = their <code>emp_id</code>), and <code>show_online_order</code> also lets them see unassigned online orders. React has no such filter, so every user sees every delivery order. The order data already carries the assigned rider (<code>deliveryManId</code>, <code>orderTransform.js</code> L337), so the filter is possible. Backend role list: <code>delivery_man</code> = "Delivery Man, access to delivery personnel" (id 25), <code>show_online_order</code> = "Permission to show online orders" (id 20). React's role form labels <code>delivery_man</code> "Assign Riders"; the backend label replaces it after BUG-766. <code>Delivery</code> logins are blocked in React (OD-03), so riders use the Flutter app.</p>
+<p>Not decided, for the later phase: whether to apply the filter, how it affects dashboard lists, counters and socket updates (HIGH-risk area), and what <code>show_online_order</code> should do in React. Related: G-21 (assign gate, frozen), C-14 (CR-396), OD-03.</p>
 <h3 id="n-06-user-defined-landing-page-parked-2026-12-19">N-06: User-defined landing page — PARKED 2026-12-19</h3>
 <p>Owner requirement (C-10): ideally any user can choose what their landing page is, when they have the <code>order</code> right. For now the landing page is fixed by the C-10 rule (<code>/dashboard</code> for a user with <code>order</code>; first report page, else a "No access" page, for a user without <code>order</code>).</p>
 <p>Not decided, for the later CR: whose choice it is (the user's own, or set by the owner per role); where it is stored (server-side, like N-05, not device-local); which pages can be chosen (only pages the user's keys allow); how it interacts with the Flutter landing rules (STATION, Delivery, Billing, Buffet). The owner's wording was brief ("when he has order right"); this reading is the agent's and needs confirming when the CR is created.</p>

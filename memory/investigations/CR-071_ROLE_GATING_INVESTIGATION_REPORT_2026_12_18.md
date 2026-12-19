@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: G-19 / G-20 / E-07 (delivery-order visibility by employee), G-57 (`physicalqty_master`), R-05 (`room_report`). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; parked: N-07 (delivery-order visibility by employee, G-19 / G-20 / E-07); not yet taken: G-57 (`physicalqty_master`), R-05 (`room_report`). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -15,7 +15,7 @@
 - **Route protection is the largest gap.** Only the report routes check a permission. `/menu`, `/settings`, `/restaurant-settings`, `/employees`, `/inventory-*`, `/recipes`, `/expenses`, `/credit`, `/day-closure`, `/aggregator/setup`, `/delivery-management`, `/local-printer-setup` and all `/pms/*` open for any logged-in user who types the URL (BUG-720, still open).
 - **There are 14 conflicts inside the current React gating** (section 4). The most serious: React uses `print_icon` for every print where Flutter uses `printer`; the sidebar uses `pos` where Flutter uses `order`, `expence` and others; the Add Role form saves `ready` and `loyalty` while the backend key is `Ready` and `Loyalty`; and the table-view cards (`TableCard`) ignore every permission passed to them.
 - **Landing screen:** React sends every user to `/dashboard`. Flutter sends a user without `order` to reports and a billing user to billing.
-- **22 owner decisions** are listed in section 9. **State at 2026-12-19:** 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. **4 are pending, waiting for the owner's team or the backend:** OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered. **Also not yet taken (found in the 2026-12-19 revalidation, rows still without a decision):** G-19 / G-20 / E-07 (delivery-order visibility by employee, `delivery_man` and `show_online_order`), G-57 (`physicalqty_master`, physical-quantity fields on stock) and R-05 (`room_report`).
+- **22 owner decisions** are listed in section 9. **State at 2026-12-19:** 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. **4 are pending, waiting for the owner's team or the backend:** OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered. **Also found in the 2026-12-19 revalidation:** G-19 / G-20 / E-07 (delivery-order visibility by employee) are parked as note N-07; G-57 (`physicalqty_master`, physical-quantity fields on stock) and R-05 (`room_report`) are not yet taken.
 
 Confidence: HIGH for what React does today (read from code, file and line given). HIGH for what Flutter does (taken from the owner's handover; the Flutter source was not available to me). Nothing was tested at runtime with a low-rights login.
 
@@ -101,7 +101,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-13](CR-071_C-13_2026_12_18.html) | `gst_status` type | React will accept `true`, `'true'` and `1` as GST on (not only boolean `true`). Backend still asked to confirm the type (Q-3). | **FROZEN 2026-12-19** |
 | [C-14](CR-071_C-14_2026_12_18.html) | Registry says done, code says not | BUG-470 moves back to open (covered by G-11); CR-396 marked backend done, frontend open; BUG-721 stays open with its widened scope (C-04). Registry edit happens when the whole document is frozen. | **FROZEN 2026-12-19** |
 
-Other frozen items: rule [P-1](CR-071_P-1_2026_12_18.html) (one function, one permission) and [N-01](CR-071_N-01_2026_12_18.html) (day lock). Parked: [N-02](CR-071_N-02_2026_12_18.html) (actions inside the remaining sidebar sections) [N-03](CR-071_N-03_2026_12_18.html) (one key per report in Insights and Daily Report) and [N-04](CR-071_N-04_2026_12_18.html) (Wallet and Loyalty) and [N-05](CR-071_N-05_2026_12_18.html) (move local dashboard settings to the server; separate CR) and [N-06](CR-071_N-06_2026_12_18.html) (user-defined landing page). Details in section 13.
+Other frozen items: rule [P-1](CR-071_P-1_2026_12_18.html) (one function, one permission) and [N-01](CR-071_N-01_2026_12_18.html) (day lock). Parked: [N-02](CR-071_N-02_2026_12_18.html) (actions inside the remaining sidebar sections) [N-03](CR-071_N-03_2026_12_18.html) (one key per report in Insights and Daily Report) and [N-04](CR-071_N-04_2026_12_18.html) (Wallet and Loyalty) and [N-05](CR-071_N-05_2026_12_18.html) (move local dashboard settings to the server; separate CR) [N-06](CR-071_N-06_2026_12_18.html) (user-defined landing page) and [N-07](CR-071_N-07_2026_12_18.html) (delivery orders visible only to the assigned employee). Details in section 13.
 
 Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([open the brief](CR-071_BACKEND_BRIEF_2026_12_18.html)).
 
@@ -141,8 +141,8 @@ Printer discussion brief for the owner's team: `backend_briefs/CR-071_PRINTER_TE
 | G-16 | `merge_table` | Merge control | `OrderEntry.jsx` L358, L2124; `OrderCard.jsx` L620 | ✅ | Keep | Hide (as today) | — |
 | G-17 | `transfer_table` | Move order to another table | `OrderEntry.jsx` L357, L2112; `OrderCard.jsx` L637 | ✅ | Keep. Flutter disables, React hides: accept the difference (OD-12). | Hide (as today) | — **OD-12 decided a (2026-12-19): keep hide** |
 | G-18 | `food_transfer` | Move items between orders | `OrderEntry.jsx` L359, L3030; `CartPanel.jsx` L69; `OrderCard.jsx` L787 | ✅ | Keep | Hide (as today) | — |
-| G-19 | `delivery_man` | With `delivery_assign` Yes, show only orders assigned to this employee | Not checked. No filtering by employee. | ❌ | When `deliveryAssign` is on and the user has `delivery_man`, show only delivery orders where rider = this employee | Filter list | CR-579 (related idea) **NOT YET TAKEN (2026-12-19): delivery-order visibility by employee, with G-20 and E-07. Out of scope of G-21.** |
-| G-20 | `show_online_order` | With `delivery_assign` Yes, also see unassigned online orders | Not checked | ❌ | Applies with G-19 | Filter list | — **NOT YET TAKEN (2026-12-19): see G-19.** |
+| G-19 | `delivery_man` | With `delivery_assign` Yes, show only orders assigned to this employee | Not checked. No filtering by employee. | ❌ | When `deliveryAssign` is on and the user has `delivery_man`, show only delivery orders where rider = this employee | Filter list | CR-579 (related idea) **Parked 2026-12-19 (owner, option b): note N-07, next phase.** |
+| G-20 | `show_online_order` | With `delivery_assign` Yes, also see unassigned online orders | Not checked | ❌ | Applies with G-19 | Filter list | — **Parked 2026-12-19: N-07 (see G-19).** |
 | G-21 | `assign_online_order` | With `delivery_assign` Yes, needed to edit / collect a delivery order | Not checked. Assign / Dispatch buttons open (`OrderCard` L1197-1271, `TableCard` L595-710). | ❌ | When `deliveryAssign` is on: edit, collect and assign-rider on a delivery order need this key | Hide | — **Decided 2026-12-19 (owner, a): when `delivery_assign` is ON, on a delivery order Assign Rider, Reassign, Change, Edit and Collect (with `clear_payment`) need `assign_online_order`, hidden when missing. When OFF nothing changes (Dispatch as today). Backend grant: Q-18.** |
 | G-22 | `table_view` | Fetch table list and live table updates | Not checked | ❌ | Table view toggle and table grid need `table_view`; without it the user gets order view only (OD-13) | Hide toggle | — **OD-13 decided (2026-12-19): no change this phase; view managed from Dashboard Display; revisit in N-05** |
 | G-23 | `order_unpaid` | Unpaid actions on paid / tab / room | `AllOrdersReportPage.jsx` L607; `OrderReportBetaPage.jsx` L790; `RoomOrdersReportPage.jsx` L385; `CreditCustomerDetailSheet.jsx` L224 | ✅ | Keep | Hide (as today) | CR-515, CR-526 |
@@ -221,7 +221,7 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 | E-04 | `default_user` | With `printing_option` Fixed, this user prints | Parsed as `isDefaultUser` (`profileTransform.js` L96), **zero consumers** | ❌ | OD-07: React prints through printer agents, so this may not apply |
 | E-05 | `bill_user_view` | Billing experience without the `Billing` role | Only in the employee edit form | ❌ | Landing rule 5.9 |
 | E-06 | `edc_user` | Pine Labs on-device payment | Not read | ➖ | None unless EDC is planned for React |
-| E-07 | `emp_id` | Limits orders, prints and delivery to this person | Sent in payloads. No visibility filter found. | 🟡 | Needed for G-19 to G-21 **NOT YET TAKEN (2026-12-19): see G-19.** |
+| E-07 | `emp_id` | Limits orders, prints and delivery to this person | Sent in payloads. No visibility filter found. | 🟡 | Needed for G-19 to G-21 **Parked 2026-12-19: N-07 (see G-19).** |
 | E-08 | `category_ids` | Only these menu categories are shown | Not applied to the POS menu | ❌ | Filter the category panel by `category_ids` (OD-08: an empty list hides everything in Flutter) **OD-08 (2026-12-19): React will apply it; empty-list meaning open (Q-13)** |
 | E-09 | `auto_kot_id` | Only listed employees auto-print aggregator KOT / bill | Config screen only. The runtime pop-out reads the restaurant flags and not the allow-list (`AggregatorOrderPopOut.jsx` L69). | ❌ | Auto-print only when `auto_kot_id` contains this employee (OD-09) |
 | E-10 | `employee_last_order_id` | Offline order numbering | Not read | ➖ | None (no offline orders) |
@@ -517,7 +517,7 @@ Confidence: HIGH (code traced; not runtime-tested with a low-rights login)
 FE fix: yes, about 20 files (section 11 lists the additions of 2026-12-19). Backend ask: yes, brief Q-1 to Q-18 and the printer brief.
 Planning skip eligible: NO (CRITICAL, hotspots, financial). Full gate cycle.
 Retroactive candidates: none. Registry drift: BUG-470, CR-396, BUG-721.
-Next: the 3 untaken gate rows (G-19 / G-20 / E-07, G-57, R-05) are decided with the owner, the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
+Next: the 2 untaken gate rows (G-57, R-05) are decided with the owner, the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
 ```
 
 ---
@@ -1000,6 +1000,14 @@ Owner decision (option a):
 2. **CR-396** is marked "backend done, frontend open", covered by the delivery and serve rows (G-19, R-03).
 3. **BUG-721** stays open with its widened scope (C-04).
 4. The registry is edited only when the whole document is frozen (handover: update the CR-071 registry entry, then INTAKE re-scopes CR-071, then PLANNING Gate 2). This block is the note for that step. No registry change is made now.
+
+### N-07: Delivery orders visible only to the assigned employee — PARKED 2026-12-19
+
+Owner decision (option b, rows G-19, G-20, E-07): not now; taken in the next phase. The owner added that the delivery-man app is the Flutter app, but still considers filtering by assigned employee the right behaviour for the future.
+
+What is known (code checked 2026-12-19): in Flutter, when `delivery_assign` is on, a user with `delivery_man` sees only the delivery orders assigned to them (rider = their `emp_id`), and `show_online_order` also lets them see unassigned online orders. React has no such filter, so every user sees every delivery order. The order data already carries the assigned rider (`deliveryManId`, `orderTransform.js` L337), so the filter is possible. Backend role list: `delivery_man` = "Delivery Man, access to delivery personnel" (id 25), `show_online_order` = "Permission to show online orders" (id 20). React's role form labels `delivery_man` "Assign Riders"; the backend label replaces it after BUG-766. `Delivery` logins are blocked in React (OD-03), so riders use the Flutter app.
+
+Not decided, for the later phase: whether to apply the filter, how it affects dashboard lists, counters and socket updates (HIGH-risk area), and what `show_online_order` should do in React. Related: G-21 (assign gate, frozen), C-14 (CR-396), OD-03.
 
 ### N-06: User-defined landing page — PARKED 2026-12-19
 

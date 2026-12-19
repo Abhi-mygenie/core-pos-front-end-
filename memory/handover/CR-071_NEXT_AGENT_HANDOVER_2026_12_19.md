@@ -43,6 +43,7 @@
 | N-04 | Wallet (`virtual_wallet`) and Loyalty, together. | `CR-071_N-04_2026_12_18.html` |
 | N-05 | Move the local Dashboard Display settings to the server (separate CR; gating in its phase two). | `CR-071_N-05_2026_12_18.html` |
 | N-06 | User-defined landing page (separate CR; server-side). | `CR-071_N-06_2026_12_18.html` |
+| N-07 | Delivery orders visible only to the assigned employee (G-19, G-20, E-07; `delivery_man`, `show_online_order`; parked 2026-12-19, next phase). | `CR-071_N-07_2026_12_18.html` |
 
 ## 4. Report section 9 (owner decisions OD-01 to OD-22): status
 
@@ -52,7 +53,7 @@
 | **Pending, waiting for the owner's team** | **OD-07** (`default_user`, `printing_option`) and **OD-09** (aggregator `auto_kot_id` allow-list), with printer questions Q-P3 to Q-P6: see `backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`. Only the open printer points are held; the frozen printer gates stay in the release. |
 | **Pending, owner asking the backend** | **OD-08 part 2** (what an empty `category_ids` means; part 1 decided: React applies `category_ids`) with Q-13. The owner believes the backend auto-fills all categories and unneeded ones are removed. |
 | **Pending, owner asking the backend and the Flutter POS team** | **OD-11 / G-14** (the `confirm_order` gate and what a user without it sees) with Q-16. Not decided; C-04 keeps Confirm out of the card gates until then. |
-| **Not yet taken (found in the 2026-12-19 revalidation; the rows have no decision yet)** | **G-19 / G-20 / E-07**: show delivery orders only to the assigned employee (`delivery_man`) and unassigned online orders (`show_online_order`) when `delivery_assign` is on; **G-57**: `physicalqty_master` (physical-quantity fields on add stock); **R-05**: `room_report` (gate Room Orders report and Room Transfers). OD-01 to OD-22 are all taken. |
+| **Not yet taken (found in the 2026-12-19 revalidation; the rows have no decision yet)** | **G-57**: `physicalqty_master` (physical-quantity fields on add stock); **R-05**: `room_report` (gate Room Orders report and Room Transfers). OD-01 to OD-22 are all taken. |
 
 ## 5. New keys for the backend (all names confirmed by the owner)
 
