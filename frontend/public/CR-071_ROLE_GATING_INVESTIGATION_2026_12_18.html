@@ -444,7 +444,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Opens KDS (or token display)</td>
 <td>No KDS screen. Not checked.</td>
 <td class="na">➖</td>
-<td>None. Decide what a <code>STATION</code> login sees in React (OD-03).</td>
+<td>None. <strong>Decided (OD-03, 2026-12-19): a <code>STATION</code> login is blocked in React with "Please use the mobile app".</strong></td>
 <td>—</td>
 <td>—</td>
 </tr>
@@ -464,7 +464,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Delivery-boy dashboard</td>
 <td>No such screen</td>
 <td class="na">➖</td>
-<td>None (OD-03)</td>
+<td>None. <strong>Decided (OD-03, 2026-12-19): a <code>Delivery</code> login is blocked with "Please use the mobile app".</strong></td>
 <td>—</td>
 <td>—</td>
 </tr>
@@ -1587,14 +1587,14 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>KDS / token display</td>
 <td>KDS / token display</td>
 <td><code>/dashboard</code></td>
-<td>OD-03</td>
+<td>OD-03 decided 2026-12-19: login blocked, "Please use the mobile app"</td>
 </tr>
 <tr>
 <td><code>Delivery</code></td>
 <td>Delivery dashboard</td>
 <td>Delivery dashboard</td>
 <td><code>/dashboard</code></td>
-<td>OD-03</td>
+<td>OD-03 decided 2026-12-19: login blocked, "Please use the mobile app"</td>
 </tr>
 <tr>
 <td><code>Billing</code> or <code>bill_user_view</code> Yes</td>
@@ -2119,7 +2119,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-03</strong></td>
 <td><code>STATION</code>, <code>Delivery</code>, <code>Buffet</code> logins in React</td>
 <td>a) Block with "use the mobile app" b) Let them in as today</td>
-<td>a</td>
+<td>a <strong>Decided 2026-12-19 (owner): a. React blocks these logins with "Please use the mobile app".</strong></td>
 </tr>
 <tr>
 <td><strong>OD-04</strong></td>
@@ -3231,7 +3231,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 1. A user with <code>order</code> lands on <code>/dashboard</code>, as today.
 2. A user without <code>order</code> lands on the first report page they may open (Flutter's rule; section 5.9).
 3. A user with no report access either sees a simple "No access to this page" screen with a Logout button.
-OD-19 (Billing / prepaid landing) and the STATION / Delivery landing (OD-03) stay as decided in section 5.9; no billing screen exists in React.</p>
+OD-19 (Billing / prepaid landing) stays as in section 5.9; no billing screen exists in React. <code>STATION</code>, <code>Delivery</code> and <code>Buffet</code> logins are blocked at login (OD-03, 2026-12-19), so they never reach a landing.</p>
 <p><strong>Ideal, later (owner):</strong> any user should be able to define what the landing page is, when they have <code>order</code>. Parked as note N-06.</p>
 <p>Consequences: roles lose direct-URL access to pages they have no key for; the sidebar and routes stay in step. Risk: roles that got a section only through the old <code>pos</code> key keep access until the new keys are granted (OQ-6, one-time grant), then lose nothing they should have. BUG-720 is unblocked once the redirect target is decided.</p>
 <h3 id="c-11-aggregator-section-has-no-permission-frozen-2026-12-19">C-11: Aggregator section has no permission — FROZEN 2026-12-19</h3>

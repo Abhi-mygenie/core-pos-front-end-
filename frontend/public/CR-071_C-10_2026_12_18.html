@@ -138,6 +138,6 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 1. A user with <code>order</code> lands on <code>/dashboard</code>, as today.
 2. A user without <code>order</code> lands on the first report page they may open (Flutter's rule; section 5.9).
 3. A user with no report access either sees a simple "No access to this page" screen with a Logout button.
-OD-19 (Billing / prepaid landing) and the STATION / Delivery landing (OD-03) stay as decided in section 5.9; no billing screen exists in React.</p>
+OD-19 (Billing / prepaid landing) stays as in section 5.9; no billing screen exists in React. <code>STATION</code>, <code>Delivery</code> and <code>Buffet</code> logins are blocked at login (OD-03, 2026-12-19), so they never reach a landing.</p>
 <p><strong>Ideal, later (owner):</strong> any user should be able to define what the landing page is, when they have <code>order</code>. Parked as note N-06.</p>
 <p>Consequences: roles lose direct-URL access to pages they have no key for; the sidebar and routes stay in step. Risk: roles that got a section only through the old <code>pos</code> key keep access until the new keys are granted (OQ-6, one-time grant), then lose nothing they should have. BUG-720 is unblocked once the redirect target is decided.</p></main></div></body></html>

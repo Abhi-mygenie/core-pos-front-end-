@@ -33,6 +33,7 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
+- OD-03 decided 2026-12-19: `STATION`, `Delivery`, `Buffet` logins are blocked in React with "Please use the mobile app".
 - C-14 FROZEN 2026-12-19: BUG-470 back to open (G-11); CR-396 backend done / frontend open; BUG-721 open (widened by C-04); registry edit at the end.
 - C-13 FROZEN 2026-12-19: React accepts `true`, `'true'` and `1` for `gst_status`; Q-3 stays.
 - C-12 FROZEN 2026-12-19: empty or missing `search_by` keeps React's behaviour (search all four fields); deliberate difference from Flutter.

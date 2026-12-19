@@ -98,7 +98,7 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | C-12 empty `search_by` | FROZEN 2026-12-19. Keep React behaviour (empty or missing = all four fields); deliberate difference from Flutter |
 | C-13 `gst_status` type | FROZEN 2026-12-19. React accepts `true`, `'true'` and `1` as GST on; backend asked to confirm the type (Q-3) |
 | C-14 registry drift | FROZEN 2026-12-19. BUG-470 back to open (G-11); CR-396 backend done / frontend open; BUG-721 open (widened). Registry edited at the end |
-| Report sections 5 to 9 | PENDING. **Next: go through the gate matrix, bug map, hyperlinks, backend points and OD-01 to OD-22 with the owner** |
+| Report sections 5 to 9 | IN PROGRESS. Decided 2026-12-19: OD-03 a (`STATION`, `Delivery`, `Buffet` logins blocked: "Please use the mobile app"). Remaining: OD-04, 07, 08, 09, 10, 11, 12, 13, 18, 19, 22, then G-14 Confirm and G-21 Assign / Dispatch gates. **Next: go through the gate matrix, bug map, hyperlinks, backend points and OD-01 to OD-22 with the owner** |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
 Open confirmations waiting on the owner:

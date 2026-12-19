@@ -116,9 +116,9 @@ Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([op
 
 | ID | Token | Flutter | React today | Status | Proposed gate in React | Behaviour | Linked |
 |---|---|---|---|---|---|---|---|
-| G-01 | `STATION` | Opens KDS (or token display) | No KDS screen. Not checked. | ➖ | None. Decide what a `STATION` login sees in React (OD-03). | — | — |
+| G-01 | `STATION` | Opens KDS (or token display) | No KDS screen. Not checked. | ➖ | None. **Decided (OD-03, 2026-12-19): a `STATION` login is blocked in React with "Please use the mobile app".** | — | — |
 | G-02 | `token_display` | With `STATION`, opens token display | No token display screen. Key is in the role form only. | ➖ | None | — | — |
-| G-03 | `Delivery` | Delivery-boy dashboard | No such screen | ➖ | None (OD-03) | — | — |
+| G-03 | `Delivery` | Delivery-boy dashboard | No such screen | ➖ | None. **Decided (OD-03, 2026-12-19): a `Delivery` login is blocked with "Please use the mobile app".** | — | — |
 | G-04 | `Billing` | Billing dashboard; offline printers only | No billing dashboard. No printer filter (`profileTransform.js` L308-318 keeps all printers). | ➖ / ❌ | Landing rule in 5.9. Printer filter is OD-04. | — | — |
 | G-05 | `Waiter` | Splash branch and logo | Not checked | ➖ | None | — | — |
 | G-06 | `Manager` | All orders, `role_name=Manager` on APIs | `permissions[0]` sent instead (C-08) | 🟡 | Send the user's own role type from one shared helper used by every caller (changed 2026-12-19, OQ-8; earlier rule `Manager` else `Waiter` superseded). **Frozen in C-08** | n/a (API) | BUG-628 |
@@ -312,8 +312,8 @@ The ❌ rows in 5.8 are feature switches, not role gates. They are listed becaus
 
 | Condition | Flutter sign-in | Flutter splash (reload) | React today | Proposal for React |
 |---|---|---|---|---|
-| `STATION` (+ `token_display`) | KDS / token display | KDS / token display | `/dashboard` | OD-03 |
-| `Delivery` | Delivery dashboard | Delivery dashboard | `/dashboard` | OD-03 |
+| `STATION` (+ `token_display`) | KDS / token display | KDS / token display | `/dashboard` | OD-03 decided 2026-12-19: login blocked, "Please use the mobile app" |
+| `Delivery` | Delivery dashboard | Delivery dashboard | `/dashboard` | OD-03 decided 2026-12-19: login blocked, "Please use the mobile app" |
 | `Billing` or `bill_user_view` Yes | Billing dashboard | Beach billing (also for prepaid) | `/dashboard` | OD-19: React has no billing dashboard |
 | No `order` | Reports (`PrintReport`) | Reports | `/dashboard` | Send to the first report the user may open. If none, show a "no access" page |
 | Has `order` | Table view | Table view | `/dashboard` | `/dashboard` |
@@ -442,7 +442,7 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 |---|---|---|---|
 | **OD-01** | Sidebar and Dashboard: replace `pos` with the Flutter keys? | a) Replace b) Keep `pos` c) Require both | a. **Decided in C-01 (2026-12-18): replaced, with new keys; `pos` stays until a new key exists** |
 | **OD-02** | Print gate | a) `printer` for all printing, `print_icon` only for the card icon (Flutter) b) Keep `print_icon` for everything c) Either key allows printing | c for one release, then a. Roles set up for either app keep working. **Decided in C-02: `printer` is the one key for every print; `print_icon` or `printer` accepted for one release** |
-| **OD-03** | `STATION`, `Delivery`, `Buffet` logins in React | a) Block with "use the mobile app" b) Let them in as today | a |
+| **OD-03** | `STATION`, `Delivery`, `Buffet` logins in React | a) Block with "use the mobile app" b) Let them in as today | a **Decided 2026-12-19 (owner): a. React blocks these logins with "Please use the mobile app".** |
 | **OD-04** | Billing users see offline printers only | a) Copy b) Skip (React uses printer agents) | b |
 | **OD-05** | `clear_payment` meaning | a) Flutter meaning; Collect moves to `bill` b) Keep React meaning | a. **Decided in C-03: `clear_payment` is the one gate for collecting and clearing any payment; `bill` or `clear_payment` accepted for one release** |
 | **OD-06** | Per-report keys | a) Apply the mapping in 5.4 b) Keep `report` + `show_daily_report` only | a, after the owner checks the mapping. **Decided in C-07 / N-03: parked until after C-14 and sections 5-9; `report` + `show_daily_report` stay for now** |
@@ -924,7 +924,7 @@ Owner decision (option a): **one rule, every page needs the same key as its side
 1. A user with `order` lands on `/dashboard`, as today.
 2. A user without `order` lands on the first report page they may open (Flutter's rule; section 5.9).
 3. A user with no report access either sees a simple "No access to this page" screen with a Logout button.
-OD-19 (Billing / prepaid landing) and the STATION / Delivery landing (OD-03) stay as decided in section 5.9; no billing screen exists in React.
+OD-19 (Billing / prepaid landing) stays as in section 5.9; no billing screen exists in React. `STATION`, `Delivery` and `Buffet` logins are blocked at login (OD-03, 2026-12-19), so they never reach a landing.
 
 **Ideal, later (owner):** any user should be able to define what the landing page is, when they have `order`. Parked as note N-06.
 

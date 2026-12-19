@@ -93,6 +93,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | OD-03 decided: React blocks `STATION`, `Delivery` and `Buffet` logins with "Please use the mobile app". No backend ask. |
 | 2026-12-19 | C-14 frozen: registry drift decided (BUG-470 back to open, CR-396 frontend open). No backend ask. |
 | 2026-12-19 | C-13 frozen: React will accept `true`, `'true'` and `1` for `gst_status`; Q-3 still asks the backend to confirm the type. |
 | 2026-12-19 | C-12 frozen: empty `search_by` keeps React's all-fields behaviour. No backend ask. |
