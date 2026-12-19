@@ -25,14 +25,14 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </style></head><body><div class="wrap">
 <nav data-testid="report-toc"><div class="t">Contents</div><div class="toc">
 <ul>
-<li><a href="#c-10-sidebar-and-routes-disagree-bug-720-partly-frozen-2026-12-19">C-10: sidebar and routes disagree (BUG-720) — PARTLY FROZEN 2026-12-19</a></li>
+<li><a href="#c-10-sidebar-and-routes-disagree-bug-720-frozen-2026-12-19">C-10: sidebar and routes disagree (BUG-720) — FROZEN 2026-12-19</a></li>
 </ul>
 </div>
 </nav>
 <main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_C-10_2026_12_18.md">Markdown file</a></div><h1 id="cr-071-c-10-review-page">CR-071 — C-10 review page</h1>
 <p><strong>Generated copy</strong> of the C-10 entry in section 13 (Freeze log) of the <a href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">investigation report</a>. Section 13 is the source; do not edit this page.</p>
 <hr />
-<h2 id="c-10-sidebar-and-routes-disagree-bug-720-partly-frozen-2026-12-19">C-10: sidebar and routes disagree (BUG-720) — PARTLY FROZEN 2026-12-19</h2>
+<h2 id="c-10-sidebar-and-routes-disagree-bug-720-frozen-2026-12-19">C-10: sidebar and routes disagree (BUG-720) — FROZEN 2026-12-19</h2>
 <p>Findings (code checked 2026-12-19, <code>App.js</code>, <code>components/guards/PermissionRoute.jsx</code>, <code>Sidebar.jsx</code> L41-52):
 - The sidebar hides a section when the key is missing, but the pages behind the links check only that the user is logged in. Typing the address opens the page (hidden link, open URL).
 - A guard already exists: <code>PermissionRoute</code> redirects a user without the key to <code>/dashboard</code>. It protects only the report routes (<code>/reports/*</code>, <code>/reports-module/*</code>).
@@ -134,5 +134,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tr>
 </tbody>
 </table></div>
-<p>Not decided yet (next question in C-10): <strong>where a redirected user lands.</strong> The existing guard sends everyone to <code>/dashboard</code>, but a user without <code>order</code> cannot use <code>/dashboard</code> (C-01), which would bounce. Related earlier rows: OD-19 (landing for Billing and prepaid users), section 5.9 (landing after login).</p>
+<p><strong>Where a redirected user lands (owner: option a, for now).</strong> The existing guard sends everyone to <code>/dashboard</code>, but a user without <code>order</code> cannot use <code>/dashboard</code> (C-01), which would bounce (and <code>LoadingPage.jsx</code> also sends everyone there after login). One landing function now decides, after login and after a redirect:
+1. A user with <code>order</code> lands on <code>/dashboard</code>, as today.
+2. A user without <code>order</code> lands on the first report page they may open (Flutter's rule; section 5.9).
+3. A user with no report access either sees a simple "No access to this page" screen with a Logout button.
+OD-19 (Billing / prepaid landing) and the STATION / Delivery landing (OD-03) stay as decided in section 5.9; no billing screen exists in React.</p>
+<p><strong>Ideal, later (owner):</strong> any user should be able to define what the landing page is, when they have <code>order</code>. Parked as note N-06.</p>
 <p>Consequences: roles lose direct-URL access to pages they have no key for; the sidebar and routes stay in step. Risk: roles that got a section only through the old <code>pos</code> key keep access until the new keys are granted (OQ-6, one-time grant), then lose nothing they should have. BUG-720 is unblocked once the redirect target is decided.</p></main></div></body></html>

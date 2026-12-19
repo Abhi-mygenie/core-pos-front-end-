@@ -4,7 +4,7 @@
 **Role:** INVESTIGATION (Role 6 in `memory/control/AGENT_PROMPT_ALPHA.md`). Documentation only. **No app code changes. No planning, no intake.**
 **Branch:** `20261218_054317` on `Abhi-mygenie/core-pos-front-end-`. Work and push only on this branch.
 
-**Progress:** ALL OQ-1 to OQ-13 frozen 2026-12-19. C-10 partly frozen 2026-12-19 (rule: every page needs the same key as its sidebar item). Next: C-10 redirect target (where a redirected user lands), then C-11 to C-14.
+**Progress:** ALL OQ-1 to OQ-13 frozen 2026-12-19. C-10 frozen 2026-12-19. Next: C-11, then C-12 to C-14.
 
 **Your first job:** go through the open questions in section 4 of this file with the owner, **one question per turn**, and freeze each one: first OQ-1 to OQ-10 (P-1, C-01 to C-08, N-01 to N-03), then OQ-11 to OQ-13 (C-09, which is partly frozen). Only when every question in section 4 is frozen, parked or dropped by the owner do you move to **C-10**.
 
@@ -42,7 +42,7 @@ Before you start, summarise your understanding to the owner and wait for approva
 | C-09 (partly) | Each Settings item on its own existing key: Restaurant Setup `restaurant_settings`, Delivery Management `delivery_management`, Table Management `table_management`, Printers `printer_management`, Employee Management `employee`; section shown if the user has any. All Settings: every tab has its own key (8 new keys, OQ-13). Dashboard Display: no key (OQ-11). Missing key: hide (OQ-12). Frozen 2026-12-19. | `CR-071_C-09_2026_12_18.html` |
 | C-08 | `role_name` on order APIs: **changed 2026-12-19 (OQ-8)**: the user's own role type (backend accepts all 6), one shared rule for every caller. (Earlier rule `Manager` else `Waiter` superseded.) Dispatch (BUG-628) moves to this rule. Backend to reconfirm (Q-12). | `CR-071_C-08_2026_12_18.html` |
 
-Parked: **N-02** (add / edit / delete actions inside back-office screens; needs a second inventory pass) **N-03** (one key per report in Insights and Daily Report; later investigation) **N-05** (move local dashboard settings to server-side, separate CR later; parked 2026-12-19) and **N-04** (Wallet `virtual_wallet` and Loyalty, together; parked 2026-12-19).
+Parked: **N-02** (add / edit / delete actions inside back-office screens; needs a second inventory pass) **N-03** (one key per report in Insights and Daily Report; later investigation) **N-06** (user-defined landing page; parked 2026-12-19), **N-05** (move local dashboard settings to server-side, separate CR later; parked 2026-12-19) and **N-04** (Wallet `virtual_wallet` and Loyalty, together; parked 2026-12-19).
 
 New keys for the backend so far (names confirmed final by the owner 2026-12-19, OQ-7): `day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`, and from C-09 (OQ-13, 2026-12-19) `operating_hours`, `tax_gst`, `payment_methods`, `discount_types`, `cancellation_reasons`, `service_charge`, `order_alerts`, `test_notifications`. C-02 to C-08 added no new key.
 

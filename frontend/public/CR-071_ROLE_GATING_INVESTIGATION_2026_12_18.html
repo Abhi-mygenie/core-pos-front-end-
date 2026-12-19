@@ -80,7 +80,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-07-customer_management-computed-and-never-used-frozen-2026-12-18">C-07: customer_management computed and never used — FROZEN 2026-12-18</a></li>
 <li><a href="#n-03-one-key-per-report-in-insights-and-daily-report-parked-2026-12-18">N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18</a></li>
 <li><a href="#n-04-wallet-virtual_wallet-and-loyalty-loyalty-parked-2026-12-19">N-04: Wallet (virtual_wallet) and Loyalty (Loyalty) — PARKED 2026-12-19</a></li>
-<li><a href="#c-10-sidebar-and-routes-disagree-bug-720-partly-frozen-2026-12-19">C-10: sidebar and routes disagree (BUG-720) — PARTLY FROZEN 2026-12-19</a></li>
+<li><a href="#c-10-sidebar-and-routes-disagree-bug-720-frozen-2026-12-19">C-10: sidebar and routes disagree (BUG-720) — FROZEN 2026-12-19</a></li>
+<li><a href="#n-06-user-defined-landing-page-parked-2026-12-19">N-06: User-defined landing page — PARKED 2026-12-19</a></li>
 <li><a href="#n-05-move-the-local-dashboard-settings-to-server-side-settings-parked-2026-12-19">N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19</a></li>
 <li><a href="#c-08-api-role_name-parameter-confirmation-2026-12-19-rule-changed">C-08: API role_name parameter — confirmation 2026-12-19 (rule changed)</a></li>
 <li><a href="#c-08-api-role_name-parameter-frozen-2026-12-18">C-08: API role_name parameter — FROZEN 2026-12-18</a></li>
@@ -97,7 +98,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 partly frozen; N-02, N-03, N-04, N-05 parked; C-11 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; N-02, N-03, N-04, N-05, N-06 parked; C-11 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -383,8 +384,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td><a href="CR-071_C-10_2026_12_18.html">C-10</a></td>
 <td>Sidebar and routes disagree (BUG-720)</td>
-<td>One rule: every page needs the same key as its sidebar item; a user without it is redirected (existing <code>PermissionRoute</code>). Pages with several tabs open with any tab's key. Dashboard Display stays open. Until a new key exists, the page stays on its current key. Open: where a redirected user lands.</td>
-<td><strong>PARTLY FROZEN 2026-12-19</strong> (redirect target open)</td>
+<td>One rule: every page needs the same key as its sidebar item; a user without it is redirected (existing <code>PermissionRoute</code>). Pages with several tabs open with any tab's key. Dashboard Display stays open. Until a new key exists, the page stays on its current key. Where a redirected user lands: Flutter's rule, see the C-10 block (landing function); a configurable landing page is note N-06.</td>
+<td><strong>FROZEN 2026-12-19</strong></td>
 </tr>
 <tr>
 <td>C-11</td>
@@ -412,7 +413,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tr>
 </tbody>
 </table></div>
-<p>Other frozen items: rule <a href="CR-071_P-1_2026_12_18.html">P-1</a> (one function, one permission) and <a href="CR-071_N-01_2026_12_18.html">N-01</a> (day lock). Parked: <a href="CR-071_N-02_2026_12_18.html">N-02</a> (actions inside the remaining sidebar sections) <a href="CR-071_N-03_2026_12_18.html">N-03</a> (one key per report in Insights and Daily Report) and <a href="CR-071_N-04_2026_12_18.html">N-04</a> (Wallet and Loyalty) and <a href="CR-071_N-05_2026_12_18.html">N-05</a> (move local dashboard settings to the server; separate CR). Details in section 13.</p>
+<p>Other frozen items: rule <a href="CR-071_P-1_2026_12_18.html">P-1</a> (one function, one permission) and <a href="CR-071_N-01_2026_12_18.html">N-01</a> (day lock). Parked: <a href="CR-071_N-02_2026_12_18.html">N-02</a> (actions inside the remaining sidebar sections) <a href="CR-071_N-03_2026_12_18.html">N-03</a> (one key per report in Insights and Daily Report) and <a href="CR-071_N-04_2026_12_18.html">N-04</a> (Wallet and Loyalty) and <a href="CR-071_N-05_2026_12_18.html">N-05</a> (move local dashboard settings to the server; separate CR) and <a href="CR-071_N-06_2026_12_18.html">N-06</a> (user-defined landing page). Details in section 13.</p>
 <p>Backend brief: <code>backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md</code> (<a href="CR-071_BACKEND_BRIEF_2026_12_18.html">open the brief</a>).</p>
 <hr />
 <h2 id="5-master-gate-matrix">5. Master gate matrix</h2>
@@ -3120,7 +3121,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 - Related: C-05 (spelling), C-07 (customer actions stay open), brief Q-5 / Q-10.</p>
 <p>Nothing changes in React or the backend for this note now.</p>
 <p>Confirmed 2026-12-19 (OQ-10): stays parked until after C-14 and report sections 5 to 9 (same plan as N-02 and N-03).</p>
-<h3 id="c-10-sidebar-and-routes-disagree-bug-720-partly-frozen-2026-12-19">C-10: sidebar and routes disagree (BUG-720) — PARTLY FROZEN 2026-12-19</h3>
+<h3 id="c-10-sidebar-and-routes-disagree-bug-720-frozen-2026-12-19">C-10: sidebar and routes disagree (BUG-720) — FROZEN 2026-12-19</h3>
 <p>Findings (code checked 2026-12-19, <code>App.js</code>, <code>components/guards/PermissionRoute.jsx</code>, <code>Sidebar.jsx</code> L41-52):
 - The sidebar hides a section when the key is missing, but the pages behind the links check only that the user is logged in. Typing the address opens the page (hidden link, open URL).
 - A guard already exists: <code>PermissionRoute</code> redirects a user without the key to <code>/dashboard</code>. It protects only the report routes (<code>/reports/*</code>, <code>/reports-module/*</code>).
@@ -3222,8 +3223,17 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tr>
 </tbody>
 </table></div>
-<p>Not decided yet (next question in C-10): <strong>where a redirected user lands.</strong> The existing guard sends everyone to <code>/dashboard</code>, but a user without <code>order</code> cannot use <code>/dashboard</code> (C-01), which would bounce. Related earlier rows: OD-19 (landing for Billing and prepaid users), section 5.9 (landing after login).</p>
+<p><strong>Where a redirected user lands (owner: option a, for now).</strong> The existing guard sends everyone to <code>/dashboard</code>, but a user without <code>order</code> cannot use <code>/dashboard</code> (C-01), which would bounce (and <code>LoadingPage.jsx</code> also sends everyone there after login). One landing function now decides, after login and after a redirect:
+1. A user with <code>order</code> lands on <code>/dashboard</code>, as today.
+2. A user without <code>order</code> lands on the first report page they may open (Flutter's rule; section 5.9).
+3. A user with no report access either sees a simple "No access to this page" screen with a Logout button.
+OD-19 (Billing / prepaid landing) and the STATION / Delivery landing (OD-03) stay as decided in section 5.9; no billing screen exists in React.</p>
+<p><strong>Ideal, later (owner):</strong> any user should be able to define what the landing page is, when they have <code>order</code>. Parked as note N-06.</p>
 <p>Consequences: roles lose direct-URL access to pages they have no key for; the sidebar and routes stay in step. Risk: roles that got a section only through the old <code>pos</code> key keep access until the new keys are granted (OQ-6, one-time grant), then lose nothing they should have. BUG-720 is unblocked once the redirect target is decided.</p>
+<h3 id="n-06-user-defined-landing-page-parked-2026-12-19">N-06: User-defined landing page — PARKED 2026-12-19</h3>
+<p>Owner requirement (C-10): ideally any user can choose what their landing page is, when they have the <code>order</code> right. For now the landing page is fixed by the C-10 rule (<code>/dashboard</code> for a user with <code>order</code>; first report page, else a "No access" page, for a user without <code>order</code>).</p>
+<p>Not decided, for the later CR: whose choice it is (the user's own, or set by the owner per role); where it is stored (server-side, like N-05, not device-local); which pages can be chosen (only pages the user's keys allow); how it interacts with the Flutter landing rules (STATION, Delivery, Billing, Buffet). The owner's wording was brief ("when he has order right"); this reading is the agent's and needs confirming when the CR is created.</p>
+<p>Related: C-10, N-05, section 5.9, OD-03, OD-19.</p>
 <h3 id="n-05-move-the-local-dashboard-settings-to-server-side-settings-parked-2026-12-19">N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19</h3>
 <p>Owner direction (OQ-11): everything configured on the local Dashboard Display page needs to move to server-side settings. This needs <strong>a different CR, to be created later</strong>. How these settings are gated is decided in phase two of that CR, not now. Until then they stay on the device and Dashboard Display is open to everyone (C-09).</p>
 <p>Inventory as found in <code>StatusConfigPage.jsx</code> and <code>utils/orderEntryPrefs.js</code> (browser local storage keys, 2026-12-19; not yet traced to every reader):</p>

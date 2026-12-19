@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 partly frozen; N-02, N-03, N-04, N-05 parked; C-11 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; N-02, N-03, N-04, N-05, N-06 parked; C-11 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -95,13 +95,13 @@ These are places where React already gates something but the gate disagrees with
 | [C-07](CR-071_C-07_2026_12_18.html) | `customer_management` unused | The 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions stay open (as Flutter). Unused line removed. Future customer edit in these reports gets a new key. Wallet and Loyalty later, together. | **FROZEN 2026-12-18** |
 | [C-08](CR-071_C-08_2026_12_18.html) | API `role_name` | **Changed 2026-12-19 (OQ-8):** one shared rule for every caller sends the user's own role type (`Manager`, `Waiter`, `Billing`, `STATION`, `Delivery`, `Buffet`); the backend accepts all 6. Backend to describe what each type returns (Q-12). *(Earlier rule, superseded: `Manager` else `Waiter`, as Flutter.)* | **FROZEN 2026-12-18**, changed 2026-12-19 (backend behaviour question open) |
 | [C-09](CR-071_C-09_2026_12_18.html) | Sidebar children not checked | Each Settings item gets its own existing key (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key; every other All Settings tab gets its own key too (8 new keys, OQ-13, 2026-12-19). Dashboard Display: no key, visible to every logged-in user (device-local, OQ-11; server-side move is note N-05). Missing key: hide the item / tab (OQ-12). `/local-printer-setup` on `printer_management`; `coupon` waits for a screen (OQ-13). | **FROZEN 2026-12-19** (all open questions answered; route protection in C-10) |
-| [C-10](CR-071_C-10_2026_12_18.html) | Sidebar and routes disagree (BUG-720) | One rule: every page needs the same key as its sidebar item; a user without it is redirected (existing `PermissionRoute`). Pages with several tabs open with any tab's key. Dashboard Display stays open. Until a new key exists, the page stays on its current key. Open: where a redirected user lands. | **PARTLY FROZEN 2026-12-19** (redirect target open) |
+| [C-10](CR-071_C-10_2026_12_18.html) | Sidebar and routes disagree (BUG-720) | One rule: every page needs the same key as its sidebar item; a user without it is redirected (existing `PermissionRoute`). Pages with several tabs open with any tab's key. Dashboard Display stays open. Until a new key exists, the page stays on its current key. Where a redirected user lands: Flutter's rule, see the C-10 block (landing function); a configurable landing page is note N-06. | **FROZEN 2026-12-19** |
 | C-11 | Aggregator ungated | — | Pending |
 | C-12 | Empty `search_by` | — | Pending |
 | C-13 | `gst_status` type | — | Pending |
 | C-14 | Registry says done, code says not | — | Pending |
 
-Other frozen items: rule [P-1](CR-071_P-1_2026_12_18.html) (one function, one permission) and [N-01](CR-071_N-01_2026_12_18.html) (day lock). Parked: [N-02](CR-071_N-02_2026_12_18.html) (actions inside the remaining sidebar sections) [N-03](CR-071_N-03_2026_12_18.html) (one key per report in Insights and Daily Report) and [N-04](CR-071_N-04_2026_12_18.html) (Wallet and Loyalty) and [N-05](CR-071_N-05_2026_12_18.html) (move local dashboard settings to the server; separate CR). Details in section 13.
+Other frozen items: rule [P-1](CR-071_P-1_2026_12_18.html) (one function, one permission) and [N-01](CR-071_N-01_2026_12_18.html) (day lock). Parked: [N-02](CR-071_N-02_2026_12_18.html) (actions inside the remaining sidebar sections) [N-03](CR-071_N-03_2026_12_18.html) (one key per report in Insights and Daily Report) and [N-04](CR-071_N-04_2026_12_18.html) (Wallet and Loyalty) and [N-05](CR-071_N-05_2026_12_18.html) (move local dashboard settings to the server; separate CR) and [N-06](CR-071_N-06_2026_12_18.html) (user-defined landing page). Details in section 13.
 
 Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([open the brief](CR-071_BACKEND_BRIEF_2026_12_18.html)).
 
@@ -891,7 +891,7 @@ Nothing changes in React or the backend for this note now.
 
 Confirmed 2026-12-19 (OQ-10): stays parked until after C-14 and report sections 5 to 9 (same plan as N-02 and N-03).
 
-### C-10: sidebar and routes disagree (BUG-720) — PARTLY FROZEN 2026-12-19
+### C-10: sidebar and routes disagree (BUG-720) — FROZEN 2026-12-19
 
 Findings (code checked 2026-12-19, `App.js`, `components/guards/PermissionRoute.jsx`, `Sidebar.jsx` L41-52):
 - The sidebar hides a section when the key is missing, but the pages behind the links check only that the user is logged in. Typing the address opens the page (hidden link, open URL).
@@ -920,9 +920,23 @@ Owner decision (option a): **one rule, every page needs the same key as its side
 | `/reports/*`, `/reports-module/*` | unchanged (`report` / `show_daily_report`); per-report keys follow N-03 | unchanged |
 | `/loading`, restaurant picker, login pages | login only (system pages) | same |
 
-Not decided yet (next question in C-10): **where a redirected user lands.** The existing guard sends everyone to `/dashboard`, but a user without `order` cannot use `/dashboard` (C-01), which would bounce. Related earlier rows: OD-19 (landing for Billing and prepaid users), section 5.9 (landing after login).
+**Where a redirected user lands (owner: option a, for now).** The existing guard sends everyone to `/dashboard`, but a user without `order` cannot use `/dashboard` (C-01), which would bounce (and `LoadingPage.jsx` also sends everyone there after login). One landing function now decides, after login and after a redirect:
+1. A user with `order` lands on `/dashboard`, as today.
+2. A user without `order` lands on the first report page they may open (Flutter's rule; section 5.9).
+3. A user with no report access either sees a simple "No access to this page" screen with a Logout button.
+OD-19 (Billing / prepaid landing) and the STATION / Delivery landing (OD-03) stay as decided in section 5.9; no billing screen exists in React.
+
+**Ideal, later (owner):** any user should be able to define what the landing page is, when they have `order`. Parked as note N-06.
 
 Consequences: roles lose direct-URL access to pages they have no key for; the sidebar and routes stay in step. Risk: roles that got a section only through the old `pos` key keep access until the new keys are granted (OQ-6, one-time grant), then lose nothing they should have. BUG-720 is unblocked once the redirect target is decided.
+
+### N-06: User-defined landing page — PARKED 2026-12-19
+
+Owner requirement (C-10): ideally any user can choose what their landing page is, when they have the `order` right. For now the landing page is fixed by the C-10 rule (`/dashboard` for a user with `order`; first report page, else a "No access" page, for a user without `order`).
+
+Not decided, for the later CR: whose choice it is (the user's own, or set by the owner per role); where it is stored (server-side, like N-05, not device-local); which pages can be chosen (only pages the user's keys allow); how it interacts with the Flutter landing rules (STATION, Delivery, Billing, Buffet). The owner's wording was brief ("when he has order right"); this reading is the agent's and needs confirming when the CR is created.
+
+Related: C-10, N-05, section 5.9, OD-03, OD-19.
 
 ### N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19
 

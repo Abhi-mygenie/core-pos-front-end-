@@ -93,6 +93,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | C-10 fully frozen: landing rule decided in React. N-06 parked (user-defined landing page, later CR; likely a server-side field). No backend ask now. |
 | 2026-12-19 | C-10 (part) frozen: every page needs the same key as its sidebar item; redirect by React. No new key and no new backend ask. |
 | 2026-12-19 | OQ-13 done: `/local-printer-setup` on `printer_management`; `coupon` waits for a coupon screen. No new backend ask. |
 | 2026-12-19 | OQ-13 (part): every All Settings tab gets its own key. New keys A-7 to A-14 added, one-time grant to roles with `restaurant_settings`; `restaurant_setup` used for Restaurant Info. |
