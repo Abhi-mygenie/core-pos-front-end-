@@ -33,6 +33,7 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
+- C-05 / OQ-3 confirmed 2026-12-19: role form shows every key a role holds (BUG-766).
 - N-04 parked (2026-12-19): Wallet (`virtual_wallet`) and Loyalty together, after C-14 and sections 5-9.
 - C-08: backend reconfirmation of accepted `role_name` values (Q-12).
 - N-03 parked: one key per report in Insights and Daily Report; later investigation.

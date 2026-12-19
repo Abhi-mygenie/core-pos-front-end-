@@ -69,6 +69,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-02-print-permission-frozen-2026-12-18">C-02: print permission — FROZEN 2026-12-18</a></li>
 <li><a href="#c-04-table-view-ignores-permissions-frozen-2026-12-18">C-04: table view ignores permissions — FROZEN 2026-12-18</a></li>
 <li><a href="#c-05-role-form-key-case-ready-and-serve-buttons-frozen-2026-12-18">C-05: role form key case; Ready and Serve buttons — FROZEN 2026-12-18</a></li>
+<li><a href="#c-05-role-form-shows-every-key-a-role-has-confirmation-2026-12-19">C-05: role form shows every key a role has — confirmation 2026-12-19</a></li>
 <li><a href="#c-06-role-form-missing-order_edit_access-and-swiggy_zomato_price-frozen-2026-12-18">C-06: role form missing order_edit_access and swiggy_zomato_price — FROZEN 2026-12-18</a></li>
 <li><a href="#c-06-order_edit_access-grant-confirmation-2026-12-19">C-06: order_edit_access grant — confirmation 2026-12-19</a></li>
 <li><a href="#c-07-customer_management-computed-and-never-used-frozen-2026-12-18">C-07: customer_management computed and never used — FROZEN 2026-12-18</a></li>
@@ -2909,8 +2910,11 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 4. <strong>Missing key:</strong> hide the button.
 5. <strong>Roles saved with lowercase <code>ready</code> / <code>loyalty</code>:</strong> the backend counts them and renames them to <code>Ready</code> / <code>Loyalty</code> if any exist. The backend handles this.
 6. <strong>Loyalty:</strong> taken separately later. Not decided (owner answer "6 c" did not match an option; agent recorded it as "separate, later", owner to confirm whether it becomes note N-03). <em>Update in C-07: Loyalty goes with wallet, later, together; N-03 is used for one key per report. Confirmed 2026-12-19 (OQ-2): parked as note <a href="CR-071_N-04_2026_12_18.html">N-04</a>.</em></p>
-<p>Added to BUG-766 scope (agent recommendation, presented with question 2 of the earlier turn; owner did not object): the role form shows every key a role has, including keys it does not list, so they can be seen and unticked.</p>
+<p>Added to BUG-766 scope (agent recommendation; <strong>owner confirmed 2026-12-19, OQ-3</strong>): the role form shows every key a role has, including keys it does not list, so they can be seen and unticked.</p>
 <p>Risk: a role without <code>Ready</code> / <code>serve</code> loses the Ready / Serve buttons in React. Kitchen and waiter roles must be checked before release. Roles saved with lowercase <code>ready</code> lose Ready until the backend rename.</p>
+<h3 id="c-05-role-form-shows-every-key-a-role-has-confirmation-2026-12-19">C-05: role form shows every key a role has — confirmation 2026-12-19</h3>
+<p>Open question OQ-3, answered by the owner: <strong>confirmed (a).</strong></p>
+<p>The Add Role / Edit Role form (BUG-766) shows every key the backend offers plus every key the role already holds, including a held key the backend no longer lists. Nothing is hidden from the owner and any key can be seen and unticked. Today the form lists only its fixed catalog (<code>permissionCatalog.js</code>, <code>RoleFormView.jsx</code> L226-278) and silently keeps and re-sends other keys on save (L18-23, L132).</p>
 <h3 id="c-06-role-form-missing-order_edit_access-and-swiggy_zomato_price-frozen-2026-12-18">C-06: role form missing <code>order_edit_access</code> and <code>swiggy_zomato_price</code> — FROZEN 2026-12-18</h3>
 <p>Findings:</p>
 <div class="tw"><table>

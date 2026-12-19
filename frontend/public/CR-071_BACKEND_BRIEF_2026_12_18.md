@@ -85,6 +85,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | OQ-3 confirmed: role form shows every key a role holds (BUG-766). No backend ask. |
 | 2026-12-19 | OQ-2 confirmed: Wallet (`virtual_wallet`) and Loyalty parked as note N-04; no backend ask now. |
 | 2026-12-19 | OQ-1 confirmed: no React change; backend confirms `order_edit_access` in every catalog and grants it once to Owner and Manager if missing (Q-4). |
 | 2026-12-18 | C-05 frozen: Ready buttons on `Ready`, Serve buttons on `serve` (both existing). Q-10 (count and rename lowercase roles) and Q-11 added. No new key. |
