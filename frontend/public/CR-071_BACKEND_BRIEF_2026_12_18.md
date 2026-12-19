@@ -68,7 +68,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 |---|---|---|
 | Q-1 | Does the backend enforce `role` permissions on its APIs, or is the frontend the only gate? | CR-492 found `complementary_food` is not enforced server-side. |
 | Q-2 | *(Merged into Q-12 on 2026-12-19.)* | |
-| Q-3 | Is `gst_status` sent as a boolean or as the string `'true'`? | React accepts only boolean `true`. |
+| Q-3 | Is `gst_status` sent as a boolean or as the string `'true'`? | C-13 (owner, 2026-12-19): React will accept `true`, `'true'` and `1` as GST on. Please confirm which type the profile sends, so both sides agree. |
 | Q-4 | Is `order_edit_access` in every restaurant's catalog? Owner logins in our samples do not have it. | When the restaurant setting is on, an owner without the key cannot edit a printed order. C-06 / OQ-1 (owner, 2026-12-19): React only binds the key via BUG-766. Please confirm the key is in every catalog and that Owner and Manager roles hold it; if not, grant it once. |
 | Q-6 | Is `clear_payment` in every restaurant's role catalog, and can it be granted once to every role that has `bill` today? | C-03: React accepts `bill` OR `clear_payment` for one release, then `clear_payment` only. Roles with `bill` only must get `clear_payment` before that release ends. Please also change the catalog label to "Collect payment" if the label comes from the backend. OQ-4 (2026-12-19): PMS guest-folio checkout also needs `clear_payment`, so hotel front-desk roles must hold it too; please include them in the grant. |
 | Q-7 | Do the payment-collect APIs (order collect, credit record payment, bulk settle) check `clear_payment` on the server? | Same reason as Q-1. |
@@ -93,6 +93,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | C-13 frozen: React will accept `true`, `'true'` and `1` for `gst_status`; Q-3 still asks the backend to confirm the type. |
 | 2026-12-19 | C-12 frozen: empty `search_by` keeps React's all-fields behaviour. No backend ask. |
 | 2026-12-19 | C-11 frozen: React will not load or show aggregator orders without `aggregator`; one-time grant of `aggregator` to every role with `order`. Aggregator menu follows `menu`, reports follow `report`. |
 | 2026-12-19 | C-11 (part): Aggregator section and setup page on `restaurant_settings`; `aggregator` for orders only; a separate setup key later (not asked yet). |

@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; C-12 frozen; N-02, N-03, N-04, N-05, N-06 parked; C-13, C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; C-12 frozen; C-13 frozen; N-02, N-03, N-04, N-05, N-06 parked; C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -98,7 +98,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-10](CR-071_C-10_2026_12_18.html) | Sidebar and routes disagree (BUG-720) | One rule: every page needs the same key as its sidebar item; a user without it is redirected (existing `PermissionRoute`). Pages with several tabs open with any tab's key. Dashboard Display stays open. Until a new key exists, the page stays on its current key. Where a redirected user lands: Flutter's rule, see the C-10 block (landing function); a configurable landing page is note N-06. | **FROZEN 2026-12-19** |
 | [C-11](CR-071_C-11_2026_12_18.html) | Aggregator ungated | `aggregator` key is for orders only. The Aggregator sidebar section and `/aggregator/setup` use `restaurant_settings` for now; a separate setup key later. Aggregator menu follows `menu`, aggregator inventory tab `inventory`, aggregator tabs in reports follow `report` (a dedicated report later gets `aggregator_report`). Without `aggregator`, aggregator orders are not loaded or shown (OD-14 a). One-time grant of `aggregator` to roles with `order`. | **FROZEN 2026-12-19** |
 | [C-12](CR-071_C-12_2026_12_18.html) | Empty `search_by` | Keep React's behaviour (empty or missing = all four fields); recorded as a deliberate difference from Flutter. | **FROZEN 2026-12-19** |
-| C-13 | `gst_status` type | — | Pending |
+| [C-13](CR-071_C-13_2026_12_18.html) | `gst_status` type | React will accept `true`, `'true'` and `1` as GST on (not only boolean `true`). Backend still asked to confirm the type (Q-3). | **FROZEN 2026-12-19** |
 | C-14 | Registry says done, code says not | — | Pending |
 
 Other frozen items: rule [P-1](CR-071_P-1_2026_12_18.html) (one function, one permission) and [N-01](CR-071_N-01_2026_12_18.html) (day lock). Parked: [N-02](CR-071_N-02_2026_12_18.html) (actions inside the remaining sidebar sections) [N-03](CR-071_N-03_2026_12_18.html) (one key per report in Insights and Daily Report) and [N-04](CR-071_N-04_2026_12_18.html) (Wallet and Loyalty) and [N-05](CR-071_N-05_2026_12_18.html) (move local dashboard settings to the server; separate CR) and [N-06](CR-071_N-06_2026_12_18.html) (user-defined landing page). Details in section 13.
@@ -269,7 +269,7 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 | S-20 | `payment_types` (prepaid / postpaid) | Used (BUG-672) | ✅ |
 | S-21 | `dynamic_upi_value` | Settings screen only | ❌ |
 | S-22 | `show_user_gst` | Used only in room check-in | 🟡 |
-| S-23 | `gst_status` | Used; type differs (C-13) | 🟡 |
+| S-23 | `gst_status` | Used; type differs (C-13). **Frozen in C-13: accept `true`, `'true'`, `1`** | 🟡 |
 | S-24 | `total_round` | Used | ✅ |
 
 **Charges, rooms, check-in**
@@ -956,6 +956,14 @@ Findings (code checked 2026-12-19): the profile field `search_by` lists the dash
 Owner decision (option a): **keep React's behaviour.** An empty or missing `search_by` means all four fields. It is a deliberate difference from Flutter, not a role gate: searching is a convenience, not a permission. No code change, no backend ask.
 
 Note: a non-empty list is still respected, so a restaurant can narrow the fields by listing only some of them.
+
+### C-13: `gst_status` type — FROZEN 2026-12-19
+
+Findings (code and saved samples checked 2026-12-19): `gst_status` switches GST on (`CartPanel.jsx` L483, `BulkEditor.jsx` L227). React reads it as `api.gst_status === true` (`profileTransform.js` L188), so only the boolean `true` counts. Flutter compares the string `'true'`. In the saved profile responses `gst_status` is a real boolean (`true` or `false`); the separate settings-list endpoint, which React does not read for this, sends the number `1` in some samples. A string or `1` in the profile would turn GST off in React without any error.
+
+Owner decision (option b): **React accepts `true`, `'true'` and `1` as GST on**; anything else (false, `'false'`, `0`, missing) is off. One shared reading of the field, used wherever `gst_status` is parsed. This is a small code change for the build phase, not done now (documentation only). The backend is still asked to confirm the type (brief Q-3) so both sides agree. `vat_info.status` (boolean, BUG-683) is not part of this decision.
+
+Risk: a value of `1` or `'true'` that was meant as something else would turn GST on; low, because the saved samples never show that.
 
 ### N-06: User-defined landing page — PARKED 2026-12-19
 

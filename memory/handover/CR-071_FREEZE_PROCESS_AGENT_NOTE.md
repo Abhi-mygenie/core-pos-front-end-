@@ -96,7 +96,8 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | N-06 user-defined landing page | PARKED 2026-12-19. Later CR; stored server-side |
 | C-11 aggregator | FROZEN 2026-12-19. `aggregator` = orders only (not loaded or shown without it; one-time grant to roles with `order`); section and setup page on `restaurant_settings`, setup key later; aggregator menu follows `menu`, inventory tab `inventory`, report tabs `report` (`aggregator_report` if a dedicated report is built) |
 | C-12 empty `search_by` | FROZEN 2026-12-19. Keep React behaviour (empty or missing = all four fields); deliberate difference from Flutter |
-| C-13, C-14 | PENDING. **C-13 next** |
+| C-13 `gst_status` type | FROZEN 2026-12-19. React accepts `true`, `'true'` and `1` as GST on; backend asked to confirm the type (Q-3) |
+| C-14 | PENDING. **C-14 next** |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
 Open confirmations waiting on the owner:

@@ -83,6 +83,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-10-sidebar-and-routes-disagree-bug-720-frozen-2026-12-19">C-10: sidebar and routes disagree (BUG-720) — FROZEN 2026-12-19</a></li>
 <li><a href="#c-11-aggregator-section-has-no-permission-frozen-2026-12-19">C-11: Aggregator section has no permission — FROZEN 2026-12-19</a></li>
 <li><a href="#c-12-empty-search_by-frozen-2026-12-19">C-12: empty search_by — FROZEN 2026-12-19</a></li>
+<li><a href="#c-13-gst_status-type-frozen-2026-12-19">C-13: gst_status type — FROZEN 2026-12-19</a></li>
 <li><a href="#n-06-user-defined-landing-page-parked-2026-12-19">N-06: User-defined landing page — PARKED 2026-12-19</a></li>
 <li><a href="#n-05-move-the-local-dashboard-settings-to-server-side-settings-parked-2026-12-19">N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19</a></li>
 <li><a href="#c-08-api-role_name-parameter-confirmation-2026-12-19-rule-changed">C-08: API role_name parameter — confirmation 2026-12-19 (rule changed)</a></li>
@@ -100,7 +101,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; C-12 frozen; N-02, N-03, N-04, N-05, N-06 parked; C-13, C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; C-12 frozen; C-13 frozen; N-02, N-03, N-04, N-05, N-06 parked; C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -402,10 +403,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>FROZEN 2026-12-19</strong></td>
 </tr>
 <tr>
-<td>C-13</td>
+<td><a href="CR-071_C-13_2026_12_18.html">C-13</a></td>
 <td><code>gst_status</code> type</td>
-<td>—</td>
-<td>Pending</td>
+<td>React will accept <code>true</code>, <code>'true'</code> and <code>1</code> as GST on (not only boolean <code>true</code>). Backend still asked to confirm the type (Q-3).</td>
+<td><strong>FROZEN 2026-12-19</strong></td>
 </tr>
 <tr>
 <td>C-14</td>
@@ -1386,7 +1387,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>S-23</td>
 <td><code>gst_status</code></td>
-<td>Used; type differs (C-13)</td>
+<td>Used; type differs (C-13). <strong>Frozen in C-13: accept <code>true</code>, <code>'true'</code>, <code>1</code></strong></td>
 <td class="part">🟡</td>
 </tr>
 <tr>
@@ -3253,6 +3254,10 @@ OD-19 (Billing / prepaid landing) and the STATION / Delivery landing (OD-03) sta
 <p>Findings (code checked 2026-12-19): the profile field <code>search_by</code> lists the dashboard search fields (<code>order id</code>, <code>table no</code>, <code>phone no</code>, <code>user id</code>). React uses all four when the field is missing (<code>profileTransform.js</code> L239) and when the list is empty (<code>DashboardPage.jsx</code> L1249, "empty = no restriction", BUG-332 / BUG-586, so phone search is on by default). Flutter shows a search field only for entries the list contains; an empty list means no search box (Flutter document, <code>search_by</code>).</p>
 <p>Owner decision (option a): <strong>keep React's behaviour.</strong> An empty or missing <code>search_by</code> means all four fields. It is a deliberate difference from Flutter, not a role gate: searching is a convenience, not a permission. No code change, no backend ask.</p>
 <p>Note: a non-empty list is still respected, so a restaurant can narrow the fields by listing only some of them.</p>
+<h3 id="c-13-gst_status-type-frozen-2026-12-19">C-13: <code>gst_status</code> type — FROZEN 2026-12-19</h3>
+<p>Findings (code and saved samples checked 2026-12-19): <code>gst_status</code> switches GST on (<code>CartPanel.jsx</code> L483, <code>BulkEditor.jsx</code> L227). React reads it as <code>api.gst_status === true</code> (<code>profileTransform.js</code> L188), so only the boolean <code>true</code> counts. Flutter compares the string <code>'true'</code>. In the saved profile responses <code>gst_status</code> is a real boolean (<code>true</code> or <code>false</code>); the separate settings-list endpoint, which React does not read for this, sends the number <code>1</code> in some samples. A string or <code>1</code> in the profile would turn GST off in React without any error.</p>
+<p>Owner decision (option b): <strong>React accepts <code>true</code>, <code>'true'</code> and <code>1</code> as GST on</strong>; anything else (false, <code>'false'</code>, <code>0</code>, missing) is off. One shared reading of the field, used wherever <code>gst_status</code> is parsed. This is a small code change for the build phase, not done now (documentation only). The backend is still asked to confirm the type (brief Q-3) so both sides agree. <code>vat_info.status</code> (boolean, BUG-683) is not part of this decision.</p>
+<p>Risk: a value of <code>1</code> or <code>'true'</code> that was meant as something else would turn GST on; low, because the saved samples never show that.</p>
 <h3 id="n-06-user-defined-landing-page-parked-2026-12-19">N-06: User-defined landing page — PARKED 2026-12-19</h3>
 <p>Owner requirement (C-10): ideally any user can choose what their landing page is, when they have the <code>order</code> right. For now the landing page is fixed by the C-10 rule (<code>/dashboard</code> for a user with <code>order</code>; first report page, else a "No access" page, for a user without <code>order</code>).</p>
 <p>Not decided, for the later CR: whose choice it is (the user's own, or set by the owner per role); where it is stored (server-side, like N-05, not device-local); which pages can be chosen (only pages the user's keys allow); how it interacts with the Flutter landing rules (STATION, Delivery, Billing, Buffet). The owner's wording was brief ("when he has order right"); this reading is the agent's and needs confirming when the CR is created.</p>
