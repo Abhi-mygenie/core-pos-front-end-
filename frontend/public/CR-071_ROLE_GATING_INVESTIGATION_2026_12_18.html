@@ -69,6 +69,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-02-print-permission-frozen-2026-12-18">C-02: print permission — FROZEN 2026-12-18</a></li>
 <li><a href="#c-04-table-view-ignores-permissions-frozen-2026-12-18">C-04: table view ignores permissions — FROZEN 2026-12-18</a></li>
 <li><a href="#c-05-role-form-key-case-ready-and-serve-buttons-frozen-2026-12-18">C-05: role form key case; Ready and Serve buttons — FROZEN 2026-12-18</a></li>
+<li><a href="#c-06-role-form-missing-order_edit_access-and-swiggy_zomato_price-frozen-2026-12-18">C-06: role form missing order_edit_access and swiggy_zomato_price — FROZEN 2026-12-18</a></li>
 </ul>
 </li>
 </ul>
@@ -78,7 +79,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05 frozen; N-02 parked; C-06 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06 frozen; N-02 parked; C-07 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -338,10 +339,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>FROZEN 2026-12-18</strong> (Loyalty open)</td>
 </tr>
 <tr>
-<td>C-06</td>
+<td><a href="CR-071_C-06_2026_12_18.html">C-06</a></td>
 <td>Role form missing keys</td>
-<td>—</td>
-<td>Pending</td>
+<td>No change now. <code>order_edit_access</code> check stays (CR-489); the form gets both keys through BUG-766. <code>swiggy_zomato_price</code> is Flutter only for now. Owner-role grant open; owner will revert.</td>
+<td><strong>FROZEN 2026-12-18</strong> (grant open)</td>
 </tr>
 <tr>
 <td>C-07</td>
@@ -547,7 +548,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Edit after bill print, only when <code>settings.order_edit_access</code> is Yes</td>
 <td><code>OrderEntry.jsx</code> L367-370; <code>OrderCard.jsx</code> L128; <code>TableCard.jsx</code> L147</td>
 <td class="ok">✅</td>
-<td>Keep. Add the key to the role form (C-06).</td>
+<td>Keep. The form gets the key through BUG-766. <strong>Frozen in C-06</strong></td>
 <td>Disable with toast (as today)</td>
 <td>CR-489</td>
 </tr>
@@ -884,7 +885,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Amount on Swiggy / Zomato cards</td>
 <td>Item price on aggregator cards. Code has a "permission guard placeholder" comment (<code>OrderCard.jsx</code> L809).</td>
 <td class="miss">❌</td>
-<td>Hide price</td>
+<td>Flutter only for now; no React change. <strong>Frozen in C-06</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -2420,7 +2421,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tr>
 </tbody>
 </table></div>
-<p>C-02 to C-05 use existing keys only (<code>printer</code>, <code>clear_payment</code>, <code>order_cancel</code>, <code>Ready</code>, <code>serve</code>).</p>
+<p>C-02 to C-06 use existing keys only (<code>printer</code>, <code>clear_payment</code>, <code>order_cancel</code>, <code>Ready</code>, <code>serve</code>).</p>
 <h3 id="n-01-day-closure-lock-on-edits-findings-decision-frozen-below">N-01: Day-closure lock on edits — findings (decision frozen below)</h3>
 <p>Owner requirement: edit and delete of expenses and purchases must be allowed only until the day is closed, the same way order payment changes are locked.</p>
 <p>Findings:</p>
@@ -2903,4 +2904,41 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 5. <strong>Roles saved with lowercase <code>ready</code> / <code>loyalty</code>:</strong> the backend counts them and renames them to <code>Ready</code> / <code>Loyalty</code> if any exist. The backend handles this.
 6. <strong>Loyalty:</strong> taken separately later. Not decided (owner answer "6 c" did not match an option; agent recorded it as "separate, later", owner to confirm whether it becomes note N-03).</p>
 <p>Added to BUG-766 scope (agent recommendation, presented with question 2 of the earlier turn; owner did not object): the role form shows every key a role has, including keys it does not list, so they can be seen and unticked.</p>
-<p>Risk: a role without <code>Ready</code> / <code>serve</code> loses the Ready / Serve buttons in React. Kitchen and waiter roles must be checked before release. Roles saved with lowercase <code>ready</code> lose Ready until the backend rename.</p></main></div></body></html>
+<p>Risk: a role without <code>Ready</code> / <code>serve</code> loses the Ready / Serve buttons in React. Kitchen and waiter roles must be checked before release. Roles saved with lowercase <code>ready</code> lose Ready until the backend rename.</p>
+<h3 id="c-06-role-form-missing-order_edit_access-and-swiggy_zomato_price-frozen-2026-12-18">C-06: role form missing <code>order_edit_access</code> and <code>swiggy_zomato_price</code> — FROZEN 2026-12-18</h3>
+<p>Findings:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Backend list</th>
+<th>React form</th>
+<th>React checks it?</th>
+<th>3 saved Owner logins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>order_edit_access</code></td>
+<td>id 104, "Access to the order editing feature"</td>
+<td>missing</td>
+<td>Yes, CR-489 edit lock (<code>OrderCard.jsx</code> L128, <code>TableCard.jsx</code> L147, <code>OrderEntry.jsx</code> L367)</td>
+<td>none has it</td>
+</tr>
+<tr>
+<td><code>swiggy_zomato_price</code></td>
+<td>id 103, "To hide the Swiggy zomato price."</td>
+<td>missing</td>
+<td>No; aggregator item price shown to all (<code>OrderCard.jsx</code> L809-813)</td>
+<td>none has it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Saved Owner logins checked: CAFE 103 (<code>BATCH-A-IA/probes_2026_11_14/02_profile.json</code>), The Palm House (<code>.../cr495_palmhouse/01_profile.json</code>), The Goan Kitchen (<code>BUG-523-PROBE/profile_response.json</code>). React has no owner exemption (<code>AuthContext.jsx</code> L59-60), so with the edit-lock setting on, these owners could not edit a printed order. Snapshots only, mostly from November.</p>
+<p>Meaning note: Flutter shows the aggregator price only with <code>swiggy_zomato_price</code>; the backend description says the key hides it.</p>
+<p>Owner decision:
+1. <strong>No React change now.</strong> The <code>order_edit_access</code> check (CR-489) stays as built.
+2. <strong>Role form:</strong> both keys appear through BUG-766 (form loads the backend list, P-1). No quick fix to the fixed list.
+3. <strong><code>swiggy_zomato_price</code>:</strong> Flutter only for now. React does not check it. Ticking it in React affects Flutter only.
+4. <strong>Open, owner will revert later:</strong> whether the backend grants <code>order_edit_access</code> once to Owner and Manager roles (brief Q-4).
+5. No new key.</p></main></div></body></html>

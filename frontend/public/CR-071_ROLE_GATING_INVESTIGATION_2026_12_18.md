@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05 frozen; N-02 parked; C-06 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06 frozen; N-02 parked; C-07 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -91,7 +91,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-03](CR-071_C-03_2026_12_18.html) | `clear_payment` meaning | `clear_payment` is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit. `bill` is Flutter-only; React stops using it. | **FROZEN 2026-12-18** (all 4 confirmations answered) |
 | [C-04](CR-071_C-04_2026_12_18.html) | `TableCard` ignores permissions | Table view and order view use the same gate per button: cancel `order_cancel`, Collect Bill / Settle `clear_payment` (C-03), all prints `printer` (C-02). Card tap not gated; the payment screen's collect needs `clear_payment`. BUG-721 widened. | **FROZEN 2026-12-18** |
 | [C-05](CR-071_C-05_2026_12_18.html) | Role form key case (`ready`, `loyalty`) | Keys and spelling come from the backend (BUG-766): `Ready`, `serve`. Ready buttons need `Ready`, Serve buttons need `serve`, per-item circle the same; hide when missing. Aggregator unchanged. Backend counts and renames saved lowercase roles. Loyalty taken separately. | **FROZEN 2026-12-18** (Loyalty open) |
-| C-06 | Role form missing keys | — | Pending |
+| [C-06](CR-071_C-06_2026_12_18.html) | Role form missing keys | No change now. `order_edit_access` check stays (CR-489); the form gets both keys through BUG-766. `swiggy_zomato_price` is Flutter only for now. Owner-role grant open; owner will revert. | **FROZEN 2026-12-18** (grant open) |
 | C-07 | `customer_management` unused | — | Pending |
 | C-08 | API `role_name` | — | Pending |
 | C-09 | Sidebar children not checked | — | Pending |
@@ -132,7 +132,7 @@ Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([op
 | ID | Token | Flutter | React today | Status | Proposed gate in React | Behaviour | Linked |
 |---|---|---|---|---|---|---|---|
 | G-11 | `order_edit` | Edit button while the order is not served (status 2 needs `order`) | Not checked anywhere. Opening a running order, adding items and changing quantity are open. | ❌ | Opening a placed order for edit, add item to a placed order, quantity change and item price edit need `order_edit`. New orders need only `order`. | Disable with toast | BUG-470, C-14 |
-| G-12 | `order_edit_access` | Edit after bill print, only when `settings.order_edit_access` is Yes | `OrderEntry.jsx` L367-370; `OrderCard.jsx` L128; `TableCard.jsx` L147 | ✅ | Keep. Add the key to the role form (C-06). | Disable with toast (as today) | CR-489 |
+| G-12 | `order_edit_access` | Edit after bill print, only when `settings.order_edit_access` is Yes | `OrderEntry.jsx` L367-370; `OrderCard.jsx` L128; `TableCard.jsx` L147 | ✅ | Keep. The form gets the key through BUG-766. **Frozen in C-06** | Disable with toast (as today) | CR-489 |
 | G-13 | `order_cancel` | Cancel order and item. Blocked when a payment link was sent or the order is a child order | `OrderEntry.jsx` L355-356, L376-386; `OrderCard.jsx` L1115. `TableCard` cancel at L470 not gated. Payment-link and child-order blocks not found. | 🟡 | Add to `TableCard`. Payment-link / child-order rule is OD-10. | Hide | CR-068, CR-515, BUG-721 |
 | G-14 | `confirm_order` | See and confirm unconfirmed orders | Not checked. Accept / confirm buttons (`OrderCard` accept-btn L1061, pos-confirm-btn L1084; `TableCard` confirm-btn L479; scan pop-out) open to all. | ❌ | Accept / Confirm / Reject need `confirm_order` | Hide buttons; order stays visible read-only (OD-11) | — |
 | G-15 | `Ready` | Ready action | Not checked. `ready-btn` (`OrderCard` L1182, `TableCard` L564) open. | ❌ | Ready button and per-item ready need `Ready` (capital R). **Frozen in C-05** | Hide | C-05 |
@@ -177,7 +177,7 @@ React has two report keys in use: `report` (everything) and `show_daily_report` 
 | G-42 | `sattle_report` | Settlement / day-settle | Settlement Report, Cashier Settlement, Day Closure `/day-closure` (today on `pos`) | ❌ | Hide + Redirect |
 | G-43 | `expence` | Expense module | Expenses, Expense Setup (today on `pos`), Expense Report | 🟡 | Hide + Redirect |
 | G-44 | `aggregator` | Aggregator orders, menu, reports | Aggregator section, `/aggregator/setup`, aggregator orders on the dashboard | ❌ | Hide + Redirect; order fetch is OD-14 |
-| G-45 | `swiggy_zomato_price` | Amount on Swiggy / Zomato cards | Item price on aggregator cards. Code has a "permission guard placeholder" comment (`OrderCard.jsx` L809). | ❌ | Hide price |
+| G-45 | `swiggy_zomato_price` | Amount on Swiggy / Zomato cards | Item price on aggregator cards. Code has a "permission guard placeholder" comment (`OrderCard.jsx` L809). | ❌ | Flutter only for now; no React change. **Frozen in C-06** |
 
 The React report-to-key mapping above is my proposal. React has about 45 report screens and Flutter has about 12 sections, so the mapping is a judgement call. **OD-06** asks the owner to confirm it or to keep the simple two-key model.
 
@@ -549,7 +549,7 @@ Until the backend adds a new key, the section stays on `pos`. This supersedes OD
 | `expense_edit` | Edit a saved expense | N-01 |
 | `expense_delete` | Delete a saved expense | N-01 |
 
-C-02 to C-05 use existing keys only (`printer`, `clear_payment`, `order_cancel`, `Ready`, `serve`).
+C-02 to C-06 use existing keys only (`printer`, `clear_payment`, `order_cancel`, `Ready`, `serve`).
 
 ### N-01: Day-closure lock on edits — findings (decision frozen below)
 
@@ -736,3 +736,23 @@ Owner decision:
 Added to BUG-766 scope (agent recommendation, presented with question 2 of the earlier turn; owner did not object): the role form shows every key a role has, including keys it does not list, so they can be seen and unticked.
 
 Risk: a role without `Ready` / `serve` loses the Ready / Serve buttons in React. Kitchen and waiter roles must be checked before release. Roles saved with lowercase `ready` lose Ready until the backend rename.
+
+### C-06: role form missing `order_edit_access` and `swiggy_zomato_price` — FROZEN 2026-12-18
+
+Findings:
+
+| Key | Backend list | React form | React checks it? | 3 saved Owner logins |
+|---|---|---|---|---|
+| `order_edit_access` | id 104, "Access to the order editing feature" | missing | Yes, CR-489 edit lock (`OrderCard.jsx` L128, `TableCard.jsx` L147, `OrderEntry.jsx` L367) | none has it |
+| `swiggy_zomato_price` | id 103, "To hide the Swiggy zomato price." | missing | No; aggregator item price shown to all (`OrderCard.jsx` L809-813) | none has it |
+
+Saved Owner logins checked: CAFE 103 (`BATCH-A-IA/probes_2026_11_14/02_profile.json`), The Palm House (`.../cr495_palmhouse/01_profile.json`), The Goan Kitchen (`BUG-523-PROBE/profile_response.json`). React has no owner exemption (`AuthContext.jsx` L59-60), so with the edit-lock setting on, these owners could not edit a printed order. Snapshots only, mostly from November.
+
+Meaning note: Flutter shows the aggregator price only with `swiggy_zomato_price`; the backend description says the key hides it.
+
+Owner decision:
+1. **No React change now.** The `order_edit_access` check (CR-489) stays as built.
+2. **Role form:** both keys appear through BUG-766 (form loads the backend list, P-1). No quick fix to the fixed list.
+3. **`swiggy_zomato_price`:** Flutter only for now. React does not check it. Ticking it in React affects Flutter only.
+4. **Open, owner will revert later:** whether the backend grants `order_edit_access` once to Owner and Manager roles (brief Q-4).
+5. No new key.
