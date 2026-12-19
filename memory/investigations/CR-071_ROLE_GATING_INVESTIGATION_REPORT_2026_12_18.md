@@ -119,7 +119,7 @@ Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([op
 | G-01 | `STATION` | Opens KDS (or token display) | No KDS screen. Not checked. | ➖ | None. **Decided (OD-03, 2026-12-19): a `STATION` login is blocked in React with "Please use the mobile app".** | — | — |
 | G-02 | `token_display` | With `STATION`, opens token display | No token display screen. Key is in the role form only. | ➖ | None | — | — |
 | G-03 | `Delivery` | Delivery-boy dashboard | No such screen | ➖ | None. **Decided (OD-03, 2026-12-19): a `Delivery` login is blocked with "Please use the mobile app".** | — | — |
-| G-04 | `Billing` | Billing dashboard; offline printers only | No billing dashboard. No printer filter (`profileTransform.js` L308-318 keeps all printers). | ➖ / ❌ | Landing rule in 5.9. Printer filter is OD-04. | — | — |
+| G-04 | `Billing` | Billing dashboard; offline printers only | No billing dashboard. No printer filter (`profileTransform.js` L308-318 keeps all printers). | ➖ / ❌ | Landing rule in 5.9. Printer filter: **decided OD-04 (2026-12-19): skip, deliberate difference from Flutter**. | — | — |
 | G-05 | `Waiter` | Splash branch and logo | Not checked | ➖ | None | — | — |
 | G-06 | `Manager` | All orders, `role_name=Manager` on APIs | `permissions[0]` sent instead (C-08) | 🟡 | Send the user's own role type from one shared helper used by every caller (changed 2026-12-19, OQ-8; earlier rule `Manager` else `Waiter` superseded). **Frozen in C-08** | n/a (API) | BUG-628 |
 | G-07 | `Owner` | Logo only | Not checked | ➖ | None | — | — |
@@ -443,7 +443,7 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 | **OD-01** | Sidebar and Dashboard: replace `pos` with the Flutter keys? | a) Replace b) Keep `pos` c) Require both | a. **Decided in C-01 (2026-12-18): replaced, with new keys; `pos` stays until a new key exists** |
 | **OD-02** | Print gate | a) `printer` for all printing, `print_icon` only for the card icon (Flutter) b) Keep `print_icon` for everything c) Either key allows printing | c for one release, then a. Roles set up for either app keep working. **Decided in C-02: `printer` is the one key for every print; `print_icon` or `printer` accepted for one release** |
 | **OD-03** | `STATION`, `Delivery`, `Buffet` logins in React | a) Block with "use the mobile app" b) Let them in as today | a **Decided 2026-12-19 (owner): a. React blocks these logins with "Please use the mobile app".** |
-| **OD-04** | Billing users see offline printers only | a) Copy b) Skip (React uses printer agents) | b |
+| **OD-04** | Billing users see offline printers only | a) Copy b) Skip (React uses printer agents) | b **Decided 2026-12-19 (owner): b. Skip; deliberate difference from Flutter, React prints through print agents.** |
 | **OD-05** | `clear_payment` meaning | a) Flutter meaning; Collect moves to `bill` b) Keep React meaning | a. **Decided in C-03: `clear_payment` is the one gate for collecting and clearing any payment; `bill` or `clear_payment` accepted for one release** |
 | **OD-06** | Per-report keys | a) Apply the mapping in 5.4 b) Keep `report` + `show_daily_report` only | a, after the owner checks the mapping. **Decided in C-07 / N-03: parked until after C-14 and sections 5-9; `report` + `show_daily_report` stay for now** |
 | **OD-07** | `default_user` and `printing_option` | a) Not applicable b) Implement | a |
