@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 partly frozen; N-02, N-03 parked; C-10 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 partly frozen; N-02, N-03, N-04 parked; C-10 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -101,7 +101,7 @@ These are places where React already gates something but the gate disagrees with
 | C-13 | `gst_status` type | — | Pending |
 | C-14 | Registry says done, code says not | — | Pending |
 
-Other frozen items: rule [P-1](CR-071_P-1_2026_12_18.html) (one function, one permission) and [N-01](CR-071_N-01_2026_12_18.html) (day lock). Parked: [N-02](CR-071_N-02_2026_12_18.html) (actions inside the remaining sidebar sections) and [N-03](CR-071_N-03_2026_12_18.html) (one key per report in Insights and Daily Report). Details in section 13.
+Other frozen items: rule [P-1](CR-071_P-1_2026_12_18.html) (one function, one permission) and [N-01](CR-071_N-01_2026_12_18.html) (day lock). Parked: [N-02](CR-071_N-02_2026_12_18.html) (actions inside the remaining sidebar sections) [N-03](CR-071_N-03_2026_12_18.html) (one key per report in Insights and Daily Report) and [N-04](CR-071_N-04_2026_12_18.html) (Wallet and Loyalty). Details in section 13.
 
 Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([open the brief](CR-071_BACKEND_BRIEF_2026_12_18.html)).
 
@@ -731,7 +731,7 @@ Owner decision:
 3. **Aggregator Ready:** no change.
 4. **Missing key:** hide the button.
 5. **Roles saved with lowercase `ready` / `loyalty`:** the backend counts them and renames them to `Ready` / `Loyalty` if any exist. The backend handles this.
-6. **Loyalty:** taken separately later. Not decided (owner answer "6 c" did not match an option; agent recorded it as "separate, later", owner to confirm whether it becomes note N-03). *Update in C-07: Loyalty goes with wallet, later, together; N-03 is used for one key per report. Open question OQ-2 in the next-agent handover.*
+6. **Loyalty:** taken separately later. Not decided (owner answer "6 c" did not match an option; agent recorded it as "separate, later", owner to confirm whether it becomes note N-03). *Update in C-07: Loyalty goes with wallet, later, together; N-03 is used for one key per report. Confirmed 2026-12-19 (OQ-2): parked as note [N-04](CR-071_N-04_2026_12_18.html).*
 
 Added to BUG-766 scope (agent recommendation, presented with question 2 of the earlier turn; owner did not object): the role form shows every key a role has, including keys it does not list, so they can be seen and unticked.
 
@@ -798,7 +798,7 @@ Owner decision:
 3. **Order-screen customer actions stay open** (same as Flutter).
 4. **Unused line** `OrderEntry.jsx` L360 is removed when the code is written.
 5. **Future:** a customer edit option inside these reports gets a new key, decided then.
-6. **Wallet (`virtual_wallet`) and Loyalty:** taken later, together.
+6. **Wallet (`virtual_wallet`) and Loyalty:** taken later, together; parked as [N-04](CR-071_N-04_2026_12_18.html).
 7. One key per report in Insights and Daily Report: parked as N-03.
 
 Risk: roles with `report` but without `customer_management` lose these 4 reports.
@@ -806,6 +806,17 @@ Risk: roles with `report` but without `customer_management` lose these 4 reports
 ### N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18
 
 Owner direction (C-07): every report in Insights and in Daily Report will have its own key. Not investigated yet; parked for a later investigation task. Related rows: G-32 to G-45 (section 5), C-07 (Customer Intelligence reports on `customer_management`).
+
+### N-04: Wallet (`virtual_wallet`) and Loyalty (`Loyalty`) — PARKED 2026-12-19
+
+Owner decision (OQ-2): park as its own note, taken after C-14 and report sections 5 to 9, together.
+
+What is known now:
+- **Wallet:** React has no wallet screen. The only trace is the `virtual_wallet` checkbox on the Add Role form (`permissionCatalog.js` L32). Flutter uses `virtual_wallet` for the wallet controls inside Customer Management (handover 5.5). Gate matrix row G-56 (OD-15: wallet later with Loyalty).
+- **Loyalty:** React has no loyalty setup screen. There is a `Loyalty` toggle in the Settings form (`ViewEditViews.jsx` L281, L289) and a loyalty column in a discount report. The form saves `loyalty` in lowercase; the backend key is `Loyalty`. The spelling fix is frozen in C-05. Gate matrix row G-51.
+- Related: C-05 (spelling), C-07 (customer actions stay open), brief Q-5 / Q-10.
+
+Nothing changes in React or the backend for this note now.
 
 ### C-08: API `role_name` parameter — FROZEN 2026-12-18
 

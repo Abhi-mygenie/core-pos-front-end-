@@ -33,14 +33,14 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
-- Wallet (`virtual_wallet`) and Loyalty: later, together.
+- N-04 parked (2026-12-19): Wallet (`virtual_wallet`) and Loyalty together, after C-14 and sections 5-9.
 - C-08: backend reconfirmation of accepted `role_name` values (Q-12).
 - N-03 parked: one key per report in Insights and Daily Report; later investigation.
 - (closed 2026-12-19, OQ-1) `order_edit_access` grant: backend confirms key and grants once if missing (Q-4).
 - N-01 device clock until server time; one-time grant of new keys vs manual role setup; names of the agent-chosen new keys.
 
 ## Per-item review pages — DONE 2026-12-18
-Pages for P-1, C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, N-01, N-03, N-02 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
+Pages for P-1, C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, N-01, N-03, N-02, N-04 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
 
 ## Next item
 First the open questions OQ-1 to OQ-13 (see `CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md`), one per turn. Then C-10 (sidebar and routes disagree, BUG-720). Old line kept for history: C-09 — sidebar children are not checked (Settings children: Employees, Tables, Printers, Delivery). Follow the process note, one item per turn.

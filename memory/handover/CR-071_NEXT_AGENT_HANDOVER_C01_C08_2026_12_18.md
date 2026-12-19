@@ -4,7 +4,7 @@
 **Role:** INVESTIGATION (Role 6 in `memory/control/AGENT_PROMPT_ALPHA.md`). Documentation only. **No app code changes. No planning, no intake.**
 **Branch:** `20261218_054317` on `Abhi-mygenie/core-pos-front-end-`. Work and push only on this branch.
 
-**Progress:** OQ-1 frozen 2026-12-19; next is OQ-2.
+**Progress:** OQ-1, OQ-2 frozen 2026-12-19; next is OQ-3.
 
 **Your first job:** go through the open questions in section 4 of this file with the owner, **one question per turn**, and freeze each one: first OQ-1 to OQ-10 (P-1, C-01 to C-08, N-01 to N-03), then OQ-11 to OQ-13 (C-09, which is partly frozen). Only when every question in section 4 is frozen, parked or dropped by the owner do you move to **C-10**.
 
@@ -42,7 +42,7 @@ Before you start, summarise your understanding to the owner and wait for approva
 | C-09 (partly) | Each Settings item on its own existing key: Restaurant Setup `restaurant_settings`, Delivery Management `delivery_management`, Table Management `table_management`, Printers `printer_management`, Employee Management `employee`; section shown if the user has any. All Settings tabs: Printers / Table Management / Delivery Settings follow their own key, the rest `restaurant_settings`. 3 points open (OQ-11 to OQ-13). | `CR-071_C-09_2026_12_18.html` |
 | C-08 | `role_name` on order APIs: `Manager` if the list contains `Manager`, else `Waiter`, one shared rule for every caller; no silent `Manager` fallback. Billing / STATION / Delivery / Buffet get `Waiter` unless they hold `Manager`. Dispatch (BUG-628) moves to this rule. Backend to reconfirm (Q-12). | `CR-071_C-08_2026_12_18.html` |
 
-Parked: **N-02** (add / edit / delete actions inside back-office screens; needs a second inventory pass) and **N-03** (one key per report in Insights and Daily Report; later investigation).
+Parked: **N-02** (add / edit / delete actions inside back-office screens; needs a second inventory pass) **N-03** (one key per report in Insights and Daily Report; later investigation) and **N-04** (Wallet `virtual_wallet` and Loyalty, together; parked 2026-12-19).
 
 New keys for the backend so far (all chosen by the agent, owner may rename): `day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`. C-02 to C-08 added no new key.
 
@@ -68,7 +68,7 @@ When every question in section 4 is closed, tell the owner, then start **C-09** 
 | # | Item | Open question | What is recorded now | Suggested options (recommend first) |
 |---|---|---|---|---|
 | OQ-1 | C-06 | Should the backend grant `order_edit_access` once to Owner and Manager roles? All 3 saved Owner logins (CAFE 103, The Palm House, The Goan Kitchen) lack it; React has no owner exemption (`AuthContext.jsx` L59-60), so with the "lock order after bill print" setting on, even the owner is locked. | **FROZEN 2026-12-19.** No React change; React only binds the key via BUG-766. Backend confirms key in every catalog and grants once to Owner + Manager if missing (Q-4). | a) Backend counts and grants once to Owner + Manager b) Owners tick it by hand once the form shows it (BUG-766) |
-| OQ-2 | C-05, C-07 | Wallet (`virtual_wallet`) and Loyalty (`Loyalty`): "taken later, together". Should this be recorded as its own parked note (N-04) so it is not lost, and when is it taken? | Open. Mentioned in C-05 and C-07 blocks only. | a) Park as note N-04 now, take after C-14 b) Take now |
+| OQ-2 | C-05, C-07 | Wallet (`virtual_wallet`) and Loyalty (`Loyalty`): "taken later, together". Should this be recorded as its own parked note (N-04) so it is not lost, and when is it taken? | **FROZEN 2026-12-19 (a).** Parked as note N-04; taken after C-14 and sections 5-9, wallet and Loyalty together. | a) Park as note N-04 now, take after C-14 b) Take now |
 | OQ-3 | C-05 | The agent added to BUG-766 scope: the role form shows every key a role has, including keys it does not list (today they are kept but hidden, `RoleFormView.jsx` L15-21). The owner did not answer this explicitly. | Recorded as "agent recommendation, owner did not object". | a) Confirm b) Drop |
 | OQ-4 | C-03 | PMS guest-folio payments stay outside C-03 and keep their current permissions. This was the agent's reading of "no, same permissions". | Recorded as agent's reading; revisit in N-02. | a) Confirm b) Gate PMS folio payments on `clear_payment` too |
 | OQ-5 | N-01 | Point 6: until the backend sends server time, the fallback lock uses the device clock converted to IST. Owner's wording was brief. | Open confirmation. | a) Confirm device clock (IST) as interim b) Wait for server time before shipping the fallback |
