@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; C-12 frozen; C-13 frozen; C-14 frozen; N-02, N-03, N-04, N-05, N-06 parked; report sections 5 to 9 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-14 to OD-17, OD-20, OD-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: OD-12, OD-13, OD-18, OD-19, OD-22 and the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -105,6 +105,8 @@ Other frozen items: rule [P-1](CR-071_P-1_2026_12_18.html) (one function, one pe
 
 Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([open the brief](CR-071_BACKEND_BRIEF_2026_12_18.html)).
 
+Printer discussion brief for the owner's team: `backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md` ([open the printer brief](CR-071_PRINTER_TEAM_BRIEF_2026_12_19.html)). Current handover for the next agent: `handover/CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md`. Process note: `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md`.
+
 ---
 
 ## 5. Master gate matrix
@@ -134,7 +136,7 @@ Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([op
 | G-11 | `order_edit` | Edit button while the order is not served (status 2 needs `order`) | Not checked anywhere. Opening a running order, adding items and changing quantity are open. | ❌ | Opening a placed order for edit, add item to a placed order, quantity change and item price edit need `order_edit`. New orders need only `order`. | Disable with toast | BUG-470, C-14 |
 | G-12 | `order_edit_access` | Edit after bill print, only when `settings.order_edit_access` is Yes | `OrderEntry.jsx` L367-370; `OrderCard.jsx` L128; `TableCard.jsx` L147 | ✅ | Keep. The form gets the key through BUG-766. **Frozen in C-06** | Disable with toast (as today) | CR-489 |
 | G-13 | `order_cancel` | Cancel order and item. Blocked when a payment link was sent or the order is a child order | `OrderEntry.jsx` L355-356, L376-386; `OrderCard.jsx` L1115. `TableCard` cancel at L470 not gated. Payment-link and child-order blocks not found. | 🟡 | Add to `TableCard`. Payment-link / child-order rule is OD-10. | Hide | CR-068, CR-515, BUG-721 **OD-10 decided a (2026-12-19): block cancel when a payment link was sent or the order is a child; needs backend flags (Q-14)** |
-| G-14 | `confirm_order` | See and confirm unconfirmed orders | Not checked. Accept / confirm buttons (`OrderCard` accept-btn L1061, pos-confirm-btn L1084; `TableCard` confirm-btn L479; scan pop-out) open to all. | ❌ | Accept / Confirm / Reject need `confirm_order` | Hide buttons; order stays visible read-only (OD-11) | — |
+| G-14 | `confirm_order` | See and confirm unconfirmed orders | Not checked. Accept / confirm buttons (`OrderCard` accept-btn L1061, pos-confirm-btn L1084; `TableCard` confirm-btn L479; scan pop-out) open to all. | ❌ | Accept / Confirm / Reject need `confirm_order` | Hide buttons; order stays visible read-only (OD-11) | — **PENDING 2026-12-19 (OD-11): waiting for the backend and Flutter POS team (Q-16); not decided. C-04 keeps Confirm out of the card gates until then.** |
 | G-15 | `Ready` | Ready action | Not checked. `ready-btn` (`OrderCard` L1182, `TableCard` L564) open. | ❌ | Ready button and per-item ready need `Ready` (capital R). **Frozen in C-05** | Hide | C-05 |
 | G-16 | `merge_table` | Merge control | `OrderEntry.jsx` L358, L2124; `OrderCard.jsx` L620 | ✅ | Keep | Hide (as today) | — |
 | G-17 | `transfer_table` | Move order to another table | `OrderEntry.jsx` L357, L2112; `OrderCard.jsx` L637 | ✅ | Keep. Flutter disables, React hides: accept the difference (OD-12). | Hide (as today) | — |
@@ -450,7 +452,7 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 | **OD-08** | `category_ids` empty list | a) Hide all categories (Flutter) b) Show all | b. Safer: an unconfigured employee can still sell. **2026-12-19 (owner): part 1 decided: React applies `category_ids` (an employee sees only the listed categories). Part 2 OPEN: what an empty list means. The owner believes the backend fills in all categories automatically and unneeded ones are removed; the owner will confirm with the backend (brief Q-13). Not decided.** |
 | **OD-09** | Aggregator auto-print allow-list (`auto_kot_id`) | a) Implement b) Skip | a. Prevents duplicate prints on several devices. |
 | **OD-10** | Cancel blocked when a payment link was sent or the order is a child | a) Copy b) Skip | a **Decided 2026-12-19 (owner): a. Copy the rule: cancel is blocked while a payment link is pending and for child orders. Needs the backend to expose a "payment link sent" flag and a child-order flag on the order (brief Q-14).** |
-| **OD-11** | Unconfirmed orders without `confirm_order` | a) Hidden b) Visible, buttons hidden | b |
+| **OD-11** | Unconfirmed orders without `confirm_order` | a) Hidden b) Visible, buttons hidden | b **PENDING 2026-12-19: the owner will ask the backend and the Flutter POS team how unconfirmed orders and `confirm_order` should be handled (brief Q-16). Not decided.** |
 | **OD-12** | Transfer table: Flutter disables, React hides | a) Keep hide b) Disable | a |
 | **OD-13** | No `table_view` | a) Order view only b) Ignore the key | a |
 | **OD-14** | No `aggregator`: also stop loading aggregator orders? | a) Yes b) Hide the setup screen only | a. **Decided in C-11: orders are not loaded or shown without `aggregator`; the setup page uses `restaurant_settings`.** |
@@ -822,7 +824,7 @@ Owner decision:
 1. **No React change now.** The `order_edit_access` check (CR-489) stays as built.
 2. **Role form:** both keys appear through BUG-766 (form loads the backend list, P-1). No quick fix to the fixed list.
 3. **`swiggy_zomato_price`:** Flutter only for now. React does not check it. Ticking it in React affects Flutter only.
-4. **Open, owner will revert later:** whether the backend grants `order_edit_access` once to Owner and Manager roles (brief Q-4).
+4. **Answered 2026-12-19 (OQ-1):** no React change; the backend confirms the key is in every catalog and grants it once to Owner and Manager if missing (brief Q-4).
 5. No new key.
 
 ### C-06: `order_edit_access` grant — confirmation 2026-12-19
@@ -1079,7 +1081,7 @@ Checked in code: `StatusConfigPage.jsx` saves to the browser's local storage on 
 
 Consequences: no new key and no backend work; Dashboard Display leaves the Settings key check (the Settings section is still shown if the user holds any of the 5 Settings keys). The owner will move these settings to the server in a separate CR, see note N-05.
 
-### C-09: Settings sidebar children not checked — PARTLY FROZEN 2026-12-18
+### C-09: Settings sidebar children not checked — FROZEN 2026-12-18, completed 2026-12-19 (see the confirmation blocks above)
 
 Findings (`Sidebar.jsx` L41-52, L113-125, L364-367; `SettingsPanel.jsx` L21-33; `App.js` L242-261):
 - The whole Settings section is gated on `restaurant_settings`. Its children are not checked.

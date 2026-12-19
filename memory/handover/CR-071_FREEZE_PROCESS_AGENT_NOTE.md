@@ -1,12 +1,14 @@
 # CR-071 Role gating — process note for any agent continuing this work
 
 **Read this first.** Latest stop point: `memory/handover/SESSION_HANDOVER_2026-12-18_CR-071_FREEZE.md`. It is the working method the owner set on 2026-12-18. Follow it exactly.
-**Handover for the next agent:** `memory/handover/CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md`. Freeze the open questions OQ-1 to OQ-13 with the owner first, then C-10.
+**Handover for the next agent:** `memory/handover/CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md`. All open questions OQ-1 to OQ-13 and conflicts C-01 to C-14 are frozen; the work now is report sections 5 to 9 (owner decisions OD-xx), see section 4 of that file.
 **Role:** INVESTIGATION (Role 6 in `control/AGENT_PROMPT_ALPHA.md`). No app code changes. No planning or intake until the owner freezes the whole document.
 
 ---
 
 ## 1. Files
+
+**Current state:** `CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md` (read it with this note). Printer brief for the owner's team: `../backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`.
 
 | What | Path | Note |
 |---|---|---|
@@ -66,6 +68,7 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 - **C-09, Settings items.** Each Settings item and its All Settings tab use their own existing key; the section shows if the user has any.
 - **C-03, payments.** `clear_payment` is the single gate for collecting or clearing any payment in React. `bill` is not used in React after one release where `bill` OR `clear_payment` is accepted. PMS guest-folio checkout also needs `clear_payment` (OQ-4, 2026-12-19; a role needs `pms` and `clear_payment`).
 - **N-01, day lock.** A day locks when the backend reports it closed, or at the restaurant's business-day start the next day (default 6 am IST) if it does not. One rule for orders, expenses, purchases and credit. OQ-5 (2026-12-19): the whole lock waits for backend B-1, B-3, B-4; no device-clock fallback. Edit, delete and back-dated add are blocked. Override only through support.
+- **Section 9 decisions (2026-12-19):** OD-03 a (block `STATION`, `Delivery`, `Buffet` logins), OD-04 b (skip Billing printer filter), OD-10 a (block cancel after a payment link or for child orders), G-26 a (payment-link button needs `whatsapp_icon`). Pending: OD-07 and OD-09 (printer team), OD-08 part 2 (backend), OD-11 / G-14 (backend and Flutter POS team).
 - **Missing-permission behaviour** is proposed per gate in section 5 of the report (hide, disable with a message, or redirect) and decided by the owner at freeze.
 - **Flutter inconsistencies** are listed as owner decisions, not copied.
 - **Flutter-only screens** (KDS, token display, delivery-boy app, buffet, beach billing) are listed as "not applicable in React" with the reason.
@@ -84,24 +87,23 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | C-03 `clear_payment` | FROZEN 2026-12-18. `clear_payment` gates every collect / clear payment (POS running order, hold, pay-later / TAB, credit). `bill` is Flutter-only. Changeover: `bill` OR `clear_payment` for one release. PMS folio checkout also needs `clear_payment` (2026-12-19). (old: PMS folio keeps its own permissions. Role-form label "Collect payment". All confirmations answered |
 | C-04 `TableCard` | FROZEN 2026-12-18. Same gate per button in table and order view: `order_cancel`, `clear_payment`, `printer`. Card tap not gated; payment-screen collect needs `clear_payment`. BUG-721 widened |
 | C-05 role form case; Ready / Serve | FROZEN 2026-12-18. Backend spelling (`Ready`, `serve`); Ready buttons need `Ready`, Serve buttons need `serve`, per-item too; hide. Aggregator unchanged. Backend renames lowercase roles. Loyalty later, with wallet (N-04). Role form shows every held key: confirmed 2026-12-19 |
-| C-06 role form missing keys | FROZEN 2026-12-18. No change now; form gets both keys via BUG-766; `swiggy_zomato_price` Flutter only. Owner-role grant of `order_edit_access` open |
+| C-06 role form missing keys | FROZEN 2026-12-18. No change now; form gets both keys via BUG-766; `swiggy_zomato_price` Flutter only. OQ-1 (2026-12-19): backend confirms `order_edit_access` and grants it once to Owner / Manager if missing (Q-4) |
 | C-07 `customer_management` | FROZEN 2026-12-18. 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions open. Unused line removed |
 | N-05 local dashboard settings to server | PARKED 2026-12-19. Separate CR later; gating decided in its phase two. Until then Dashboard Display has no key (OQ-11) |
 | N-04 Wallet and Loyalty | PARKED 2026-12-19. `virtual_wallet` and `Loyalty` taken together after C-14 and sections 5-9 |
 | N-03 one key per report | PARKED 2026-12-18. Every Insights and Daily Report report gets its own key; later investigation |
 | C-08 API `role_name` | FROZEN 2026-12-18, changed 2026-12-19 (OQ-8): user's own role type for every caller; backend to describe each type (Q-12) |
-| C-09 Settings children | PARTLY FROZEN 2026-12-18. Dashboard Display: no key, visible to everyone (OQ-11, 2026-12-19). Missing key: hide item / tab (OQ-12). All Settings tabs: one key each, 8 new keys; `/local-printer-setup` on `printer_management`; `coupon` waits for a screen (OQ-13, 2026-12-19). Each item on its own existing key; section shown with any; All Settings tabs Printers / Tables / Delivery on their own key. Open: OQ-11 to OQ-13 |
-| Open questions OQ-1 to OQ-13 | ALL FROZEN 2026-12-19 (N-02, N-03, N-04, N-05 stay parked until after C-14 and sections 5-9). **Next: C-10** |
+| C-09 Settings children | FROZEN 2026-12-18, completed 2026-12-19. Dashboard Display: no key, visible to everyone (OQ-11, 2026-12-19). Missing key: hide item / tab (OQ-12). All Settings tabs: one key each, 8 new keys; `/local-printer-setup` on `printer_management`; `coupon` waits for a screen (OQ-13, 2026-12-19). Each item on its own existing key; section shown with any; All Settings tabs Printers / Tables / Delivery on their own key. Open: OQ-11 to OQ-13 |
+| Open questions OQ-1 to OQ-13 | ALL FROZEN 2026-12-19 (N-02, N-03, N-04, N-05 stay parked until after C-14 and sections 5-9). Done; see the rows below |
 | C-10 sidebar and routes disagree (BUG-720) | FROZEN 2026-12-19. Every page needs the same key as its sidebar item; redirect with `PermissionRoute`; landing: `/dashboard` with `order`, else first allowed report, else "No access" page. User-defined landing page parked as N-06 |
 | N-06 user-defined landing page | PARKED 2026-12-19. Later CR; stored server-side |
 | C-11 aggregator | FROZEN 2026-12-19. `aggregator` = orders only (not loaded or shown without it; one-time grant to roles with `order`); section and setup page on `restaurant_settings`, setup key later; aggregator menu follows `menu`, inventory tab `inventory`, report tabs `report` (`aggregator_report` if a dedicated report is built) |
 | C-12 empty `search_by` | FROZEN 2026-12-19. Keep React behaviour (empty or missing = all four fields); deliberate difference from Flutter |
 | C-13 `gst_status` type | FROZEN 2026-12-19. React accepts `true`, `'true'` and `1` as GST on; backend asked to confirm the type (Q-3) |
 | C-14 registry drift | FROZEN 2026-12-19. BUG-470 back to open (G-11); CR-396 backend done / frontend open; BUG-721 open (widened). Registry edited at the end |
-| Report sections 5 to 9 | IN PROGRESS. Decided 2026-12-19: OD-03 a (`STATION`, `Delivery`, `Buffet` logins blocked: "Please use the mobile app"). OD-04 b (Billing offline-printer filter skipped). Printer discussion brief for the team created 2026-12-19 (`backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`); OD-07 and OD-09 wait for the team's answers. Owner confirmed 2026-12-19: only the open printer points are held; the frozen printer gates (C-02, C-04, C-09, C-10, OD-04) stay in the release. OD-08 part 1 decided (React applies `category_ids`), part 2 OPEN (empty list meaning; owner will confirm with the backend, brief Q-13). OD-10 a (cancel blocked when a payment link was sent or the order is a child; backend flags Q-14). G-26 a (sending a payment link needs `whatsapp_icon`). Remaining: OD-07 (waiting for printer team), 08, 09, 10, 11, 12, 13, 18, 19, 22, then G-14 Confirm and G-21 Assign / Dispatch gates. **Next: go through the gate matrix, bug map, hyperlinks, backend points and OD-01 to OD-22 with the owner** |
-| Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
+| Report sections 5 to 9 | IN PROGRESS. Decided 2026-12-19: OD-03 a (`STATION`, `Delivery`, `Buffet` logins blocked: "Please use the mobile app"). OD-04 b (Billing offline-printer filter skipped). Printer discussion brief for the team created 2026-12-19 (`backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`); OD-07 and OD-09 wait for the team's answers. Owner confirmed 2026-12-19: only the open printer points are held; the frozen printer gates (C-02, C-04, C-09, C-10, OD-04) stay in the release. OD-08 part 1 decided (React applies `category_ids`), part 2 OPEN (empty list meaning; owner will confirm with the backend, brief Q-13). OD-10 a (cancel blocked when a payment link was sent or the order is a child; backend flags Q-14). G-26 a (sending a payment link needs `whatsapp_icon`). OD-11 / G-14 PENDING (owner asking the backend and the Flutter POS team, Q-16). Remaining: OD-07 (waiting for printer team), 08, 09, 10, 11, 12, 13, 18, 19, 22, then G-14 Confirm and G-21 Assign / Dispatch gates. **Next: go through the gate matrix, bug map, hyperlinks, backend points and OD-01 to OD-22 with the owner** |
 
-Open confirmations waiting on the owner:
+Open confirmations (all answered; kept for history). **Current open items are in `CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md` section 4.**
 1. ~~N-01 point 6 device clock~~ — ANSWERED 2026-12-19 (OQ-5): no device clock; the whole day lock waits for backend server time, closed-day status and server enforcement.
 2. ~~Backend brief section 2: one-time grant or manual~~ — ANSWERED 2026-12-19 (OQ-6): one-time backend grant.
 3. ~~Names of the new keys~~ — CONFIRMED FINAL 2026-12-19 (OQ-7): `day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`.

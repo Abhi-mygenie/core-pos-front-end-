@@ -33,9 +33,9 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </ul>
 </div>
 </nav>
-<main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_BACKEND_BRIEF_2026_12_18.md">Markdown file</a></div><h1 id="backend-brief-cr-071-role-gating-react-pos">Backend brief — CR-071 Role gating (React POS)</h1>
+<main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-printer-brief" href="CR-071_PRINTER_TEAM_BRIEF_2026_12_19.html">Printer brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_BACKEND_BRIEF_2026_12_18.md">Markdown file</a></div><h1 id="backend-brief-cr-071-role-gating-react-pos">Backend brief — CR-071 Role gating (React POS)</h1>
 <p><strong>Date:</strong> 2026-12-18 | <strong>From:</strong> React POS frontend | <strong>To:</strong> Backend team
-<strong>Status:</strong> LIVING DOCUMENT. It contains only what the owner has frozen so far (rule P-1, conflicts C-01 to C-08, day lock N-01). More asks will be added as conflicts C-09 to C-14 are frozen.
+<strong>Status:</strong> LIVING DOCUMENT. It contains only what the owner has frozen (rule P-1, conflicts C-01 to C-14, day lock N-01, and the section 9 decisions made so far). More asks are added as the remaining owner decisions are frozen. Printer questions for the owner's team are in <code>CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md</code>.
 <strong>Source:</strong> <code>investigations/CR-071_ROLE_GATING_INVESTIGATION_REPORT_2026_12_18.md</code>, section 13.</p>
 <hr />
 <h2 id="1-background">1. Background</h2>
@@ -233,6 +233,11 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>When the restaurant setting is on, an owner without the key cannot edit a printed order. C-06 / OQ-1 (owner, 2026-12-19): React only binds the key via BUG-766. Please confirm the key is in every catalog and that Owner and Manager roles hold it; if not, grant it once.</td>
 </tr>
 <tr>
+<td>Q-5</td>
+<td><em>(Dropped 2026-12-19, OQ-9: <code>Ready</code> and <code>Loyalty</code> are the backend's own keys, already used by Flutter. Nothing to confirm. See Q-10.)</em></td>
+<td></td>
+</tr>
+<tr>
 <td>Q-6</td>
 <td>Is <code>clear_payment</code> in every restaurant's role catalog, and can it be granted once to every role that has <code>bill</code> today?</td>
 <td>C-03: React accepts <code>bill</code> OR <code>clear_payment</code> for one release, then <code>clear_payment</code> only. Roles with <code>bill</code> only must get <code>clear_payment</code> before that release ends. Please also change the catalog label to "Collect payment" if the label comes from the backend. OQ-4 (2026-12-19): PMS guest-folio checkout also needs <code>clear_payment</code>, so hotel front-desk roles must hold it too; please include them in the grant.</td>
@@ -283,9 +288,9 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>G-26 (owner, 2026-12-19): React will require <code>whatsapp_icon</code> (plus the restaurant setting) to show the WhatsApp payment-link button. Roles without it lose the button.</td>
 </tr>
 <tr>
-<td>Q-5</td>
-<td><em>(Dropped 2026-12-19, OQ-9: <code>Ready</code> and <code>Loyalty</code> are the backend's own keys, already used by Flutter. Nothing to confirm. See Q-10.)</em></td>
-<td></td>
+<td>Q-16</td>
+<td>Unconfirmed orders (scan, QR, app orders waiting for acceptance) and <code>confirm_order</code>: in Flutter, who can see them, who can Accept / Confirm / Reject, and what does a user without <code>confirm_order</code> see: nothing, or the order without the buttons? Does the backend enforce <code>confirm_order</code> on the confirm and reject APIs? (Also for the Flutter POS team.)</td>
+<td>OD-11 / G-14: pending. React has no <code>confirm_order</code> check today, so everyone can confirm. The owner will ask the backend and the Flutter POS team before deciding.</td>
 </tr>
 </tbody>
 </table></div>
@@ -330,6 +335,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>2026-12-18</td>
 <td>C-06 frozen: no change now. <code>order_edit_access</code> stays as built; <code>swiggy_zomato_price</code> Flutter only. Q-4 grant open. No new key.</td>
+</tr>
+<tr>
+<td>2026-12-19</td>
+<td>OD-11 / G-14 pending: new question Q-16 on <code>confirm_order</code>, for the backend and the Flutter POS team.</td>
 </tr>
 <tr>
 <td>2026-12-19</td>

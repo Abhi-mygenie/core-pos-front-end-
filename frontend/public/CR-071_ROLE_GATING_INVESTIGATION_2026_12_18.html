@@ -92,17 +92,17 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-09-all-settings-tabs-one-key-each-confirmation-2026-12-19-decision-2-changed">C-09: All Settings tabs, one key each — confirmation 2026-12-19 (decision 2 changed)</a></li>
 <li><a href="#c-09-missing-key-behaviour-confirmation-2026-12-19">C-09: missing key behaviour — confirmation 2026-12-19</a></li>
 <li><a href="#c-09-dashboard-display-confirmation-2026-12-19">C-09: Dashboard Display — confirmation 2026-12-19</a></li>
-<li><a href="#c-09-settings-sidebar-children-not-checked-partly-frozen-2026-12-18">C-09: Settings sidebar children not checked — PARTLY FROZEN 2026-12-18</a></li>
+<li><a href="#c-09-settings-sidebar-children-not-checked-frozen-2026-12-18-completed-2026-12-19-see-the-confirmation-blocks-above">C-09: Settings sidebar children not checked — FROZEN 2026-12-18, completed 2026-12-19 (see the confirmation blocks above)</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </nav>
-<main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.md">Markdown file</a></div><div class="legend"><span style="background:#e7f5ea">✅ same as Flutter</span><span style="background:#fff4d6">🟡 partly / differently</span><span style="background:#fde5e1">❌ not gated</span><span style="background:#eee">➖ not applicable</span></div><h1 id="cr-071-role-gating-parity-with-the-flutter-pos-investigation-report">CR-071 — Role gating parity with the Flutter POS — Investigation Report</h1>
+<main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-printer-brief" href="CR-071_PRINTER_TEAM_BRIEF_2026_12_19.html">Printer brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.md">Markdown file</a></div><div class="legend"><span style="background:#e7f5ea">✅ same as Flutter</span><span style="background:#fff4d6">🟡 partly / differently</span><span style="background:#fde5e1">❌ not gated</span><span style="background:#eee">➖ not applicable</span></div><h1 id="cr-071-role-gating-parity-with-the-flutter-pos-investigation-report">CR-071 — Role gating parity with the Flutter POS — Investigation Report</h1>
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; C-12 frozen; C-13 frozen; C-14 frozen; N-02, N-03, N-04, N-05, N-06 parked; report sections 5 to 9 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-14 to OD-17, OD-20, OD-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: OD-12, OD-13, OD-18, OD-19, OD-22 and the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -419,6 +419,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </table></div>
 <p>Other frozen items: rule <a href="CR-071_P-1_2026_12_18.html">P-1</a> (one function, one permission) and <a href="CR-071_N-01_2026_12_18.html">N-01</a> (day lock). Parked: <a href="CR-071_N-02_2026_12_18.html">N-02</a> (actions inside the remaining sidebar sections) <a href="CR-071_N-03_2026_12_18.html">N-03</a> (one key per report in Insights and Daily Report) and <a href="CR-071_N-04_2026_12_18.html">N-04</a> (Wallet and Loyalty) and <a href="CR-071_N-05_2026_12_18.html">N-05</a> (move local dashboard settings to the server; separate CR) and <a href="CR-071_N-06_2026_12_18.html">N-06</a> (user-defined landing page). Details in section 13.</p>
 <p>Backend brief: <code>backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md</code> (<a href="CR-071_BACKEND_BRIEF_2026_12_18.html">open the brief</a>).</p>
+<p>Printer discussion brief for the owner's team: <code>backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md</code> (<a href="CR-071_PRINTER_TEAM_BRIEF_2026_12_19.html">open the printer brief</a>). Current handover for the next agent: <code>handover/CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md</code>. Process note: <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code>.</p>
 <hr />
 <h2 id="5-master-gate-matrix">5. Master gate matrix</h2>
 <p><strong>Status:</strong> ✅ same as Flutter | 🟡 gated, but partly or differently | ❌ not gated | ➖ not applicable in React.
@@ -593,7 +594,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td class="miss">❌</td>
 <td>Accept / Confirm / Reject need <code>confirm_order</code></td>
 <td>Hide buttons; order stays visible read-only (OD-11)</td>
-<td>—</td>
+<td>— <strong>PENDING 2026-12-19 (OD-11): waiting for the backend and Flutter POS team (Q-16); not decided. C-04 keeps Confirm out of the card gates until then.</strong></td>
 </tr>
 <tr>
 <td>G-15</td>
@@ -2167,7 +2168,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-11</strong></td>
 <td>Unconfirmed orders without <code>confirm_order</code></td>
 <td>a) Hidden b) Visible, buttons hidden</td>
-<td>b</td>
+<td>b <strong>PENDING 2026-12-19: the owner will ask the backend and the Flutter POS team how unconfirmed orders and <code>confirm_order</code> should be handled (brief Q-16). Not decided.</strong></td>
 </tr>
 <tr>
 <td><strong>OD-12</strong></td>
@@ -3039,7 +3040,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 1. <strong>No React change now.</strong> The <code>order_edit_access</code> check (CR-489) stays as built.
 2. <strong>Role form:</strong> both keys appear through BUG-766 (form loads the backend list, P-1). No quick fix to the fixed list.
 3. <strong><code>swiggy_zomato_price</code>:</strong> Flutter only for now. React does not check it. Ticking it in React affects Flutter only.
-4. <strong>Open, owner will revert later:</strong> whether the backend grants <code>order_edit_access</code> once to Owner and Manager roles (brief Q-4).
+4. <strong>Answered 2026-12-19 (OQ-1):</strong> no React change; the backend confirms the key is in every catalog and grants it once to Owner and Manager if missing (brief Q-4).
 5. No new key.</p>
 <h3 id="c-06-order_edit_access-grant-confirmation-2026-12-19">C-06: <code>order_edit_access</code> grant — confirmation 2026-12-19</h3>
 <p>Open question OQ-1, answered by the owner:</p>
@@ -3447,7 +3448,7 @@ OD-19 (Billing / prepaid landing) stays as in section 5.9; no billing screen exi
 <p>Open question OQ-11, answered by the owner: <strong>no key. Dashboard Display is visible to every logged-in user</strong>, because it is a local screen configuration that does not affect other users. The agent recommended this instead of <code>restaurant_settings</code> or a new <code>dashboard_display</code> key, and the owner confirmed it.</p>
 <p>Checked in code: <code>StatusConfigPage.jsx</code> saves to the browser's local storage on that device (L575-583) and then refreshes the station panel; nothing it saves goes to the backend. Caveat: the page also holds order-taking rules (customer name / phone required for walk-in, dine-in and takeaway, room ID upload, weight prompt, order taking, QSR mode); they are device-local too, so another user on the same tablet is affected.</p>
 <p>Consequences: no new key and no backend work; Dashboard Display leaves the Settings key check (the Settings section is still shown if the user holds any of the 5 Settings keys). The owner will move these settings to the server in a separate CR, see note N-05.</p>
-<h3 id="c-09-settings-sidebar-children-not-checked-partly-frozen-2026-12-18">C-09: Settings sidebar children not checked — PARTLY FROZEN 2026-12-18</h3>
+<h3 id="c-09-settings-sidebar-children-not-checked-frozen-2026-12-18-completed-2026-12-19-see-the-confirmation-blocks-above">C-09: Settings sidebar children not checked — FROZEN 2026-12-18, completed 2026-12-19 (see the confirmation blocks above)</h3>
 <p>Findings (<code>Sidebar.jsx</code> L41-52, L113-125, L364-367; <code>SettingsPanel.jsx</code> L21-33; <code>App.js</code> L242-261):
 - The whole Settings section is gated on <code>restaurant_settings</code>. Its children are not checked.</p>
 <div class="tw"><table>

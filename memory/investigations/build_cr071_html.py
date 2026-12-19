@@ -5,7 +5,7 @@ REPORT='/app/memory/investigations/CR-071_ROLE_GATING_INVESTIGATION_REPORT_2026_
 old=open(MAIN).read()
 head=old[:old.index('<nav ')]
 legend=old[old.index('<div class="legend">'):old.index('</div>',old.index('<div class="legend">'))+6]
-bar='<div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a></div>'
+bar='<div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-printer-brief" href="CR-071_PRINTER_TEAM_BRIEF_2026_12_19.html">Printer brief</a></div>'
 def render(text,out,title,with_legend):
     mdname=out.split('/')[-1].replace('.html','.md'); open(PUB+mdname,'w').write(text)
     mbar=bar.replace('</div>',' &nbsp;|&nbsp; <a data-testid="link-markdown" href="'+mdname+'">Markdown file</a></div>')

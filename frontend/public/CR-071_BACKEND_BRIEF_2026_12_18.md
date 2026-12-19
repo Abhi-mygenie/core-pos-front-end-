@@ -1,7 +1,7 @@
 # Backend brief — CR-071 Role gating (React POS)
 
 **Date:** 2026-12-18 | **From:** React POS frontend | **To:** Backend team
-**Status:** LIVING DOCUMENT. It contains only what the owner has frozen so far (rule P-1, conflicts C-01 to C-08, day lock N-01). More asks will be added as conflicts C-09 to C-14 are frozen.
+**Status:** LIVING DOCUMENT. It contains only what the owner has frozen (rule P-1, conflicts C-01 to C-14, day lock N-01, and the section 9 decisions made so far). More asks are added as the remaining owner decisions are frozen. Printer questions for the owner's team are in `CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`.
 **Source:** `investigations/CR-071_ROLE_GATING_INVESTIGATION_REPORT_2026_12_18.md`, section 13.
 
 ---
@@ -70,6 +70,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | Q-2 | *(Merged into Q-12 on 2026-12-19.)* | |
 | Q-3 | Is `gst_status` sent as a boolean or as the string `'true'`? | C-13 (owner, 2026-12-19): React will accept `true`, `'true'` and `1` as GST on. Please confirm which type the profile sends, so both sides agree. |
 | Q-4 | Is `order_edit_access` in every restaurant's catalog? Owner logins in our samples do not have it. | When the restaurant setting is on, an owner without the key cannot edit a printed order. C-06 / OQ-1 (owner, 2026-12-19): React only binds the key via BUG-766. Please confirm the key is in every catalog and that Owner and Manager roles hold it; if not, grant it once. |
+| Q-5 | *(Dropped 2026-12-19, OQ-9: `Ready` and `Loyalty` are the backend's own keys, already used by Flutter. Nothing to confirm. See Q-10.)* | |
 | Q-6 | Is `clear_payment` in every restaurant's role catalog, and can it be granted once to every role that has `bill` today? | C-03: React accepts `bill` OR `clear_payment` for one release, then `clear_payment` only. Roles with `bill` only must get `clear_payment` before that release ends. Please also change the catalog label to "Collect payment" if the label comes from the backend. OQ-4 (2026-12-19): PMS guest-folio checkout also needs `clear_payment`, so hotel front-desk roles must hold it too; please include them in the grant. |
 | Q-7 | Do the payment-collect APIs (order collect, credit record payment, bulk settle) check `clear_payment` on the server? | Same reason as Q-1. |
 | Q-8 | Can `printer` be granted once to every role that has `print_icon` today? | C-02: React gates every print on `printer`. For one release it also accepts `print_icon`, then `printer` only. Roles with `print_icon` only lose printing after that release unless granted. |
@@ -80,7 +81,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | Q-13 | `category_ids` on the profile: for a new employee, is the list filled in automatically with every category (and the owner removes the ones not needed), or is it empty until someone sets it? When a new category is added later, is it added to existing employees' lists automatically? | OD-08 (2026-12-19): React will show an employee only the categories in this list. What an empty list means in React is open until this is answered. Flutter shows no categories for an empty list. |
 | Q-14 | Cancel order / cancel item: please add two fields to the order response React reads: (1) a flag that a payment link was sent for this order, and (2) a flag that the order is a child of a parent order. Please also say whether the cancel API already rejects these cases. | OD-10 (owner, 2026-12-19): React will block cancel when a payment link was sent or the order is a child order, as Flutter does. React found no such field in the order data today. |
 | Q-15 | Is `whatsapp_icon` in every role catalog? How many roles hold it today? | G-26 (owner, 2026-12-19): React will require `whatsapp_icon` (plus the restaurant setting) to show the WhatsApp payment-link button. Roles without it lose the button. |
-| Q-5 | *(Dropped 2026-12-19, OQ-9: `Ready` and `Loyalty` are the backend's own keys, already used by Flutter. Nothing to confirm. See Q-10.)* | |
+| Q-16 | Unconfirmed orders (scan, QR, app orders waiting for acceptance) and `confirm_order`: in Flutter, who can see them, who can Accept / Confirm / Reject, and what does a user without `confirm_order` see: nothing, or the order without the buttons? Does the backend enforce `confirm_order` on the confirm and reject APIs? (Also for the Flutter POS team.) | OD-11 / G-14: pending. React has no `confirm_order` check today, so everyone can confirm. The owner will ask the backend and the Flutter POS team before deciding. |
 
 ---
 
@@ -96,6 +97,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | OD-11 / G-14 pending: new question Q-16 on `confirm_order`, for the backend and the Flutter POS team. |
 | 2026-12-19 | G-26 decided: the WhatsApp payment-link button needs `whatsapp_icon`. New question Q-15. |
 | 2026-12-19 | OD-10 decided: block cancel after a payment link or for child orders. New question Q-14 (two flags on the order). |
 | 2026-12-19 | OD-08 (part): React will apply `category_ids`. New question Q-13 on how the backend fills the list. |
