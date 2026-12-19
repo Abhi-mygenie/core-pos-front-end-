@@ -19,7 +19,7 @@
 | C-09 (partly) | Settings items on their own existing keys (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown with any; All Settings tabs Printers / Tables / Delivery on their own key. Open: Dashboard Display key, missing-key behaviour, check for more items (OQ-11 to OQ-13). |
 | C-08 | `role_name` on order APIs: `Manager` if the list contains `Manager`, else `Waiter`, one shared rule for every caller. Billing and other types get `Waiter`. Backend to reconfirm (Q-12). |
 | C-07 | The 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions stay open. Unused `canCustomerManage` line removed. |
-| C-06 | No change now. `order_edit_access` check stays (CR-489); form gets both keys through BUG-766; `swiggy_zomato_price` Flutter only. Owner-role grant open. |
+| C-06 | No change now. `order_edit_access` check stays (CR-489); form gets both keys through BUG-766; `swiggy_zomato_price` Flutter only. OQ-1 confirmed 2026-12-19: no React change; backend confirms key and Owner / Manager grant (Q-4). |
 | C-05 | Keys and spelling from the backend. Ready buttons (order, item) need `Ready`; Serve buttons need `serve`; hide when missing. Aggregator Ready unchanged. Backend counts and renames lowercase `ready` / `loyalty` roles. Loyalty later, with wallet. |
 | C-03 | `clear_payment` gates every collect / clear payment: running order on the POS, dashboard card bill button, hold, pay-later / TAB, Order Report Collect Bill, Credit Record Payment / Bulk Settle. `bill` is Flutter-only; React stops using it. |
 
@@ -36,7 +36,7 @@
 - Wallet (`virtual_wallet`) and Loyalty: later, together.
 - C-08: backend reconfirmation of accepted `role_name` values (Q-12).
 - N-03 parked: one key per report in Insights and Daily Report; later investigation.
-- `order_edit_access` grant to Owner and Manager roles (C-06): owner will revert.
+- (closed 2026-12-19, OQ-1) `order_edit_access` grant: backend confirms key and grants once if missing (Q-4).
 - N-01 device clock until server time; one-time grant of new keys vs manual role setup; names of the agent-chosen new keys.
 
 ## Per-item review pages — DONE 2026-12-18

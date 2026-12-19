@@ -87,7 +87,7 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | N-03 one key per report | PARKED 2026-12-18. Every Insights and Daily Report report gets its own key; later investigation |
 | C-08 API `role_name` | FROZEN 2026-12-18. `Manager` if the list contains `Manager`, else `Waiter`, every caller; Billing etc. get `Waiter`. Backend to reconfirm (Q-12) |
 | C-09 Settings children | PARTLY FROZEN 2026-12-18. Each item on its own existing key; section shown with any; All Settings tabs Printers / Tables / Delivery on their own key. Open: OQ-11 to OQ-13 |
-| Open questions OQ-1 to OQ-13 | PENDING. **Next: freeze them with the owner first** (next-agent handover section 4) |
+| Open questions OQ-1 to OQ-13 | IN PROGRESS. OQ-1 frozen 2026-12-19. **Next: OQ-2** (next-agent handover section 4) |
 | C-10 to C-14 | PENDING. C-10 (sidebar and routes disagree, BUG-720) after the open questions |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
@@ -96,7 +96,7 @@ Open confirmations waiting on the owner:
 2. Backend brief section 2: one-time grant of the new keys to roles that have `pos` / `expence` today, or set roles by hand per restaurant.
 3. Names of the new keys (`day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`) were chosen by the agent; owner may rename.
 4. Wallet (`virtual_wallet`) and Loyalty: taken later, together (C-05, C-07).
-5. `order_edit_access` grant to Owner and Manager roles (C-06, brief Q-4): owner will revert.
+5. ~~`order_edit_access` grant to Owner and Manager roles~~ — CONFIRMED 2026-12-19 (OQ-1): no React change; backend confirms key and grants once if missing (brief Q-4).
 
 Earlier owner decisions superseded by P-1 and C-01: OD-01, OD-21 and the Credit / PMS part of OD-20. When reaching section 9, re-read each OD against P-1 before presenting it.
 

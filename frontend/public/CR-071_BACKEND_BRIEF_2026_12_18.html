@@ -174,7 +174,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>Q-4</td>
 <td>Is <code>order_edit_access</code> in every restaurant's catalog? Owner logins in our samples do not have it.</td>
-<td>When the restaurant setting is on, an owner without the key cannot edit a printed order. C-06: whether to grant it once to Owner and Manager roles is open; owner will revert.</td>
+<td>When the restaurant setting is on, an owner without the key cannot edit a printed order. C-06 / OQ-1 (owner, 2026-12-19): React only binds the key via BUG-766. Please confirm the key is in every catalog and that Owner and Manager roles hold it; if not, grant it once.</td>
 </tr>
 <tr>
 <td>Q-6</td>
@@ -259,6 +259,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>2026-12-18</td>
 <td>C-06 frozen: no change now. <code>order_edit_access</code> stays as built; <code>swiggy_zomato_price</code> Flutter only. Q-4 grant open. No new key.</td>
+</tr>
+<tr>
+<td>2026-12-19</td>
+<td>OQ-1 confirmed: no React change; backend confirms <code>order_edit_access</code> in every catalog and grants it once to Owner and Manager if missing (Q-4).</td>
 </tr>
 <tr>
 <td>2026-12-18</td>

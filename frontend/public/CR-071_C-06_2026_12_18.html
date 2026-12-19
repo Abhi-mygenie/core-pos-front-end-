@@ -26,6 +26,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <nav data-testid="report-toc"><div class="t">Contents</div><div class="toc">
 <ul>
 <li><a href="#c-06-role-form-missing-order_edit_access-and-swiggy_zomato_price-frozen-2026-12-18">C-06: role form missing order_edit_access and swiggy_zomato_price — FROZEN 2026-12-18</a></li>
+<li><a href="#c-06-order_edit_access-grant-confirmation-2026-12-19">C-06: order_edit_access grant — confirmation 2026-12-19</a></li>
 </ul>
 </div>
 </nav>
@@ -68,4 +69,33 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 2. <strong>Role form:</strong> both keys appear through BUG-766 (form loads the backend list, P-1). No quick fix to the fixed list.
 3. <strong><code>swiggy_zomato_price</code>:</strong> Flutter only for now. React does not check it. Ticking it in React affects Flutter only.
 4. <strong>Open, owner will revert later:</strong> whether the backend grants <code>order_edit_access</code> once to Owner and Manager roles (brief Q-4).
-5. No new key.</p></main></div></body></html>
+5. No new key.</p>
+<h2 id="c-06-order_edit_access-grant-confirmation-2026-12-19">C-06: <code>order_edit_access</code> grant — confirmation 2026-12-19</h2>
+<p>Open question OQ-1, answered by the owner:</p>
+<p>Two things share the name <code>order_edit_access</code>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Restaurant setting</th>
+<th>Role permission key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What</td>
+<td>Restaurant-level switch "lock order after bill print"</td>
+<td>Permission a role can hold; lets that role edit a printed order</td>
+</tr>
+<tr>
+<td>Where</td>
+<td>Restaurant settings from the backend (<code>profileTransform.js</code> L457). No React Settings form field exists today; it is managed on the backend.</td>
+<td>The user's permission list (<code>hasPermission('order_edit_access')</code> in <code>OrderCard.jsx</code>, <code>TableCard.jsx</code>, <code>OrderEntry.jsx</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>An order is locked only when the setting is ON, the bill is printed and the user lacks the key.</p>
+<p>Owner decision:
+1. <strong>No React change.</strong> The owner believes the backend already provides these keys; React only binds them. The key appears in the role form through BUG-766 (form loads the backend list). No new React Settings toggle for the restaurant setting.
+2. <strong>Evidence limit:</strong> the 3 saved Owner login snapshots (mostly November) lack the key. Whether the backend has since added it, and whether Owner and Manager roles hold it, is a backend / data question (brief Q-4). Not tested with a fresh login.
+3. <strong>Grant:</strong> if Owner and Manager roles do not already hold the key, the backend grants it once (brief Q-4); otherwise owners tick it by hand on the role form.</p></main></div></body></html>

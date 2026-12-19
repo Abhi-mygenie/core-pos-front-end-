@@ -91,7 +91,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-03](CR-071_C-03_2026_12_18.html) | `clear_payment` meaning | `clear_payment` is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit. `bill` is Flutter-only; React stops using it. | **FROZEN 2026-12-18** (all 4 confirmations answered) |
 | [C-04](CR-071_C-04_2026_12_18.html) | `TableCard` ignores permissions | Table view and order view use the same gate per button: cancel `order_cancel`, Collect Bill / Settle `clear_payment` (C-03), all prints `printer` (C-02). Card tap not gated; the payment screen's collect needs `clear_payment`. BUG-721 widened. | **FROZEN 2026-12-18** |
 | [C-05](CR-071_C-05_2026_12_18.html) | Role form key case (`ready`, `loyalty`) | Keys and spelling come from the backend (BUG-766): `Ready`, `serve`. Ready buttons need `Ready`, Serve buttons need `serve`, per-item circle the same; hide when missing. Aggregator unchanged. Backend counts and renames saved lowercase roles. Loyalty taken separately. | **FROZEN 2026-12-18** (Loyalty open) |
-| [C-06](CR-071_C-06_2026_12_18.html) | Role form missing keys | No change now. `order_edit_access` check stays (CR-489); the form gets both keys through BUG-766. `swiggy_zomato_price` is Flutter only for now. Owner-role grant open; owner will revert. | **FROZEN 2026-12-18** (grant open) |
+| [C-06](CR-071_C-06_2026_12_18.html) | Role form missing keys | No change now. `order_edit_access` check stays (CR-489); the form gets both keys through BUG-766. `swiggy_zomato_price` is Flutter only for now. `order_edit_access`: no React change, form binds the backend key via BUG-766; backend confirms key and Owner / Manager grant (Q-4); owner confirmed 2026-12-19. | **FROZEN 2026-12-18** (OQ-1 confirmed 2026-12-19) |
 | [C-07](CR-071_C-07_2026_12_18.html) | `customer_management` unused | The 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions stay open (as Flutter). Unused line removed. Future customer edit in these reports gets a new key. Wallet and Loyalty later, together. | **FROZEN 2026-12-18** |
 | [C-08](CR-071_C-08_2026_12_18.html) | API `role_name` | Same as Flutter: `Manager` if the list contains `Manager`, else `Waiter`, one shared rule for every caller; no silent `Manager` fallback. Billing and other types get `Waiter` unless they hold `Manager`. Backend to reconfirm (Q-12). | **FROZEN 2026-12-18** (backend reconfirm) |
 | [C-09](CR-071_C-09_2026_12_18.html) | Sidebar children not checked | Each Settings item gets its own existing key (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key, other tabs `restaurant_settings`. Open: Dashboard Display key, missing-key behaviour, check for more items. | **PARTLY FROZEN 2026-12-18** (3 open) |
@@ -756,6 +756,24 @@ Owner decision:
 3. **`swiggy_zomato_price`:** Flutter only for now. React does not check it. Ticking it in React affects Flutter only.
 4. **Open, owner will revert later:** whether the backend grants `order_edit_access` once to Owner and Manager roles (brief Q-4).
 5. No new key.
+
+### C-06: `order_edit_access` grant — confirmation 2026-12-19
+
+Open question OQ-1, answered by the owner:
+
+Two things share the name `order_edit_access`:
+
+| | Restaurant setting | Role permission key |
+|---|---|---|
+| What | Restaurant-level switch "lock order after bill print" | Permission a role can hold; lets that role edit a printed order |
+| Where | Restaurant settings from the backend (`profileTransform.js` L457). No React Settings form field exists today; it is managed on the backend. | The user's permission list (`hasPermission('order_edit_access')` in `OrderCard.jsx`, `TableCard.jsx`, `OrderEntry.jsx`) |
+
+An order is locked only when the setting is ON, the bill is printed and the user lacks the key.
+
+Owner decision:
+1. **No React change.** The owner believes the backend already provides these keys; React only binds them. The key appears in the role form through BUG-766 (form loads the backend list). No new React Settings toggle for the restaurant setting.
+2. **Evidence limit:** the 3 saved Owner login snapshots (mostly November) lack the key. Whether the backend has since added it, and whether Owner and Manager roles hold it, is a backend / data question (brief Q-4). Not tested with a fresh login.
+3. **Grant:** if Owner and Manager roles do not already hold the key, the backend grants it once (brief Q-4); otherwise owners tick it by hand on the role form.
 
 ### C-07: `customer_management` computed and never used — FROZEN 2026-12-18
 
