@@ -220,7 +220,7 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 | E-05 | `bill_user_view` | Billing experience without the `Billing` role | Only in the employee edit form | ❌ | Landing rule 5.9 |
 | E-06 | `edc_user` | Pine Labs on-device payment | Not read | ➖ | None unless EDC is planned for React |
 | E-07 | `emp_id` | Limits orders, prints and delivery to this person | Sent in payloads. No visibility filter found. | 🟡 | Needed for G-19 to G-21 |
-| E-08 | `category_ids` | Only these menu categories are shown | Not applied to the POS menu | ❌ | Filter the category panel by `category_ids` (OD-08: an empty list hides everything in Flutter) |
+| E-08 | `category_ids` | Only these menu categories are shown | Not applied to the POS menu | ❌ | Filter the category panel by `category_ids` (OD-08: an empty list hides everything in Flutter) **OD-08 (2026-12-19): React will apply it; empty-list meaning open (Q-13)** |
 | E-09 | `auto_kot_id` | Only listed employees auto-print aggregator KOT / bill | Config screen only. The runtime pop-out reads the restaurant flags and not the allow-list (`AggregatorOrderPopOut.jsx` L69). | ❌ | Auto-print only when `auto_kot_id` contains this employee (OD-09) |
 | E-10 | `employee_last_order_id` | Offline order numbering | Not read | ➖ | None (no offline orders) |
 
@@ -447,7 +447,7 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 | **OD-05** | `clear_payment` meaning | a) Flutter meaning; Collect moves to `bill` b) Keep React meaning | a. **Decided in C-03: `clear_payment` is the one gate for collecting and clearing any payment; `bill` or `clear_payment` accepted for one release** |
 | **OD-06** | Per-report keys | a) Apply the mapping in 5.4 b) Keep `report` + `show_daily_report` only | a, after the owner checks the mapping. **Decided in C-07 / N-03: parked until after C-14 and sections 5-9; `report` + `show_daily_report` stay for now** |
 | **OD-07** | `default_user` and `printing_option` | a) Not applicable b) Implement | a |
-| **OD-08** | `category_ids` empty list | a) Hide all categories (Flutter) b) Show all | b. Safer: an unconfigured employee can still sell. |
+| **OD-08** | `category_ids` empty list | a) Hide all categories (Flutter) b) Show all | b. Safer: an unconfigured employee can still sell. **2026-12-19 (owner): part 1 decided: React applies `category_ids` (an employee sees only the listed categories). Part 2 OPEN: what an empty list means. The owner believes the backend fills in all categories automatically and unneeded ones are removed; the owner will confirm with the backend (brief Q-13). Not decided.** |
 | **OD-09** | Aggregator auto-print allow-list (`auto_kot_id`) | a) Implement b) Skip | a. Prevents duplicate prints on several devices. |
 | **OD-10** | Cancel blocked when a payment link was sent or the order is a child | a) Copy b) Skip | a |
 | **OD-11** | Unconfirmed orders without `confirm_order` | a) Hidden b) Visible, buttons hidden | b |

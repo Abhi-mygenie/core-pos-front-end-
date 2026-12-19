@@ -1181,7 +1181,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Only these menu categories are shown</td>
 <td>Not applied to the POS menu</td>
 <td class="miss">❌</td>
-<td>Filter the category panel by <code>category_ids</code> (OD-08: an empty list hides everything in Flutter)</td>
+<td>Filter the category panel by <code>category_ids</code> (OD-08: an empty list hides everything in Flutter) <strong>OD-08 (2026-12-19): React will apply it; empty-list meaning open (Q-13)</strong></td>
 </tr>
 <tr>
 <td>E-09</td>
@@ -2149,7 +2149,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-08</strong></td>
 <td><code>category_ids</code> empty list</td>
 <td>a) Hide all categories (Flutter) b) Show all</td>
-<td>b. Safer: an unconfigured employee can still sell.</td>
+<td>b. Safer: an unconfigured employee can still sell. <strong>2026-12-19 (owner): part 1 decided: React applies <code>category_ids</code> (an employee sees only the listed categories). Part 2 OPEN: what an empty list means. The owner believes the backend fills in all categories automatically and unneeded ones are removed; the owner will confirm with the backend (brief Q-13). Not decided.</strong></td>
 </tr>
 <tr>
 <td><strong>OD-09</strong></td>

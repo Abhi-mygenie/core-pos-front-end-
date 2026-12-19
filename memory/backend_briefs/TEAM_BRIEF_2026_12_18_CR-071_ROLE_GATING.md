@@ -77,6 +77,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | Q-10 | Roles saved with lowercase `ready` / `loyalty`: please count them and, if any exist, rename them once to `Ready` / `Loyalty`. | C-05: the old React role form saved the lowercase spelling, which neither Flutter nor React recognises. React will gate the Ready button on `Ready` and the Serve button on `serve`. |
 | Q-11 | Do the mark-ready and mark-served APIs (order and item) check `Ready` / `serve` on the server? | Same reason as Q-1. |
 | Q-12 | Order APIs `role_name` (running orders, confirm, cancel, ready, serve, dispatch). We understand the backend accepts all 6 role types: `STATION`, `Waiter`, `Manager`, `Billing`, `Buffet`, `Delivery`. For each type and each of these APIs, what does the backend return or allow (for example all orders or only the user's own orders)? What should React send for a user whose role list has no role type? | C-08 (changed 2026-12-19, OQ-8): React will send the user's own role type from one shared helper, for every caller (including socket reload, order-screen reload, reports and dispatch). We need this answer to confirm the rule is safe. |
+| Q-13 | `category_ids` on the profile: for a new employee, is the list filled in automatically with every category (and the owner removes the ones not needed), or is it empty until someone sets it? When a new category is added later, is it added to existing employees' lists automatically? | OD-08 (2026-12-19): React will show an employee only the categories in this list. What an empty list means in React is open until this is answered. Flutter shows no categories for an empty list. |
 | Q-5 | *(Dropped 2026-12-19, OQ-9: `Ready` and `Loyalty` are the backend's own keys, already used by Flutter. Nothing to confirm. See Q-10.)* | |
 
 ---
@@ -93,6 +94,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | OD-08 (part): React will apply `category_ids`. New question Q-13 on how the backend fills the list. |
 | 2026-12-19 | OD-04 decided: Billing offline-printer filter skipped in React. No backend ask. |
 | 2026-12-19 | OD-03 decided: React blocks `STATION`, `Delivery` and `Buffet` logins with "Please use the mobile app". No backend ask. |
 | 2026-12-19 | C-14 frozen: registry drift decided (BUG-470 back to open, CR-396 frontend open). No backend ask. |
