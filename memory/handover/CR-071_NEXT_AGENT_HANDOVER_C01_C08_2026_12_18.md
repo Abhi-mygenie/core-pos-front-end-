@@ -4,7 +4,7 @@
 **Role:** INVESTIGATION (Role 6 in `memory/control/AGENT_PROMPT_ALPHA.md`). Documentation only. **No app code changes. No planning, no intake.**
 **Branch:** `20261218_054317` on `Abhi-mygenie/core-pos-front-end-`. Work and push only on this branch.
 
-**Progress:** OQ-1 to OQ-9 frozen 2026-12-19; next is OQ-10.
+**Progress:** OQ-1 to OQ-10 frozen 2026-12-19; next is OQ-11 (the OQ-11 to OQ-13 round, C-09).
 
 **Your first job:** go through the open questions in section 4 of this file with the owner, **one question per turn**, and freeze each one: first OQ-1 to OQ-10 (P-1, C-01 to C-08, N-01 to N-03), then OQ-11 to OQ-13 (C-09, which is partly frozen). Only when every question in section 4 is frozen, parked or dropped by the owner do you move to **C-10**.
 
@@ -79,7 +79,7 @@ When every question in section 4 is closed, tell the owner, then start **C-09** 
 | OQ-11 | C-09 | Dashboard Display (`/visibility/status-config`) has no Flutter key. Which key? | Open. | a) `restaurant_settings` b) New key `dashboard_display` |
 | OQ-12 | C-09 | A user without the key for a Settings item or tab: what do they see? (The page itself is protected in C-10.) | Open. | a) Item / tab hidden b) Shown disabled with "No permission" |
 | OQ-13 | C-09 | Owner's message "also need to check if mor..." was cut off. Agent's reading: check whether more Settings items or tabs need their own key. Confirm the reading, then investigate the other 10 All Settings tabs (Restaurant Info, Operating Hours, Tax & GST, Payment Methods, Discount Types, Cancellation Reasons, General Settings, Service Charge, Order Alerts, Test Notifications), `/local-printer-setup` (G-54) and unmapped Flutter section 5.5 keys (`coupon`), and present them one turn at a time. | Open. | a) Reading correct, investigate b) Owner meant something else |
-| OQ-10 | N-02, N-03 | Parked notes: confirm they stay parked until after C-14 and sections 5-9. | Parked. | a) Keep parked until after C-14 b) Take earlier |
+| OQ-10 | N-02, N-03 | Parked notes: confirm they stay parked until after C-14 and sections 5-9. | **FROZEN 2026-12-19 (a).** N-02, N-03 (and N-04) stay parked until after C-14 and report sections 5-9. | a) Keep parked until after C-14 b) Take earlier |
 
 Waiting on the backend (no owner action unless an answer conflicts with a frozen rule): Q-1 (server-side enforcement), Q-2 / Q-12 (`role_name`), Q-3 (`gst_status` type), Q-4 (`order_edit_access` in every catalog), Q-10 (rename old lowercase `ready` / `loyalty` roles; Q-5 dropped), Q-6 (`clear_payment` grant), Q-7 (collect APIs check `clear_payment`), Q-8 (`printer` grant), Q-9 (print APIs check `printer`), Q-11 (ready / serve APIs check `Ready` / `serve`).
 

@@ -587,6 +587,9 @@ Owner sent the sidebar (11 sections). C-01 froze Dashboard, Day Closure, Expense
 
 Overall gap: the document covers who can open each section. It does not yet list the add / edit / delete actions inside back-office screens. Under rule P-1 that needs a second inventory pass, section by section.
 
+
+Confirmed 2026-12-19 (OQ-10): stays parked until after C-14 and report sections 5 to 9.
+
 ### N-01: Day lock — FROZEN 2026-12-18
 
 1. **When a day locks:** when the backend reports the day as closed. If the backend does not send that status, or the day was never closed, it locks at the restaurant's business-day start on the next day (default 6 am). Times are in IST.
@@ -867,6 +870,9 @@ Risk: roles with `report` but without `customer_management` lose these 4 reports
 
 ### N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18
 
+
+Confirmed 2026-12-19 (OQ-10): stays parked until after C-14 and report sections 5 to 9.
+
 Owner direction (C-07): every report in Insights and in Daily Report will have its own key. Not investigated yet; parked for a later investigation task. Related rows: G-32 to G-45 (section 5), C-07 (Customer Intelligence reports on `customer_management`).
 
 ### N-04: Wallet (`virtual_wallet`) and Loyalty (`Loyalty`) — PARKED 2026-12-19
@@ -879,6 +885,8 @@ What is known now:
 - Related: C-05 (spelling), C-07 (customer actions stay open), brief Q-5 / Q-10.
 
 Nothing changes in React or the backend for this note now.
+
+Confirmed 2026-12-19 (OQ-10): stays parked until after C-14 and report sections 5 to 9 (same plan as N-02 and N-03).
 
 ### C-08: API `role_name` parameter — confirmation 2026-12-19 (rule changed)
 

@@ -88,7 +88,7 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | N-03 one key per report | PARKED 2026-12-18. Every Insights and Daily Report report gets its own key; later investigation |
 | C-08 API `role_name` | FROZEN 2026-12-18, changed 2026-12-19 (OQ-8): user's own role type for every caller; backend to describe each type (Q-12) |
 | C-09 Settings children | PARTLY FROZEN 2026-12-18. Each item on its own existing key; section shown with any; All Settings tabs Printers / Tables / Delivery on their own key. Open: OQ-11 to OQ-13 |
-| Open questions OQ-1 to OQ-13 | IN PROGRESS. OQ-1 to OQ-9 frozen 2026-12-19. **Next: OQ-10** (next-agent handover section 4) |
+| Open questions OQ-1 to OQ-13 | IN PROGRESS. OQ-1 to OQ-10 frozen 2026-12-19 (N-02, N-03, N-04 stay parked until after C-14 and sections 5-9). **Next: OQ-11** (next-agent handover section 4) |
 | C-10 to C-14 | PENDING. C-10 (sidebar and routes disagree, BUG-720) after the open questions |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
