@@ -2,6 +2,7 @@
 
 **Status:** DRAFT for the owner's team discussion, 2026-12-19. Created at the owner's request so the printer points can be discussed with the team in one place.
 **Branch:** `20261218_054317`. **Source:** the CR-071 investigation report (frozen decisions C-02, C-04, C-06, C-09, C-10, N-01, OD-04) and the Flutter access-gate document.
+**Owner direction (2026-12-19):** only the open points below (OD-07, OD-09, Q-P3 to Q-P6) are held for the team; nothing changes for them in this release. The frozen decisions in section 2 stay in the release.
 **Rule for this document:** only decisions the owner has already frozen are marked FROZEN. Everything else is an open question for the team. Nothing here changes code.
 
 Related: [Investigation report](CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html), [Backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html).

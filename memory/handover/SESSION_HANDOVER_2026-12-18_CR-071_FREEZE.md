@@ -33,6 +33,7 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
+- 2026-12-19: owner confirmed only the open printer points (OD-07, OD-09, Q-P3 to Q-P6) are held; frozen printer gates stay in the release.
 - 2026-12-19: printer discussion brief for the owner's team created (`backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`, page `CR-071_PRINTER_TEAM_BRIEF_2026_12_19.html`). OD-07 (`default_user` / `printing_option`) and OD-09 (aggregator `auto_kot_id`) are NOT decided; they wait for the team.
 - OD-04 decided 2026-12-19: Billing offline-printer filter skipped (React prints through print agents); deliberate difference from Flutter.
 - OD-03 decided 2026-12-19: `STATION`, `Delivery`, `Buffet` logins are blocked in React with "Please use the mobile app".
