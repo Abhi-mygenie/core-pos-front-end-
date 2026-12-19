@@ -94,7 +94,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-06](CR-071_C-06_2026_12_18.html) | Role form missing keys | No change now. `order_edit_access` check stays (CR-489); the form gets both keys through BUG-766. `swiggy_zomato_price` is Flutter only for now. `order_edit_access`: no React change, form binds the backend key via BUG-766; backend confirms key and Owner / Manager grant (Q-4); owner confirmed 2026-12-19. | **FROZEN 2026-12-18** (OQ-1 confirmed 2026-12-19) |
 | [C-07](CR-071_C-07_2026_12_18.html) | `customer_management` unused | The 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions stay open (as Flutter). Unused line removed. Future customer edit in these reports gets a new key. Wallet and Loyalty later, together. | **FROZEN 2026-12-18** |
 | [C-08](CR-071_C-08_2026_12_18.html) | API `role_name` | **Changed 2026-12-19 (OQ-8):** one shared rule for every caller sends the user's own role type (`Manager`, `Waiter`, `Billing`, `STATION`, `Delivery`, `Buffet`); the backend accepts all 6. Backend to describe what each type returns (Q-12). *(Earlier rule, superseded: `Manager` else `Waiter`, as Flutter.)* | **FROZEN 2026-12-18**, changed 2026-12-19 (backend behaviour question open) |
-| [C-09](CR-071_C-09_2026_12_18.html) | Sidebar children not checked | Each Settings item gets its own existing key (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key, other tabs `restaurant_settings`. Dashboard Display: no key, visible to every logged-in user (device-local, OQ-11; server-side move is note N-05). Missing key: hide the item / tab (OQ-12). Open: check for more items. | **PARTLY FROZEN 2026-12-18** (1 open) |
+| [C-09](CR-071_C-09_2026_12_18.html) | Sidebar children not checked | Each Settings item gets its own existing key (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key; every other All Settings tab gets its own key too (8 new keys, OQ-13, 2026-12-19). Dashboard Display: no key, visible to every logged-in user (device-local, OQ-11; server-side move is note N-05). Missing key: hide the item / tab (OQ-12). Open: `/local-printer-setup`, `coupon`. | **PARTLY FROZEN 2026-12-18** (OQ-13 partly answered) |
 | C-10 | Sidebar and routes disagree | — | Pending |
 | C-11 | Aggregator ungated | — | Pending |
 | C-12 | Empty `search_by` | — | Pending |
@@ -371,7 +371,7 @@ This table answers the unanswered team brief for BUG-720, using the Flutter keys
 | — Printers | parent only | `printer_management` |
 | — Employee Management | parent only | `employee` |
 | — Dashboard Display | no key; visible to every logged-in user (OQ-11, N-05) | none |
-| — All Settings | parent only | `restaurant_settings` |
+| — All Settings | tab-level keys (OQ-13): `restaurant_setup`, `operating_hours`, `tax_gst`, `payment_methods`, `discount_types`, `cancellation_reasons`, `restaurant_settings` (General), `service_charge`, `order_alerts`, `test_notifications`, plus `printer_management`, `table_management`, `delivery_management` | `restaurant_settings` for the section |
 | Inventory | `inventory` | Keep |
 | Insights | `report` | Keep; children by per-report key if OD-06 = yes |
 | Aggregator | none | `aggregator` |
@@ -551,6 +551,8 @@ Until the backend adds a new key, the section stays on `pos`. This supersedes OD
 | `expense_delete` | Delete a saved expense | N-01 |
 
 **Names confirmed by the owner 2026-12-19 (OQ-7): all six names are final** (lowercase with underscores, as the existing keys). The backend must create exactly these strings; React matches case exactly.
+
+Eight more new keys (OQ-13, 2026-12-19, names proposed by the agent and accepted by the owner): `operating_hours`, `tax_gst`, `payment_methods`, `discount_types`, `cancellation_reasons`, `service_charge`, `order_alerts`, `test_notifications` (C-09). `restaurant_setup` (existing) is now used for the Restaurant Info tab.
 
 C-02 to C-07 use existing keys only (`printer`, `clear_payment`, `order_cancel`, `Ready`, `serve`, `customer_management`). C-08 is not a key.
 
@@ -941,6 +943,35 @@ Owner decision (**points 1 and 2 superseded 2026-12-19, see the confirmation blo
 
 Risk: Billing / Delivery / STATION / Buffet users without `Manager` will see only their own orders, as in Flutter. Roles must be checked before release.
 
+### C-09: All Settings tabs, one key each — confirmation 2026-12-19 (decision 2 changed)
+
+Open question OQ-13, owner direction: **every All Settings tab gets its own key; where the backend has none, new keys are needed.** This replaces C-09 decision 2 ("all other tabs `restaurant_settings`"). Same principle as N-03 (one key per report). Checked: the backend list has no key for any of the other 10 tabs, except `restaurant_setup` ("Access to my restaurant", id 3, unused in Flutter and React), which fits Restaurant Info. The existing `discount` key is a per-order permission, not setup.
+
+| Tab | Key | New? |
+|---|---|---|
+| Restaurant Info | `restaurant_setup` (existing, unused until now) | No |
+| Operating Hours | `operating_hours` | Yes |
+| Tax & GST | `tax_gst` | Yes |
+| Payment Methods | `payment_methods` | Yes |
+| Discount Types | `discount_types` | Yes |
+| Printers | `printer_management` | No (frozen earlier) |
+| Cancellation Reasons | `cancellation_reasons` | Yes |
+| Table Management | `table_management` | No (frozen earlier) |
+| Delivery Settings | `delivery_management` | No (frozen earlier) |
+| General Settings | `restaurant_settings` (keeps its meaning) | No |
+| Service Charge | `service_charge` | Yes |
+| Order Alerts | `order_alerts` | Yes |
+| Test Notifications | `test_notifications` (owner chose a key over "no key") | Yes |
+
+Owner decisions (suggestions accepted as proposed):
+1. **Eight new keys:** `operating_hours`, `tax_gst`, `payment_methods`, `discount_types`, `cancellation_reasons`, `service_charge`, `order_alerts`, `test_notifications` (brief A-7 to A-14). Names are the agent's proposal, accepted by the owner.
+2. **Restaurant Info on `restaurant_setup`** (existing key). The sidebar Restaurant Setup item (`/restaurant-settings`) stays on `restaurant_settings` as frozen in C-09 decision 1.
+3. **Existing roles:** one-time backend grant of A-7 to A-14 to every role that has `restaurant_settings` today (same approach as OQ-6).
+4. **Until a new key exists in the backend,** that tab stays on `restaurant_settings`. Missing key: hide the tab (OQ-12). The Settings section shows if the user holds any Settings key.
+5. Still to confirm in OQ-13: `/local-printer-setup` and `coupon`.
+
+Risk: roles that hold `restaurant_settings` but not a new key lose that tab until the backend grant is done. Roles must be checked before release.
+
 ### C-09: missing key behaviour — confirmation 2026-12-19
 
 Open question OQ-12, answered by the owner: **option a, hide.** A user without the key for a Settings item or an All Settings tab does not see it. Example: without `printer_management`, the Printers item and the Printers tab are not shown. The page itself is protected by redirect in C-10 (typing the address does not open it). Same behaviour as Ready / Serve (C-05) and the Customer Intelligence reports (C-07). No "No permission" disabled state.
@@ -973,7 +1004,7 @@ Findings (`Sidebar.jsx` L41-52, L113-125, L364-367; `SettingsPanel.jsx` L21-33; 
 
 Owner decision:
 1. **Each Settings item gets its own existing key:** Restaurant Setup `restaurant_settings`; Delivery Management `delivery_management`; Table Management `table_management`; Printers `printer_management`; Employee Management `employee`. The Settings section is shown if the user has **any** of these keys. No new key.
-2. **All Settings tabs:** Printers tab `printer_management`, Table Management tab `table_management`, Delivery Settings tab `delivery_management`; all other tabs `restaurant_settings`.
+2. **All Settings tabs:** Printers tab `printer_management`, Table Management tab `table_management`, Delivery Settings tab `delivery_management`; ~~all other tabs `restaurant_settings`~~ **changed 2026-12-19 (OQ-13): every other tab gets its own key, see the confirmation block.**
 
 Open, for the next agent to confirm with the owner:
 3. **Dashboard Display** (`/visibility/status-config`, no Flutter key): a) `restaurant_settings` (recommended) b) new key `dashboard_display`.

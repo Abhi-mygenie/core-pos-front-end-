@@ -25,6 +25,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </style></head><body><div class="wrap">
 <nav data-testid="report-toc"><div class="t">Contents</div><div class="toc">
 <ul>
+<li><a href="#c-09-all-settings-tabs-one-key-each-confirmation-2026-12-19-decision-2-changed">C-09: All Settings tabs, one key each — confirmation 2026-12-19 (decision 2 changed)</a></li>
 <li><a href="#c-09-missing-key-behaviour-confirmation-2026-12-19">C-09: missing key behaviour — confirmation 2026-12-19</a></li>
 <li><a href="#c-09-dashboard-display-confirmation-2026-12-19">C-09: Dashboard Display — confirmation 2026-12-19</a></li>
 <li><a href="#c-09-settings-sidebar-children-not-checked-partly-frozen-2026-12-18">C-09: Settings sidebar children not checked — PARTLY FROZEN 2026-12-18</a></li>
@@ -34,6 +35,91 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_C-09_2026_12_18.md">Markdown file</a></div><h1 id="cr-071-c-09-review-page">CR-071 — C-09 review page</h1>
 <p><strong>Generated copy</strong> of the C-09 entry in section 13 (Freeze log) of the <a href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">investigation report</a>. Section 13 is the source; do not edit this page.</p>
 <hr />
+<h2 id="c-09-all-settings-tabs-one-key-each-confirmation-2026-12-19-decision-2-changed">C-09: All Settings tabs, one key each — confirmation 2026-12-19 (decision 2 changed)</h2>
+<p>Open question OQ-13, owner direction: <strong>every All Settings tab gets its own key; where the backend has none, new keys are needed.</strong> This replaces C-09 decision 2 ("all other tabs <code>restaurant_settings</code>"). Same principle as N-03 (one key per report). Checked: the backend list has no key for any of the other 10 tabs, except <code>restaurant_setup</code> ("Access to my restaurant", id 3, unused in Flutter and React), which fits Restaurant Info. The existing <code>discount</code> key is a per-order permission, not setup.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Key</th>
+<th>New?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Restaurant Info</td>
+<td><code>restaurant_setup</code> (existing, unused until now)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Operating Hours</td>
+<td><code>operating_hours</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Tax &amp; GST</td>
+<td><code>tax_gst</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Payment Methods</td>
+<td><code>payment_methods</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Discount Types</td>
+<td><code>discount_types</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Printers</td>
+<td><code>printer_management</code></td>
+<td>No (frozen earlier)</td>
+</tr>
+<tr>
+<td>Cancellation Reasons</td>
+<td><code>cancellation_reasons</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Table Management</td>
+<td><code>table_management</code></td>
+<td>No (frozen earlier)</td>
+</tr>
+<tr>
+<td>Delivery Settings</td>
+<td><code>delivery_management</code></td>
+<td>No (frozen earlier)</td>
+</tr>
+<tr>
+<td>General Settings</td>
+<td><code>restaurant_settings</code> (keeps its meaning)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Service Charge</td>
+<td><code>service_charge</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Order Alerts</td>
+<td><code>order_alerts</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Test Notifications</td>
+<td><code>test_notifications</code> (owner chose a key over "no key")</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Owner decisions (suggestions accepted as proposed):
+1. <strong>Eight new keys:</strong> <code>operating_hours</code>, <code>tax_gst</code>, <code>payment_methods</code>, <code>discount_types</code>, <code>cancellation_reasons</code>, <code>service_charge</code>, <code>order_alerts</code>, <code>test_notifications</code> (brief A-7 to A-14). Names are the agent's proposal, accepted by the owner.
+2. <strong>Restaurant Info on <code>restaurant_setup</code></strong> (existing key). The sidebar Restaurant Setup item (<code>/restaurant-settings</code>) stays on <code>restaurant_settings</code> as frozen in C-09 decision 1.
+3. <strong>Existing roles:</strong> one-time backend grant of A-7 to A-14 to every role that has <code>restaurant_settings</code> today (same approach as OQ-6).
+4. <strong>Until a new key exists in the backend,</strong> that tab stays on <code>restaurant_settings</code>. Missing key: hide the tab (OQ-12). The Settings section shows if the user holds any Settings key.
+5. Still to confirm in OQ-13: <code>/local-printer-setup</code> and <code>coupon</code>.</p>
+<p>Risk: roles that hold <code>restaurant_settings</code> but not a new key lose that tab until the backend grant is done. Roles must be checked before release.</p>
 <h2 id="c-09-missing-key-behaviour-confirmation-2026-12-19">C-09: missing key behaviour — confirmation 2026-12-19</h2>
 <p>Open question OQ-12, answered by the owner: <strong>option a, hide.</strong> A user without the key for a Settings item or an All Settings tab does not see it. Example: without <code>printer_management</code>, the Printers item and the Printers tab are not shown. The page itself is protected by redirect in C-10 (typing the address does not open it). Same behaviour as Ready / Serve (C-05) and the Customer Intelligence reports (C-07). No "No permission" disabled state.</p>
 <h2 id="c-09-dashboard-display-confirmation-2026-12-19">C-09: Dashboard Display — confirmation 2026-12-19</h2>
@@ -95,7 +181,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </ul>
 <p>Owner decision:
 1. <strong>Each Settings item gets its own existing key:</strong> Restaurant Setup <code>restaurant_settings</code>; Delivery Management <code>delivery_management</code>; Table Management <code>table_management</code>; Printers <code>printer_management</code>; Employee Management <code>employee</code>. The Settings section is shown if the user has <strong>any</strong> of these keys. No new key.
-2. <strong>All Settings tabs:</strong> Printers tab <code>printer_management</code>, Table Management tab <code>table_management</code>, Delivery Settings tab <code>delivery_management</code>; all other tabs <code>restaurant_settings</code>.</p>
+2. <strong>All Settings tabs:</strong> Printers tab <code>printer_management</code>, Table Management tab <code>table_management</code>, Delivery Settings tab <code>delivery_management</code>; ~~all other tabs <code>restaurant_settings</code>~~ <strong>changed 2026-12-19 (OQ-13): every other tab gets its own key, see the confirmation block.</strong></p>
 <p>Open, for the next agent to confirm with the owner:
 3. <strong>Dashboard Display</strong> (<code>/visibility/status-config</code>, no Flutter key): a) <code>restaurant_settings</code> (recommended) b) new key <code>dashboard_display</code>.
 4. <strong>Missing key:</strong> ~~a) hide / b) disabled~~ — <strong>decided 2026-12-19 (OQ-12): a, hide</strong> the sidebar item / tab; the page itself is protected in C-10.

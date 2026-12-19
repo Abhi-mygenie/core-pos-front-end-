@@ -26,6 +26,14 @@ Key names are final (owner, OQ-7, 2026-12-19). Please add these keys to the role
 | A-4 | `pms` | Open Rooms & Reservations | `pos` | C-01 |
 | A-5 | `expense_edit` | Edit a saved expense | no check today | N-01 |
 | A-6 | `expense_delete` | Delete a saved expense | no check today | N-01 |
+| A-7 | `operating_hours` | All Settings tab: Operating Hours | `restaurant_settings` | C-09 |
+| A-8 | `tax_gst` | All Settings tab: Tax & GST | `restaurant_settings` | C-09 |
+| A-9 | `payment_methods` | All Settings tab: Payment Methods | `restaurant_settings` | C-09 |
+| A-10 | `discount_types` | All Settings tab: Discount Types | `restaurant_settings` | C-09 |
+| A-11 | `cancellation_reasons` | All Settings tab: Cancellation Reasons | `restaurant_settings` | C-09 |
+| A-12 | `service_charge` | All Settings tab: Service Charge | `restaurant_settings` | C-09 |
+| A-13 | `order_alerts` | All Settings tab: Order Alerts | `restaurant_settings` | C-09 |
+| A-14 | `test_notifications` | All Settings tab: Test Notifications | `restaurant_settings` | C-09 |
 
 Existing keys React will now use for these sections (no backend change): `order` (Dashboard / order screen), `sattle_report` (Settlement Report), `expence` (entering expenses).
 
@@ -34,7 +42,7 @@ Existing keys React will now use for these sections (no backend change): `order`
 2. The catalog category it will sit in (`frontend`, `backend` or `report`).
 3. The module ID.
 
-**Existing roles (owner confirmed 2026-12-19, OQ-6: one-time backend grant):** until a new key exists, React keeps that section on `pos`. When the keys go live, any role that has `pos` but not the new key loses the section. To avoid that, we propose a one-time grant of A-1 to A-4 to every role that has `pos` today, and of A-5 and A-6 to every role that has `expence`.
+**Existing roles (owner confirmed 2026-12-19, OQ-6: one-time backend grant):** until a new key exists, React keeps that section on `pos`. When the keys go live, any role that has `pos` but not the new key loses the section. To avoid that, we propose a one-time grant of A-1 to A-4 to every role that has `pos` today, and of A-5 and A-6 to every role that has `expence`. A-7 to A-14 are granted once to every role that has `restaurant_settings` today (owner, OQ-13). Existing keys used for the other tabs, no backend change: `restaurant_setup` (Restaurant Info tab; please confirm it is in every catalog), `restaurant_settings` (General Settings tab), `printer_management`, `table_management`, `delivery_management`.
 
 ---
 
@@ -85,6 +93,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | OQ-13 (part): every All Settings tab gets its own key. New keys A-7 to A-14 added, one-time grant to roles with `restaurant_settings`; `restaurant_setup` used for Restaurant Info. |
 | 2026-12-19 | OQ-12 confirmed: a Settings item / tab without its key is hidden. No backend ask. |
 | 2026-12-19 | OQ-11 confirmed: Dashboard Display needs no key (device-local). N-05 parked: moving dashboard settings to the server is a separate CR; no backend ask now. |
 | 2026-12-19 | OQ-9 confirmed: use the backend's keys as they are. Q-5 dropped; Q-10 (count and rename lowercase `ready` / `loyalty` roles) stays. |
