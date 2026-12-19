@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 partly frozen; N-02, N-03, N-04 parked; C-10 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 partly frozen; N-02, N-03, N-04, N-05 parked; C-10 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -94,14 +94,14 @@ These are places where React already gates something but the gate disagrees with
 | [C-06](CR-071_C-06_2026_12_18.html) | Role form missing keys | No change now. `order_edit_access` check stays (CR-489); the form gets both keys through BUG-766. `swiggy_zomato_price` is Flutter only for now. `order_edit_access`: no React change, form binds the backend key via BUG-766; backend confirms key and Owner / Manager grant (Q-4); owner confirmed 2026-12-19. | **FROZEN 2026-12-18** (OQ-1 confirmed 2026-12-19) |
 | [C-07](CR-071_C-07_2026_12_18.html) | `customer_management` unused | The 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions stay open (as Flutter). Unused line removed. Future customer edit in these reports gets a new key. Wallet and Loyalty later, together. | **FROZEN 2026-12-18** |
 | [C-08](CR-071_C-08_2026_12_18.html) | API `role_name` | **Changed 2026-12-19 (OQ-8):** one shared rule for every caller sends the user's own role type (`Manager`, `Waiter`, `Billing`, `STATION`, `Delivery`, `Buffet`); the backend accepts all 6. Backend to describe what each type returns (Q-12). *(Earlier rule, superseded: `Manager` else `Waiter`, as Flutter.)* | **FROZEN 2026-12-18**, changed 2026-12-19 (backend behaviour question open) |
-| [C-09](CR-071_C-09_2026_12_18.html) | Sidebar children not checked | Each Settings item gets its own existing key (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key, other tabs `restaurant_settings`. Open: Dashboard Display key, missing-key behaviour, check for more items. | **PARTLY FROZEN 2026-12-18** (3 open) |
+| [C-09](CR-071_C-09_2026_12_18.html) | Sidebar children not checked | Each Settings item gets its own existing key (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key, other tabs `restaurant_settings`. Dashboard Display: no key, visible to every logged-in user (device-local, OQ-11; server-side move is note N-05). Open: missing-key behaviour, check for more items. | **PARTLY FROZEN 2026-12-18** (2 open) |
 | C-10 | Sidebar and routes disagree | — | Pending |
 | C-11 | Aggregator ungated | — | Pending |
 | C-12 | Empty `search_by` | — | Pending |
 | C-13 | `gst_status` type | — | Pending |
 | C-14 | Registry says done, code says not | — | Pending |
 
-Other frozen items: rule [P-1](CR-071_P-1_2026_12_18.html) (one function, one permission) and [N-01](CR-071_N-01_2026_12_18.html) (day lock). Parked: [N-02](CR-071_N-02_2026_12_18.html) (actions inside the remaining sidebar sections) [N-03](CR-071_N-03_2026_12_18.html) (one key per report in Insights and Daily Report) and [N-04](CR-071_N-04_2026_12_18.html) (Wallet and Loyalty). Details in section 13.
+Other frozen items: rule [P-1](CR-071_P-1_2026_12_18.html) (one function, one permission) and [N-01](CR-071_N-01_2026_12_18.html) (day lock). Parked: [N-02](CR-071_N-02_2026_12_18.html) (actions inside the remaining sidebar sections) [N-03](CR-071_N-03_2026_12_18.html) (one key per report in Insights and Daily Report) and [N-04](CR-071_N-04_2026_12_18.html) (Wallet and Loyalty) and [N-05](CR-071_N-05_2026_12_18.html) (move local dashboard settings to the server; separate CR). Details in section 13.
 
 Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([open the brief](CR-071_BACKEND_BRIEF_2026_12_18.html)).
 
@@ -370,7 +370,8 @@ This table answers the unanswered team brief for BUG-720, using the Flutter keys
 | — Table Management | parent only | `table_management` |
 | — Printers | parent only | `printer_management` |
 | — Employee Management | parent only | `employee` |
-| — Dashboard Display, All Settings | parent only | `restaurant_settings` |
+| — Dashboard Display | no key; visible to every logged-in user (OQ-11, N-05) | none |
+| — All Settings | parent only | `restaurant_settings` |
 | Inventory | `inventory` | Keep |
 | Insights | `report` | Keep; children by per-report key if OD-06 = yes |
 | Aggregator | none | `aggregator` |
@@ -888,6 +889,22 @@ Nothing changes in React or the backend for this note now.
 
 Confirmed 2026-12-19 (OQ-10): stays parked until after C-14 and report sections 5 to 9 (same plan as N-02 and N-03).
 
+### N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19
+
+Owner direction (OQ-11): everything configured on the local Dashboard Display page needs to move to server-side settings. This needs **a different CR, to be created later**. How these settings are gated is decided in phase two of that CR, not now. Until then they stay on the device and Dashboard Display is open to everyone (C-09).
+
+Inventory as found in `StatusConfigPage.jsx` and `utils/orderEntryPrefs.js` (browser local storage keys, 2026-12-19; not yet traced to every reader):
+
+| Group | Local storage keys |
+|---|---|
+| Dashboard layout and views | `mygenie_enabled_statuses`, `mygenie_station_view_config`, `mygenie_channel_visibility`, `mygenie_layout_table_view`, `mygenie_layout_order_view`, `mygenie_view_mode_table_order`, `mygenie_view_mode_channel_status`, `mygenie_default_pos_view`, `mygenie_default_dashboard_view`, `mygenie_sidebar_expanded` |
+| Order-taking rules | `mygenie_walkin_name_required`, `mygenie_walkin_phone_required`, `mygenie_dinein_name_required`, `mygenie_dinein_phone_required`, `mygenie_takeaway_name_required`, `mygenie_takeaway_phone_required`, `mygenie_room_id_upload_required`, `mygenie_weight_prompt_enabled`, `mygenie_order_taking_enabled` |
+| Modes and shortcuts | `mygenie_qsr_mode_enabled`, `mygenie_qsr_discount_enabled`, `mygenie_served_auto_expand`, `mygenie_keyboard_shortcuts_enabled`, `mygenie_stay_on_order_after_bill` |
+
+Questions for the phase-two work, not asked now: which of these are per restaurant, per device or per user; who may change each (a key per group, or `restaurant_settings`); the backend fields needed; migration of values already on devices. The order-taking rules affect staff on a shared tablet today.
+
+Related: C-09 (Dashboard Display open to everyone), OQ-11.
+
 ### C-08: API `role_name` parameter — confirmation 2026-12-19 (rule changed)
 
 Open question OQ-8. The owner reported that **the backend accepts all 6 role types** (`STATION`, `Waiter`, `Manager`, `Billing`, `Buffet`, `Delivery`). That differs from the frozen rule (only `Manager` and `Waiter`), so the owner was asked again and chose **option b**.
@@ -924,6 +941,14 @@ Owner decision (**points 1 and 2 superseded 2026-12-19, see the confirmation blo
 
 Risk: Billing / Delivery / STATION / Buffet users without `Manager` will see only their own orders, as in Flutter. Roles must be checked before release.
 
+### C-09: Dashboard Display — confirmation 2026-12-19
+
+Open question OQ-11, answered by the owner: **no key. Dashboard Display is visible to every logged-in user**, because it is a local screen configuration that does not affect other users. The agent recommended this instead of `restaurant_settings` or a new `dashboard_display` key, and the owner confirmed it.
+
+Checked in code: `StatusConfigPage.jsx` saves to the browser's local storage on that device (L575-583) and then refreshes the station panel; nothing it saves goes to the backend. Caveat: the page also holds order-taking rules (customer name / phone required for walk-in, dine-in and takeaway, room ID upload, weight prompt, order taking, QSR mode); they are device-local too, so another user on the same tablet is affected.
+
+Consequences: no new key and no backend work; Dashboard Display leaves the Settings key check (the Settings section is still shown if the user holds any of the 5 Settings keys). The owner will move these settings to the server in a separate CR, see note N-05.
+
 ### C-09: Settings sidebar children not checked — PARTLY FROZEN 2026-12-18
 
 Findings (`Sidebar.jsx` L41-52, L113-125, L364-367; `SettingsPanel.jsx` L21-33; `App.js` L242-261):
@@ -936,7 +961,7 @@ Findings (`Sidebar.jsx` L41-52, L113-125, L364-367; `SettingsPanel.jsx` L21-33; 
 | Table Management | `/settings` (Table Management tab) | `table_management` |
 | Printers | `/settings` (Printers tab) | `printer_management` |
 | Employee Management | `/employees` | `employee` |
-| Dashboard Display | `/visibility/status-config` | none |
+| Dashboard Display | `/visibility/status-config` | none (no key; decided in OQ-11) |
 | All Settings | `/settings`, 13 tabs: Restaurant Info, Operating Hours, Tax & GST, Payment Methods, Discount Types, Printers, Cancellation Reasons, Table Management, Delivery Settings, General Settings, Service Charge, Order Alerts, Test Notifications | mainly `restaurant_settings` |
 
 - All 5 keys exist in the backend list; all 3 saved Owner logins have all 5. React checks none of `employee`, `table_management`, `printer_management`, `delivery_management`.

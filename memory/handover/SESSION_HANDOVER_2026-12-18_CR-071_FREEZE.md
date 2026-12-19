@@ -33,6 +33,7 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
+- C-09 / OQ-11 confirmed 2026-12-19: Dashboard Display needs no key, visible to every logged-in user (device-local). N-05 parked: move local dashboard settings to the server in a separate CR; gating in its phase two.
 - OQ-10 confirmed 2026-12-19: N-02, N-03, N-04 stay parked until after C-14 and report sections 5-9.
 - C-05 / OQ-9 confirmed 2026-12-19: backend keys used as they are; Q-5 dropped; Q-10 (count and rename lowercase `ready` / `loyalty` roles) stays.
 - C-08 / OQ-8 confirmed 2026-12-19: backend accepts all 6 types; rule changed to the user's own role type; Q-2 merged into Q-12.
@@ -49,7 +50,7 @@
 -  one-time grant of new keys vs manual role setup; (names of the 6 new keys: confirmed final 2026-12-19, OQ-7).
 
 ## Per-item review pages — DONE 2026-12-18
-Pages for P-1, C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, N-01, N-03, N-02, N-04 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
+Pages for P-1, C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, N-01, N-03, N-02, N-04, N-05 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
 
 ## Next item
 First the open questions OQ-1 to OQ-13 (see `CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md`), one per turn. Then C-10 (sidebar and routes disagree, BUG-720). Old line kept for history: C-09 — sidebar children are not checked (Settings children: Employees, Tables, Printers, Delivery). Follow the process note, one item per turn.

@@ -84,11 +84,12 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | C-05 role form case; Ready / Serve | FROZEN 2026-12-18. Backend spelling (`Ready`, `serve`); Ready buttons need `Ready`, Serve buttons need `serve`, per-item too; hide. Aggregator unchanged. Backend renames lowercase roles. Loyalty later, with wallet (N-04). Role form shows every held key: confirmed 2026-12-19 |
 | C-06 role form missing keys | FROZEN 2026-12-18. No change now; form gets both keys via BUG-766; `swiggy_zomato_price` Flutter only. Owner-role grant of `order_edit_access` open |
 | C-07 `customer_management` | FROZEN 2026-12-18. 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions open. Unused line removed |
+| N-05 local dashboard settings to server | PARKED 2026-12-19. Separate CR later; gating decided in its phase two. Until then Dashboard Display has no key (OQ-11) |
 | N-04 Wallet and Loyalty | PARKED 2026-12-19. `virtual_wallet` and `Loyalty` taken together after C-14 and sections 5-9 |
 | N-03 one key per report | PARKED 2026-12-18. Every Insights and Daily Report report gets its own key; later investigation |
 | C-08 API `role_name` | FROZEN 2026-12-18, changed 2026-12-19 (OQ-8): user's own role type for every caller; backend to describe each type (Q-12) |
-| C-09 Settings children | PARTLY FROZEN 2026-12-18. Each item on its own existing key; section shown with any; All Settings tabs Printers / Tables / Delivery on their own key. Open: OQ-11 to OQ-13 |
-| Open questions OQ-1 to OQ-13 | IN PROGRESS. OQ-1 to OQ-10 frozen 2026-12-19 (N-02, N-03, N-04 stay parked until after C-14 and sections 5-9). **Next: OQ-11** (next-agent handover section 4) |
+| C-09 Settings children | PARTLY FROZEN 2026-12-18. Dashboard Display: no key, visible to everyone (OQ-11, 2026-12-19). Each item on its own existing key; section shown with any; All Settings tabs Printers / Tables / Delivery on their own key. Open: OQ-11 to OQ-13 |
+| Open questions OQ-1 to OQ-13 | IN PROGRESS. OQ-1 to OQ-11 frozen 2026-12-19 (N-02, N-03, N-04 stay parked until after C-14 and sections 5-9). **Next: OQ-12** (next-agent handover section 4) |
 | C-10 to C-14 | PENDING. C-10 (sidebar and routes disagree, BUG-720) after the open questions |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 

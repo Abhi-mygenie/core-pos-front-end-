@@ -25,6 +25,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </style></head><body><div class="wrap">
 <nav data-testid="report-toc"><div class="t">Contents</div><div class="toc">
 <ul>
+<li><a href="#c-09-dashboard-display-confirmation-2026-12-19">C-09: Dashboard Display — confirmation 2026-12-19</a></li>
 <li><a href="#c-09-settings-sidebar-children-not-checked-partly-frozen-2026-12-18">C-09: Settings sidebar children not checked — PARTLY FROZEN 2026-12-18</a></li>
 </ul>
 </div>
@@ -32,6 +33,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_C-09_2026_12_18.md">Markdown file</a></div><h1 id="cr-071-c-09-review-page">CR-071 — C-09 review page</h1>
 <p><strong>Generated copy</strong> of the C-09 entry in section 13 (Freeze log) of the <a href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">investigation report</a>. Section 13 is the source; do not edit this page.</p>
 <hr />
+<h2 id="c-09-dashboard-display-confirmation-2026-12-19">C-09: Dashboard Display — confirmation 2026-12-19</h2>
+<p>Open question OQ-11, answered by the owner: <strong>no key. Dashboard Display is visible to every logged-in user</strong>, because it is a local screen configuration that does not affect other users. The agent recommended this instead of <code>restaurant_settings</code> or a new <code>dashboard_display</code> key, and the owner confirmed it.</p>
+<p>Checked in code: <code>StatusConfigPage.jsx</code> saves to the browser's local storage on that device (L575-583) and then refreshes the station panel; nothing it saves goes to the backend. Caveat: the page also holds order-taking rules (customer name / phone required for walk-in, dine-in and takeaway, room ID upload, weight prompt, order taking, QSR mode); they are device-local too, so another user on the same tablet is affected.</p>
+<p>Consequences: no new key and no backend work; Dashboard Display leaves the Settings key check (the Settings section is still shown if the user holds any of the 5 Settings keys). The owner will move these settings to the server in a separate CR, see note N-05.</p>
 <h2 id="c-09-settings-sidebar-children-not-checked-partly-frozen-2026-12-18">C-09: Settings sidebar children not checked — PARTLY FROZEN 2026-12-18</h2>
 <p>Findings (<code>Sidebar.jsx</code> L41-52, L113-125, L364-367; <code>SettingsPanel.jsx</code> L21-33; <code>App.js</code> L242-261):
 - The whole Settings section is gated on <code>restaurant_settings</code>. Its children are not checked.</p>
@@ -72,7 +77,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>Dashboard Display</td>
 <td><code>/visibility/status-config</code></td>
-<td>none</td>
+<td>none (no key; decided in OQ-11)</td>
 </tr>
 <tr>
 <td>All Settings</td>

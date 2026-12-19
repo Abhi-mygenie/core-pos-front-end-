@@ -80,8 +80,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-07-customer_management-computed-and-never-used-frozen-2026-12-18">C-07: customer_management computed and never used — FROZEN 2026-12-18</a></li>
 <li><a href="#n-03-one-key-per-report-in-insights-and-daily-report-parked-2026-12-18">N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18</a></li>
 <li><a href="#n-04-wallet-virtual_wallet-and-loyalty-loyalty-parked-2026-12-19">N-04: Wallet (virtual_wallet) and Loyalty (Loyalty) — PARKED 2026-12-19</a></li>
+<li><a href="#n-05-move-the-local-dashboard-settings-to-server-side-settings-parked-2026-12-19">N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19</a></li>
 <li><a href="#c-08-api-role_name-parameter-confirmation-2026-12-19-rule-changed">C-08: API role_name parameter — confirmation 2026-12-19 (rule changed)</a></li>
 <li><a href="#c-08-api-role_name-parameter-frozen-2026-12-18">C-08: API role_name parameter — FROZEN 2026-12-18</a></li>
+<li><a href="#c-09-dashboard-display-confirmation-2026-12-19">C-09: Dashboard Display — confirmation 2026-12-19</a></li>
 <li><a href="#c-09-settings-sidebar-children-not-checked-partly-frozen-2026-12-18">C-09: Settings sidebar children not checked — PARTLY FROZEN 2026-12-18</a></li>
 </ul>
 </li>
@@ -92,7 +94,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 partly frozen; N-02, N-03, N-04 parked; C-10 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 partly frozen; N-02, N-03, N-04, N-05 parked; C-10 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -372,8 +374,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td><a href="CR-071_C-09_2026_12_18.html">C-09</a></td>
 <td>Sidebar children not checked</td>
-<td>Each Settings item gets its own existing key (<code>restaurant_settings</code>, <code>delivery_management</code>, <code>table_management</code>, <code>printer_management</code>, <code>employee</code>); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key, other tabs <code>restaurant_settings</code>. Open: Dashboard Display key, missing-key behaviour, check for more items.</td>
-<td><strong>PARTLY FROZEN 2026-12-18</strong> (3 open)</td>
+<td>Each Settings item gets its own existing key (<code>restaurant_settings</code>, <code>delivery_management</code>, <code>table_management</code>, <code>printer_management</code>, <code>employee</code>); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key, other tabs <code>restaurant_settings</code>. Dashboard Display: no key, visible to every logged-in user (device-local, OQ-11; server-side move is note N-05). Open: missing-key behaviour, check for more items.</td>
+<td><strong>PARTLY FROZEN 2026-12-18</strong> (2 open)</td>
 </tr>
 <tr>
 <td>C-10</td>
@@ -407,7 +409,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tr>
 </tbody>
 </table></div>
-<p>Other frozen items: rule <a href="CR-071_P-1_2026_12_18.html">P-1</a> (one function, one permission) and <a href="CR-071_N-01_2026_12_18.html">N-01</a> (day lock). Parked: <a href="CR-071_N-02_2026_12_18.html">N-02</a> (actions inside the remaining sidebar sections) <a href="CR-071_N-03_2026_12_18.html">N-03</a> (one key per report in Insights and Daily Report) and <a href="CR-071_N-04_2026_12_18.html">N-04</a> (Wallet and Loyalty). Details in section 13.</p>
+<p>Other frozen items: rule <a href="CR-071_P-1_2026_12_18.html">P-1</a> (one function, one permission) and <a href="CR-071_N-01_2026_12_18.html">N-01</a> (day lock). Parked: <a href="CR-071_N-02_2026_12_18.html">N-02</a> (actions inside the remaining sidebar sections) <a href="CR-071_N-03_2026_12_18.html">N-03</a> (one key per report in Insights and Daily Report) and <a href="CR-071_N-04_2026_12_18.html">N-04</a> (Wallet and Loyalty) and <a href="CR-071_N-05_2026_12_18.html">N-05</a> (move local dashboard settings to the server; separate CR). Details in section 13.</p>
 <p>Backend brief: <code>backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md</code> (<a href="CR-071_BACKEND_BRIEF_2026_12_18.html">open the brief</a>).</p>
 <hr />
 <h2 id="5-master-gate-matrix">5. Master gate matrix</h2>
@@ -1818,7 +1820,12 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><code>employee</code></td>
 </tr>
 <tr>
-<td>— Dashboard Display, All Settings</td>
+<td>— Dashboard Display</td>
+<td>no key; visible to every logged-in user (OQ-11, N-05)</td>
+<td>none</td>
+</tr>
+<tr>
+<td>— All Settings</td>
 <td>parent only</td>
 <td><code>restaurant_settings</code></td>
 </tr>
@@ -2542,6 +2549,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tbody>
 </table></div>
 <p>Overall gap: the document covers who can open each section. It does not yet list the add / edit / delete actions inside back-office screens. Under rule P-1 that needs a second inventory pass, section by section.</p>
+<p>Confirmed 2026-12-19 (OQ-10): stays parked until after C-14 and report sections 5 to 9.</p>
 <h3 id="n-01-day-lock-frozen-2026-12-18">N-01: Day lock — FROZEN 2026-12-18</h3>
 <ol>
 <li><strong>When a day locks:</strong> when the backend reports the day as closed. If the backend does not send that status, or the day was never closed, it locks at the restaurant's business-day start on the next day (default 6 am). Times are in IST.</li>
@@ -3098,6 +3106,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 7. One key per report in Insights and Daily Report: parked as N-03.</p>
 <p>Risk: roles with <code>report</code> but without <code>customer_management</code> lose these 4 reports.</p>
 <h3 id="n-03-one-key-per-report-in-insights-and-daily-report-parked-2026-12-18">N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18</h3>
+<p>Confirmed 2026-12-19 (OQ-10): stays parked until after C-14 and report sections 5 to 9.</p>
 <p>Owner direction (C-07): every report in Insights and in Daily Report will have its own key. Not investigated yet; parked for a later investigation task. Related rows: G-32 to G-45 (section 5), C-07 (Customer Intelligence reports on <code>customer_management</code>).</p>
 <h3 id="n-04-wallet-virtual_wallet-and-loyalty-loyalty-parked-2026-12-19">N-04: Wallet (<code>virtual_wallet</code>) and Loyalty (<code>Loyalty</code>) — PARKED 2026-12-19</h3>
 <p>Owner decision (OQ-2): park as its own note, taken after C-14 and report sections 5 to 9, together.</p>
@@ -3106,6 +3115,34 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 - <strong>Loyalty:</strong> React has no loyalty setup screen. There is a <code>Loyalty</code> toggle in the Settings form (<code>ViewEditViews.jsx</code> L281, L289) and a loyalty column in a discount report. The form saves <code>loyalty</code> in lowercase; the backend key is <code>Loyalty</code>. The spelling fix is frozen in C-05. Gate matrix row G-51.
 - Related: C-05 (spelling), C-07 (customer actions stay open), brief Q-5 / Q-10.</p>
 <p>Nothing changes in React or the backend for this note now.</p>
+<p>Confirmed 2026-12-19 (OQ-10): stays parked until after C-14 and report sections 5 to 9 (same plan as N-02 and N-03).</p>
+<h3 id="n-05-move-the-local-dashboard-settings-to-server-side-settings-parked-2026-12-19">N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19</h3>
+<p>Owner direction (OQ-11): everything configured on the local Dashboard Display page needs to move to server-side settings. This needs <strong>a different CR, to be created later</strong>. How these settings are gated is decided in phase two of that CR, not now. Until then they stay on the device and Dashboard Display is open to everyone (C-09).</p>
+<p>Inventory as found in <code>StatusConfigPage.jsx</code> and <code>utils/orderEntryPrefs.js</code> (browser local storage keys, 2026-12-19; not yet traced to every reader):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Local storage keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard layout and views</td>
+<td><code>mygenie_enabled_statuses</code>, <code>mygenie_station_view_config</code>, <code>mygenie_channel_visibility</code>, <code>mygenie_layout_table_view</code>, <code>mygenie_layout_order_view</code>, <code>mygenie_view_mode_table_order</code>, <code>mygenie_view_mode_channel_status</code>, <code>mygenie_default_pos_view</code>, <code>mygenie_default_dashboard_view</code>, <code>mygenie_sidebar_expanded</code></td>
+</tr>
+<tr>
+<td>Order-taking rules</td>
+<td><code>mygenie_walkin_name_required</code>, <code>mygenie_walkin_phone_required</code>, <code>mygenie_dinein_name_required</code>, <code>mygenie_dinein_phone_required</code>, <code>mygenie_takeaway_name_required</code>, <code>mygenie_takeaway_phone_required</code>, <code>mygenie_room_id_upload_required</code>, <code>mygenie_weight_prompt_enabled</code>, <code>mygenie_order_taking_enabled</code></td>
+</tr>
+<tr>
+<td>Modes and shortcuts</td>
+<td><code>mygenie_qsr_mode_enabled</code>, <code>mygenie_qsr_discount_enabled</code>, <code>mygenie_served_auto_expand</code>, <code>mygenie_keyboard_shortcuts_enabled</code>, <code>mygenie_stay_on_order_after_bill</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Questions for the phase-two work, not asked now: which of these are per restaurant, per device or per user; who may change each (a key per group, or <code>restaurant_settings</code>); the backend fields needed; migration of values already on devices. The order-taking rules affect staff on a shared tablet today.</p>
+<p>Related: C-09 (Dashboard Display open to everyone), OQ-11.</p>
 <h3 id="c-08-api-role_name-parameter-confirmation-2026-12-19-rule-changed">C-08: API <code>role_name</code> parameter — confirmation 2026-12-19 (rule changed)</h3>
 <p>Open question OQ-8. The owner reported that <strong>the backend accepts all 6 role types</strong> (<code>STATION</code>, <code>Waiter</code>, <code>Manager</code>, <code>Billing</code>, <code>Buffet</code>, <code>Delivery</code>). That differs from the frozen rule (only <code>Manager</code> and <code>Waiter</code>), so the owner was asked again and chose <strong>option b</strong>.</p>
 <p>New decision:
@@ -3162,6 +3199,10 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 4. <strong>Backend to reconfirm</strong> (brief Q-12): only <code>Manager</code> / <code>Waiter</code> are expected, and what happens today with <code>Billing</code>, <code>STATION</code>, <code>Delivery</code>, <code>Buffet</code>.
 5. Not a permission key; no new key.</p>
 <p>Risk: Billing / Delivery / STATION / Buffet users without <code>Manager</code> will see only their own orders, as in Flutter. Roles must be checked before release.</p>
+<h3 id="c-09-dashboard-display-confirmation-2026-12-19">C-09: Dashboard Display — confirmation 2026-12-19</h3>
+<p>Open question OQ-11, answered by the owner: <strong>no key. Dashboard Display is visible to every logged-in user</strong>, because it is a local screen configuration that does not affect other users. The agent recommended this instead of <code>restaurant_settings</code> or a new <code>dashboard_display</code> key, and the owner confirmed it.</p>
+<p>Checked in code: <code>StatusConfigPage.jsx</code> saves to the browser's local storage on that device (L575-583) and then refreshes the station panel; nothing it saves goes to the backend. Caveat: the page also holds order-taking rules (customer name / phone required for walk-in, dine-in and takeaway, room ID upload, weight prompt, order taking, QSR mode); they are device-local too, so another user on the same tablet is affected.</p>
+<p>Consequences: no new key and no backend work; Dashboard Display leaves the Settings key check (the Settings section is still shown if the user holds any of the 5 Settings keys). The owner will move these settings to the server in a separate CR, see note N-05.</p>
 <h3 id="c-09-settings-sidebar-children-not-checked-partly-frozen-2026-12-18">C-09: Settings sidebar children not checked — PARTLY FROZEN 2026-12-18</h3>
 <p>Findings (<code>Sidebar.jsx</code> L41-52, L113-125, L364-367; <code>SettingsPanel.jsx</code> L21-33; <code>App.js</code> L242-261):
 - The whole Settings section is gated on <code>restaurant_settings</code>. Its children are not checked.</p>
@@ -3202,7 +3243,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 <tr>
 <td>Dashboard Display</td>
 <td><code>/visibility/status-config</code></td>
-<td>none</td>
+<td>none (no key; decided in OQ-11)</td>
 </tr>
 <tr>
 <td>All Settings</td>

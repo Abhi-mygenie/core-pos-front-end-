@@ -4,7 +4,7 @@
 **Role:** INVESTIGATION (Role 6 in `memory/control/AGENT_PROMPT_ALPHA.md`). Documentation only. **No app code changes. No planning, no intake.**
 **Branch:** `20261218_054317` on `Abhi-mygenie/core-pos-front-end-`. Work and push only on this branch.
 
-**Progress:** OQ-1 to OQ-10 frozen 2026-12-19; next is OQ-11 (the OQ-11 to OQ-13 round, C-09).
+**Progress:** OQ-1 to OQ-11 frozen 2026-12-19; next is OQ-12.
 
 **Your first job:** go through the open questions in section 4 of this file with the owner, **one question per turn**, and freeze each one: first OQ-1 to OQ-10 (P-1, C-01 to C-08, N-01 to N-03), then OQ-11 to OQ-13 (C-09, which is partly frozen). Only when every question in section 4 is frozen, parked or dropped by the owner do you move to **C-10**.
 
@@ -42,7 +42,7 @@ Before you start, summarise your understanding to the owner and wait for approva
 | C-09 (partly) | Each Settings item on its own existing key: Restaurant Setup `restaurant_settings`, Delivery Management `delivery_management`, Table Management `table_management`, Printers `printer_management`, Employee Management `employee`; section shown if the user has any. All Settings tabs: Printers / Table Management / Delivery Settings follow their own key, the rest `restaurant_settings`. 3 points open (OQ-11 to OQ-13). | `CR-071_C-09_2026_12_18.html` |
 | C-08 | `role_name` on order APIs: **changed 2026-12-19 (OQ-8)**: the user's own role type (backend accepts all 6), one shared rule for every caller. (Earlier rule `Manager` else `Waiter` superseded.) Dispatch (BUG-628) moves to this rule. Backend to reconfirm (Q-12). | `CR-071_C-08_2026_12_18.html` |
 
-Parked: **N-02** (add / edit / delete actions inside back-office screens; needs a second inventory pass) **N-03** (one key per report in Insights and Daily Report; later investigation) and **N-04** (Wallet `virtual_wallet` and Loyalty, together; parked 2026-12-19).
+Parked: **N-02** (add / edit / delete actions inside back-office screens; needs a second inventory pass) **N-03** (one key per report in Insights and Daily Report; later investigation) **N-05** (move local dashboard settings to server-side, separate CR later; parked 2026-12-19) and **N-04** (Wallet `virtual_wallet` and Loyalty, together; parked 2026-12-19).
 
 New keys for the backend so far (names confirmed final by the owner 2026-12-19, OQ-7): `day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`. C-02 to C-08 added no new key.
 
@@ -76,7 +76,7 @@ When every question in section 4 is closed, tell the owner, then start **C-09** 
 | OQ-7 | C-01, N-01 | Names of the 6 new keys (`day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`) were chosen by the agent. | **FROZEN 2026-12-19 (a).** Names confirmed final. | a) Keep names b) Owner renames |
 | OQ-8 | C-08 | Backend reconfirmation of accepted `role_name` values (Q-12). Owner question only if the backend answer differs from the frozen rule. Brief Q-2 asks the same thing from an earlier draft. | **FROZEN 2026-12-19 (owner).** Backend accepts all 6 types, so the owner chose option b: send the user's own role type. Q-2 merged into Q-12, which asks the backend how each type behaves. | Ask owner: a) Merge Q-2 into Q-12 in the brief b) Keep both |
 | OQ-9 | C-05 | Brief Q-5 ("are `Ready` and `Loyalty` the final strings?") overlaps Q-10 (count and rename lowercase roles). | **FROZEN 2026-12-19 (owner).** Use the backend's keys as they are. Q-5 dropped (no spelling question remains); Q-10 stays as the backend action (count and rename old lowercase roles). | a) Keep Q-5 as the confirmation, Q-10 as the action b) Merge |
-| OQ-11 | C-09 | Dashboard Display (`/visibility/status-config`) has no Flutter key. Which key? | Open. | a) `restaurant_settings` b) New key `dashboard_display` |
+| OQ-11 | C-09 | Dashboard Display (`/visibility/status-config`) has no Flutter key. Which key? | **FROZEN 2026-12-19 (owner, option c).** No key: Dashboard Display is visible to every logged-in user (device-local, local storage). Parked note N-05: move these settings to the server in a separate CR later; gating decided in its phase two. | a) `restaurant_settings` b) New key `dashboard_display` c) no key (chosen) |
 | OQ-12 | C-09 | A user without the key for a Settings item or tab: what do they see? (The page itself is protected in C-10.) | Open. | a) Item / tab hidden b) Shown disabled with "No permission" |
 | OQ-13 | C-09 | Owner's message "also need to check if mor..." was cut off. Agent's reading: check whether more Settings items or tabs need their own key. Confirm the reading, then investigate the other 10 All Settings tabs (Restaurant Info, Operating Hours, Tax & GST, Payment Methods, Discount Types, Cancellation Reasons, General Settings, Service Charge, Order Alerts, Test Notifications), `/local-printer-setup` (G-54) and unmapped Flutter section 5.5 keys (`coupon`), and present them one turn at a time. | Open. | a) Reading correct, investigate b) Owner meant something else |
 | OQ-10 | N-02, N-03 | Parked notes: confirm they stay parked until after C-14 and sections 5-9. | **FROZEN 2026-12-19 (a).** N-02, N-03 (and N-04) stay parked until after C-14 and report sections 5-9. | a) Keep parked until after C-14 b) Take earlier |
