@@ -70,6 +70,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-04-table-view-ignores-permissions-frozen-2026-12-18">C-04: table view ignores permissions — FROZEN 2026-12-18</a></li>
 <li><a href="#c-05-role-form-key-case-ready-and-serve-buttons-frozen-2026-12-18">C-05: role form key case; Ready and Serve buttons — FROZEN 2026-12-18</a></li>
 <li><a href="#c-06-role-form-missing-order_edit_access-and-swiggy_zomato_price-frozen-2026-12-18">C-06: role form missing order_edit_access and swiggy_zomato_price — FROZEN 2026-12-18</a></li>
+<li><a href="#c-07-customer_management-computed-and-never-used-frozen-2026-12-18">C-07: customer_management computed and never used — FROZEN 2026-12-18</a></li>
+<li><a href="#n-03-one-key-per-report-in-insights-and-daily-report-parked-2026-12-18">N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18</a></li>
 </ul>
 </li>
 </ul>
@@ -79,7 +81,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06 frozen; N-02 parked; C-07 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07 frozen; N-02, N-03 parked; C-08 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -345,10 +347,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>FROZEN 2026-12-18</strong> (grant open)</td>
 </tr>
 <tr>
-<td>C-07</td>
+<td><a href="CR-071_C-07_2026_12_18.html">C-07</a></td>
 <td><code>customer_management</code> unused</td>
-<td>—</td>
-<td>Pending</td>
+<td>The 4 Customer Intelligence reports need <code>report</code> + <code>customer_management</code>; hide + redirect. Order-screen customer actions stay open (as Flutter). Unused line removed. Future customer edit in these reports gets a new key. Wallet and Loyalty later, together.</td>
+<td><strong>FROZEN 2026-12-18</strong></td>
 </tr>
 <tr>
 <td>C-08</td>
@@ -394,7 +396,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tr>
 </tbody>
 </table></div>
-<p>Other frozen items: rule <a href="CR-071_P-1_2026_12_18.html">P-1</a> (one function, one permission) and <a href="CR-071_N-01_2026_12_18.html">N-01</a> (day lock). Parked: <a href="CR-071_N-02_2026_12_18.html">N-02</a> (actions inside the remaining sidebar sections). Details in section 13.</p>
+<p>Other frozen items: rule <a href="CR-071_P-1_2026_12_18.html">P-1</a> (one function, one permission) and <a href="CR-071_N-01_2026_12_18.html">N-01</a> (day lock). Parked: <a href="CR-071_N-02_2026_12_18.html">N-02</a> (actions inside the remaining sidebar sections) and <a href="CR-071_N-03_2026_12_18.html">N-03</a> (one key per report in Insights and Daily Report). Details in section 13.</p>
 <p>Backend brief: <code>backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md</code> (<a href="CR-071_BACKEND_BRIEF_2026_12_18.html">open the brief</a>).</p>
 <hr />
 <h2 id="5-master-gate-matrix">5. Master gate matrix</h2>
@@ -941,8 +943,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>CRM / customers</td>
 <td>Declared, unused (C-07). No standalone customer screen in the sidebar.</td>
 <td class="miss">❌</td>
-<td>Customer add / edit in order entry needs the key (OD-15)</td>
-<td>Disable</td>
+<td><strong>Frozen in C-07:</strong> gates the 4 Customer Intelligence reports (with <code>report</code>). Order-entry customer actions stay open</td>
+<td>Hide + Redirect</td>
 <td>—</td>
 </tr>
 <tr>
@@ -2163,7 +2165,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-15</strong></td>
 <td><code>customer_management</code> and <code>virtual_wallet</code> in order entry</td>
 <td>a) Gate customer add/edit and wallet b) Leave open</td>
-<td>a</td>
+<td>a. <strong>Decided in C-07: b (leave open); wallet later with Loyalty</strong></td>
 </tr>
 <tr>
 <td><strong>OD-16</strong></td>
@@ -2421,7 +2423,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tr>
 </tbody>
 </table></div>
-<p>C-02 to C-06 use existing keys only (<code>printer</code>, <code>clear_payment</code>, <code>order_cancel</code>, <code>Ready</code>, <code>serve</code>).</p>
+<p>C-02 to C-07 use existing keys only (<code>printer</code>, <code>clear_payment</code>, <code>order_cancel</code>, <code>Ready</code>, <code>serve</code>).</p>
 <h3 id="n-01-day-closure-lock-on-edits-findings-decision-frozen-below">N-01: Day-closure lock on edits — findings (decision frozen below)</h3>
 <p>Owner requirement: edit and delete of expenses and purchases must be allowed only until the day is closed, the same way order payment changes are locked.</p>
 <p>Findings:</p>
@@ -2941,4 +2943,50 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 2. <strong>Role form:</strong> both keys appear through BUG-766 (form loads the backend list, P-1). No quick fix to the fixed list.
 3. <strong><code>swiggy_zomato_price</code>:</strong> Flutter only for now. React does not check it. Ticking it in React affects Flutter only.
 4. <strong>Open, owner will revert later:</strong> whether the backend grants <code>order_edit_access</code> once to Owner and Manager roles (brief Q-4).
-5. No new key.</p></main></div></body></html>
+5. No new key.</p>
+<h3 id="c-07-customer_management-computed-and-never-used-frozen-2026-12-18">C-07: <code>customer_management</code> computed and never used — FROZEN 2026-12-18</h3>
+<p>Findings:
+- <code>OrderEntry.jsx</code> L360 <code>const canCustomerManage = hasPermission('customer_management');</code> is the only use in React. Nothing reads the result.
+- Customer actions in the order screen (Customer Info window <code>OrderEntry.jsx</code> L2090; create <code>CartPanel.jsx</code> L1123, <code>CustomerModal.jsx</code> L375; update saved record <code>CustomerModal.jsx</code> L299, L362; delivery addresses <code>OrderEntry.jsx</code> L318, <code>AddressPickerModal.jsx</code> L20) have no check.
+- Flutter (handover section 5.5): <code>customer_management</code> only shows the back-office "Customer management" entry (<code>customer_management.dart</code>); <code>virtual_wallet</code> gates the wallet inside it. No gate on customer actions while ordering.
+- React has no customer screen. The 4 Customer Intelligence reports need only <code>report</code> today (<code>Sidebar.jsx</code> L187-191, <code>App.js</code> L171, L208-210):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Report</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer Intelligence</td>
+<td><code>/reports-module/customers-rfm</code></td>
+</tr>
+<tr>
+<td>Guest vs Registered</td>
+<td><code>/reports-module/customers-mix</code></td>
+</tr>
+<tr>
+<td>Customer Intelligence (Beta)</td>
+<td><code>/reports-module/customers-intel-beta</code></td>
+</tr>
+<tr>
+<td>Guest vs Registered (Beta)</td>
+<td><code>/reports-module/customers-gvr-beta</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>All 3 saved Owner logins (CAFE 103, The Palm House, The Goan Kitchen) have <code>customer_management</code>.</li>
+</ul>
+<p>Owner decision:
+1. <strong>The 4 Customer Intelligence reports need <code>report</code> AND <code>customer_management</code>.</strong> Existing key.
+2. <strong>Missing key:</strong> hide the 4 sidebar entries; opening the link redirects (same as other reports).
+3. <strong>Order-screen customer actions stay open</strong> (same as Flutter).
+4. <strong>Unused line</strong> <code>OrderEntry.jsx</code> L360 is removed when the code is written.
+5. <strong>Future:</strong> a customer edit option inside these reports gets a new key, decided then.
+6. <strong>Wallet (<code>virtual_wallet</code>) and Loyalty:</strong> taken later, together.
+7. One key per report in Insights and Daily Report: parked as N-03.</p>
+<p>Risk: roles with <code>report</code> but without <code>customer_management</code> lose these 4 reports.</p>
+<h3 id="n-03-one-key-per-report-in-insights-and-daily-report-parked-2026-12-18">N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18</h3>
+<p>Owner direction (C-07): every report in Insights and in Daily Report will have its own key. Not investigated yet; parked for a later investigation task. Related rows: G-32 to G-45 (section 5), C-07 (Customer Intelligence reports on <code>customer_management</code>).</p></main></div></body></html>

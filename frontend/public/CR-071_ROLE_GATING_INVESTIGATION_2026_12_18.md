@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06 frozen; N-02 parked; C-07 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07 frozen; N-02, N-03 parked; C-08 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -92,7 +92,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-04](CR-071_C-04_2026_12_18.html) | `TableCard` ignores permissions | Table view and order view use the same gate per button: cancel `order_cancel`, Collect Bill / Settle `clear_payment` (C-03), all prints `printer` (C-02). Card tap not gated; the payment screen's collect needs `clear_payment`. BUG-721 widened. | **FROZEN 2026-12-18** |
 | [C-05](CR-071_C-05_2026_12_18.html) | Role form key case (`ready`, `loyalty`) | Keys and spelling come from the backend (BUG-766): `Ready`, `serve`. Ready buttons need `Ready`, Serve buttons need `serve`, per-item circle the same; hide when missing. Aggregator unchanged. Backend counts and renames saved lowercase roles. Loyalty taken separately. | **FROZEN 2026-12-18** (Loyalty open) |
 | [C-06](CR-071_C-06_2026_12_18.html) | Role form missing keys | No change now. `order_edit_access` check stays (CR-489); the form gets both keys through BUG-766. `swiggy_zomato_price` is Flutter only for now. Owner-role grant open; owner will revert. | **FROZEN 2026-12-18** (grant open) |
-| C-07 | `customer_management` unused | — | Pending |
+| [C-07](CR-071_C-07_2026_12_18.html) | `customer_management` unused | The 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions stay open (as Flutter). Unused line removed. Future customer edit in these reports gets a new key. Wallet and Loyalty later, together. | **FROZEN 2026-12-18** |
 | C-08 | API `role_name` | — | Pending |
 | C-09 | Sidebar children not checked | — | Pending |
 | C-10 | Sidebar and routes disagree | — | Pending |
@@ -101,7 +101,7 @@ These are places where React already gates something but the gate disagrees with
 | C-13 | `gst_status` type | — | Pending |
 | C-14 | Registry says done, code says not | — | Pending |
 
-Other frozen items: rule [P-1](CR-071_P-1_2026_12_18.html) (one function, one permission) and [N-01](CR-071_N-01_2026_12_18.html) (day lock). Parked: [N-02](CR-071_N-02_2026_12_18.html) (actions inside the remaining sidebar sections). Details in section 13.
+Other frozen items: rule [P-1](CR-071_P-1_2026_12_18.html) (one function, one permission) and [N-01](CR-071_N-01_2026_12_18.html) (day lock). Parked: [N-02](CR-071_N-02_2026_12_18.html) (actions inside the remaining sidebar sections) and [N-03](CR-071_N-03_2026_12_18.html) (one key per report in Insights and Daily Report). Details in section 13.
 
 Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([open the brief](CR-071_BACKEND_BRIEF_2026_12_18.html)).
 
@@ -188,7 +188,7 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 | G-46 | `menu` | Menu management | Sidebar ✅ (`Sidebar.jsx` L45). Route `/menu` login-only. | 🟡 | Route guard | Redirect | BUG-720 |
 | G-47 | `employee` | Employee management | Sidebar child under Settings (parent key only). Route `/employees` login-only. | ❌ | Sidebar child + route guard | Hide + Redirect | BUG-720 (PII) |
 | G-48 | `inventory` | Inventory module | Sidebar ✅ (L49). Routes `/inventory-*`, `/recipes` login-only. | 🟡 | Route guard on all inventory routes and `/recipes` | Redirect | BUG-720, CR-421, CR-570 |
-| G-49 | `customer_management` | CRM / customers | Declared, unused (C-07). No standalone customer screen in the sidebar. | ❌ | Customer add / edit in order entry needs the key (OD-15) | Disable | — |
+| G-49 | `customer_management` | CRM / customers | Declared, unused (C-07). No standalone customer screen in the sidebar. | ❌ | **Frozen in C-07:** gates the 4 Customer Intelligence reports (with `report`). Order-entry customer actions stay open | Hide + Redirect | — |
 | G-50 | `coupon` | Coupon setup | No coupon setup screen found (only reports and settings toggles) | ➖ | Gate if a screen is added | — | — |
 | G-51 | `Loyalty` | Loyalty setup | No loyalty setup screen found | ➖ | Gate if a screen is added. Fix key case (C-05). | — | — |
 | G-52 | `restaurant_settings` | Restaurant settings | Sidebar ✅ (L48). Routes `/settings`, `/restaurant-settings`, `/visibility/status-config` login-only. | 🟡 | Route guard | Redirect | BUG-720 |
@@ -453,7 +453,7 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 | **OD-12** | Transfer table: Flutter disables, React hides | a) Keep hide b) Disable | a |
 | **OD-13** | No `table_view` | a) Order view only b) Ignore the key | a |
 | **OD-14** | No `aggregator`: also stop loading aggregator orders? | a) Yes b) Hide the setup screen only | a |
-| **OD-15** | `customer_management` and `virtual_wallet` in order entry | a) Gate customer add/edit and wallet b) Leave open | a |
+| **OD-15** | `customer_management` and `virtual_wallet` in order entry | a) Gate customer add/edit and wallet b) Leave open | a. **Decided in C-07: b (leave open); wallet later with Loyalty** |
 | **OD-16** | `serve` key (not in Flutter doc) gates the Serve button | a) Yes b) No | a. **Decided in C-05: a** |
 | **OD-17** | `restaurant_setup` vs `restaurant_settings` | a) `restaurant_setup` for Restaurant Setup, `restaurant_settings` for the rest b) One key for both | a |
 | **OD-18** | Restaurant switches not yet used in React (5.8 ❌ rows) | a) Separate CR b) Inside CR-071 | a. They are features, not role gates. |
@@ -549,7 +549,7 @@ Until the backend adds a new key, the section stays on `pos`. This supersedes OD
 | `expense_edit` | Edit a saved expense | N-01 |
 | `expense_delete` | Delete a saved expense | N-01 |
 
-C-02 to C-06 use existing keys only (`printer`, `clear_payment`, `order_cancel`, `Ready`, `serve`).
+C-02 to C-07 use existing keys only (`printer`, `clear_payment`, `order_cancel`, `Ready`, `serve`).
 
 ### N-01: Day-closure lock on edits — findings (decision frozen below)
 
@@ -756,3 +756,35 @@ Owner decision:
 3. **`swiggy_zomato_price`:** Flutter only for now. React does not check it. Ticking it in React affects Flutter only.
 4. **Open, owner will revert later:** whether the backend grants `order_edit_access` once to Owner and Manager roles (brief Q-4).
 5. No new key.
+
+### C-07: `customer_management` computed and never used — FROZEN 2026-12-18
+
+Findings:
+- `OrderEntry.jsx` L360 `const canCustomerManage = hasPermission('customer_management');` is the only use in React. Nothing reads the result.
+- Customer actions in the order screen (Customer Info window `OrderEntry.jsx` L2090; create `CartPanel.jsx` L1123, `CustomerModal.jsx` L375; update saved record `CustomerModal.jsx` L299, L362; delivery addresses `OrderEntry.jsx` L318, `AddressPickerModal.jsx` L20) have no check.
+- Flutter (handover section 5.5): `customer_management` only shows the back-office "Customer management" entry (`customer_management.dart`); `virtual_wallet` gates the wallet inside it. No gate on customer actions while ordering.
+- React has no customer screen. The 4 Customer Intelligence reports need only `report` today (`Sidebar.jsx` L187-191, `App.js` L171, L208-210):
+
+| Report | Path |
+|---|---|
+| Customer Intelligence | `/reports-module/customers-rfm` |
+| Guest vs Registered | `/reports-module/customers-mix` |
+| Customer Intelligence (Beta) | `/reports-module/customers-intel-beta` |
+| Guest vs Registered (Beta) | `/reports-module/customers-gvr-beta` |
+
+- All 3 saved Owner logins (CAFE 103, The Palm House, The Goan Kitchen) have `customer_management`.
+
+Owner decision:
+1. **The 4 Customer Intelligence reports need `report` AND `customer_management`.** Existing key.
+2. **Missing key:** hide the 4 sidebar entries; opening the link redirects (same as other reports).
+3. **Order-screen customer actions stay open** (same as Flutter).
+4. **Unused line** `OrderEntry.jsx` L360 is removed when the code is written.
+5. **Future:** a customer edit option inside these reports gets a new key, decided then.
+6. **Wallet (`virtual_wallet`) and Loyalty:** taken later, together.
+7. One key per report in Insights and Daily Report: parked as N-03.
+
+Risk: roles with `report` but without `customer_management` lose these 4 reports.
+
+### N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18
+
+Owner direction (C-07): every report in Insights and in Daily Report will have its own key. Not investigated yet; parked for a later investigation task. Related rows: G-32 to G-45 (section 5), C-07 (Customer Intelligence reports on `customer_management`).

@@ -1,7 +1,7 @@
 # Backend brief — CR-071 Role gating (React POS)
 
 **Date:** 2026-12-18 | **From:** React POS frontend | **To:** Backend team
-**Status:** LIVING DOCUMENT. It contains only what the owner has frozen so far (rule P-1, conflicts C-01 to C-06, day lock N-01). More asks will be added as conflicts C-07 to C-14 are frozen.
+**Status:** LIVING DOCUMENT. It contains only what the owner has frozen so far (rule P-1, conflicts C-01 to C-07, day lock N-01). More asks will be added as conflicts C-08 to C-14 are frozen.
 **Source:** `investigations/CR-071_ROLE_GATING_INVESTIGATION_REPORT_2026_12_18.md`, section 13.
 
 ---
@@ -80,6 +80,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-03 frozen: questions Q-6 and Q-7 added. No new key. |
 | 2026-12-18 | C-03 confirmations: one-release `bill` OR `clear_payment` changeover; label "Collect payment". |
 | 2026-12-18 | C-02 frozen: one key `printer` for every print; Q-8 (one-time grant from `print_icon`) and Q-9 added. No new key. |
+| 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
 | 2026-12-18 | C-05 frozen: Ready buttons on `Ready`, Serve buttons on `serve` (both existing). Q-10 (count and rename lowercase roles) and Q-11 added. No new key. |
 | 2026-12-18 | C-04 frozen: table view uses the same gates as order view (`order_cancel`, `clear_payment`, `printer`). No new key, no new ask. |
