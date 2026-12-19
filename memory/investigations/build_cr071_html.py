@@ -37,5 +37,6 @@ def build_items():
         render(txt,PUB+'CR-071_'+iid+'_2026_12_18.html','CR-071 '+iid,False)
         print('item page:',iid)
 build(REPORT,MAIN,'CR-071 Role Gating Investigation',True)
+build('/app/memory/backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md',PUB+'CR-071_PRINTER_TEAM_BRIEF_2026_12_19.html','CR-071 Printer team brief',False)
 build('/app/memory/backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md',PUB+'CR-071_BACKEND_BRIEF_2026_12_18.html','CR-071 Backend Brief',False)
 build_items()

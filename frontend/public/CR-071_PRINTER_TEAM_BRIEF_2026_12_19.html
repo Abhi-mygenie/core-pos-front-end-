@@ -1,0 +1,281 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>CR-071 Printer team brief</title><style>
+:root{--ink:#1c1b19;--mute:#6b665e;--line:#e3ddd2;--bg:#faf7f2;--card:#fff;--acc:#c2410c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 Georgia,'Iowan Old Style',serif;color:var(--ink);background:var(--bg)}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1500px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);font:13px/1.5 system-ui,sans-serif}
+nav .t{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--acc);margin-bottom:10px}
+nav ul{list-style:none;margin:0;padding-left:0}nav ul ul{padding-left:12px}nav li{margin:3px 0}
+nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--acc)}
+main{padding:40px 44px 100px;min-width:0}
+h1{font-size:30px;line-height:1.25;margin:0 0 14px}h2{font-size:22px;margin:46px 0 12px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:17px;margin:28px 0 8px;color:var(--acc)}
+code{font:12.5px ui-monospace,Menlo,monospace;background:#f1ece3;padding:1px 5px;border-radius:3px}
+pre{background:#1c1b19;color:#f3efe7;padding:16px;border-radius:6px;overflow:auto}pre code{background:none;color:inherit}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font:13px/1.45 system-ui,sans-serif}
+th{background:#1c1b19;color:#fff;text-align:left;padding:8px 10px;white-space:nowrap;position:sticky;top:0}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fcfaf6}
+td.ok{background:#e7f5ea!important}td.part{background:#fff4d6!important}td.miss{background:#fde5e1!important}td.na{background:#eee!important}
+.legend{font:13px system-ui,sans-serif;display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.legend span{padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+@media(max-width:900px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 16px}}
+@media print{nav{display:none}.wrap{display:block}th{position:static}}
+</style></head><body><div class="wrap">
+<nav data-testid="report-toc"><div class="t">Contents</div><div class="toc">
+<ul>
+<li><a href="#1-how-printing-works-in-react-today-checked-in-code-2026-12-19">1. How printing works in React today (checked in code, 2026-12-19)</a></li>
+<li><a href="#2-frozen-decisions-that-touch-printing-owner-do-not-reopen-unless-the-owner-asks">2. Frozen decisions that touch printing (owner, do not reopen unless the owner asks)</a><ul>
+<li><a href="#print-buttons-and-their-gate-after-the-decisions">Print buttons and their gate after the decisions</a></li>
+</ul>
+</li>
+<li><a href="#3-questions-for-the-team-not-decided">3. Questions for the team (not decided)</a><ul>
+<li><a href="#q-p1-od-07-default_user-and-printing_option-should-react-follow-flutters-fixed-station-printing">Q-P1 (OD-07): default_user and printing_option: should React follow Flutter's Fixed / Station printing?</a></li>
+<li><a href="#q-p2-od-09-aggregator-auto-print-allow-list-auto_kot_id">Q-P2 (OD-09): aggregator auto-print allow-list (auto_kot_id)</a></li>
+<li><a href="#q-p3-do-automatic-prints-need-a-permission-f-4-revisited">Q-P3: do automatic prints need a permission? (F-4 revisited)</a></li>
+<li><a href="#q-p4-print-agents-and-the-billing-role">Q-P4: print agents and the Billing role</a></li>
+<li><a href="#q-p5-printing-after-the-day-is-closed">Q-P5: printing after the day is closed</a></li>
+<li><a href="#q-p6-what-the-permission-gate-does-when-the-print-agent-is-offline">Q-P6: what the permission gate does when the print agent is offline</a></li>
+</ul>
+</li>
+<li><a href="#4-asks-for-the-backend-team">4. Asks for the backend team</a></li>
+<li><a href="#5-how-to-use-this-document">5. How to use this document</a></li>
+</ul>
+</div>
+</nav>
+<main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_PRINTER_TEAM_BRIEF_2026_12_19.md">Markdown file</a></div><h1 id="cr-071-printer-discussion-brief-for-the-team">CR-071: Printer discussion brief for the team</h1>
+<p><strong>Status:</strong> DRAFT for the owner's team discussion, 2026-12-19. Created at the owner's request so the printer points can be discussed with the team in one place.
+<strong>Branch:</strong> <code>20261218_054317</code>. <strong>Source:</strong> the CR-071 investigation report (frozen decisions C-02, C-04, C-06, C-09, C-10, N-01, OD-04) and the Flutter access-gate document.
+<strong>Rule for this document:</strong> only decisions the owner has already frozen are marked FROZEN. Everything else is an open question for the team. Nothing here changes code.</p>
+<p>Related: <a href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a>, <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a>.</p>
+<hr />
+<h2 id="1-how-printing-works-in-react-today-checked-in-code-2026-12-19">1. How printing works in React today (checked in code, 2026-12-19)</h2>
+<ul>
+<li>React does not talk to a printer directly from the browser for orders. <code>printOrder</code> (<code>api/services/orderService.js</code> L162) sends a print request together with a list of <strong>print agents</strong> (<code>restaurant.printerAgents</code>, built from the profile <code>print_agent</code> field). For a bill it uses the bill agent (<code>selectAgentsForBill</code>); for a KOT it uses the agents for the stations on the order (<code>selectAgentsForKot</code>). If agents exist but none match, it only logs a console warning (L208); the user is not shown a message.</li>
+<li>Flutter works differently: it keeps <code>online</code> or <code>offline</code> printers from <code>restaurant_printer_new</code>, and decides per user whether this device prints locally.</li>
+<li>Settings has a Printers area with these tabs: Printers, Printer Mapping (includes a "default users" picker), Station Mapping, Auto Print, Bill Content, Print Style, Printer Agent Config and a Print Preview panel. There is also a local printer set-up page (<code>/local-printer-setup</code>).</li>
+<li>Automatic prints (auto KOT, auto bill) follow restaurant settings only (<code>print_kot</code>, <code>billing_auto_bill_print</code>, for example <code>OrderEntry.jsx</code> L1745).</li>
+</ul>
+<h2 id="2-frozen-decisions-that-touch-printing-owner-do-not-reopen-unless-the-owner-asks">2. Frozen decisions that touch printing (owner, do not reopen unless the owner asks)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Where decided</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-1</td>
+<td><strong>One key, <code>printer</code>, gates every print in React:</strong> KOT, bill, Print Bill on the payment screen, reprint of a paid bill in the reports. <code>kot_print</code> and <code>bill_reprint</code> are not created.</td>
+<td>C-02</td>
+</tr>
+<tr>
+<td>F-2</td>
+<td><strong>Changeover:</strong> for one release React accepts <code>printer</code> OR <code>print_icon</code>; then <code>printer</code> only. React stops using <code>print_icon</code> (Flutter-only).</td>
+<td>C-02</td>
+</tr>
+<tr>
+<td>F-3</td>
+<td><strong>Aggregator prints</strong> (Swiggy, Zomato KOT and bill) keep skipping the permission check, by design (BUG-286).</td>
+<td>C-02</td>
+</tr>
+<tr>
+<td>F-4</td>
+<td><strong>Automatic prints</strong> (auto KOT, auto bill) always print, following only the restaurant setting, not the user's permission.</td>
+<td>C-02</td>
+</tr>
+<tr>
+<td>F-5</td>
+<td><strong>Table view and order view use the same gate per button:</strong> Print KOT, Bill, C/Out and On The Way all need <code>printer</code>.</td>
+<td>C-04</td>
+</tr>
+<tr>
+<td>F-6</td>
+<td><strong>Settings:</strong> the Printers tab and the local printer set-up page need <code>printer_management</code>; users without it do not see the tab, and typing the address redirects them.</td>
+<td>C-09, C-10</td>
+</tr>
+<tr>
+<td>F-7</td>
+<td><strong>Billing users and the offline-printer filter:</strong> React does not copy Flutter's rule "Billing users see offline printers only". A deliberate difference, because React prints through print agents.</td>
+<td>OD-04</td>
+</tr>
+<tr>
+<td>F-8</td>
+<td><strong>Day lock</strong> (when the backend delivers closed-day status, server time and enforcement): edit, delete and back-dated adds are blocked on a closed day. Printing is not named in that rule (see question Q-P5).</td>
+<td>N-01</td>
+</tr>
+<tr>
+<td>F-9</td>
+<td><strong>Lock after bill print</strong> (restaurant setting): with it ON, a printed order can only be collected or reprinted by a user without <code>order_edit_access</code>.</td>
+<td>C-06</td>
+</tr>
+<tr>
+<td>F-10</td>
+<td><code>STATION</code>, <code>Delivery</code> and <code>Buffet</code> role logins are blocked in React ("Please use the mobile app"), so kitchen-display and delivery-boy printing do not run through React.</td>
+<td>OD-03</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="print-buttons-and-their-gate-after-the-decisions">Print buttons and their gate after the decisions</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Prints</th>
+<th>Gate today</th>
+<th>Gate after C-02 / C-04</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order screen: cart KOT print, Re-print button</td>
+<td>KOT / bill</td>
+<td><code>print_icon</code></td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Order view card: Print KOT</td>
+<td>KOT</td>
+<td><code>print_icon</code></td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Order view card: Bill, On The Way</td>
+<td>Bill</td>
+<td><code>bill</code></td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Table view card: Print KOT, Bill, C/Out, On The Way</td>
+<td>KOT / bill</td>
+<td>none</td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Payment screen: Print Bill</td>
+<td>Bill</td>
+<td>none</td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Orders (Beta): Reprint</td>
+<td>Paid bill</td>
+<td><code>print_icon</code></td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Order detail sheet: Print Bill</td>
+<td>Paid bill</td>
+<td>none</td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Audit report, Paid tab: Print Bill</td>
+<td>Paid bill</td>
+<td>none</td>
+<td><code>printer</code></td>
+</tr>
+<tr>
+<td>Auto KOT / auto bill</td>
+<td>KOT / bill</td>
+<td>restaurant setting</td>
+<td>no change (F-4)</td>
+</tr>
+<tr>
+<td>Aggregator KOT / bill</td>
+<td>KOT / bill</td>
+<td>none</td>
+<td>no change (F-3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Risk the team should know: a user with neither <code>print_icon</code> nor <code>printer</code> can print today from table view, the payment screen and two reports; after the change they cannot. A role with <code>print_icon</code> but not <code>printer</code> loses printing after the changeover release unless the backend grant is done (ask B-P1).</p>
+<hr />
+<h2 id="3-questions-for-the-team-not-decided">3. Questions for the team (not decided)</h2>
+<p>Each question has the agent's recommendation. The owner has not decided Q-P1 and Q-P2; they are OD-07 and OD-09 in the report and are waiting for this discussion.</p>
+<h3 id="q-p1-od-07-default_user-and-printing_option-should-react-follow-flutters-fixed-station-printing">Q-P1 (OD-07): <code>default_user</code> and <code>printing_option</code>: should React follow Flutter's Fixed / Station printing?</h3>
+<ul>
+<li><strong>Flutter:</strong> when <code>printing_option</code> is <code>Fixed</code> and the employee is <code>default_user</code> (<code>Yes</code>), that device receives the socket auto-KOT and prints locally. Any other user in Fixed mode asks the API to print from a fixed station instead. <code>Station</code> printing matches food lines against the employee's station (<code>role_name</code>) and the printer's area name.</li>
+<li><strong>React:</strong> parses <code>default_user</code> as <code>isDefaultUser</code> (<code>profileTransform.js</code> L96) but nothing reads it. Printing goes through print agents. The Settings "default users" picker only configures the value.</li>
+<li><strong>Question for the team:</strong> do the print agents already cover Fixed and Station routing on the backend, so React never needs to decide who prints? If yes, this is not applicable to React.</li>
+<li><strong>Recommendation:</strong> not applicable to React (print agents handle it). If the team says the backend does not route, treat it as a separate printing CR, not part of the role gates.</li>
+</ul>
+<h3 id="q-p2-od-09-aggregator-auto-print-allow-list-auto_kot_id">Q-P2 (OD-09): aggregator auto-print allow-list (<code>auto_kot_id</code>)</h3>
+<ul>
+<li><strong>Flutter:</strong> only employees listed in <code>auto_kot_id</code> auto-print aggregator KOT and bill, so several devices do not print the same order twice.</li>
+<li><strong>React:</strong> the Aggregator pop-out reads only the restaurant flags (<code>aggregatorAutoKot</code>, <code>aggregatorAutoBill</code>, <code>AggregatorOrderPopOut.jsx</code> L69-71). The <code>auto_kot_id</code> list is kept in the config but not shown in the UI and not applied at runtime.</li>
+<li><strong>Risk:</strong> with several React devices logged in on one restaurant, each device that gets the order may auto-print it, so the kitchen gets duplicates.</li>
+<li><strong>Question for the team:</strong> should auto-print on aggregator orders happen only on the devices of employees in <code>auto_kot_id</code>? Where should the check live (React or the backend)?</li>
+<li><strong>Recommendation:</strong> a. Auto-print only when <code>auto_kot_id</code> contains this employee, so duplicates are avoided. This matters because aggregator orders will load only for users with <code>aggregator</code> (C-11), which already reduces the number of devices.</li>
+</ul>
+<h3 id="q-p3-do-automatic-prints-need-a-permission-f-4-revisited">Q-P3: do automatic prints need a permission? (F-4 revisited)</h3>
+<ul>
+<li>The owner froze "auto prints always print" (F-4). The team should confirm this suits kitchens where a user without <code>printer</code> still places an order that auto-prints a KOT.</li>
+<li><strong>Recommendation:</strong> keep F-4. Auto-KOT is a kitchen process, not a user action.</li>
+</ul>
+<h3 id="q-p4-print-agents-and-the-billing-role">Q-P4: print agents and the Billing role</h3>
+<ul>
+<li>Flutter uses <code>printer_type</code> (<code>online</code> / <code>offline</code>) to filter by login; React does not (F-7). Flutter also reads bill-printer fields from the profile root (IP, paper roll, vendor id, product id).</li>
+<li><strong>Question for the team:</strong> confirm that the React print-agent path does not need those fields, and that skipping the Billing filter does not leave a Billing user without a printer.</li>
+<li><strong>Recommendation:</strong> confirm F-7.</li>
+</ul>
+<h3 id="q-p5-printing-after-the-day-is-closed">Q-P5: printing after the day is closed</h3>
+<ul>
+<li>N-01 locks edit, delete and back-dated adds on a closed day. Reprinting a paid bill or KOT from an earlier day is not an edit. The report does not say whether it stays allowed.</li>
+<li><strong>Question for the team:</strong> may a reprint of a paid bill from a closed day be done, and by whom (<code>printer</code> only)?</li>
+<li><strong>Recommendation:</strong> allow it with <code>printer</code> only. It is a read of existing data. Re-check when N-01 is built.</li>
+</ul>
+<h3 id="q-p6-what-the-permission-gate-does-when-the-print-agent-is-offline">Q-P6: what the permission gate does when the print agent is offline</h3>
+<ul>
+<li>When agents exist but none match, React only logs a console warning (<code>orderService.js</code> L208); the user sees no message. The new <code>printer</code> gate hides the button; it does not change what happens when the printer is offline.</li>
+<li><strong>Question for the team:</strong> should the user see a message when no printer matches (today: silent), separate from "no permission" (button hidden)?</li>
+<li><strong>Recommendation:</strong> hide the button for no permission; adding a "no printer found" message is a separate improvement for the team to decide.</li>
+</ul>
+<hr />
+<h2 id="4-asks-for-the-backend-team">4. Asks for the backend team</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ask</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B-P1</td>
+<td>Grant <code>printer</code> once to every role that has <code>print_icon</code> today, before the changeover release ends.</td>
+<td>F-2: otherwise those roles lose printing.</td>
+</tr>
+<tr>
+<td>B-P2</td>
+<td>Confirm <code>printer_management</code> is in every catalog (it is in the backend list as an existing key).</td>
+<td>F-6.</td>
+</tr>
+<tr>
+<td>B-P3</td>
+<td>Describe how Fixed and Station printing are routed by the backend and print agents (Q-P1).</td>
+<td>OD-07.</td>
+</tr>
+<tr>
+<td>B-P4</td>
+<td>Say whether <code>auto_kot_id</code> is enforced on the backend for aggregator auto-prints (Q-P2).</td>
+<td>OD-09.</td>
+</tr>
+<tr>
+<td>B-P5</td>
+<td>Confirm whether the <code>online</code> / <code>offline</code> printer type matters to the print agents (Q-P4).</td>
+<td>F-7.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-how-to-use-this-document">5. How to use this document</h2>
+<ol>
+<li>Discuss Q-P1 to Q-P6 with the team. Bring the answers back to the owner.</li>
+<li>The owner then decides OD-07 and OD-09 (and confirms the recommendations for Q-P3 to Q-P6). The decisions are recorded in the CR-071 report as usual.</li>
+<li>This document is a living draft; update it when the team answers, and keep the FROZEN table above consistent with the report.</li>
+</ol></main></div></body></html>

@@ -4,7 +4,7 @@
 **Role:** INVESTIGATION (Role 6 in `memory/control/AGENT_PROMPT_ALPHA.md`). Documentation only. **No app code changes. No planning, no intake.**
 **Branch:** `20261218_054317` on `Abhi-mygenie/core-pos-front-end-`. Work and push only on this branch.
 
-**Progress:** ALL OQ-1 to OQ-13 frozen 2026-12-19. C-10 frozen 2026-12-19. ALL conflicts C-01 to C-14 frozen 2026-12-19. Section 9 owner decisions: OD-03 decided (a, block `STATION` / `Delivery` / `Buffet` logins); OD-04 decided (b, skip Billing printer filter); remaining OD-07, 08, 09, 10, 11, 12, 13, 18, 19, 22. Next: report sections 5 to 9 (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22), including Confirm (G-14) and Assign / Dispatch (G-21).
+**Progress:** ALL OQ-1 to OQ-13 frozen 2026-12-19. C-10 frozen 2026-12-19. ALL conflicts C-01 to C-14 frozen 2026-12-19. Section 9 owner decisions: OD-03 decided (a, block `STATION` / `Delivery` / `Buffet` logins); OD-04 decided (b, skip Billing printer filter); printer team brief created (`backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`); OD-07 and OD-09 wait for the team's answers; remaining OD-07, 08, 09, 10, 11, 12, 13, 18, 19, 22. Next: report sections 5 to 9 (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22), including Confirm (G-14) and Assign / Dispatch (G-21).
 
 **Your first job:** go through the open questions in section 4 of this file with the owner, **one question per turn**, and freeze each one: first OQ-1 to OQ-10 (P-1, C-01 to C-08, N-01 to N-03), then OQ-11 to OQ-13 (C-09, which is partly frozen). Only when every question in section 4 is frozen, parked or dropped by the owner do you move to **C-10**.
 
