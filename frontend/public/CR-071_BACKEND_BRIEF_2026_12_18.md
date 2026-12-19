@@ -82,6 +82,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | Q-14 | Cancel order / cancel item: please add two fields to the order response React reads: (1) a flag that a payment link was sent for this order, and (2) a flag that the order is a child of a parent order. Please also say whether the cancel API already rejects these cases. | OD-10 (owner, 2026-12-19): React will block cancel when a payment link was sent or the order is a child order, as Flutter does. React found no such field in the order data today. |
 | Q-15 | Is `whatsapp_icon` in every role catalog? How many roles hold it today? | G-26 (owner, 2026-12-19): React will require `whatsapp_icon` (plus the restaurant setting) to show the WhatsApp payment-link button. Roles without it lose the button. |
 | Q-16 | Unconfirmed orders (scan, QR, app orders waiting for acceptance) and `confirm_order`: in Flutter, who can see them, who can Accept / Confirm / Reject, and what does a user without `confirm_order` see: nothing, or the order without the buttons? Does the backend enforce `confirm_order` on the confirm and reject APIs? (Also for the Flutter POS team.) | OD-11 / G-14: pending. React has no `confirm_order` check today, so everyone can confirm. The owner will ask the backend and the Flutter POS team before deciding. |
+| Q-17 | `Billing` role, `bill_user_view` (employee-level) and `order_payment_type = prepaid` (restaurant-level): in Flutter they open the billing / beach billing experience. How should these work in the React app: a billing landing, QSR mode, an order-taking mode, or something else? Should the setting live on the employee, the restaurant or the device? (Also for the Flutter team.) | OD-19 (owner, 2026-12-19): no change now. React keeps the landing on `/dashboard`; QSR mode, order taking and the default view stay local settings in Dashboard Display. To be taken in a later phase with notes N-05 and N-06. |
 
 ---
 
@@ -97,6 +98,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | OD-19 decided: no change now. New question Q-17 for the backend and Flutter teams (later phase). |
 | 2026-12-19 | OD-18 decided: the unused restaurant switches (5.8 ❌ rows) move to a separate settings-parity CR. No backend ask. |
 | 2026-12-19 | OD-13 decided: no change this phase; `table_view` is not gated in React (view managed from Dashboard Display). No backend ask. |
 | 2026-12-19 | OD-12 decided: Transfer Table stays hidden without `transfer_table`. No backend ask. |

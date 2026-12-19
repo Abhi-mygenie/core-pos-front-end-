@@ -102,7 +102,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-20, OD-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: OD-19, OD-22 and the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: OD-22 and the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -1602,7 +1602,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Billing dashboard</td>
 <td>Beach billing (also for prepaid)</td>
 <td><code>/dashboard</code></td>
-<td>OD-19: React has no billing dashboard</td>
+<td><strong>OD-19 decided 2026-12-19: no change now.</strong> <code>/dashboard</code>; QSR mode, order taking and the default view are managed from Dashboard Display (device-local). <code>Billing</code> and <code>bill_user_view</code> are employee-level; <code>order_payment_type</code> (prepaid) is restaurant-level. Backend / Flutter question Q-17; later phase (N-05, N-06)</td>
 </tr>
 <tr>
 <td>No <code>order</code></td>
@@ -2216,7 +2216,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-19</strong></td>
 <td>Landing for <code>Billing</code> / <code>bill_user_view</code> / prepaid</td>
 <td>a) Dashboard (no billing screen in React) b) Build a billing landing</td>
-<td>a</td>
+<td>a <strong>Decided 2026-12-19 (owner): no change now. Billing, <code>bill_user_view</code> and prepaid users keep landing on <code>/dashboard</code>; QSR mode, order taking and the default view stay managed from Dashboard Display (device-local). Question Q-17 goes to the backend and Flutter teams; taken in a different phase (with N-05 and N-06).</strong></td>
 </tr>
 <tr>
 <td><strong>OD-20</strong></td>
@@ -3273,7 +3273,7 @@ OD-19 (Billing / prepaid landing) stays as in section 5.9; no billing screen exi
 <h3 id="n-06-user-defined-landing-page-parked-2026-12-19">N-06: User-defined landing page — PARKED 2026-12-19</h3>
 <p>Owner requirement (C-10): ideally any user can choose what their landing page is, when they have the <code>order</code> right. For now the landing page is fixed by the C-10 rule (<code>/dashboard</code> for a user with <code>order</code>; first report page, else a "No access" page, for a user without <code>order</code>).</p>
 <p>Not decided, for the later CR: whose choice it is (the user's own, or set by the owner per role); where it is stored (server-side, like N-05, not device-local); which pages can be chosen (only pages the user's keys allow); how it interacts with the Flutter landing rules (STATION, Delivery, Billing, Buffet). The owner's wording was brief ("when he has order right"); this reading is the agent's and needs confirming when the CR is created.</p>
-<p>Related: C-10, N-05, section 5.9, OD-03, OD-19.</p>
+<p>Related: C-10, N-05, section 5.9, OD-03, OD-19 (2026-12-19: Billing, <code>bill_user_view</code> and prepaid landing and QSR / order-taking mode are managed from Dashboard Display for now; to be mapped to employee or restaurant level in a later phase together with this note).</p>
 <h3 id="n-05-move-the-local-dashboard-settings-to-server-side-settings-parked-2026-12-19">N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19</h3>
 <p>Owner direction (OQ-11): everything configured on the local Dashboard Display page needs to move to server-side settings. This needs <strong>a different CR, to be created later</strong>. How these settings are gated is decided in phase two of that CR, not now. Until then they stay on the device and Dashboard Display is open to everyone (C-09).</p>
 <p>Inventory as found in <code>StatusConfigPage.jsx</code> and <code>utils/orderEntryPrefs.js</code> (browser local storage keys, 2026-12-19; not yet traced to every reader):</p>
