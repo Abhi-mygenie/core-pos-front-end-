@@ -59,6 +59,7 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 - **C-05, Ready / Serve.** Ready buttons need `Ready`, Serve buttons need `serve` (backend spelling, exact match). Missing key hides the button.
 - **C-06, form keys.** No React change; form keys come from the backend (BUG-766). `swiggy_zomato_price` is Flutter only for now.
 - **C-07, customer reports.** The 4 Customer Intelligence reports need `report` + `customer_management`.
+- **C-08, role_name.** Send `Manager` if the list contains `Manager`, otherwise `Waiter`, from one shared rule.
 - **C-03, payments.** `clear_payment` is the single gate for collecting or clearing any payment in React. `bill` is not used in React after one release where `bill` OR `clear_payment` is accepted. PMS folio payments are outside C-03.
 - **N-01, day lock.** A day locks when the backend reports it closed, or at the restaurant's business-day start the next day (default 6 am IST) if it does not. One rule for orders, expenses, purchases and credit. Edit, delete and back-dated add are blocked. Override only through support.
 - **Missing-permission behaviour** is proposed per gate in section 5 of the report (hide, disable with a message, or redirect) and decided by the owner at freeze.
@@ -82,7 +83,8 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | C-06 role form missing keys | FROZEN 2026-12-18. No change now; form gets both keys via BUG-766; `swiggy_zomato_price` Flutter only. Owner-role grant of `order_edit_access` open |
 | C-07 `customer_management` | FROZEN 2026-12-18. 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions open. Unused line removed |
 | N-03 one key per report | PARKED 2026-12-18. Every Insights and Daily Report report gets its own key; later investigation |
-| C-08 to C-14 | PENDING. **Next item: C-08 (API `role_name` parameter)** |
+| C-08 API `role_name` | FROZEN 2026-12-18. `Manager` if the list contains `Manager`, else `Waiter`, every caller; Billing etc. get `Waiter`. Backend to reconfirm (Q-12) |
+| C-09 to C-14 | PENDING. **Next item: C-09 (sidebar children not checked)** |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
 Open confirmations waiting on the owner:

@@ -72,6 +72,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-06-role-form-missing-order_edit_access-and-swiggy_zomato_price-frozen-2026-12-18">C-06: role form missing order_edit_access and swiggy_zomato_price — FROZEN 2026-12-18</a></li>
 <li><a href="#c-07-customer_management-computed-and-never-used-frozen-2026-12-18">C-07: customer_management computed and never used — FROZEN 2026-12-18</a></li>
 <li><a href="#n-03-one-key-per-report-in-insights-and-daily-report-parked-2026-12-18">N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18</a></li>
+<li><a href="#c-08-api-role_name-parameter-frozen-2026-12-18">C-08: API role_name parameter — FROZEN 2026-12-18</a></li>
 </ul>
 </li>
 </ul>
@@ -81,7 +82,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07 frozen; N-02, N-03 parked; C-08 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; N-02, N-03 parked; C-09 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -353,10 +354,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>FROZEN 2026-12-18</strong></td>
 </tr>
 <tr>
-<td>C-08</td>
+<td><a href="CR-071_C-08_2026_12_18.html">C-08</a></td>
 <td>API <code>role_name</code></td>
-<td>—</td>
-<td>Pending</td>
+<td>Same as Flutter: <code>Manager</code> if the list contains <code>Manager</code>, else <code>Waiter</code>, one shared rule for every caller; no silent <code>Manager</code> fallback. Billing and other types get <code>Waiter</code> unless they hold <code>Manager</code>. Backend to reconfirm (Q-12).</td>
+<td><strong>FROZEN 2026-12-18</strong> (backend reconfirm)</td>
 </tr>
 <tr>
 <td>C-09</td>
@@ -473,7 +474,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>All orders, <code>role_name=Manager</code> on APIs</td>
 <td><code>permissions[0]</code> sent instead (C-08)</td>
 <td class="part">🟡</td>
-<td>Send <code>Manager</code> if the list contains <code>Manager</code>, else <code>Waiter</code>, in one shared helper used by every caller</td>
+<td>Send <code>Manager</code> if the list contains <code>Manager</code>, else <code>Waiter</code>, in one shared helper used by every caller. <strong>Frozen in C-08</strong></td>
 <td>n/a (API)</td>
 <td>BUG-628</td>
 </tr>
@@ -1963,7 +1964,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Implemented</td>
 <td>Uses <code>permissions[0]</code></td>
 <td>C-08, G-06</td>
-<td>Recheck under G-06</td>
+<td>Moves to the C-08 rule</td>
 </tr>
 <tr>
 <td>CR-578 price column by role</td>
@@ -2989,4 +2990,52 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 7. One key per report in Insights and Daily Report: parked as N-03.</p>
 <p>Risk: roles with <code>report</code> but without <code>customer_management</code> lose these 4 reports.</p>
 <h3 id="n-03-one-key-per-report-in-insights-and-daily-report-parked-2026-12-18">N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18</h3>
-<p>Owner direction (C-07): every report in Insights and in Daily Report will have its own key. Not investigated yet; parked for a later investigation task. Related rows: G-32 to G-45 (section 5), C-07 (Customer Intelligence reports on <code>customer_management</code>).</p></main></div></body></html>
+<p>Owner direction (C-07): every report in Insights and in Daily Report will have its own key. Not investigated yet; parked for a later investigation task. Related rows: G-32 to G-45 (section 5), C-07 (Customer Intelligence reports on <code>customer_management</code>).</p>
+<h3 id="c-08-api-role_name-parameter-frozen-2026-12-18">C-08: API <code>role_name</code> parameter — FROZEN 2026-12-18</h3>
+<p>Findings:
+- Every role's list starts with its role type (<code>roleTransform.js</code> prepends it). Backend role types: <code>STATION</code>, <code>Waiter</code>, <code>Manager</code>, <code>Billing</code>, <code>Buffet</code>, <code>Delivery</code> (<code>07_all_role_list.json</code>). All 3 saved Owner logins start with <code>Manager</code>.
+- Flutter sends <code>Manager</code> if <code>role</code> contains <code>Manager</code>, otherwise <code>Waiter</code> (Flutter handover 4.2).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Order request</th>
+<th>React sends today</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Running orders at login, polling, Refresh</td>
+<td><code>permissions[0]</code>, fallback <code>Manager</code></td>
+<td><code>LoadingPage.jsx</code> L557, <code>useOrderPollingReconciliation.js</code> L274, <code>useRefreshAllData.js</code> L44</td>
+</tr>
+<tr>
+<td>Confirm, cancel, Ready, Serve, Dispatch</td>
+<td><code>permissions[0]</code>, fallback <code>Manager</code></td>
+<td><code>DashboardPage.jsx</code> L1417, L1442, L1679, L1704; <code>OrderEntry.jsx</code> L1651; <code>OrderCard.jsx</code> L333; <code>TableCard.jsx</code> L136</td>
+</tr>
+<tr>
+<td>Reload after socket update</td>
+<td>always <code>Manager</code></td>
+<td><code>useSocketEvents.js</code> L106, L134</td>
+</tr>
+<tr>
+<td>Reload after placing / changing an order</td>
+<td>always <code>Manager</code></td>
+<td><code>OrderEntry.jsx</code> L1545, L1558, L3356 (<code>OrderContext.jsx</code> L36 default)</td>
+</tr>
+<tr>
+<td>Running orders inside reports</td>
+<td>always <code>Manager</code></td>
+<td><code>AllOrdersReportPage.jsx</code> L227, <code>reportService.js</code> L632</td>
+</tr>
+</tbody>
+</table></div>
+<p>Effect: a waiter's list can switch to all orders after a socket update or after placing an order. <code>Billing</code>, <code>STATION</code>, <code>Delivery</code> and <code>Buffet</code> roles send words Flutter never sends.</p>
+<p>Owner decision:
+1. <strong>Same rule as Flutter:</strong> <code>role_name</code> = <code>Manager</code> if the user's list contains <code>Manager</code>, otherwise <code>Waiter</code>. One shared rule used by every caller above, including socket reload, order-screen reload and reports. No silent <code>Manager</code> fallback.
+2. <strong>Billing and the other role types</strong> get <code>Waiter</code> unless their list contains <code>Manager</code>. A cashier who must see all orders needs <code>Manager</code> in the role.
+3. <strong>Dispatch</strong> (BUG-628) moves to the same rule.
+4. <strong>Backend to reconfirm</strong> (brief Q-12): only <code>Manager</code> / <code>Waiter</code> are expected, and what happens today with <code>Billing</code>, <code>STATION</code>, <code>Delivery</code>, <code>Buffet</code>.
+5. Not a permission key; no new key.</p>
+<p>Risk: Billing / Delivery / STATION / Buffet users without <code>Manager</code> will see only their own orders, as in Flutter. Roles must be checked before release.</p></main></div></body></html>

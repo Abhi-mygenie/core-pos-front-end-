@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07 frozen; N-02, N-03 parked; C-08 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; N-02, N-03 parked; C-09 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -93,7 +93,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-05](CR-071_C-05_2026_12_18.html) | Role form key case (`ready`, `loyalty`) | Keys and spelling come from the backend (BUG-766): `Ready`, `serve`. Ready buttons need `Ready`, Serve buttons need `serve`, per-item circle the same; hide when missing. Aggregator unchanged. Backend counts and renames saved lowercase roles. Loyalty taken separately. | **FROZEN 2026-12-18** (Loyalty open) |
 | [C-06](CR-071_C-06_2026_12_18.html) | Role form missing keys | No change now. `order_edit_access` check stays (CR-489); the form gets both keys through BUG-766. `swiggy_zomato_price` is Flutter only for now. Owner-role grant open; owner will revert. | **FROZEN 2026-12-18** (grant open) |
 | [C-07](CR-071_C-07_2026_12_18.html) | `customer_management` unused | The 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions stay open (as Flutter). Unused line removed. Future customer edit in these reports gets a new key. Wallet and Loyalty later, together. | **FROZEN 2026-12-18** |
-| C-08 | API `role_name` | — | Pending |
+| [C-08](CR-071_C-08_2026_12_18.html) | API `role_name` | Same as Flutter: `Manager` if the list contains `Manager`, else `Waiter`, one shared rule for every caller; no silent `Manager` fallback. Billing and other types get `Waiter` unless they hold `Manager`. Backend to reconfirm (Q-12). | **FROZEN 2026-12-18** (backend reconfirm) |
 | C-09 | Sidebar children not checked | — | Pending |
 | C-10 | Sidebar and routes disagree | — | Pending |
 | C-11 | Aggregator ungated | — | Pending |
@@ -121,7 +121,7 @@ Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([op
 | G-03 | `Delivery` | Delivery-boy dashboard | No such screen | ➖ | None (OD-03) | — | — |
 | G-04 | `Billing` | Billing dashboard; offline printers only | No billing dashboard. No printer filter (`profileTransform.js` L308-318 keeps all printers). | ➖ / ❌ | Landing rule in 5.9. Printer filter is OD-04. | — | — |
 | G-05 | `Waiter` | Splash branch and logo | Not checked | ➖ | None | — | — |
-| G-06 | `Manager` | All orders, `role_name=Manager` on APIs | `permissions[0]` sent instead (C-08) | 🟡 | Send `Manager` if the list contains `Manager`, else `Waiter`, in one shared helper used by every caller | n/a (API) | BUG-628 |
+| G-06 | `Manager` | All orders, `role_name=Manager` on APIs | `permissions[0]` sent instead (C-08) | 🟡 | Send `Manager` if the list contains `Manager`, else `Waiter`, in one shared helper used by every caller. **Frozen in C-08** | n/a (API) | BUG-628 |
 | G-07 | `Owner` | Logo only | Not checked | ➖ | None | — | — |
 | G-08 | `order` | Main "can take orders" gate. Without it: reports home, no product load, no order tiles | Not checked. Add Order (`Header.jsx` L799), Place Order (`CartPanel.jsx` L1700) and the dashboard are open to all. Sidebar uses `pos` instead (C-01). | ❌ | (a) Landing rule 5.9. (b) Add Order and Place Order need `order`. (c) Sidebar Dashboard entry: `order` (OD-01). | Hide Add Order; Disable Place Order | BUG-470, CR-396 |
 | G-09 | `bill` | Collect / pay / bill buttons | `OrderCard.jsx` L1281, `CartPanel.jsx` L1717, `OrderEntry.jsx` L361. **Not** in `TableCard` (C-04). | 🟡 | Add to `TableCard` collect-bill, collect and settle buttons (L667, L753, L765) | Hide | BUG-721 |
@@ -398,7 +398,7 @@ This table answers the unanswered team brief for BUG-720, using the Flutter keys
 | **BUG-720** route bypass | Gate 1, blocked on key mapping | Open | 5.10 | Unblocked by 5.10 once frozen |
 | **BUG-721** TableCard print / cancel | Gate 1 | Open, and wider than reported (C-04) | G-09, G-13, G-28 | Widen scope |
 | **BUG-766** role form not dynamic | Gate 1 | Open | C-05, C-06 | Fix before or with CR-071, otherwise roles cannot be configured correctly |
-| BUG-628 dispatch `role_name` | Implemented | Uses `permissions[0]` | C-08, G-06 | Recheck under G-06 |
+| BUG-628 dispatch `role_name` | Implemented | Uses `permissions[0]` | C-08, G-06 | Moves to the C-08 rule |
 | CR-578 price column by role | Gate 1 | No code | New key needed | Outside Flutter parity |
 | CR-579 waiter area | Gate 1, backend blocked | No code | Related to G-19 | Outside Flutter parity |
 
@@ -788,3 +788,28 @@ Risk: roles with `report` but without `customer_management` lose these 4 reports
 ### N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18
 
 Owner direction (C-07): every report in Insights and in Daily Report will have its own key. Not investigated yet; parked for a later investigation task. Related rows: G-32 to G-45 (section 5), C-07 (Customer Intelligence reports on `customer_management`).
+
+### C-08: API `role_name` parameter — FROZEN 2026-12-18
+
+Findings:
+- Every role's list starts with its role type (`roleTransform.js` prepends it). Backend role types: `STATION`, `Waiter`, `Manager`, `Billing`, `Buffet`, `Delivery` (`07_all_role_list.json`). All 3 saved Owner logins start with `Manager`.
+- Flutter sends `Manager` if `role` contains `Manager`, otherwise `Waiter` (Flutter handover 4.2).
+
+| Order request | React sends today | Where |
+|---|---|---|
+| Running orders at login, polling, Refresh | `permissions[0]`, fallback `Manager` | `LoadingPage.jsx` L557, `useOrderPollingReconciliation.js` L274, `useRefreshAllData.js` L44 |
+| Confirm, cancel, Ready, Serve, Dispatch | `permissions[0]`, fallback `Manager` | `DashboardPage.jsx` L1417, L1442, L1679, L1704; `OrderEntry.jsx` L1651; `OrderCard.jsx` L333; `TableCard.jsx` L136 |
+| Reload after socket update | always `Manager` | `useSocketEvents.js` L106, L134 |
+| Reload after placing / changing an order | always `Manager` | `OrderEntry.jsx` L1545, L1558, L3356 (`OrderContext.jsx` L36 default) |
+| Running orders inside reports | always `Manager` | `AllOrdersReportPage.jsx` L227, `reportService.js` L632 |
+
+Effect: a waiter's list can switch to all orders after a socket update or after placing an order. `Billing`, `STATION`, `Delivery` and `Buffet` roles send words Flutter never sends.
+
+Owner decision:
+1. **Same rule as Flutter:** `role_name` = `Manager` if the user's list contains `Manager`, otherwise `Waiter`. One shared rule used by every caller above, including socket reload, order-screen reload and reports. No silent `Manager` fallback.
+2. **Billing and the other role types** get `Waiter` unless their list contains `Manager`. A cashier who must see all orders needs `Manager` in the role.
+3. **Dispatch** (BUG-628) moves to the same rule.
+4. **Backend to reconfirm** (brief Q-12): only `Manager` / `Waiter` are expected, and what happens today with `Billing`, `STATION`, `Delivery`, `Buffet`.
+5. Not a permission key; no new key.
+
+Risk: Billing / Delivery / STATION / Buffet users without `Manager` will see only their own orders, as in Flutter. Roles must be checked before release.

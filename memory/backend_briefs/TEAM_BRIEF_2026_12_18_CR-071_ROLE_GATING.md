@@ -1,7 +1,7 @@
 # Backend brief — CR-071 Role gating (React POS)
 
 **Date:** 2026-12-18 | **From:** React POS frontend | **To:** Backend team
-**Status:** LIVING DOCUMENT. It contains only what the owner has frozen so far (rule P-1, conflicts C-01 to C-07, day lock N-01). More asks will be added as conflicts C-08 to C-14 are frozen.
+**Status:** LIVING DOCUMENT. It contains only what the owner has frozen so far (rule P-1, conflicts C-01 to C-08, day lock N-01). More asks will be added as conflicts C-09 to C-14 are frozen.
 **Source:** `investigations/CR-071_ROLE_GATING_INVESTIGATION_REPORT_2026_12_18.md`, section 13.
 
 ---
@@ -68,6 +68,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | Q-9 | Do the print APIs check `printer` on the server? | Same reason as Q-1. C-02 and C-04 move every print in React (KOT, bill, report reprint) to `printer`. |
 | Q-10 | Roles saved with lowercase `ready` / `loyalty`: please count them and, if any exist, rename them once to `Ready` / `Loyalty`. | C-05: the old React role form saved the lowercase spelling, which neither Flutter nor React recognises. React will gate the Ready button on `Ready` and the Serve button on `serve`. |
 | Q-11 | Do the mark-ready and mark-served APIs (order and item) check `Ready` / `serve` on the server? | Same reason as Q-1. |
+| Q-12 | Order APIs `role_name` (running orders, confirm, cancel, ready, serve, dispatch): please reconfirm that only `Manager` and `Waiter` are expected. What does the backend do today when it receives `Billing`, `STATION`, `Delivery` or `Buffet`? | C-08: React will send `Manager` if the user's list contains `Manager`, otherwise `Waiter`, the same as Flutter. Billing cashiers without `Manager` will then see only their own orders. |
 | Q-5 | Catalog key case: are `Ready` and `Loyalty` (capital first letter) the final strings? | The React role form currently saves `ready` and `loyalty`. |
 
 ---
@@ -80,6 +81,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-03 frozen: questions Q-6 and Q-7 added. No new key. |
 | 2026-12-18 | C-03 confirmations: one-release `bill` OR `clear_payment` changeover; label "Collect payment". |
 | 2026-12-18 | C-02 frozen: one key `printer` for every print; Q-8 (one-time grant from `print_icon`) and Q-9 added. No new key. |
+| 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
 | 2026-12-18 | C-05 frozen: Ready buttons on `Ready`, Serve buttons on `serve` (both existing). Q-10 (count and rename lowercase roles) and Q-11 added. No new key. |
