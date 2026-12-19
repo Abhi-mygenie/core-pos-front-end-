@@ -29,10 +29,11 @@
 ## C-03 confirmations (answered 2026-12-18)
 1. Key: existing `clear_payment`.
 2. Changeover: `bill` OR `clear_payment` for one release on the POS order screen and dashboard cards, then `clear_payment` only.
-3. PMS guest-folio payments: outside C-03, keep their current permissions (agent's reading of "no, same permissions"; revisit in N-02).
+3. PMS guest-folio payments: first outside C-03 (agent's reading); **changed 2026-12-19 (OQ-4): they need `clear_payment` too** (plus `pms` to open the screens).
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
+- C-03 / OQ-4 confirmed 2026-12-19: PMS guest-folio checkout needs `clear_payment`.
 - C-05 / OQ-3 confirmed 2026-12-19: role form shows every key a role holds (BUG-766).
 - N-04 parked (2026-12-19): Wallet (`virtual_wallet`) and Loyalty together, after C-14 and sections 5-9.
 - C-08: backend reconfirmation of accepted `role_name` values (Q-12).

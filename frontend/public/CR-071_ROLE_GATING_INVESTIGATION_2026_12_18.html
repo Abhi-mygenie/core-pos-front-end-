@@ -66,6 +66,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#n-01-day-lock-frozen-2026-12-18">N-01: Day lock — FROZEN 2026-12-18</a></li>
 <li><a href="#c-02-print-permission-parked-2026-12-18-frozen-later-the-same-day-see-below">C-02: print permission — PARKED 2026-12-18 (frozen later the same day, see below)</a></li>
 <li><a href="#c-03-clear_payment-frozen-2026-12-18">C-03: clear_payment — FROZEN 2026-12-18</a></li>
+<li><a href="#c-03-pms-guest-folio-payments-confirmation-2026-12-19">C-03: PMS guest-folio payments — confirmation 2026-12-19</a></li>
 <li><a href="#c-02-print-permission-frozen-2026-12-18">C-02: print permission — FROZEN 2026-12-18</a></li>
 <li><a href="#c-04-table-view-ignores-permissions-frozen-2026-12-18">C-04: table view ignores permissions — FROZEN 2026-12-18</a></li>
 <li><a href="#c-05-role-form-key-case-ready-and-serve-buttons-frozen-2026-12-18">C-05: role form key case; Ready and Serve buttons — FROZEN 2026-12-18</a></li>
@@ -330,7 +331,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td><a href="CR-071_C-03_2026_12_18.html">C-03</a></td>
 <td><code>clear_payment</code> meaning</td>
-<td><code>clear_payment</code> is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit. <code>bill</code> is Flutter-only; React stops using it.</td>
+<td><code>clear_payment</code> is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit, and PMS guest-folio checkout (OQ-4, 2026-12-19). <code>bill</code> is Flutter-only; React stops using it.</td>
 <td><strong>FROZEN 2026-12-18</strong> (all 4 confirmations answered)</td>
 </tr>
 <tr>
@@ -2680,7 +2681,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 <tr>
 <td>3</td>
 <td>PMS guest-folio payments</td>
-<td>Not part of C-03. They keep the permissions they use today (owner: "no, same permissions"). Agent's reading; PMS actions are reviewed again in N-02.</td>
+<td>~~Not part of C-03.~~ <strong>Changed 2026-12-19 (OQ-4): they are part of C-03.</strong> See the block below.</td>
 </tr>
 <tr>
 <td>4</td>
@@ -2689,7 +2690,17 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tr>
 </tbody>
 </table></div>
-<p>Report Collect Bill and Credit Record Payment / Bulk Settle have no gate today, so they go straight to <code>clear_payment</code> (no <code>bill</code> fallback needed).</p>
+<p>Report Collect Bill and Credit Record Payment / Bulk Settle have no gate today, so they go straight to <code>clear_payment</code> (no <code>bill</code> fallback needed). PMS guest-folio checkout joined C-03 on 2026-12-19 (OQ-4), same rule.</p>
+<h3 id="c-03-pms-guest-folio-payments-confirmation-2026-12-19">C-03: PMS guest-folio payments — confirmation 2026-12-19</h3>
+<p>Open question OQ-4, answered by the owner: <strong>option b. Clearing a bill in PMS also needs <code>clear_payment</code>.</strong> This replaces the earlier agent reading ("outside C-03").</p>
+<p>Checked in code: no permission check today in <code>GuestFolioPage.jsx</code> (Checkout button L416 opens <code>PmsCheckoutDrawer.jsx</code>), <code>FolioCheckoutPanel.jsx</code> (Front Desk) or <code>PmsCheckoutDrawer.jsx</code>; the <code>/pms/...</code> routes use <code>ProtectedRoute</code> only. Both checkout paths reuse <code>CollectPaymentPanel</code>.</p>
+<p>Owner decision:
+1. Collecting / clearing a payment on a PMS guest folio (guest-folio Checkout, Front Desk bill / checkout panel, checkout drawer) needs <code>clear_payment</code>.
+2. Opening the PMS screens needs <code>pms</code> (C-01). A role needs both to take a room payment. Without <code>clear_payment</code> the user can view the folio, and the payment action is hidden as in the other C-03 places.
+3. No <code>bill</code> fallback: PMS has no gate today, so it goes straight to <code>clear_payment</code> (same as Order Report Collect Bill and Credit Record Payment).
+4. Other PMS actions (check-in, new booking, room status, and so on) are unchanged here; they are reviewed in N-02.
+5. The day lock (N-01) applies on top, as for every payment.</p>
+<p>Risk: hotel front-desk roles that hold <code>pms</code> but not <code>clear_payment</code> cannot take room payments until <code>clear_payment</code> is granted. Check hotel roles before release.</p>
 <h3 id="c-02-print-permission-frozen-2026-12-18">C-02: print permission — FROZEN 2026-12-18</h3>
 <p>Print buttons in React today (checked in code):</p>
 <div class="tw"><table>

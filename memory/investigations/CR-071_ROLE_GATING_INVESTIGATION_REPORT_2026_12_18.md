@@ -88,7 +88,7 @@ These are places where React already gates something but the gate disagrees with
 |---|---|---|---|
 | [C-01](CR-071_C-01_2026_12_18.html) | Sidebar uses `pos` | Each section gets its own key: `order`, `day_closure` (new), `sattle_report`, `expence`, `expense_setup` (new), `credit_management` (new), `pms` (new). Stays on `pos` until the new key exists. | **FROZEN 2026-12-18** |
 | [C-02](CR-071_C-02_2026_12_18.html) | `print_icon` vs `printer` | One key `printer` for every print (KOT, bill, Print Bill on the payment screen, report reprint). `printer` OR `print_icon` for one release, then `printer` only. Aggregator and auto prints unchanged. | **FROZEN 2026-12-18** (parked earlier the same day) |
-| [C-03](CR-071_C-03_2026_12_18.html) | `clear_payment` meaning | `clear_payment` is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit. `bill` is Flutter-only; React stops using it. | **FROZEN 2026-12-18** (all 4 confirmations answered) |
+| [C-03](CR-071_C-03_2026_12_18.html) | `clear_payment` meaning | `clear_payment` is the one gate for collecting / clearing any payment: running order on the POS, hold, pay-later / TAB, credit, and PMS guest-folio checkout (OQ-4, 2026-12-19). `bill` is Flutter-only; React stops using it. | **FROZEN 2026-12-18** (all 4 confirmations answered) |
 | [C-04](CR-071_C-04_2026_12_18.html) | `TableCard` ignores permissions | Table view and order view use the same gate per button: cancel `order_cancel`, Collect Bill / Settle `clear_payment` (C-03), all prints `printer` (C-02). Card tap not gated; the payment screen's collect needs `clear_payment`. BUG-721 widened. | **FROZEN 2026-12-18** |
 | [C-05](CR-071_C-05_2026_12_18.html) | Role form key case (`ready`, `loyalty`) | Keys and spelling come from the backend (BUG-766): `Ready`, `serve`. Ready buttons need `Ready`, Serve buttons need `serve`, per-item circle the same; hide when missing. Aggregator unchanged. Backend counts and renames saved lowercase roles. Loyalty taken separately. | **FROZEN 2026-12-18** (Loyalty open) |
 | [C-06](CR-071_C-06_2026_12_18.html) | Role form missing keys | No change now. `order_edit_access` check stays (CR-489); the form gets both keys through BUG-766. `swiggy_zomato_price` is Flutter only for now. `order_edit_access`: no React change, form binds the backend key via BUG-766; backend confirms key and Owner / Manager grant (Q-4); owner confirmed 2026-12-19. | **FROZEN 2026-12-18** (OQ-1 confirmed 2026-12-19) |
@@ -650,10 +650,25 @@ Open confirmations for the owner:
 |---|---|---|
 | 1 | Key name | Use the existing key `clear_payment`. No new key. |
 | 2 | Changeover | For one release, React accepts `bill` OR `clear_payment` on the POS order screen and dashboard cards. After that, `clear_payment` only. |
-| 3 | PMS guest-folio payments | Not part of C-03. They keep the permissions they use today (owner: "no, same permissions"). Agent's reading; PMS actions are reviewed again in N-02. |
+| 3 | PMS guest-folio payments | ~~Not part of C-03.~~ **Changed 2026-12-19 (OQ-4): they are part of C-03.** See the block below. |
 | 4 | Role form label | Rename "Clear or void a payment" to **"Collect payment"** (`permissionCatalog.js` L18). |
 
-Report Collect Bill and Credit Record Payment / Bulk Settle have no gate today, so they go straight to `clear_payment` (no `bill` fallback needed).
+Report Collect Bill and Credit Record Payment / Bulk Settle have no gate today, so they go straight to `clear_payment` (no `bill` fallback needed). PMS guest-folio checkout joined C-03 on 2026-12-19 (OQ-4), same rule.
+
+### C-03: PMS guest-folio payments — confirmation 2026-12-19
+
+Open question OQ-4, answered by the owner: **option b. Clearing a bill in PMS also needs `clear_payment`.** This replaces the earlier agent reading ("outside C-03").
+
+Checked in code: no permission check today in `GuestFolioPage.jsx` (Checkout button L416 opens `PmsCheckoutDrawer.jsx`), `FolioCheckoutPanel.jsx` (Front Desk) or `PmsCheckoutDrawer.jsx`; the `/pms/...` routes use `ProtectedRoute` only. Both checkout paths reuse `CollectPaymentPanel`.
+
+Owner decision:
+1. Collecting / clearing a payment on a PMS guest folio (guest-folio Checkout, Front Desk bill / checkout panel, checkout drawer) needs `clear_payment`.
+2. Opening the PMS screens needs `pms` (C-01). A role needs both to take a room payment. Without `clear_payment` the user can view the folio, and the payment action is hidden as in the other C-03 places.
+3. No `bill` fallback: PMS has no gate today, so it goes straight to `clear_payment` (same as Order Report Collect Bill and Credit Record Payment).
+4. Other PMS actions (check-in, new booking, room status, and so on) are unchanged here; they are reviewed in N-02.
+5. The day lock (N-01) applies on top, as for every payment.
+
+Risk: hotel front-desk roles that hold `pms` but not `clear_payment` cannot take room payments until `clear_payment` is granted. Check hotel roles before release.
 
 ### C-02: print permission — FROZEN 2026-12-18
 

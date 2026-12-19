@@ -62,7 +62,7 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 - **C-07, customer reports.** The 4 Customer Intelligence reports need `report` + `customer_management`.
 - **C-08, role_name.** Send `Manager` if the list contains `Manager`, otherwise `Waiter`, from one shared rule.
 - **C-09, Settings items.** Each Settings item and its All Settings tab use their own existing key; the section shows if the user has any.
-- **C-03, payments.** `clear_payment` is the single gate for collecting or clearing any payment in React. `bill` is not used in React after one release where `bill` OR `clear_payment` is accepted. PMS folio payments are outside C-03.
+- **C-03, payments.** `clear_payment` is the single gate for collecting or clearing any payment in React. `bill` is not used in React after one release where `bill` OR `clear_payment` is accepted. PMS guest-folio checkout also needs `clear_payment` (OQ-4, 2026-12-19; a role needs `pms` and `clear_payment`).
 - **N-01, day lock.** A day locks when the backend reports it closed, or at the restaurant's business-day start the next day (default 6 am IST) if it does not. One rule for orders, expenses, purchases and credit. Edit, delete and back-dated add are blocked. Override only through support.
 - **Missing-permission behaviour** is proposed per gate in section 5 of the report (hide, disable with a message, or redirect) and decided by the owner at freeze.
 - **Flutter inconsistencies** are listed as owner decisions, not copied.
@@ -79,7 +79,7 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | N-01 day lock | FROZEN 2026-12-18 |
 | N-02 actions inside the remaining sidebar sections | PARKED, owner will take later. Needs a second inventory pass of add / edit / delete inside each back-office screen |
 | C-02 print permission | FROZEN 2026-12-18 (brought forward for C-04). One key `printer` for every print; `printer` OR `print_icon` for one release; aggregator and auto prints unchanged |
-| C-03 `clear_payment` | FROZEN 2026-12-18. `clear_payment` gates every collect / clear payment (POS running order, hold, pay-later / TAB, credit). `bill` is Flutter-only. Changeover: `bill` OR `clear_payment` for one release. PMS folio keeps its own permissions. Role-form label "Collect payment". All confirmations answered |
+| C-03 `clear_payment` | FROZEN 2026-12-18. `clear_payment` gates every collect / clear payment (POS running order, hold, pay-later / TAB, credit). `bill` is Flutter-only. Changeover: `bill` OR `clear_payment` for one release. PMS folio checkout also needs `clear_payment` (2026-12-19). (old: PMS folio keeps its own permissions. Role-form label "Collect payment". All confirmations answered |
 | C-04 `TableCard` | FROZEN 2026-12-18. Same gate per button in table and order view: `order_cancel`, `clear_payment`, `printer`. Card tap not gated; payment-screen collect needs `clear_payment`. BUG-721 widened |
 | C-05 role form case; Ready / Serve | FROZEN 2026-12-18. Backend spelling (`Ready`, `serve`); Ready buttons need `Ready`, Serve buttons need `serve`, per-item too; hide. Aggregator unchanged. Backend renames lowercase roles. Loyalty later, with wallet (N-04). Role form shows every held key: confirmed 2026-12-19 |
 | C-06 role form missing keys | FROZEN 2026-12-18. No change now; form gets both keys via BUG-766; `swiggy_zomato_price` Flutter only. Owner-role grant of `order_edit_access` open |
@@ -88,7 +88,7 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | N-03 one key per report | PARKED 2026-12-18. Every Insights and Daily Report report gets its own key; later investigation |
 | C-08 API `role_name` | FROZEN 2026-12-18. `Manager` if the list contains `Manager`, else `Waiter`, every caller; Billing etc. get `Waiter`. Backend to reconfirm (Q-12) |
 | C-09 Settings children | PARTLY FROZEN 2026-12-18. Each item on its own existing key; section shown with any; All Settings tabs Printers / Tables / Delivery on their own key. Open: OQ-11 to OQ-13 |
-| Open questions OQ-1 to OQ-13 | IN PROGRESS. OQ-1 to OQ-3 frozen 2026-12-19. **Next: OQ-4** (next-agent handover section 4) |
+| Open questions OQ-1 to OQ-13 | IN PROGRESS. OQ-1 to OQ-4 frozen 2026-12-19. **Next: OQ-5** (next-agent handover section 4) |
 | C-10 to C-14 | PENDING. C-10 (sidebar and routes disagree, BUG-720) after the open questions |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 

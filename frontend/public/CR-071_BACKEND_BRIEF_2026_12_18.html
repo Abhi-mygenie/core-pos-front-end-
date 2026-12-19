@@ -179,7 +179,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>Q-6</td>
 <td>Is <code>clear_payment</code> in every restaurant's role catalog, and can it be granted once to every role that has <code>bill</code> today?</td>
-<td>C-03: React accepts <code>bill</code> OR <code>clear_payment</code> for one release, then <code>clear_payment</code> only. Roles with <code>bill</code> only must get <code>clear_payment</code> before that release ends. Please also change the catalog label to "Collect payment" if the label comes from the backend.</td>
+<td>C-03: React accepts <code>bill</code> OR <code>clear_payment</code> for one release, then <code>clear_payment</code> only. Roles with <code>bill</code> only must get <code>clear_payment</code> before that release ends. Please also change the catalog label to "Collect payment" if the label comes from the backend. OQ-4 (2026-12-19): PMS guest-folio checkout also needs <code>clear_payment</code>, so hotel front-desk roles must hold it too; please include them in the grant.</td>
 </tr>
 <tr>
 <td>Q-7</td>
@@ -259,6 +259,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>2026-12-18</td>
 <td>C-06 frozen: no change now. <code>order_edit_access</code> stays as built; <code>swiggy_zomato_price</code> Flutter only. Q-4 grant open. No new key.</td>
+</tr>
+<tr>
+<td>2026-12-19</td>
+<td>OQ-4 confirmed: PMS guest-folio payments need <code>clear_payment</code> (C-03 widened); Q-6 grant to include hotel front-desk roles.</td>
 </tr>
 <tr>
 <td>2026-12-19</td>

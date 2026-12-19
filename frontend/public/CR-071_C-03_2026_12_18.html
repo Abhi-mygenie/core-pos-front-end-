@@ -29,6 +29,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-03-confirmations-answered-2026-12-18">C-03 confirmations — answered 2026-12-18</a></li>
 </ul>
 </li>
+<li><a href="#c-03-pms-guest-folio-payments-confirmation-2026-12-19">C-03: PMS guest-folio payments — confirmation 2026-12-19</a></li>
 </ul>
 </div>
 </nav>
@@ -109,7 +110,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>3</td>
 <td>PMS guest-folio payments</td>
-<td>Not part of C-03. They keep the permissions they use today (owner: "no, same permissions"). Agent's reading; PMS actions are reviewed again in N-02.</td>
+<td>~~Not part of C-03.~~ <strong>Changed 2026-12-19 (OQ-4): they are part of C-03.</strong> See the block below.</td>
 </tr>
 <tr>
 <td>4</td>
@@ -118,4 +119,14 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tr>
 </tbody>
 </table></div>
-<p>Report Collect Bill and Credit Record Payment / Bulk Settle have no gate today, so they go straight to <code>clear_payment</code> (no <code>bill</code> fallback needed).</p></main></div></body></html>
+<p>Report Collect Bill and Credit Record Payment / Bulk Settle have no gate today, so they go straight to <code>clear_payment</code> (no <code>bill</code> fallback needed). PMS guest-folio checkout joined C-03 on 2026-12-19 (OQ-4), same rule.</p>
+<h2 id="c-03-pms-guest-folio-payments-confirmation-2026-12-19">C-03: PMS guest-folio payments — confirmation 2026-12-19</h2>
+<p>Open question OQ-4, answered by the owner: <strong>option b. Clearing a bill in PMS also needs <code>clear_payment</code>.</strong> This replaces the earlier agent reading ("outside C-03").</p>
+<p>Checked in code: no permission check today in <code>GuestFolioPage.jsx</code> (Checkout button L416 opens <code>PmsCheckoutDrawer.jsx</code>), <code>FolioCheckoutPanel.jsx</code> (Front Desk) or <code>PmsCheckoutDrawer.jsx</code>; the <code>/pms/...</code> routes use <code>ProtectedRoute</code> only. Both checkout paths reuse <code>CollectPaymentPanel</code>.</p>
+<p>Owner decision:
+1. Collecting / clearing a payment on a PMS guest folio (guest-folio Checkout, Front Desk bill / checkout panel, checkout drawer) needs <code>clear_payment</code>.
+2. Opening the PMS screens needs <code>pms</code> (C-01). A role needs both to take a room payment. Without <code>clear_payment</code> the user can view the folio, and the payment action is hidden as in the other C-03 places.
+3. No <code>bill</code> fallback: PMS has no gate today, so it goes straight to <code>clear_payment</code> (same as Order Report Collect Bill and Credit Record Payment).
+4. Other PMS actions (check-in, new booking, room status, and so on) are unchanged here; they are reviewed in N-02.
+5. The day lock (N-01) applies on top, as for every payment.</p>
+<p>Risk: hotel front-desk roles that hold <code>pms</code> but not <code>clear_payment</code> cannot take room payments until <code>clear_payment</code> is granted. Check hotel roles before release.</p></main></div></body></html>
