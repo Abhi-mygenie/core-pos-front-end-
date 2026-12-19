@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-14 to OD-17, OD-20, OD-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: OD-12, OD-13, OD-18, OD-19, OD-22 and the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-14 to OD-17, OD-20, OD-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: OD-13, OD-18, OD-19, OD-22 and the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -139,7 +139,7 @@ Printer discussion brief for the owner's team: `backend_briefs/CR-071_PRINTER_TE
 | G-14 | `confirm_order` | See and confirm unconfirmed orders | Not checked. Accept / confirm buttons (`OrderCard` accept-btn L1061, pos-confirm-btn L1084; `TableCard` confirm-btn L479; scan pop-out) open to all. | ❌ | Accept / Confirm / Reject need `confirm_order` | Hide buttons; order stays visible read-only (OD-11) | — **PENDING 2026-12-19 (OD-11): waiting for the backend and Flutter POS team (Q-16); not decided. C-04 keeps Confirm out of the card gates until then.** |
 | G-15 | `Ready` | Ready action | Not checked. `ready-btn` (`OrderCard` L1182, `TableCard` L564) open. | ❌ | Ready button and per-item ready need `Ready` (capital R). **Frozen in C-05** | Hide | C-05 |
 | G-16 | `merge_table` | Merge control | `OrderEntry.jsx` L358, L2124; `OrderCard.jsx` L620 | ✅ | Keep | Hide (as today) | — |
-| G-17 | `transfer_table` | Move order to another table | `OrderEntry.jsx` L357, L2112; `OrderCard.jsx` L637 | ✅ | Keep. Flutter disables, React hides: accept the difference (OD-12). | Hide (as today) | — |
+| G-17 | `transfer_table` | Move order to another table | `OrderEntry.jsx` L357, L2112; `OrderCard.jsx` L637 | ✅ | Keep. Flutter disables, React hides: accept the difference (OD-12). | Hide (as today) | — **OD-12 decided a (2026-12-19): keep hide** |
 | G-18 | `food_transfer` | Move items between orders | `OrderEntry.jsx` L359, L3030; `CartPanel.jsx` L69; `OrderCard.jsx` L787 | ✅ | Keep | Hide (as today) | — |
 | G-19 | `delivery_man` | With `delivery_assign` Yes, show only orders assigned to this employee | Not checked. No filtering by employee. | ❌ | When `deliveryAssign` is on and the user has `delivery_man`, show only delivery orders where rider = this employee | Filter list | CR-579 (related idea) |
 | G-20 | `show_online_order` | With `delivery_assign` Yes, also see unassigned online orders | Not checked | ❌ | Applies with G-19 | Filter list | — |
@@ -453,7 +453,7 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 | **OD-09** | Aggregator auto-print allow-list (`auto_kot_id`) | a) Implement b) Skip | a. Prevents duplicate prints on several devices. |
 | **OD-10** | Cancel blocked when a payment link was sent or the order is a child | a) Copy b) Skip | a **Decided 2026-12-19 (owner): a. Copy the rule: cancel is blocked while a payment link is pending and for child orders. Needs the backend to expose a "payment link sent" flag and a child-order flag on the order (brief Q-14).** |
 | **OD-11** | Unconfirmed orders without `confirm_order` | a) Hidden b) Visible, buttons hidden | b **PENDING 2026-12-19: the owner will ask the backend and the Flutter POS team how unconfirmed orders and `confirm_order` should be handled (brief Q-16). Not decided.** |
-| **OD-12** | Transfer table: Flutter disables, React hides | a) Keep hide b) Disable | a |
+| **OD-12** | Transfer table: Flutter disables, React hides | a) Keep hide b) Disable | a **Decided 2026-12-19 (owner): a. Keep hiding the Transfer Table button without `transfer_table`; deliberate difference from Flutter (which disables it). No code change.** |
 | **OD-13** | No `table_view` | a) Order view only b) Ignore the key | a |
 | **OD-14** | No `aggregator`: also stop loading aggregator orders? | a) Yes b) Hide the setup screen only | a. **Decided in C-11: orders are not loaded or shown without `aggregator`; the setup page uses `restaurant_settings`.** |
 | **OD-15** | `customer_management` and `virtual_wallet` in order entry | a) Gate customer add/edit and wallet b) Leave open | a. **Decided in C-07: b (leave open); wallet later with Loyalty** |

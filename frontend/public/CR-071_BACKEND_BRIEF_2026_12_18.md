@@ -97,6 +97,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | OD-12 decided: Transfer Table stays hidden without `transfer_table`. No backend ask. |
 | 2026-12-19 | OD-11 / G-14 pending: new question Q-16 on `confirm_order`, for the backend and the Flutter POS team. |
 | 2026-12-19 | G-26 decided: the WhatsApp payment-link button needs `whatsapp_icon`. New question Q-15. |
 | 2026-12-19 | OD-10 decided: block cancel after a payment link or for child orders. New question Q-14 (two flags on the order). |
