@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-20, OD-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: OD-18, OD-19, OD-22 and the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-20, OD-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: OD-19, OD-22 and the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -308,7 +308,7 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 | S-47 | `short_code` | Settings screen only | ❌ |
 | S-48 | `kot_language` | Settings screen only | ❌ |
 
-The ❌ rows in 5.8 are feature switches, not role gates. They are listed because the owner asked for full parity. **OD-18** asks whether they stay inside CR-071 or become a separate CR, since each one changes a different screen.
+The ❌ rows in 5.8 are feature switches, not role gates. They are listed because the owner asked for full parity. **OD-18** asked whether they stay inside CR-071 or become a separate CR, since each one changes a different screen. **Decided 2026-12-19 (a): a separate "settings parity" CR; these ❌ rows are its backlog.**
 
 ### 5.9 Landing screen after login
 
@@ -459,7 +459,7 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 | **OD-15** | `customer_management` and `virtual_wallet` in order entry | a) Gate customer add/edit and wallet b) Leave open | a. **Decided in C-07: b (leave open); wallet later with Loyalty** |
 | **OD-16** | `serve` key (not in Flutter doc) gates the Serve button | a) Yes b) No | a. **Decided in C-05: a** |
 | **OD-17** | `restaurant_setup` vs `restaurant_settings` | a) `restaurant_setup` for Restaurant Setup, `restaurant_settings` for the rest b) One key for both | a. **Decided in C-09 (OQ-13): the Restaurant Setup sidebar item stays on `restaurant_settings`; `restaurant_setup` is used for the Restaurant Info tab** |
-| **OD-18** | Restaurant switches not yet used in React (5.8 ❌ rows) | a) Separate CR b) Inside CR-071 | a. They are features, not role gates. |
+| **OD-18** | Restaurant switches not yet used in React (5.8 ❌ rows) | a) Separate CR b) Inside CR-071 | a. They are features, not role gates. **Decided 2026-12-19 (owner): a. Separate CR ("settings parity"). The 15 switches in the 5.8 ❌ rows (S-02, S-07, S-09, S-17, S-21, S-26, S-28, S-31, S-32, S-33, S-34, S-35, S-42, S-47, S-48) stay listed as that CR's backlog; not part of CR-071.** |
 | **OD-19** | Landing for `Billing` / `bill_user_view` / prepaid | a) Dashboard (no billing screen in React) b) Build a billing landing | a |
 | **OD-20** | Credit and PMS have no Flutter key | a) Ask backend for new keys b) Credit on `bill`, PMS on `order` c) Keep `pos` | a, with c until the keys exist. **Decided in C-01: new keys `credit_management` and `pms`, `pos` until they exist** |
 | **OD-21** | Day Closure | a) `sattle_report` and `settelment_report` switch b) `sattle_report` only | a. **Decided in C-01: new key `day_closure`; Settlement Report stays on `sattle_report`** |
