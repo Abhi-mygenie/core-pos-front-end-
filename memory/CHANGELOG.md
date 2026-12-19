@@ -122,3 +122,8 @@ These dated entries were moved verbatim from PRD.md on 2026-09-28 to keep that f
 - Order edit (`item_added`) now reaches all staff devices: backend adds a socket `order-alert` and drops the station-role filter on the FCM; web treats `item_added` as a dual-write alert (one ring, one banner); the editing tab is muted via the origin tag.
 - Red sound-unlock banner hidden on the login / logged-out screen and in the Android APK; hint text is browser specific (Chromium vs Firefox).
 - 5 new unit tests; related suites 10/10 PASS (82 tests); ESLint clean; `php -l` clean. QA T26-T29 pending.
+
+## 2026-12-19 - CR-071 role gating investigation (documentation only)
+- Frozen: OQ-1 to OQ-13, conflicts C-01 to C-14, rule P-1, day lock N-01; decisions on OD-01 to OD-06, OD-10, OD-12 to OD-22, G-21, G-26, G-57. Notes parked: N-02 to N-07. Separate CRs noted: settings parity (OD-18), navigation clean-up (OD-22).
+- Backend brief Q-1 to Q-19, A-1 to A-14 (14 new keys); printer discussion brief for the owner's team (Q-P1 to Q-P6). 50 review pages in `frontend/public/CR-071_*`.
+- Pending (owner will take with the next agent): OD-08 part 2, OD-11 / G-14, OD-07, OD-09. No app code changed.

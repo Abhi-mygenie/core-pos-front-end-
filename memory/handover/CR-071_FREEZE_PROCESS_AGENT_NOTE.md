@@ -8,7 +8,7 @@
 
 ## 1. Files
 
-**Current state:** `CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md` (read it with this note). Printer brief for the owner's team: `../backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`.
+**Current state:** `CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md` (read it with this note; section 0 has the four questions to ask the owner first; the 2026-12-19 session is closed). Printer brief for the owner's team: `../backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`.
 
 | What | Path | Note |
 |---|---|---|

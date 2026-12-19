@@ -5,13 +5,55 @@
 **Branch:** `20261218_054317` on `Abhi-mygenie/core-pos-front-end-`. Work and push only on this branch (use the `GITHUB_PAT` secret; never print or store the token).
 **Read first:** `CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (the method: one question per turn, explain in plain English, give lettered options with a recommendation, wait for the owner, then record everywhere).
 
-## 1. Where the work stands
+## 0. FIRST THING TO DO: ask the owner these four questions (plain English), then freeze
 
-- **All 13 open questions OQ-1 to OQ-13: frozen.**
-- **All 14 conflicts C-01 to C-14: frozen.** Rule P-1 and N-01 (day lock): frozen.
-- **Parked notes:** N-02, N-03, N-04, N-05, N-06 (section 3).
-- **Report sections 5 to 9 (reconcile the gate matrix, bug map, hyperlinks, backend points and the owner decisions OD-01 to OD-22):** in progress. Section 4 of this file lists what is decided, pending and not yet taken.
-- When everything is frozen: update the CR-071 registry entry, then INTAKE re-scopes CR-071, then PLANNING Gate 2. Risk is CRITICAL, so no planning skip.
+The owner closed the 2026-12-19 session and will answer these with you. Everything else in CR-071 is decided, parked or moved to a separate CR. Ask them one at a time (the method is in the process note), explain in plain words, wait, then record each answer (section 7). The owner may answer "still waiting" for an item; then leave it pending.
+
+**Q1. Which categories does a user see when their list is empty? (OD-08 part 2, brief Q-13)**
+Each employee can be limited to certain menu categories, and React will now apply that list (decided). What if an employee's list is empty?
+- a) Show nothing. The employee can't sell until someone sets their categories (this is Flutter's behaviour).
+- b) Show everything (recommended). A new, unset employee can still sell; only a list someone deliberately set restricts them.
+- c) Still waiting: the owner believes the backend fills the list with all categories automatically and will confirm with the backend.
+Record in: OD-08 row (section 9) and row E-08 of the report; brief Q-13; process note; both handovers.
+
+**Q2. New orders waiting for acceptance: who can accept them, and what does everyone else see? (OD-11 / G-14, brief Q-16)**
+Scan, QR and app orders arrive "unconfirmed" and someone must Accept or Reject them. Today everyone in React can.
+- a) Anyone with `confirm_order` can accept or reject; others see the order but not the buttons (recommended).
+- b) Same as a), but users without the right do not see unconfirmed orders at all.
+- c) No restriction (as today).
+- d) Still waiting for the backend and the Flutter POS team.
+Record in: OD-11 row and row G-14; if decided, add the Confirm gate to the C-04 page (as a `### C-04: ... confirmation` block) since C-04 kept Confirm out of the card gates until now; brief (grant question for `confirm_order`).
+
+**Q3. When "fixed" printing is on, should React decide which device prints? (OD-07, printer brief Q-P1)**
+In Flutter, with fixed printing, only one chosen "default user" prints the kitchen ticket on their device and others ask the server to print. React sends printing to the print agents and never looks at who the default user is.
+- a) Leave React as it is (recommended); the print agents already handle it, so this does not apply to React.
+- b) Copy Flutter's rule in React (a big printing change; would be a separate CR).
+- c) Still waiting for the owner's team printer discussion.
+Record in: OD-07 row; printer brief section 2 (frozen) or section 3 (question Q-P1); both handovers.
+
+**Q4. Swiggy and Zomato orders: which devices print them automatically? (OD-09, printer brief Q-P2)**
+In Flutter only employees on a chosen list (`auto_kot_id`) print Swiggy / Zomato tickets automatically, so several devices do not print the same order twice. React ignores the list, so every device that receives the order may print it (duplicates possible).
+- a) Only employees on that list auto-print (recommended).
+- b) Leave as it is (duplicates possible).
+- c) Still waiting for the owner's team.
+Record in: OD-09 row; row E-09 and S-40; printer brief Q-P2; both handovers.
+
+The printer brief also holds Q-P3 to Q-P6 (auto prints and permission, print agents and Billing, reprint after day closure, message when no printer matches). The owner said only the open printer points are held; the frozen printer gates stay in the release. Ask the owner whether to confirm the recommendations for Q-P3 to Q-P6 when you take Q3 and Q4.
+
+**After all four are answered (or the owner decides to freeze with some "still waiting"):**
+1. Run the audit script described in section 7 (links, pages, Q and A numbering, no "NOT YET TAKEN" markers) and push.
+2. Ask the owner to freeze the document. Change the report status line from "FREEZE IN PROGRESS" to "FROZEN <date>", and state any items left waiting.
+3. Update the CR-071 registry entry (`memory/control/registry.json`): BUG-470 back to open (covered by G-11), CR-396 "backend done, frontend open", BUG-721 open with its widened scope (C-04, C-14). Do not edit anything else in the registry.
+4. Hand over to INTAKE (re-scope CR-071) and then PLANNING Gate 2. Risk is CRITICAL, so planning cannot be skipped. This agent role does not do planning or code.
+5. Remind the owner: the review pages in `frontend/public/CR-071_*` are public and must be removed before a production deploy.
+
+## 1. Where the work stands (closed at 2026-12-19)
+
+- **All 13 open questions OQ-1 to OQ-13: frozen.** **All 14 conflicts C-01 to C-14: frozen.** Rule P-1 and N-01 (day lock): frozen.
+- **Section 9 owner decisions OD-01 to OD-22, G-21, G-26, G-57: all taken.** Decided: OD-01 to OD-06, OD-10, OD-12 to OD-22 (except the pending ones). Pending (section 0): OD-07, OD-08 part 2, OD-09, OD-11 / G-14.
+- **Parked notes:** N-02, N-03 (includes `aggregator_report`, `room_report`), N-04, N-05, N-06, N-07 (section 3). **Separate CRs for later phases:** settings parity (OD-18), navigation clean-up H-2 to H-6 (OD-22).
+- **Documents in sync (revalidated 2026-12-19):** report, backend brief (Q-1 to Q-19, A-1 to A-14), printer brief (Q-P1 to Q-P6), process note, both handovers, 50 pages in `frontend/public/CR-071_*` (all 200).
+- When everything is frozen: update the CR-071 registry entry, then INTAKE re-scopes CR-071, then PLANNING Gate 2.
 
 ## 2. Frozen decisions (one line each; the item page has the detail)
 
@@ -50,7 +92,7 @@
 | Status | Items |
 |---|---|
 | **Decided** | OD-01 (C-01), OD-02 (C-02), OD-03 (a: block `STATION`, `Delivery`, `Buffet` logins with "Please use the mobile app"), OD-04 (b: skip the Billing offline-printer filter), OD-05 (C-03), OD-06 (parked as N-03), OD-10 (a: block cancel when a payment link was sent or the order is a child; Q-14), OD-12 (a: keep hiding Transfer Table without `transfer_table`), OD-13 (no change this phase: `table_view` stays ungated, the view is managed from Dashboard Display; revisit in N-05), OD-14 (a: no aggregator orders without `aggregator`), OD-15 (C-07), OD-16 (C-05), OD-17 (C-09), OD-18 (a: the 15 unused restaurant switches in 5.8 go to a separate "settings parity" CR), OD-19 (no change now: Billing, `bill_user_view` and prepaid keep landing on `/dashboard`; QSR / order taking managed from Dashboard Display; Q-17 to the backend and Flutter teams, later phase), OD-20 and OD-21 (C-01), OD-22 (a, next phase: H-2 to H-6 navigation clean-up becomes a separate CR; H-1 stays in CR-071). Also G-57 (a: the Stock Audit recount and sub-recipe recount need `physicalqty_master`; Q-19), G-21 (a: when `delivery_assign` is ON, Assign Rider / Reassign / Change / Edit / Collect on a delivery order need `assign_online_order`; Q-18) and G-26 (a: the WhatsApp payment-link button needs the setting AND `whatsapp_icon`; Q-15). |
-| **Pending, waiting for the owner's team** | **OD-07** (`default_user`, `printing_option`) and **OD-09** (aggregator `auto_kot_id` allow-list), with printer questions Q-P3 to Q-P6: see `backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`. Only the open printer points are held; the frozen printer gates stay in the release. |
+| **Pending (ask in section 0), waiting for the owner's team** | **OD-07** (`default_user`, `printing_option`) and **OD-09** (aggregator `auto_kot_id` allow-list), with printer questions Q-P3 to Q-P6: see `backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`. Only the open printer points are held; the frozen printer gates stay in the release. |
 | **Pending, owner asking the backend** | **OD-08 part 2** (what an empty `category_ids` means; part 1 decided: React applies `category_ids`) with Q-13. The owner believes the backend auto-fills all categories and unneeded ones are removed. |
 | **Pending, owner asking the backend and the Flutter POS team** | **OD-11 / G-14** (the `confirm_order` gate and what a user without it sees) with Q-16. Not decided; C-04 keeps Confirm out of the card gates until then. |
 | **Not yet taken** | Nothing. All OD-01 to OD-22, G-21, G-57 are taken; G-19 / G-20 / E-07 are parked as N-07 and R-05 (`room_report`) as part of N-03. |

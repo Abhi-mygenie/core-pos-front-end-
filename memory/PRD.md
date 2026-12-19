@@ -55,5 +55,5 @@ Deploy the existing React frontend repo directly into /app and run it as-is, wit
 - P2: Set up CI/CD for future branch deploys
 
 
-## ACTIVE WORK (2026-12-18): CR-071 role gating investigation, freeze in progress
-Before doing anything on CR-071, read `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md`. It holds the process, file paths, frozen decisions and the next item (C-02).
+## ACTIVE WORK (2026-12-19): CR-071 role gating investigation, freeze nearly complete
+Documentation only; no app code changed. Branch `20261218_054317`. Before doing anything on CR-071, read `handover/CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md` (section 0: four pending owner questions, OD-08 part 2, OD-11 / G-14, OD-07, OD-09) and `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (method and file paths). Everything else is decided, parked (notes N-02 to N-07) or moved to a separate CR. Review pages `frontend/public/CR-071_*` are public: remove before a production deploy.
