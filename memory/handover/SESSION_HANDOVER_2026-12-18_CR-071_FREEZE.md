@@ -33,7 +33,7 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
-- C-11 (part) 2026-12-19: `aggregator` is for orders only; Aggregator section and setup page on `restaurant_settings`; setup key later. Open: OD-14.
+- C-11 FROZEN 2026-12-19: `aggregator` is for orders only (orders not loaded or shown without it; one-time grant to roles with `order`); Aggregator section and setup page on `restaurant_settings`; setup key later; aggregator menu follows `menu`, inventory tab `inventory`, report tabs `report` (`aggregator_report` if a dedicated report is built).
 - C-10 FROZEN 2026-12-19: every page needs the same key as its sidebar item; redirect by `PermissionRoute`; landing: `/dashboard` with `order`, else first allowed report, else "No access" page. N-06 parked: user-defined landing page (later CR).
 - C-09 / OQ-13 (part) 2026-12-19: every All Settings tab gets its own key; 8 new keys (`operating_hours`, `tax_gst`, `payment_methods`, `discount_types`, `cancellation_reasons`, `service_charge`, `order_alerts`, `test_notifications`); Restaurant Info on `restaurant_setup`; grant to roles with `restaurant_settings`. `/local-printer-setup` on `printer_management`; `coupon` waits for a screen (confirmed). All open questions OQ-1 to OQ-13 are frozen; next is C-10.
 - C-09 / OQ-12 confirmed 2026-12-19: a Settings item or tab without its key is hidden (page protected by redirect in C-10).

@@ -42,7 +42,7 @@ Existing keys React will now use for these sections (no backend change): `order`
 2. The catalog category it will sit in (`frontend`, `backend` or `report`).
 3. The module ID.
 
-**Existing roles (owner confirmed 2026-12-19, OQ-6: one-time backend grant):** until a new key exists, React keeps that section on `pos`. When the keys go live, any role that has `pos` but not the new key loses the section. To avoid that, we propose a one-time grant of A-1 to A-4 to every role that has `pos` today, and of A-5 and A-6 to every role that has `expence`. A-7 to A-14 are granted once to every role that has `restaurant_settings` today (owner, OQ-13). Existing keys used for the other tabs, no backend change: `restaurant_setup` (Restaurant Info tab; please confirm it is in every catalog), `restaurant_settings` (General Settings tab), `printer_management`, `table_management`, `delivery_management`.
+**Existing roles (owner confirmed 2026-12-19, OQ-6: one-time backend grant):** until a new key exists, React keeps that section on `pos`. When the keys go live, any role that has `pos` but not the new key loses the section. To avoid that, we propose a one-time grant of A-1 to A-4 to every role that has `pos` today, and of A-5 and A-6 to every role that has `expence`. A-7 to A-14 are granted once to every role that has `restaurant_settings` today (owner, OQ-13). The existing key `aggregator` (id 17) is granted once to every role that has `order` today (owner, C-11), because React will stop loading and showing Swiggy / Zomato orders for users without it; please confirm it is in every catalog. Existing keys used for the other tabs, no backend change: `restaurant_setup` (Restaurant Info tab; please confirm it is in every catalog), `restaurant_settings` (General Settings tab), `printer_management`, `table_management`, `delivery_management`.
 
 ---
 
@@ -93,6 +93,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | C-11 frozen: React will not load or show aggregator orders without `aggregator`; one-time grant of `aggregator` to every role with `order`. Aggregator menu follows `menu`, reports follow `report`. |
 | 2026-12-19 | C-11 (part): Aggregator section and setup page on `restaurant_settings`; `aggregator` for orders only; a separate setup key later (not asked yet). |
 | 2026-12-19 | C-10 fully frozen: landing rule decided in React. N-06 parked (user-defined landing page, later CR; likely a server-side field). No backend ask now. |
 | 2026-12-19 | C-10 (part) frozen: every page needs the same key as its sidebar item; redirect by React. No new key and no new backend ask. |

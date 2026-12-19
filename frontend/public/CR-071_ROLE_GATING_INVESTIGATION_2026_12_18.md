@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 partly frozen; N-02, N-03, N-04, N-05, N-06 parked; C-12 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; N-02, N-03, N-04, N-05, N-06 parked; C-12 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -96,7 +96,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-08](CR-071_C-08_2026_12_18.html) | API `role_name` | **Changed 2026-12-19 (OQ-8):** one shared rule for every caller sends the user's own role type (`Manager`, `Waiter`, `Billing`, `STATION`, `Delivery`, `Buffet`); the backend accepts all 6. Backend to describe what each type returns (Q-12). *(Earlier rule, superseded: `Manager` else `Waiter`, as Flutter.)* | **FROZEN 2026-12-18**, changed 2026-12-19 (backend behaviour question open) |
 | [C-09](CR-071_C-09_2026_12_18.html) | Sidebar children not checked | Each Settings item gets its own existing key (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key; every other All Settings tab gets its own key too (8 new keys, OQ-13, 2026-12-19). Dashboard Display: no key, visible to every logged-in user (device-local, OQ-11; server-side move is note N-05). Missing key: hide the item / tab (OQ-12). `/local-printer-setup` on `printer_management`; `coupon` waits for a screen (OQ-13). | **FROZEN 2026-12-19** (all open questions answered; route protection in C-10) |
 | [C-10](CR-071_C-10_2026_12_18.html) | Sidebar and routes disagree (BUG-720) | One rule: every page needs the same key as its sidebar item; a user without it is redirected (existing `PermissionRoute`). Pages with several tabs open with any tab's key. Dashboard Display stays open. Until a new key exists, the page stays on its current key. Where a redirected user lands: Flutter's rule, see the C-10 block (landing function); a configurable landing page is note N-06. | **FROZEN 2026-12-19** |
-| [C-11](CR-071_C-11_2026_12_18.html) | Aggregator ungated | `aggregator` key is for orders only. The Aggregator sidebar section and `/aggregator/setup` use `restaurant_settings` for now; a separate setup key later. Open: whether aggregator orders stop loading without `aggregator` (OD-14). | **PARTLY FROZEN 2026-12-19** (OD-14 open) |
+| [C-11](CR-071_C-11_2026_12_18.html) | Aggregator ungated | `aggregator` key is for orders only. The Aggregator sidebar section and `/aggregator/setup` use `restaurant_settings` for now; a separate setup key later. Aggregator menu follows `menu`, aggregator inventory tab `inventory`, aggregator tabs in reports follow `report` (a dedicated report later gets `aggregator_report`). Without `aggregator`, aggregator orders are not loaded or shown (OD-14 a). One-time grant of `aggregator` to roles with `order`. | **FROZEN 2026-12-19** |
 | C-12 | Empty `search_by` | — | Pending |
 | C-13 | `gst_status` type | — | Pending |
 | C-14 | Registry says done, code says not | — | Pending |
@@ -453,7 +453,7 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 | **OD-11** | Unconfirmed orders without `confirm_order` | a) Hidden b) Visible, buttons hidden | b |
 | **OD-12** | Transfer table: Flutter disables, React hides | a) Keep hide b) Disable | a |
 | **OD-13** | No `table_view` | a) Order view only b) Ignore the key | a |
-| **OD-14** | No `aggregator`: also stop loading aggregator orders? | a) Yes b) Hide the setup screen only | a. **Setup part decided in C-11: the setup page uses `restaurant_settings`, not `aggregator`. Orders part still open.** |
+| **OD-14** | No `aggregator`: also stop loading aggregator orders? | a) Yes b) Hide the setup screen only | a. **Decided in C-11: orders are not loaded or shown without `aggregator`; the setup page uses `restaurant_settings`.** |
 | **OD-15** | `customer_management` and `virtual_wallet` in order entry | a) Gate customer add/edit and wallet b) Leave open | a. **Decided in C-07: b (leave open); wallet later with Loyalty** |
 | **OD-16** | `serve` key (not in Flutter doc) gates the Serve button | a) Yes b) No | a. **Decided in C-05: a** |
 | **OD-17** | `restaurant_setup` vs `restaurant_settings` | a) `restaurant_setup` for Restaurant Setup, `restaurant_settings` for the rest b) One key for both | a. **Decided in C-09 (OQ-13): the Restaurant Setup sidebar item stays on `restaurant_settings`; `restaurant_setup` is used for the Restaurant Info tab** |
@@ -876,7 +876,7 @@ Risk: roles with `report` but without `customer_management` lose these 4 reports
 
 Confirmed 2026-12-19 (OQ-10): stays parked until after C-14 and report sections 5 to 9.
 
-Owner direction (C-07): every report in Insights and in Daily Report will have its own key. Not investigated yet; parked for a later investigation task. Related rows: G-32 to G-45 (section 5), C-07 (Customer Intelligence reports on `customer_management`).
+Owner direction (C-07): every report in Insights and in Daily Report will have its own key. Not investigated yet; parked for a later investigation task. Related rows: G-32 to G-45 (section 5), C-07 (Customer Intelligence reports on `customer_management`). Future key noted in C-11: `aggregator_report` for a dedicated aggregator report, if one is built.
 
 ### N-04: Wallet (`virtual_wallet`) and Loyalty (`Loyalty`) — PARKED 2026-12-19
 
@@ -930,7 +930,7 @@ OD-19 (Billing / prepaid landing) and the STATION / Delivery landing (OD-03) sta
 
 Consequences: roles lose direct-URL access to pages they have no key for; the sidebar and routes stay in step. Risk: roles that got a section only through the old `pos` key keep access until the new keys are granted (OQ-6, one-time grant), then lose nothing they should have. BUG-720 is unblocked once the redirect target is decided.
 
-### C-11: Aggregator section has no permission — PARTLY FROZEN 2026-12-19
+### C-11: Aggregator section has no permission — FROZEN 2026-12-19
 
 Findings (code checked 2026-12-19): the Aggregator sidebar section (`Sidebar.jsx` L205-212, one child, Aggregator Setup `/aggregator/setup`) is not in the permission map, so everyone sees it; the route is login-only (`App.js`). In Flutter the backend key `aggregator` (id 17, "Access to aggregators") controls Swiggy / Zomato order fetch, the aggregator menu and the aggregator report sections. React never checks it and always loads aggregator orders at login (`LoadingPage.jsx` L499) and in polling.
 
@@ -940,7 +940,14 @@ Owner decision (option a):
 3. **Later, a separate setup key** for managing aggregator setup (name to decide then, for example `aggregator_setup`). Not asked of the backend yet; recorded here so it is not lost.
 4. Until the C-10 landing and role grants are in place nothing changes for roles that already hold `restaurant_settings`; roles without it lose the Aggregator section.
 
-Open: **OD-14**: should users without `aggregator` also have aggregator orders not loaded and hidden on the dashboard? (Section 9, OD-14; the setup part of OD-14 is answered by point 2.)
+5. **Aggregator menu and inventory.** The Aggregator menu is a tab inside Menu Management (`MenuManagementPanel.jsx`) and follows `menu`; the Aggregator inventory tab (`AggregatorInventoryTab.jsx`, inside Recipe Management) follows `inventory`. Neither needs `aggregator`.
+6. **Aggregator reports.** React has no dedicated aggregator report: only an Aggregator tab / filter inside Order Ledger and Order Report (Beta), covered by `report`. No new key now. If a dedicated aggregator report is built, it gets its own key `aggregator_report` (owner's name), recorded under the per-report keys of N-03; not requested from the backend yet. (Agent's reading of the owner's conditional "if yes, then a different key"; the owner answered the next question without objecting.)
+7. **OD-14, decided: option a.** Without `aggregator`, aggregator orders are not loaded and not shown. Impact checked in code:
+   - Skipped: login boot (`LoadingPage.jsx` L497-512), Refresh (`useRefreshAllData.js` L47), polling (`useOrderPollingReconciliation.js` L278), the socket channel `aggregator_order_<restaurant>` (`useSocketEvents.js` L289) and the new-order popup (`AggregatorOrderPopOut.jsx`).
+   - Hidden: the Aggregator channel column / filter on the dashboard and the Aggregator tab in the order reports (`reportService.js` L204).
+   - Unchanged: the POS order flow and order merge; backend auto-print of aggregator KOT / bill (follows restaurant flags and the `auto_kot_id` allow-list, E-09, not this key).
+8. **Risk:** an aggregator order nobody accepts in time is auto-rejected. If a restaurant's only logged-in screens belong to roles without `aggregator`, Swiggy and Zomato orders could be missed.
+9. **Existing roles (owner: option a):** one-time backend grant of `aggregator` to every role that has `order` today, so nothing changes on day one. Owners can remove it per role (the role form shows every key, OQ-3). Added to the backend brief.
 
 ### N-06: User-defined landing page — PARKED 2026-12-19
 

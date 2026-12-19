@@ -160,7 +160,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 1. The exact string you will send. React matches case exactly, so <code>day_closure</code> and <code>Day_Closure</code> are different keys.
 2. The catalog category it will sit in (<code>frontend</code>, <code>backend</code> or <code>report</code>).
 3. The module ID.</p>
-<p><strong>Existing roles (owner confirmed 2026-12-19, OQ-6: one-time backend grant):</strong> until a new key exists, React keeps that section on <code>pos</code>. When the keys go live, any role that has <code>pos</code> but not the new key loses the section. To avoid that, we propose a one-time grant of A-1 to A-4 to every role that has <code>pos</code> today, and of A-5 and A-6 to every role that has <code>expence</code>. A-7 to A-14 are granted once to every role that has <code>restaurant_settings</code> today (owner, OQ-13). Existing keys used for the other tabs, no backend change: <code>restaurant_setup</code> (Restaurant Info tab; please confirm it is in every catalog), <code>restaurant_settings</code> (General Settings tab), <code>printer_management</code>, <code>table_management</code>, <code>delivery_management</code>.</p>
+<p><strong>Existing roles (owner confirmed 2026-12-19, OQ-6: one-time backend grant):</strong> until a new key exists, React keeps that section on <code>pos</code>. When the keys go live, any role that has <code>pos</code> but not the new key loses the section. To avoid that, we propose a one-time grant of A-1 to A-4 to every role that has <code>pos</code> today, and of A-5 and A-6 to every role that has <code>expence</code>. A-7 to A-14 are granted once to every role that has <code>restaurant_settings</code> today (owner, OQ-13). The existing key <code>aggregator</code> (id 17) is granted once to every role that has <code>order</code> today (owner, C-11), because React will stop loading and showing Swiggy / Zomato orders for users without it; please confirm it is in every catalog. Existing keys used for the other tabs, no backend change: <code>restaurant_setup</code> (Restaurant Info tab; please confirm it is in every catalog), <code>restaurant_settings</code> (General Settings tab), <code>printer_management</code>, <code>table_management</code>, <code>delivery_management</code>.</p>
 <hr />
 <h2 id="3-ask-b-day-closed-status">3. Ask B — day closed status</h2>
 <p>Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edited, deleted or back-dated. This covers orders (change payment, mark unpaid), expenses, purchases and credit.</p>
@@ -315,6 +315,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>2026-12-18</td>
 <td>C-06 frozen: no change now. <code>order_edit_access</code> stays as built; <code>swiggy_zomato_price</code> Flutter only. Q-4 grant open. No new key.</td>
+</tr>
+<tr>
+<td>2026-12-19</td>
+<td>C-11 frozen: React will not load or show aggregator orders without <code>aggregator</code>; one-time grant of <code>aggregator</code> to every role with <code>order</code>. Aggregator menu follows <code>menu</code>, reports follow <code>report</code>.</td>
 </tr>
 <tr>
 <td>2026-12-19</td>

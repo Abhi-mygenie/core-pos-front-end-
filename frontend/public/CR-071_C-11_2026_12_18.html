@@ -25,18 +25,27 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </style></head><body><div class="wrap">
 <nav data-testid="report-toc"><div class="t">Contents</div><div class="toc">
 <ul>
-<li><a href="#c-11-aggregator-section-has-no-permission-partly-frozen-2026-12-19">C-11: Aggregator section has no permission — PARTLY FROZEN 2026-12-19</a></li>
+<li><a href="#c-11-aggregator-section-has-no-permission-frozen-2026-12-19">C-11: Aggregator section has no permission — FROZEN 2026-12-19</a></li>
 </ul>
 </div>
 </nav>
 <main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_C-11_2026_12_18.md">Markdown file</a></div><h1 id="cr-071-c-11-review-page">CR-071 — C-11 review page</h1>
 <p><strong>Generated copy</strong> of the C-11 entry in section 13 (Freeze log) of the <a href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">investigation report</a>. Section 13 is the source; do not edit this page.</p>
 <hr />
-<h2 id="c-11-aggregator-section-has-no-permission-partly-frozen-2026-12-19">C-11: Aggregator section has no permission — PARTLY FROZEN 2026-12-19</h2>
+<h2 id="c-11-aggregator-section-has-no-permission-frozen-2026-12-19">C-11: Aggregator section has no permission — FROZEN 2026-12-19</h2>
 <p>Findings (code checked 2026-12-19): the Aggregator sidebar section (<code>Sidebar.jsx</code> L205-212, one child, Aggregator Setup <code>/aggregator/setup</code>) is not in the permission map, so everyone sees it; the route is login-only (<code>App.js</code>). In Flutter the backend key <code>aggregator</code> (id 17, "Access to aggregators") controls Swiggy / Zomato order fetch, the aggregator menu and the aggregator report sections. React never checks it and always loads aggregator orders at login (<code>LoadingPage.jsx</code> L499) and in polling.</p>
 <p>Owner decision (option a):
 1. <strong><code>aggregator</code> is for orders only.</strong> It does not open the setup page.
 2. <strong>For now the Aggregator sidebar section and <code>/aggregator/setup</code> need <code>restaurant_settings</code></strong> (the Settings key), shown or hidden by that key; the section stays a separate sidebar section (not moved under Settings). The route guard follows the same key (C-10); a user without it is redirected. No new key, no backend work.
 3. <strong>Later, a separate setup key</strong> for managing aggregator setup (name to decide then, for example <code>aggregator_setup</code>). Not asked of the backend yet; recorded here so it is not lost.
 4. Until the C-10 landing and role grants are in place nothing changes for roles that already hold <code>restaurant_settings</code>; roles without it lose the Aggregator section.</p>
-<p>Open: <strong>OD-14</strong>: should users without <code>aggregator</code> also have aggregator orders not loaded and hidden on the dashboard? (Section 9, OD-14; the setup part of OD-14 is answered by point 2.)</p></main></div></body></html>
+<ol>
+<li><strong>Aggregator menu and inventory.</strong> The Aggregator menu is a tab inside Menu Management (<code>MenuManagementPanel.jsx</code>) and follows <code>menu</code>; the Aggregator inventory tab (<code>AggregatorInventoryTab.jsx</code>, inside Recipe Management) follows <code>inventory</code>. Neither needs <code>aggregator</code>.</li>
+<li><strong>Aggregator reports.</strong> React has no dedicated aggregator report: only an Aggregator tab / filter inside Order Ledger and Order Report (Beta), covered by <code>report</code>. No new key now. If a dedicated aggregator report is built, it gets its own key <code>aggregator_report</code> (owner's name), recorded under the per-report keys of N-03; not requested from the backend yet. (Agent's reading of the owner's conditional "if yes, then a different key"; the owner answered the next question without objecting.)</li>
+<li><strong>OD-14, decided: option a.</strong> Without <code>aggregator</code>, aggregator orders are not loaded and not shown. Impact checked in code:</li>
+<li>Skipped: login boot (<code>LoadingPage.jsx</code> L497-512), Refresh (<code>useRefreshAllData.js</code> L47), polling (<code>useOrderPollingReconciliation.js</code> L278), the socket channel <code>aggregator_order_&lt;restaurant&gt;</code> (<code>useSocketEvents.js</code> L289) and the new-order popup (<code>AggregatorOrderPopOut.jsx</code>).</li>
+<li>Hidden: the Aggregator channel column / filter on the dashboard and the Aggregator tab in the order reports (<code>reportService.js</code> L204).</li>
+<li>Unchanged: the POS order flow and order merge; backend auto-print of aggregator KOT / bill (follows restaurant flags and the <code>auto_kot_id</code> allow-list, E-09, not this key).</li>
+<li><strong>Risk:</strong> an aggregator order nobody accepts in time is auto-rejected. If a restaurant's only logged-in screens belong to roles without <code>aggregator</code>, Swiggy and Zomato orders could be missed.</li>
+<li><strong>Existing roles (owner: option a):</strong> one-time backend grant of <code>aggregator</code> to every role that has <code>order</code> today, so nothing changes on day one. Owners can remove it per role (the role form shows every key, OQ-3). Added to the backend brief.</li>
+</ol></main></div></body></html>

@@ -60,7 +60,7 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 - **C-05, Ready / Serve.** Ready buttons need `Ready`, Serve buttons need `serve` (backend spelling, exact match). Missing key hides the button.
 - **C-06, form keys.** No React change; form keys come from the backend (BUG-766). `swiggy_zomato_price` is Flutter only for now.
 - **C-07, customer reports.** The 4 Customer Intelligence reports need `report` + `customer_management`.
-- **C-11, aggregator.** `aggregator` key is for orders only; the Aggregator section and `/aggregator/setup` use `restaurant_settings` for now; a separate setup key later. OD-14 open.
+- **C-11, aggregator.** `aggregator` key is for orders only; the Aggregator section and `/aggregator/setup` use `restaurant_settings` for now; a separate setup key later. Orders not loaded or shown without `aggregator` (OD-14 a).
 - **C-10, routes.** Every page uses the same key as its sidebar item (table in the report section 13); a user without it is redirected by `PermissionRoute`; until a new key exists the page stays on its current key. Landing: `/dashboard` with `order`, else first allowed report, else "No access" page. User-defined landing page is N-06.
 - **C-08, role_name.** Changed 2026-12-19 (OQ-8): send the user's own role type (all 6 accepted by the backend) from one shared rule for every caller. Earlier rule (`Manager` else `Waiter`) superseded. Backend to describe each type's behaviour (Q-12).
 - **C-09, Settings items.** Each Settings item and its All Settings tab use their own existing key; the section shows if the user has any.
@@ -94,8 +94,8 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | Open questions OQ-1 to OQ-13 | ALL FROZEN 2026-12-19 (N-02, N-03, N-04, N-05 stay parked until after C-14 and sections 5-9). **Next: C-10** |
 | C-10 sidebar and routes disagree (BUG-720) | FROZEN 2026-12-19. Every page needs the same key as its sidebar item; redirect with `PermissionRoute`; landing: `/dashboard` with `order`, else first allowed report, else "No access" page. User-defined landing page parked as N-06 |
 | N-06 user-defined landing page | PARKED 2026-12-19. Later CR; stored server-side |
-| C-11 aggregator | PARTLY FROZEN 2026-12-19. `aggregator` = orders only; section and setup page on `restaurant_settings`; a setup key later. Open: OD-14 (stop loading aggregator orders without `aggregator`) |
-| C-12 to C-14 | PENDING |
+| C-11 aggregator | FROZEN 2026-12-19. `aggregator` = orders only (not loaded or shown without it; one-time grant to roles with `order`); section and setup page on `restaurant_settings`, setup key later; aggregator menu follows `menu`, inventory tab `inventory`, report tabs `report` (`aggregator_report` if a dedicated report is built) |
+| C-12 to C-14 | PENDING. **C-12 next** |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
 Open confirmations waiting on the owner:
