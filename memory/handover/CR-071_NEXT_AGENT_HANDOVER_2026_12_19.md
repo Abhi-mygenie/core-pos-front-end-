@@ -39,7 +39,7 @@
 | Note | What | Page |
 |---|---|---|
 | N-02 | Add / edit / delete actions inside the remaining back-office screens; needs a second inventory pass. | `CR-071_N-02_2026_12_18.html` |
-| N-03 | One key per report in Insights and Daily Report (a dedicated aggregator report would use `aggregator_report`). | `CR-071_N-03_2026_12_18.html` |
+| N-03 | One key per report in Insights and Daily Report (a dedicated aggregator report would use `aggregator_report`; `room_report` for the Room Orders and Room Transfers reports, R-05). | `CR-071_N-03_2026_12_18.html` |
 | N-04 | Wallet (`virtual_wallet`) and Loyalty, together. | `CR-071_N-04_2026_12_18.html` |
 | N-05 | Move the local Dashboard Display settings to the server (separate CR; gating in its phase two). | `CR-071_N-05_2026_12_18.html` |
 | N-06 | User-defined landing page (separate CR; server-side). | `CR-071_N-06_2026_12_18.html` |
@@ -53,7 +53,7 @@
 | **Pending, waiting for the owner's team** | **OD-07** (`default_user`, `printing_option`) and **OD-09** (aggregator `auto_kot_id` allow-list), with printer questions Q-P3 to Q-P6: see `backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`. Only the open printer points are held; the frozen printer gates stay in the release. |
 | **Pending, owner asking the backend** | **OD-08 part 2** (what an empty `category_ids` means; part 1 decided: React applies `category_ids`) with Q-13. The owner believes the backend auto-fills all categories and unneeded ones are removed. |
 | **Pending, owner asking the backend and the Flutter POS team** | **OD-11 / G-14** (the `confirm_order` gate and what a user without it sees) with Q-16. Not decided; C-04 keeps Confirm out of the card gates until then. |
-| **Not yet taken (found in the 2026-12-19 revalidation; the rows have no decision yet)** | **R-05**: `room_report` (gate Room Orders report and Room Transfers). OD-01 to OD-22 are all taken. |
+| **Not yet taken** | Nothing. All OD-01 to OD-22, G-21, G-57 are taken; G-19 / G-20 / E-07 are parked as N-07 and R-05 (`room_report`) as part of N-03. |
 
 ## 5. New keys for the backend (all names confirmed by the owner)
 

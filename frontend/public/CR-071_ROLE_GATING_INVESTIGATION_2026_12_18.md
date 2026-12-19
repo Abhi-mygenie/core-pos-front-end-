@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; parked: N-07 (delivery-order visibility by employee, G-19 / G-20 / E-07); decided: G-57 (a); not yet taken: R-05 (`room_report`). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; parked: N-07 (delivery-order visibility by employee, G-19 / G-20 / E-07); decided: G-57 (a); parked in N-03: R-05 (`room_report`). Nothing is left untaken. Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -15,7 +15,7 @@
 - **Route protection is the largest gap.** Only the report routes check a permission. `/menu`, `/settings`, `/restaurant-settings`, `/employees`, `/inventory-*`, `/recipes`, `/expenses`, `/credit`, `/day-closure`, `/aggregator/setup`, `/delivery-management`, `/local-printer-setup` and all `/pms/*` open for any logged-in user who types the URL (BUG-720, still open).
 - **There are 14 conflicts inside the current React gating** (section 4). The most serious: React uses `print_icon` for every print where Flutter uses `printer`; the sidebar uses `pos` where Flutter uses `order`, `expence` and others; the Add Role form saves `ready` and `loyalty` while the backend key is `Ready` and `Loyalty`; and the table-view cards (`TableCard`) ignore every permission passed to them.
 - **Landing screen:** React sends every user to `/dashboard`. Flutter sends a user without `order` to reports and a billing user to billing.
-- **22 owner decisions** are listed in section 9. **State at 2026-12-19:** 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. **4 are pending, waiting for the owner's team or the backend:** OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered. **Also found in the 2026-12-19 revalidation:** G-19 / G-20 / E-07 (delivery-order visibility by employee) are parked as note N-07; G-57 (`physicalqty_master`) is decided (2026-12-19, a: the right to recount stock) and R-05 (`room_report`) is not yet taken.
+- **22 owner decisions** are listed in section 9. **State at 2026-12-19:** 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. **4 are pending, waiting for the owner's team or the backend:** OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered. **Also found in the 2026-12-19 revalidation:** G-19 / G-20 / E-07 (delivery-order visibility by employee) are parked as note N-07; G-57 (`physicalqty_master`) is decided (2026-12-19, a: the right to recount stock) and R-05 (`room_report`) is parked under N-03 (2026-12-19, option b). Nothing is left untaken.
 
 Confidence: HIGH for what React does today (read from code, file and line given). HIGH for what Flutter does (taken from the owner's handover; the Flutter source was not available to me). Nothing was tested at runtime with a low-rights login.
 
@@ -208,7 +208,7 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 | R-02 | `food` | Role form only. Was the item-cancel gate until CR-515 moved it to `order_cancel`. | Yes | Not used **No action: not used.** |
 | R-03 | `serve` | Role form only. Serve buttons are open (`OrderCard` L1245, `TableCard` L651). | Yes | Serve button and per-item served need `serve`. **Frozen in C-05** (answers OD-16) |
 | R-04 | `restaurant_setup` | Role form only | Yes | Proposed: gate "Restaurant Setup" `/restaurant-settings` (OD-17) **Decided in C-09 / OQ-13: `restaurant_setup` is used for the Restaurant Info tab; the sidebar Restaurant Setup item stays on `restaurant_settings` (OD-17).** |
-| R-05 | `room_report` | Role form only | Yes | Proposed: gate Room Orders report and Room Transfers **NOT YET TAKEN (2026-12-19): gate for the Room Orders report and Room Transfers.** |
+| R-05 | `room_report` | Role form only | Yes | Proposed: gate Room Orders report and Room Transfers **Parked 2026-12-19 (owner, option b): with the per-report keys in N-03; `room_report` is a candidate key for the Room Orders and Room Transfers reports.** |
 | R-06 | `show_daily_report` | Sidebar and `/reports/audit` | Yes (module 106) | CR-490, working |
 
 ### 5.7 Employee-level fields (10)
@@ -517,7 +517,7 @@ Confidence: HIGH (code traced; not runtime-tested with a low-rights login)
 FE fix: yes, about 20 files (section 11 lists the additions of 2026-12-19). Backend ask: yes, brief Q-1 to Q-18 and the printer brief.
 Planning skip eligible: NO (CRITICAL, hotspots, financial). Full gate cycle.
 Retroactive candidates: none. Registry drift: BUG-470, CR-396, BUG-721.
-Next: the untaken gate row R-05 is decided with the owner, the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
+Next: the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
 ```
 
 ---
@@ -900,6 +900,9 @@ Risk: roles with `report` but without `customer_management` lose these 4 reports
 Confirmed 2026-12-19 (OQ-10): stays parked until after C-14 and report sections 5 to 9.
 
 Owner direction (C-07): every report in Insights and in Daily Report will have its own key. Not investigated yet; parked for a later investigation task. Related rows: G-32 to G-45 (section 5), C-07 (Customer Intelligence reports on `customer_management`). Future key noted in C-11: `aggregator_report` for a dedicated aggregator report, if one is built.
+
+
+Confirmed 2026-12-19 (R-05, owner option b): the per-report keys also cover `room_report` (backend id 38) for the Room Orders report (`/reports/rooms`, today `report` only) and the Room Transfers report (nested, login-only today). Candidate key; Flutter's use of it is unconfirmed (it is not in the Flutter document).
 
 ### N-04: Wallet (`virtual_wallet`) and Loyalty (`Loyalty`) — PARKED 2026-12-19
 
