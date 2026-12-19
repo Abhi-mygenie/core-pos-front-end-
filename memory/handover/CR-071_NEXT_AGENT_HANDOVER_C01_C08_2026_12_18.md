@@ -4,7 +4,7 @@
 **Role:** INVESTIGATION (Role 6 in `memory/control/AGENT_PROMPT_ALPHA.md`). Documentation only. **No app code changes. No planning, no intake.**
 **Branch:** `20261218_054317` on `Abhi-mygenie/core-pos-front-end-`. Work and push only on this branch.
 
-**Progress:** OQ-1 to OQ-6 frozen 2026-12-19; next is OQ-7.
+**Progress:** OQ-1 to OQ-7 frozen 2026-12-19; next is OQ-8.
 
 **Your first job:** go through the open questions in section 4 of this file with the owner, **one question per turn**, and freeze each one: first OQ-1 to OQ-10 (P-1, C-01 to C-08, N-01 to N-03), then OQ-11 to OQ-13 (C-09, which is partly frozen). Only when every question in section 4 is frozen, parked or dropped by the owner do you move to **C-10**.
 
@@ -44,7 +44,7 @@ Before you start, summarise your understanding to the owner and wait for approva
 
 Parked: **N-02** (add / edit / delete actions inside back-office screens; needs a second inventory pass) **N-03** (one key per report in Insights and Daily Report; later investigation) and **N-04** (Wallet `virtual_wallet` and Loyalty, together; parked 2026-12-19).
 
-New keys for the backend so far (all chosen by the agent, owner may rename): `day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`. C-02 to C-08 added no new key.
+New keys for the backend so far (names confirmed final by the owner 2026-12-19, OQ-7): `day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`. C-02 to C-08 added no new key.
 
 ---
 
@@ -73,7 +73,7 @@ When every question in section 4 is closed, tell the owner, then start **C-09** 
 | OQ-4 | C-03 | PMS guest-folio payments stay outside C-03 and keep their current permissions. This was the agent's reading of "no, same permissions". | **FROZEN 2026-12-19 (b).** Owner chose b: PMS guest-folio checkout needs `clear_payment` (and `pms` to open the screens). No `bill` fallback. Other PMS actions stay for N-02. | a) Confirm b) Gate PMS folio payments on `clear_payment` too |
 | OQ-5 | N-01 | Point 6: until the backend sends server time, the fallback lock uses the device clock converted to IST. Owner's wording was brief. | **FROZEN 2026-12-19 (b).** No device-clock fallback. The whole day lock waits for backend B-1 (closed status), B-4 (server time IST), B-3 (server enforcement). Until then today's rule stays. | a) Confirm device clock (IST) as interim b) Wait for server time before shipping the fallback |
 | OQ-6 | C-01, N-01 | New keys: one-time backend grant to roles that have `pos` / `expence` today, or owners set roles by hand per restaurant? | **FROZEN 2026-12-19 (a).** One-time backend grant: A-1 to A-4 to every role with `pos`; A-5 / A-6 to every role with `expence`. | a) One-time backend grant b) Manual per restaurant |
-| OQ-7 | C-01, N-01 | Names of the 6 new keys (`day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`) were chosen by the agent. | Open. | a) Keep names b) Owner renames |
+| OQ-7 | C-01, N-01 | Names of the 6 new keys (`day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`) were chosen by the agent. | **FROZEN 2026-12-19 (a).** Names confirmed final. | a) Keep names b) Owner renames |
 | OQ-8 | C-08 | Backend reconfirmation of accepted `role_name` values (Q-12). Owner question only if the backend answer differs from the frozen rule. Brief Q-2 asks the same thing from an earlier draft. | Waiting on backend. | Ask owner: a) Merge Q-2 into Q-12 in the brief b) Keep both |
 | OQ-9 | C-05 | Brief Q-5 ("are `Ready` and `Loyalty` the final strings?") overlaps Q-10 (count and rename lowercase roles). | Both in the brief. | a) Keep Q-5 as the confirmation, Q-10 as the action b) Merge |
 | OQ-11 | C-09 | Dashboard Display (`/visibility/status-config`) has no Flutter key. Which key? | Open. | a) `restaurant_settings` b) New key `dashboard_display` |

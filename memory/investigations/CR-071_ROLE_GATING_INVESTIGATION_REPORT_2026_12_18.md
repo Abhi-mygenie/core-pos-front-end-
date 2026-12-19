@@ -549,6 +549,8 @@ Until the backend adds a new key, the section stays on `pos`. This supersedes OD
 | `expense_edit` | Edit a saved expense | N-01 |
 | `expense_delete` | Delete a saved expense | N-01 |
 
+**Names confirmed by the owner 2026-12-19 (OQ-7): all six names are final** (lowercase with underscores, as the existing keys). The backend must create exactly these strings; React matches case exactly.
+
 C-02 to C-07 use existing keys only (`printer`, `clear_payment`, `order_cancel`, `Ready`, `serve`, `customer_management`). C-08 is not a key.
 
 ### N-01: Day-closure lock on edits — findings (decision frozen below)
@@ -602,6 +604,10 @@ Backend asks from N-01:
 | Enforce the lock on the server too | A frontend-only lock can be bypassed by a direct API call or a wrong device clock |
 
 Open point (answered 2026-12-19, OQ-5, see the confirmation below): the fallback compares against the current time; the owner chose to wait for server time, not to use the device clock.
+
+### C-01: names of the new keys — confirmation 2026-12-19
+
+Open question OQ-7 (also covers N-01), answered by the owner: **option a, keep the names.** `day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit` and `expense_delete` are final. The backend creates exactly these strings; React matches case exactly. A later rename would need a backend migration and a role cleanup, and the key list is shared with Flutter.
 
 ### C-01: existing roles and the new keys — confirmation 2026-12-19
 

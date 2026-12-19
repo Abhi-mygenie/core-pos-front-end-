@@ -26,6 +26,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <nav data-testid="report-toc"><div class="t">Contents</div><div class="toc">
 <ul>
 <li><a href="#c-01-sidebar-pos-frozen-2026-12-18">C-01: sidebar pos — FROZEN 2026-12-18</a></li>
+<li><a href="#c-01-names-of-the-new-keys-confirmation-2026-12-19">C-01: names of the new keys — confirmation 2026-12-19</a></li>
 <li><a href="#c-01-existing-roles-and-the-new-keys-confirmation-2026-12-19">C-01: existing roles and the new keys — confirmation 2026-12-19</a></li>
 </ul>
 </div>
@@ -81,6 +82,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tbody>
 </table></div>
 <p>Until the backend adds a new key, the section stays on <code>pos</code>. This supersedes OD-01, OD-21 and the Credit/PMS part of OD-20.</p>
+<h2 id="c-01-names-of-the-new-keys-confirmation-2026-12-19">C-01: names of the new keys — confirmation 2026-12-19</h2>
+<p>Open question OQ-7 (also covers N-01), answered by the owner: <strong>option a, keep the names.</strong> <code>day_closure</code>, <code>expense_setup</code>, <code>credit_management</code>, <code>pms</code>, <code>expense_edit</code> and <code>expense_delete</code> are final. The backend creates exactly these strings; React matches case exactly. A later rename would need a backend migration and a role cleanup, and the key list is shared with Flutter.</p>
 <h2 id="c-01-existing-roles-and-the-new-keys-confirmation-2026-12-19">C-01: existing roles and the new keys — confirmation 2026-12-19</h2>
 <p>Open question OQ-6 (also covers N-01), answered by the owner: <strong>option a, one-time backend grant.</strong></p>
 <p>When the new keys go live, the backend grants once:

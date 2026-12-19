@@ -16,7 +16,7 @@ React reads permissions from the `role` array of the profile response and matche
 
 ## 2. Ask A — new permission keys
 
-Please add these keys to the role module catalog (`all-role-list`) so they can be ticked on a role and are returned in the profile `role` array.
+Key names are final (owner, OQ-7, 2026-12-19). Please add these keys to the role module catalog (`all-role-list`) so they can be ticked on a role and are returned in the profile `role` array.
 
 | # | Key | What it allows | Replaces in React today | Frozen in |
 |---|---|---|---|---|
@@ -85,6 +85,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | OQ-7 confirmed: the six key names in section 2 are final. |
 | 2026-12-19 | OQ-6 confirmed: one-time backend grant of A-1 to A-4 to every role with `pos`, and of A-5 / A-6 to every role with `expence`. |
 | 2026-12-19 | OQ-5 confirmed: the whole day lock waits for the backend. B-1, B-3, B-4 are required; no device-clock fallback. |
 | 2026-12-19 | OQ-4 confirmed: PMS guest-folio payments need `clear_payment` (C-03 widened); Q-6 grant to include hotel front-desk roles. |
