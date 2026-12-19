@@ -1,7 +1,7 @@
 # CR-071 Role gating — process note for any agent continuing this work
 
 **Read this first.** Latest stop point: `memory/handover/SESSION_HANDOVER_2026-12-18_CR-071_FREEZE.md`. It is the working method the owner set on 2026-12-18. Follow it exactly.
-**Handover for the next agent:** `memory/handover/CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md`. Freeze the open questions OQ-1 to OQ-10 with the owner first, then C-09.
+**Handover for the next agent:** `memory/handover/CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md`. Freeze the open questions OQ-1 to OQ-13 with the owner first, then C-10.
 **Role:** INVESTIGATION (Role 6 in `control/AGENT_PROMPT_ALPHA.md`). No app code changes. No planning or intake until the owner freezes the whole document.
 
 ---
@@ -61,6 +61,7 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 - **C-06, form keys.** No React change; form keys come from the backend (BUG-766). `swiggy_zomato_price` is Flutter only for now.
 - **C-07, customer reports.** The 4 Customer Intelligence reports need `report` + `customer_management`.
 - **C-08, role_name.** Send `Manager` if the list contains `Manager`, otherwise `Waiter`, from one shared rule.
+- **C-09, Settings items.** Each Settings item and its All Settings tab use their own existing key; the section shows if the user has any.
 - **C-03, payments.** `clear_payment` is the single gate for collecting or clearing any payment in React. `bill` is not used in React after one release where `bill` OR `clear_payment` is accepted. PMS folio payments are outside C-03.
 - **N-01, day lock.** A day locks when the backend reports it closed, or at the restaurant's business-day start the next day (default 6 am IST) if it does not. One rule for orders, expenses, purchases and credit. Edit, delete and back-dated add are blocked. Override only through support.
 - **Missing-permission behaviour** is proposed per gate in section 5 of the report (hide, disable with a message, or redirect) and decided by the owner at freeze.
@@ -85,8 +86,9 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | C-07 `customer_management` | FROZEN 2026-12-18. 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions open. Unused line removed |
 | N-03 one key per report | PARKED 2026-12-18. Every Insights and Daily Report report gets its own key; later investigation |
 | C-08 API `role_name` | FROZEN 2026-12-18. `Manager` if the list contains `Manager`, else `Waiter`, every caller; Billing etc. get `Waiter`. Backend to reconfirm (Q-12) |
-| Open questions OQ-1 to OQ-10 | PENDING. **Next: freeze them with the owner first** (next-agent handover section 4) |
-| C-09 to C-14 | PENDING. C-09 (sidebar children not checked) after the open questions |
+| C-09 Settings children | PARTLY FROZEN 2026-12-18. Each item on its own existing key; section shown with any; All Settings tabs Printers / Tables / Delivery on their own key. Open: OQ-11 to OQ-13 |
+| Open questions OQ-1 to OQ-13 | PENDING. **Next: freeze them with the owner first** (next-agent handover section 4) |
+| C-10 to C-14 | PENDING. C-10 (sidebar and routes disagree, BUG-720) after the open questions |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
 Open confirmations waiting on the owner:

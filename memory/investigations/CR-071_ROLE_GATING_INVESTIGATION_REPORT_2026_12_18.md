@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; N-02, N-03 parked; C-09 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 partly frozen; N-02, N-03 parked; C-10 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -94,7 +94,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-06](CR-071_C-06_2026_12_18.html) | Role form missing keys | No change now. `order_edit_access` check stays (CR-489); the form gets both keys through BUG-766. `swiggy_zomato_price` is Flutter only for now. Owner-role grant open; owner will revert. | **FROZEN 2026-12-18** (grant open) |
 | [C-07](CR-071_C-07_2026_12_18.html) | `customer_management` unused | The 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions stay open (as Flutter). Unused line removed. Future customer edit in these reports gets a new key. Wallet and Loyalty later, together. | **FROZEN 2026-12-18** |
 | [C-08](CR-071_C-08_2026_12_18.html) | API `role_name` | Same as Flutter: `Manager` if the list contains `Manager`, else `Waiter`, one shared rule for every caller; no silent `Manager` fallback. Billing and other types get `Waiter` unless they hold `Manager`. Backend to reconfirm (Q-12). | **FROZEN 2026-12-18** (backend reconfirm) |
-| C-09 | Sidebar children not checked | — | Pending |
+| [C-09](CR-071_C-09_2026_12_18.html) | Sidebar children not checked | Each Settings item gets its own existing key (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key, other tabs `restaurant_settings`. Open: Dashboard Display key, missing-key behaviour, check for more items. | **PARTLY FROZEN 2026-12-18** (3 open) |
 | C-10 | Sidebar and routes disagree | — | Pending |
 | C-11 | Aggregator ungated | — | Pending |
 | C-12 | Empty `search_by` | — | Pending |
@@ -186,15 +186,15 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 | ID | Token | Flutter | React today | Status | Proposed gate in React | Behaviour | Linked |
 |---|---|---|---|---|---|---|---|
 | G-46 | `menu` | Menu management | Sidebar ✅ (`Sidebar.jsx` L45). Route `/menu` login-only. | 🟡 | Route guard | Redirect | BUG-720 |
-| G-47 | `employee` | Employee management | Sidebar child under Settings (parent key only). Route `/employees` login-only. | ❌ | Sidebar child + route guard | Hide + Redirect | BUG-720 (PII) |
+| G-47 | `employee` | Employee management | Sidebar child under Settings (parent key only). Route `/employees` login-only. | ❌ | Sidebar child + route guard. **Sidebar part frozen in C-09** | Hide + Redirect | BUG-720 (PII) |
 | G-48 | `inventory` | Inventory module | Sidebar ✅ (L49). Routes `/inventory-*`, `/recipes` login-only. | 🟡 | Route guard on all inventory routes and `/recipes` | Redirect | BUG-720, CR-421, CR-570 |
 | G-49 | `customer_management` | CRM / customers | Declared, unused (C-07). No standalone customer screen in the sidebar. | ❌ | **Frozen in C-07:** gates the 4 Customer Intelligence reports (with `report`). Order-entry customer actions stay open | Hide + Redirect | — |
 | G-50 | `coupon` | Coupon setup | No coupon setup screen found (only reports and settings toggles) | ➖ | Gate if a screen is added | — | — |
 | G-51 | `Loyalty` | Loyalty setup | No loyalty setup screen found | ➖ | Gate if a screen is added. Fix key case (C-05). | — | — |
 | G-52 | `restaurant_settings` | Restaurant settings | Sidebar ✅ (L48). Routes `/settings`, `/restaurant-settings`, `/visibility/status-config` login-only. | 🟡 | Route guard | Redirect | BUG-720 |
-| G-53 | `delivery_management` | Delivery management | Sidebar child, not checked. Route login-only. | ❌ | Sidebar child + route guard | Hide + Redirect | — |
-| G-54 | `printer_management` | Printer management | Sidebar child "Printers", not checked. `/local-printer-setup` login-only. | ❌ | Sidebar child + route guard + Printers tile inside Settings | Hide + Redirect | — |
-| G-55 | `table_management` | Table management | Sidebar child, not checked. Lives inside `/settings`. | ❌ | Sidebar child + Table Management tile inside Settings | Hide | CR-060 |
+| G-53 | `delivery_management` | Delivery management | Sidebar child, not checked. Route login-only. | ❌ | Sidebar child + route guard. **Sidebar part frozen in C-09** | Hide + Redirect | — |
+| G-54 | `printer_management` | Printer management | Sidebar child "Printers", not checked. `/local-printer-setup` login-only. | ❌ | Sidebar child + route guard + Printers tile inside Settings. **Sidebar and tab frozen in C-09** | Hide + Redirect | — |
+| G-55 | `table_management` | Table management | Sidebar child, not checked. Lives inside `/settings`. | ❌ | Sidebar child + Table Management tile inside Settings. **Frozen in C-09** | Hide | CR-060 |
 | G-56 | `virtual_wallet` | Wallet controls in customer management | Not checked | ❌ | Wallet top-up / adjust controls need the key (OD-15) | Hide | — |
 | G-57 | `physicalqty_master` | Physical-quantity fields on add stock; sent on the stock POST | Sent when a physical quantity is entered, regardless of role (`inventoryTransform.js` L221-228) | ❌ | Show physical-quantity fields and send `true` only with the key | Hide fields | — |
 
@@ -813,3 +813,32 @@ Owner decision:
 5. Not a permission key; no new key.
 
 Risk: Billing / Delivery / STATION / Buffet users without `Manager` will see only their own orders, as in Flutter. Roles must be checked before release.
+
+### C-09: Settings sidebar children not checked — PARTLY FROZEN 2026-12-18
+
+Findings (`Sidebar.jsx` L41-52, L113-125, L364-367; `SettingsPanel.jsx` L21-33; `App.js` L242-261):
+- The whole Settings section is gated on `restaurant_settings`. Its children are not checked.
+
+| Item under Settings | Opens | Flutter key |
+|---|---|---|
+| Restaurant Setup | `/restaurant-settings` | `restaurant_settings` |
+| Delivery Management | `/delivery-management` | `delivery_management` |
+| Table Management | `/settings` (Table Management tab) | `table_management` |
+| Printers | `/settings` (Printers tab) | `printer_management` |
+| Employee Management | `/employees` | `employee` |
+| Dashboard Display | `/visibility/status-config` | none |
+| All Settings | `/settings`, 13 tabs: Restaurant Info, Operating Hours, Tax & GST, Payment Methods, Discount Types, Printers, Cancellation Reasons, Table Management, Delivery Settings, General Settings, Service Charge, Order Alerts, Test Notifications | mainly `restaurant_settings` |
+
+- All 5 keys exist in the backend list; all 3 saved Owner logins have all 5. React checks none of `employee`, `table_management`, `printer_management`, `delivery_management`.
+- The pages behind the links are login-only (C-10 / BUG-720). Three links open the same `/settings` page (H-2).
+
+Owner decision:
+1. **Each Settings item gets its own existing key:** Restaurant Setup `restaurant_settings`; Delivery Management `delivery_management`; Table Management `table_management`; Printers `printer_management`; Employee Management `employee`. The Settings section is shown if the user has **any** of these keys. No new key.
+2. **All Settings tabs:** Printers tab `printer_management`, Table Management tab `table_management`, Delivery Settings tab `delivery_management`; all other tabs `restaurant_settings`.
+
+Open, for the next agent to confirm with the owner:
+3. **Dashboard Display** (`/visibility/status-config`, no Flutter key): a) `restaurant_settings` (recommended) b) new key `dashboard_display`.
+4. **Missing key:** a) hide the sidebar item / tab; the page itself is protected in C-10 (recommended) b) show disabled with a "No permission" message.
+5. **"Also need to check if mor..."** — owner's message was cut off. Agent's reading: check whether more Settings items or tabs need their own key. Candidates to investigate and present: the other 10 All Settings tabs (for example Discount Types, Payment Methods, Cancellation Reasons, Tax & GST, Service Charge), the separate `/local-printer-setup` page (G-54), and Flutter keys in section 5.5 not yet mapped (`coupon`). Confirm the reading with the owner first.
+
+Risk: roles with `restaurant_settings` but without the other keys lose Employees, Tables, Printers or Delivery (matches Flutter). Roles with those keys but without `restaurant_settings` gain them. Hiding links does not protect the pages (C-10).

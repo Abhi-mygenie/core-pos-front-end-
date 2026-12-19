@@ -81,6 +81,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-03 frozen: questions Q-6 and Q-7 added. No new key. |
 | 2026-12-18 | C-03 confirmations: one-release `bill` OR `clear_payment` changeover; label "Collect payment". |
 | 2026-12-18 | C-02 frozen: one key `printer` for every print; Q-8 (one-time grant from `print_icon`) and Q-9 added. No new key. |
+| 2026-12-18 | C-09 partly frozen: Settings items on their own existing keys (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`). No new key, no backend ask yet. |
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |

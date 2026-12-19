@@ -1,7 +1,7 @@
 # Session handover — CR-071 role gating freeze (2026-12-18)
 
 **Read first:** `memory/handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (the method). This file says where the session stopped.
-**Handover for the next agent:** `memory/handover/CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md`. Freeze the open questions OQ-1 to OQ-10 with the owner first, then C-09.
+**Handover for the next agent:** `memory/handover/CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md`. Freeze the open questions OQ-1 to OQ-13 with the owner first, then C-10.
 **Role:** INVESTIGATION. Documentation only. No app code has been changed for CR-071. Do not plan, intake or implement until the owner freezes the whole report.
 
 ## Branch
@@ -16,6 +16,7 @@
 | N-01 | Day lock for orders, expenses, purchases, credit: locks when backend says the day is closed, else at next business-day start (default 6 am IST). Blocks edit, delete, back-dated add. Support-only override. New keys `expense_edit`, `expense_delete`. |
 | C-02 | One key `printer` for every print (KOT, bill, payment-screen Print Bill, report reprint). `printer` OR `print_icon` for one release. Aggregator and auto prints unchanged. |
 | C-04 | Table view and order view use the same gate per button: `order_cancel`, `clear_payment`, `printer`. Card tap not gated; payment-screen collect needs `clear_payment`. BUG-721 widened. |
+| C-09 (partly) | Settings items on their own existing keys (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown with any; All Settings tabs Printers / Tables / Delivery on their own key. Open: Dashboard Display key, missing-key behaviour, check for more items (OQ-11 to OQ-13). |
 | C-08 | `role_name` on order APIs: `Manager` if the list contains `Manager`, else `Waiter`, one shared rule for every caller. Billing and other types get `Waiter`. Backend to reconfirm (Q-12). |
 | C-07 | The 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions stay open. Unused `canCustomerManage` line removed. |
 | C-06 | No change now. `order_edit_access` check stays (CR-489); form gets both keys through BUG-766; `swiggy_zomato_price` Flutter only. Owner-role grant open. |
@@ -39,10 +40,10 @@
 - N-01 device clock until server time; one-time grant of new keys vs manual role setup; names of the agent-chosen new keys.
 
 ## Per-item review pages — DONE 2026-12-18
-Pages for P-1, C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, N-01, N-03, N-02 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
+Pages for P-1, C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, N-01, N-03, N-02 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
 
 ## Next item
-First the open questions OQ-1 to OQ-10 (see `CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md`), one per turn. Then C-09 — sidebar children are not checked (Settings children: Employees, Tables, Printers, Delivery). Follow the process note, one item per turn.
+First the open questions OQ-1 to OQ-13 (see `CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md`), one per turn. Then C-10 (sidebar and routes disagree, BUG-720). Old line kept for history: C-09 — sidebar children are not checked (Settings children: Employees, Tables, Printers, Delivery). Follow the process note, one item per turn.
 
 ## Review pages (public, remove before production deploy)
 `<REACT_APP_BACKEND_URL>/CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html`, `<REACT_APP_BACKEND_URL>/CR-071_BACKEND_BRIEF_2026_12_18.html` and one page per item `<REACT_APP_BACKEND_URL>/CR-071_<ID>_2026_12_18.html`. Rebuild with `python3 /app/memory/investigations/build_cr071_html.py` (needs `pip install markdown`).

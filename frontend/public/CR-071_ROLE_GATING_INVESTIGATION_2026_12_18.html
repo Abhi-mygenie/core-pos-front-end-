@@ -73,6 +73,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-07-customer_management-computed-and-never-used-frozen-2026-12-18">C-07: customer_management computed and never used — FROZEN 2026-12-18</a></li>
 <li><a href="#n-03-one-key-per-report-in-insights-and-daily-report-parked-2026-12-18">N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18</a></li>
 <li><a href="#c-08-api-role_name-parameter-frozen-2026-12-18">C-08: API role_name parameter — FROZEN 2026-12-18</a></li>
+<li><a href="#c-09-settings-sidebar-children-not-checked-partly-frozen-2026-12-18">C-09: Settings sidebar children not checked — PARTLY FROZEN 2026-12-18</a></li>
 </ul>
 </li>
 </ul>
@@ -82,7 +83,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; N-02, N-03 parked; C-09 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 partly frozen; N-02, N-03 parked; C-10 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -360,10 +361,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>FROZEN 2026-12-18</strong> (backend reconfirm)</td>
 </tr>
 <tr>
-<td>C-09</td>
+<td><a href="CR-071_C-09_2026_12_18.html">C-09</a></td>
 <td>Sidebar children not checked</td>
-<td>—</td>
-<td>Pending</td>
+<td>Each Settings item gets its own existing key (<code>restaurant_settings</code>, <code>delivery_management</code>, <code>table_management</code>, <code>printer_management</code>, <code>employee</code>); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key, other tabs <code>restaurant_settings</code>. Open: Dashboard Display key, missing-key behaviour, check for more items.</td>
+<td><strong>PARTLY FROZEN 2026-12-18</strong> (3 open)</td>
 </tr>
 <tr>
 <td>C-10</td>
@@ -924,7 +925,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Employee management</td>
 <td>Sidebar child under Settings (parent key only). Route <code>/employees</code> login-only.</td>
 <td class="miss">❌</td>
-<td>Sidebar child + route guard</td>
+<td>Sidebar child + route guard. <strong>Sidebar part frozen in C-09</strong></td>
 <td>Hide + Redirect</td>
 <td>BUG-720 (PII)</td>
 </tr>
@@ -984,7 +985,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Delivery management</td>
 <td>Sidebar child, not checked. Route login-only.</td>
 <td class="miss">❌</td>
-<td>Sidebar child + route guard</td>
+<td>Sidebar child + route guard. <strong>Sidebar part frozen in C-09</strong></td>
 <td>Hide + Redirect</td>
 <td>—</td>
 </tr>
@@ -994,7 +995,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Printer management</td>
 <td>Sidebar child "Printers", not checked. <code>/local-printer-setup</code> login-only.</td>
 <td class="miss">❌</td>
-<td>Sidebar child + route guard + Printers tile inside Settings</td>
+<td>Sidebar child + route guard + Printers tile inside Settings. <strong>Sidebar and tab frozen in C-09</strong></td>
 <td>Hide + Redirect</td>
 <td>—</td>
 </tr>
@@ -1004,7 +1005,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Table management</td>
 <td>Sidebar child, not checked. Lives inside <code>/settings</code>.</td>
 <td class="miss">❌</td>
-<td>Sidebar child + Table Management tile inside Settings</td>
+<td>Sidebar child + Table Management tile inside Settings. <strong>Frozen in C-09</strong></td>
 <td>Hide</td>
 <td>CR-060</td>
 </tr>
@@ -3038,4 +3039,65 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 3. <strong>Dispatch</strong> (BUG-628) moves to the same rule.
 4. <strong>Backend to reconfirm</strong> (brief Q-12): only <code>Manager</code> / <code>Waiter</code> are expected, and what happens today with <code>Billing</code>, <code>STATION</code>, <code>Delivery</code>, <code>Buffet</code>.
 5. Not a permission key; no new key.</p>
-<p>Risk: Billing / Delivery / STATION / Buffet users without <code>Manager</code> will see only their own orders, as in Flutter. Roles must be checked before release.</p></main></div></body></html>
+<p>Risk: Billing / Delivery / STATION / Buffet users without <code>Manager</code> will see only their own orders, as in Flutter. Roles must be checked before release.</p>
+<h3 id="c-09-settings-sidebar-children-not-checked-partly-frozen-2026-12-18">C-09: Settings sidebar children not checked — PARTLY FROZEN 2026-12-18</h3>
+<p>Findings (<code>Sidebar.jsx</code> L41-52, L113-125, L364-367; <code>SettingsPanel.jsx</code> L21-33; <code>App.js</code> L242-261):
+- The whole Settings section is gated on <code>restaurant_settings</code>. Its children are not checked.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item under Settings</th>
+<th>Opens</th>
+<th>Flutter key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Restaurant Setup</td>
+<td><code>/restaurant-settings</code></td>
+<td><code>restaurant_settings</code></td>
+</tr>
+<tr>
+<td>Delivery Management</td>
+<td><code>/delivery-management</code></td>
+<td><code>delivery_management</code></td>
+</tr>
+<tr>
+<td>Table Management</td>
+<td><code>/settings</code> (Table Management tab)</td>
+<td><code>table_management</code></td>
+</tr>
+<tr>
+<td>Printers</td>
+<td><code>/settings</code> (Printers tab)</td>
+<td><code>printer_management</code></td>
+</tr>
+<tr>
+<td>Employee Management</td>
+<td><code>/employees</code></td>
+<td><code>employee</code></td>
+</tr>
+<tr>
+<td>Dashboard Display</td>
+<td><code>/visibility/status-config</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>All Settings</td>
+<td><code>/settings</code>, 13 tabs: Restaurant Info, Operating Hours, Tax &amp; GST, Payment Methods, Discount Types, Printers, Cancellation Reasons, Table Management, Delivery Settings, General Settings, Service Charge, Order Alerts, Test Notifications</td>
+<td>mainly <code>restaurant_settings</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>All 5 keys exist in the backend list; all 3 saved Owner logins have all 5. React checks none of <code>employee</code>, <code>table_management</code>, <code>printer_management</code>, <code>delivery_management</code>.</li>
+<li>The pages behind the links are login-only (C-10 / BUG-720). Three links open the same <code>/settings</code> page (H-2).</li>
+</ul>
+<p>Owner decision:
+1. <strong>Each Settings item gets its own existing key:</strong> Restaurant Setup <code>restaurant_settings</code>; Delivery Management <code>delivery_management</code>; Table Management <code>table_management</code>; Printers <code>printer_management</code>; Employee Management <code>employee</code>. The Settings section is shown if the user has <strong>any</strong> of these keys. No new key.
+2. <strong>All Settings tabs:</strong> Printers tab <code>printer_management</code>, Table Management tab <code>table_management</code>, Delivery Settings tab <code>delivery_management</code>; all other tabs <code>restaurant_settings</code>.</p>
+<p>Open, for the next agent to confirm with the owner:
+3. <strong>Dashboard Display</strong> (<code>/visibility/status-config</code>, no Flutter key): a) <code>restaurant_settings</code> (recommended) b) new key <code>dashboard_display</code>.
+4. <strong>Missing key:</strong> a) hide the sidebar item / tab; the page itself is protected in C-10 (recommended) b) show disabled with a "No permission" message.
+5. <strong>"Also need to check if mor..."</strong> — owner's message was cut off. Agent's reading: check whether more Settings items or tabs need their own key. Candidates to investigate and present: the other 10 All Settings tabs (for example Discount Types, Payment Methods, Cancellation Reasons, Tax &amp; GST, Service Charge), the separate <code>/local-printer-setup</code> page (G-54), and Flutter keys in section 5.5 not yet mapped (<code>coupon</code>). Confirm the reading with the owner first.</p>
+<p>Risk: roles with <code>restaurant_settings</code> but without the other keys lose Employees, Tables, Printers or Delivery (matches Flutter). Roles with those keys but without <code>restaurant_settings</code> gain them. Hiding links does not protect the pages (C-10).</p></main></div></body></html>

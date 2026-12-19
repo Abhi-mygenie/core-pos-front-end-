@@ -4,7 +4,7 @@
 **Role:** INVESTIGATION (Role 6 in `memory/control/AGENT_PROMPT_ALPHA.md`). Documentation only. **No app code changes. No planning, no intake.**
 **Branch:** `20261218_054317` on `Abhi-mygenie/core-pos-front-end-`. Work and push only on this branch.
 
-**Your first job is NOT C-09.** First go through the open questions for P-1, C-01 to C-08, N-01 to N-03 (section 4 of this file) with the owner, **one question per turn**, and freeze each one. Only when every question in section 4 is frozen, parked or dropped by the owner do you move to C-09.
+**Your first job:** go through the open questions in section 4 of this file with the owner, **one question per turn**, and freeze each one: first OQ-1 to OQ-10 (P-1, C-01 to C-08, N-01 to N-03), then OQ-11 to OQ-13 (C-09, which is partly frozen). Only when every question in section 4 is frozen, parked or dropped by the owner do you move to **C-10**.
 
 ---
 
@@ -37,6 +37,7 @@ Before you start, summarise your understanding to the owner and wait for approva
 | C-05 | Keys and spelling from the backend. Ready buttons (order + per item) need `Ready`; Serve buttons need `serve`; hide when missing. Aggregator Ready unchanged. Backend counts and renames lowercase `ready` / `loyalty` roles (Q-10). | `CR-071_C-05_2026_12_18.html` |
 | C-06 | No React change. `order_edit_access` check (CR-489) stays; form gets `order_edit_access` and `swiggy_zomato_price` via BUG-766. `swiggy_zomato_price` Flutter only. | `CR-071_C-06_2026_12_18.html` |
 | C-07 | The 4 Customer Intelligence reports (Customer Intelligence, Guest vs Registered, and both Beta) need `report` + `customer_management`; hide + redirect. Order-screen customer actions stay open (as Flutter). Unused `canCustomerManage` line (`OrderEntry.jsx` L360) removed when coding. A future customer edit in these reports gets a new key. | `CR-071_C-07_2026_12_18.html` |
+| C-09 (partly) | Each Settings item on its own existing key: Restaurant Setup `restaurant_settings`, Delivery Management `delivery_management`, Table Management `table_management`, Printers `printer_management`, Employee Management `employee`; section shown if the user has any. All Settings tabs: Printers / Table Management / Delivery Settings follow their own key, the rest `restaurant_settings`. 3 points open (OQ-11 to OQ-13). | `CR-071_C-09_2026_12_18.html` |
 | C-08 | `role_name` on order APIs: `Manager` if the list contains `Manager`, else `Waiter`, one shared rule for every caller; no silent `Manager` fallback. Billing / STATION / Delivery / Buffet get `Waiter` unless they hold `Manager`. Dispatch (BUG-628) moves to this rule. Backend to reconfirm (Q-12). | `CR-071_C-08_2026_12_18.html` |
 
 Parked: **N-02** (add / edit / delete actions inside back-office screens; needs a second inventory pass) and **N-03** (one key per report in Insights and Daily Report; later investigation).
@@ -73,6 +74,9 @@ When every question in section 4 is closed, tell the owner, then start **C-09** 
 | OQ-7 | C-01, N-01 | Names of the 6 new keys (`day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`) were chosen by the agent. | Open. | a) Keep names b) Owner renames |
 | OQ-8 | C-08 | Backend reconfirmation of accepted `role_name` values (Q-12). Owner question only if the backend answer differs from the frozen rule. Brief Q-2 asks the same thing from an earlier draft. | Waiting on backend. | Ask owner: a) Merge Q-2 into Q-12 in the brief b) Keep both |
 | OQ-9 | C-05 | Brief Q-5 ("are `Ready` and `Loyalty` the final strings?") overlaps Q-10 (count and rename lowercase roles). | Both in the brief. | a) Keep Q-5 as the confirmation, Q-10 as the action b) Merge |
+| OQ-11 | C-09 | Dashboard Display (`/visibility/status-config`) has no Flutter key. Which key? | Open. | a) `restaurant_settings` b) New key `dashboard_display` |
+| OQ-12 | C-09 | A user without the key for a Settings item or tab: what do they see? (The page itself is protected in C-10.) | Open. | a) Item / tab hidden b) Shown disabled with "No permission" |
+| OQ-13 | C-09 | Owner's message "also need to check if mor..." was cut off. Agent's reading: check whether more Settings items or tabs need their own key. Confirm the reading, then investigate the other 10 All Settings tabs (Restaurant Info, Operating Hours, Tax & GST, Payment Methods, Discount Types, Cancellation Reasons, General Settings, Service Charge, Order Alerts, Test Notifications), `/local-printer-setup` (G-54) and unmapped Flutter section 5.5 keys (`coupon`), and present them one turn at a time. | Open. | a) Reading correct, investigate b) Owner meant something else |
 | OQ-10 | N-02, N-03 | Parked notes: confirm they stay parked until after C-14 and sections 5-9. | Parked. | a) Keep parked until after C-14 b) Take earlier |
 
 Waiting on the backend (no owner action unless an answer conflicts with a frozen rule): Q-1 (server-side enforcement), Q-2 / Q-12 (`role_name`), Q-3 (`gst_status` type), Q-4 (`order_edit_access` in every catalog), Q-5 / Q-10 (`Ready` / `Loyalty` spelling and rename), Q-6 (`clear_payment` grant), Q-7 (collect APIs check `clear_payment`), Q-8 (`printer` grant), Q-9 (print APIs check `printer`), Q-11 (ready / serve APIs check `Ready` / `serve`).
@@ -115,4 +119,5 @@ Then:
 - **Review pages are public** in `frontend/public/` and ship with any deploy. Remove all `CR-071_*` files there before a production deploy or when the review ends.
 - **Do not call the testing agent.** Documentation only.
 - **After the whole document is frozen:** update the CR-071 registry entry, then INTAKE re-scopes CR-071, then PLANNING Gate 2. Risk is CRITICAL, so no planning skip.
-- After the open-questions round: C-09 (sidebar children not checked: Settings children Employees, Tables, Printers, Delivery each have their own Flutter key), then C-10 to C-14, then report sections 5 to 9.
+- After the open-questions round: C-10 (sidebar and routes disagree; hidden link, open URL — BUG-720; it also protects the C-09 pages), then C-11 to C-14, then report sections 5 to 9.
+- C-09 sidebar items must be checked together with C-10 route guards: hiding a link does not protect the page.
