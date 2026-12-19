@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-14 to OD-17, OD-20, OD-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: OD-13, OD-18, OD-19, OD-22 and the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-20, OD-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: OD-18, OD-19, OD-22 and the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -144,7 +144,7 @@ Printer discussion brief for the owner's team: `backend_briefs/CR-071_PRINTER_TE
 | G-19 | `delivery_man` | With `delivery_assign` Yes, show only orders assigned to this employee | Not checked. No filtering by employee. | ❌ | When `deliveryAssign` is on and the user has `delivery_man`, show only delivery orders where rider = this employee | Filter list | CR-579 (related idea) |
 | G-20 | `show_online_order` | With `delivery_assign` Yes, also see unassigned online orders | Not checked | ❌ | Applies with G-19 | Filter list | — |
 | G-21 | `assign_online_order` | With `delivery_assign` Yes, needed to edit / collect a delivery order | Not checked. Assign / Dispatch buttons open (`OrderCard` L1197-1271, `TableCard` L595-710). | ❌ | When `deliveryAssign` is on: edit, collect and assign-rider on a delivery order need this key | Hide | — |
-| G-22 | `table_view` | Fetch table list and live table updates | Not checked | ❌ | Table view toggle and table grid need `table_view`; without it the user gets order view only (OD-13) | Hide toggle | — |
+| G-22 | `table_view` | Fetch table list and live table updates | Not checked | ❌ | Table view toggle and table grid need `table_view`; without it the user gets order view only (OD-13) | Hide toggle | — **OD-13 decided (2026-12-19): no change this phase; view managed from Dashboard Display; revisit in N-05** |
 | G-23 | `order_unpaid` | Unpaid actions on paid / tab / room | `AllOrdersReportPage.jsx` L607; `OrderReportBetaPage.jsx` L790; `RoomOrdersReportPage.jsx` L385; `CreditCustomerDetailSheet.jsx` L224 | ✅ | Keep | Hide (as today) | CR-515, CR-526 |
 | G-24 | `update_payment` | Change payment on a paid order | `AllOrdersReportPage.jsx` L606; `OrderReportBetaPage.jsx` L780 | ✅ | Keep | Hide (as today) | CR-515 |
 | G-25 | `print_icon` | Extra print icon on scheduled orders only | Used as the gate for all printing (C-02) | 🟡 | See G-28 and OD-02 | — | CR-515, BUG-711 |
@@ -454,7 +454,7 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 | **OD-10** | Cancel blocked when a payment link was sent or the order is a child | a) Copy b) Skip | a **Decided 2026-12-19 (owner): a. Copy the rule: cancel is blocked while a payment link is pending and for child orders. Needs the backend to expose a "payment link sent" flag and a child-order flag on the order (brief Q-14).** |
 | **OD-11** | Unconfirmed orders without `confirm_order` | a) Hidden b) Visible, buttons hidden | b **PENDING 2026-12-19: the owner will ask the backend and the Flutter POS team how unconfirmed orders and `confirm_order` should be handled (brief Q-16). Not decided.** |
 | **OD-12** | Transfer table: Flutter disables, React hides | a) Keep hide b) Disable | a **Decided 2026-12-19 (owner): a. Keep hiding the Transfer Table button without `transfer_table`; deliberate difference from Flutter (which disables it). No code change.** |
-| **OD-13** | No `table_view` | a) Order view only b) Ignore the key | a |
+| **OD-13** | No `table_view` | a) Order view only b) Ignore the key | a **Decided 2026-12-19 (owner): b for this phase. `table_view` is not gated in React. The Table / Order view is managed from Dashboard Display (device-local); no change now. To be revisited in N-05 (move to server-side settings, gating in its phase two).** |
 | **OD-14** | No `aggregator`: also stop loading aggregator orders? | a) Yes b) Hide the setup screen only | a. **Decided in C-11: orders are not loaded or shown without `aggregator`; the setup page uses `restaurant_settings`.** |
 | **OD-15** | `customer_management` and `virtual_wallet` in order entry | a) Gate customer add/edit and wallet b) Leave open | a. **Decided in C-07: b (leave open); wallet later with Loyalty** |
 | **OD-16** | `serve` key (not in Flutter doc) gates the Serve button | a) Yes b) No | a. **Decided in C-05: a** |
@@ -1002,7 +1002,7 @@ Inventory as found in `StatusConfigPage.jsx` and `utils/orderEntryPrefs.js` (bro
 
 Questions for the phase-two work, not asked now: which of these are per restaurant, per device or per user; who may change each (a key per group, or `restaurant_settings`); the backend fields needed; migration of values already on devices. The order-taking rules affect staff on a shared tablet today.
 
-Related: C-09 (Dashboard Display open to everyone), OQ-11.
+Related: C-09 (Dashboard Display open to everyone), OQ-11. OD-13 (2026-12-19): the Table / Order view is also managed from Dashboard Display, so `table_view` stays ungated this phase and is looked at again in this note's phase two.
 
 ### C-08: API `role_name` parameter — confirmation 2026-12-19 (rule changed)
 

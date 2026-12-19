@@ -102,7 +102,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-14 to OD-17, OD-20, OD-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: OD-13, OD-18, OD-19, OD-22 and the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-20, OD-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: OD-18, OD-19, OD-22 and the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -674,7 +674,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td class="miss">❌</td>
 <td>Table view toggle and table grid need <code>table_view</code>; without it the user gets order view only (OD-13)</td>
 <td>Hide toggle</td>
-<td>—</td>
+<td>— <strong>OD-13 decided (2026-12-19): no change this phase; view managed from Dashboard Display; revisit in N-05</strong></td>
 </tr>
 <tr>
 <td>G-23</td>
@@ -2180,7 +2180,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-13</strong></td>
 <td>No <code>table_view</code></td>
 <td>a) Order view only b) Ignore the key</td>
-<td>a</td>
+<td>a <strong>Decided 2026-12-19 (owner): b for this phase. <code>table_view</code> is not gated in React. The Table / Order view is managed from Dashboard Display (device-local); no change now. To be revisited in N-05 (move to server-side settings, gating in its phase two).</strong></td>
 </tr>
 <tr>
 <td><strong>OD-14</strong></td>
@@ -3300,7 +3300,7 @@ OD-19 (Billing / prepaid landing) stays as in section 5.9; no billing screen exi
 </tbody>
 </table></div>
 <p>Questions for the phase-two work, not asked now: which of these are per restaurant, per device or per user; who may change each (a key per group, or <code>restaurant_settings</code>); the backend fields needed; migration of values already on devices. The order-taking rules affect staff on a shared tablet today.</p>
-<p>Related: C-09 (Dashboard Display open to everyone), OQ-11.</p>
+<p>Related: C-09 (Dashboard Display open to everyone), OQ-11. OD-13 (2026-12-19): the Table / Order view is also managed from Dashboard Display, so <code>table_view</code> stays ungated this phase and is looked at again in this note's phase two.</p>
 <h3 id="c-08-api-role_name-parameter-confirmation-2026-12-19-rule-changed">C-08: API <code>role_name</code> parameter — confirmation 2026-12-19 (rule changed)</h3>
 <p>Open question OQ-8. The owner reported that <strong>the backend accepts all 6 role types</strong> (<code>STATION</code>, <code>Waiter</code>, <code>Manager</code>, <code>Billing</code>, <code>Buffet</code>, <code>Delivery</code>). That differs from the frozen rule (only <code>Manager</code> and <code>Waiter</code>), so the owner was asked again and chose <strong>option b</strong>.</p>
 <p>New decision:
