@@ -33,6 +33,7 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
+- G-26 decided 2026-12-19 (a): the WhatsApp payment-link button needs the restaurant setting AND `whatsapp_icon` (order card and Orders (Beta) modal); no new key; Q-15 asks the backend to confirm the key.
 - OD-10 decided 2026-12-19 (a): cancel blocked when a payment link was sent or the order is a child order; the backend must expose both flags (Q-14).
 - OD-08 (2026-12-19): React will apply `category_ids` (decided). What an empty list means is OPEN: the owner believes the backend auto-fills all categories and unneeded ones are removed, and will confirm with the backend (brief Q-13).
 - 2026-12-19: owner confirmed only the open printer points (OD-07, OD-09, Q-P3 to Q-P6) are held; frozen printer gates stay in the release.

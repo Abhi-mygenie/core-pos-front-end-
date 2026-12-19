@@ -146,7 +146,7 @@ Backend brief: `backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md` ([op
 | G-23 | `order_unpaid` | Unpaid actions on paid / tab / room | `AllOrdersReportPage.jsx` L607; `OrderReportBetaPage.jsx` L790; `RoomOrdersReportPage.jsx` L385; `CreditCustomerDetailSheet.jsx` L224 | ✅ | Keep | Hide (as today) | CR-515, CR-526 |
 | G-24 | `update_payment` | Change payment on a paid order | `AllOrdersReportPage.jsx` L606; `OrderReportBetaPage.jsx` L780 | ✅ | Keep | Hide (as today) | CR-515 |
 | G-25 | `print_icon` | Extra print icon on scheduled orders only | Used as the gate for all printing (C-02) | 🟡 | See G-28 and OD-02 | — | CR-515, BUG-711 |
-| G-26 | `whatsapp_icon` | WhatsApp share on the order card | Not checked. Button gated only by `settings.whatsappMessage` (`OrderCard.jsx` L149, L1128). | ❌ | Require `whatsapp_icon` in addition to the setting | Hide | CR-017 |
+| G-26 | `whatsapp_icon` | WhatsApp share on the order card | Not checked. Button gated only by `settings.whatsappMessage` (`OrderCard.jsx` L149, L1128). | ❌ | Require `whatsapp_icon` in addition to the setting | Hide | CR-017 **Decided 2026-12-19 (owner): a. Sending a payment link is a right: the button (order card and Orders (Beta) modal) needs the setting AND `whatsapp_icon`, hidden when missing. No new key. Risk: roles without `whatsapp_icon` lose the button; backend to confirm the key (Q-15).** |
 | G-27 | `BAR` | KDS label "Making" | No KDS | ➖ | None | — | — |
 
 ### 5.3 Money, print and discount (4)

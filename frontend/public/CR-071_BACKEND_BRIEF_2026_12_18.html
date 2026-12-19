@@ -278,6 +278,11 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>OD-10 (owner, 2026-12-19): React will block cancel when a payment link was sent or the order is a child order, as Flutter does. React found no such field in the order data today.</td>
 </tr>
 <tr>
+<td>Q-15</td>
+<td>Is <code>whatsapp_icon</code> in every role catalog? How many roles hold it today?</td>
+<td>G-26 (owner, 2026-12-19): React will require <code>whatsapp_icon</code> (plus the restaurant setting) to show the WhatsApp payment-link button. Roles without it lose the button.</td>
+</tr>
+<tr>
 <td>Q-5</td>
 <td><em>(Dropped 2026-12-19, OQ-9: <code>Ready</code> and <code>Loyalty</code> are the backend's own keys, already used by Flutter. Nothing to confirm. See Q-10.)</em></td>
 <td></td>
@@ -325,6 +330,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>2026-12-18</td>
 <td>C-06 frozen: no change now. <code>order_edit_access</code> stays as built; <code>swiggy_zomato_price</code> Flutter only. Q-4 grant open. No new key.</td>
+</tr>
+<tr>
+<td>2026-12-19</td>
+<td>G-26 decided: the WhatsApp payment-link button needs <code>whatsapp_icon</code>. New question Q-15.</td>
 </tr>
 <tr>
 <td>2026-12-19</td>
