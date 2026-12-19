@@ -83,6 +83,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#n-05-move-the-local-dashboard-settings-to-server-side-settings-parked-2026-12-19">N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19</a></li>
 <li><a href="#c-08-api-role_name-parameter-confirmation-2026-12-19-rule-changed">C-08: API role_name parameter — confirmation 2026-12-19 (rule changed)</a></li>
 <li><a href="#c-08-api-role_name-parameter-frozen-2026-12-18">C-08: API role_name parameter — FROZEN 2026-12-18</a></li>
+<li><a href="#c-09-missing-key-behaviour-confirmation-2026-12-19">C-09: missing key behaviour — confirmation 2026-12-19</a></li>
 <li><a href="#c-09-dashboard-display-confirmation-2026-12-19">C-09: Dashboard Display — confirmation 2026-12-19</a></li>
 <li><a href="#c-09-settings-sidebar-children-not-checked-partly-frozen-2026-12-18">C-09: Settings sidebar children not checked — PARTLY FROZEN 2026-12-18</a></li>
 </ul>
@@ -374,8 +375,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td><a href="CR-071_C-09_2026_12_18.html">C-09</a></td>
 <td>Sidebar children not checked</td>
-<td>Each Settings item gets its own existing key (<code>restaurant_settings</code>, <code>delivery_management</code>, <code>table_management</code>, <code>printer_management</code>, <code>employee</code>); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key, other tabs <code>restaurant_settings</code>. Dashboard Display: no key, visible to every logged-in user (device-local, OQ-11; server-side move is note N-05). Open: missing-key behaviour, check for more items.</td>
-<td><strong>PARTLY FROZEN 2026-12-18</strong> (2 open)</td>
+<td>Each Settings item gets its own existing key (<code>restaurant_settings</code>, <code>delivery_management</code>, <code>table_management</code>, <code>printer_management</code>, <code>employee</code>); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key, other tabs <code>restaurant_settings</code>. Dashboard Display: no key, visible to every logged-in user (device-local, OQ-11; server-side move is note N-05). Missing key: hide the item / tab (OQ-12). Open: check for more items.</td>
+<td><strong>PARTLY FROZEN 2026-12-18</strong> (1 open)</td>
 </tr>
 <tr>
 <td>C-10</td>
@@ -3199,6 +3200,8 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 4. <strong>Backend to reconfirm</strong> (brief Q-12): only <code>Manager</code> / <code>Waiter</code> are expected, and what happens today with <code>Billing</code>, <code>STATION</code>, <code>Delivery</code>, <code>Buffet</code>.
 5. Not a permission key; no new key.</p>
 <p>Risk: Billing / Delivery / STATION / Buffet users without <code>Manager</code> will see only their own orders, as in Flutter. Roles must be checked before release.</p>
+<h3 id="c-09-missing-key-behaviour-confirmation-2026-12-19">C-09: missing key behaviour — confirmation 2026-12-19</h3>
+<p>Open question OQ-12, answered by the owner: <strong>option a, hide.</strong> A user without the key for a Settings item or an All Settings tab does not see it. Example: without <code>printer_management</code>, the Printers item and the Printers tab are not shown. The page itself is protected by redirect in C-10 (typing the address does not open it). Same behaviour as Ready / Serve (C-05) and the Customer Intelligence reports (C-07). No "No permission" disabled state.</p>
 <h3 id="c-09-dashboard-display-confirmation-2026-12-19">C-09: Dashboard Display — confirmation 2026-12-19</h3>
 <p>Open question OQ-11, answered by the owner: <strong>no key. Dashboard Display is visible to every logged-in user</strong>, because it is a local screen configuration that does not affect other users. The agent recommended this instead of <code>restaurant_settings</code> or a new <code>dashboard_display</code> key, and the owner confirmed it.</p>
 <p>Checked in code: <code>StatusConfigPage.jsx</code> saves to the browser's local storage on that device (L575-583) and then refreshes the station panel; nothing it saves goes to the backend. Caveat: the page also holds order-taking rules (customer name / phone required for walk-in, dine-in and takeaway, room ID upload, weight prompt, order taking, QSR mode); they are device-local too, so another user on the same tablet is affected.</p>
@@ -3261,6 +3264,6 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 2. <strong>All Settings tabs:</strong> Printers tab <code>printer_management</code>, Table Management tab <code>table_management</code>, Delivery Settings tab <code>delivery_management</code>; all other tabs <code>restaurant_settings</code>.</p>
 <p>Open, for the next agent to confirm with the owner:
 3. <strong>Dashboard Display</strong> (<code>/visibility/status-config</code>, no Flutter key): a) <code>restaurant_settings</code> (recommended) b) new key <code>dashboard_display</code>.
-4. <strong>Missing key:</strong> a) hide the sidebar item / tab; the page itself is protected in C-10 (recommended) b) show disabled with a "No permission" message.
+4. <strong>Missing key:</strong> ~~a) hide / b) disabled~~ — <strong>decided 2026-12-19 (OQ-12): a, hide</strong> the sidebar item / tab; the page itself is protected in C-10.
 5. <strong>"Also need to check if mor..."</strong> — owner's message was cut off. Agent's reading: check whether more Settings items or tabs need their own key. Candidates to investigate and present: the other 10 All Settings tabs (for example Discount Types, Payment Methods, Cancellation Reasons, Tax &amp; GST, Service Charge), the separate <code>/local-printer-setup</code> page (G-54), and Flutter keys in section 5.5 not yet mapped (<code>coupon</code>). Confirm the reading with the owner first.</p>
 <p>Risk: roles with <code>restaurant_settings</code> but without the other keys lose Employees, Tables, Printers or Delivery (matches Flutter). Roles with those keys but without <code>restaurant_settings</code> gain them. Hiding links does not protect the pages (C-10).</p></main></div></body></html>

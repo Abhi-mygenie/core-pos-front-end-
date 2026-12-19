@@ -85,6 +85,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | OQ-12 confirmed: a Settings item / tab without its key is hidden. No backend ask. |
 | 2026-12-19 | OQ-11 confirmed: Dashboard Display needs no key (device-local). N-05 parked: moving dashboard settings to the server is a separate CR; no backend ask now. |
 | 2026-12-19 | OQ-9 confirmed: use the backend's keys as they are. Q-5 dropped; Q-10 (count and rename lowercase `ready` / `loyalty` roles) stays. |
 | 2026-12-19 | OQ-8 confirmed: C-08 rule changed to the user's own role type for every caller; Q-2 merged into Q-12, which now asks how each of the 6 role types behaves on each API. |

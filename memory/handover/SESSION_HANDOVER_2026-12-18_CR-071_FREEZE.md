@@ -33,6 +33,7 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
+- C-09 / OQ-12 confirmed 2026-12-19: a Settings item or tab without its key is hidden (page protected by redirect in C-10).
 - C-09 / OQ-11 confirmed 2026-12-19: Dashboard Display needs no key, visible to every logged-in user (device-local). N-05 parked: move local dashboard settings to the server in a separate CR; gating in its phase two.
 - OQ-10 confirmed 2026-12-19: N-02, N-03, N-04 stay parked until after C-14 and report sections 5-9.
 - C-05 / OQ-9 confirmed 2026-12-19: backend keys used as they are; Q-5 dropped; Q-10 (count and rename lowercase `ready` / `loyalty` roles) stays.

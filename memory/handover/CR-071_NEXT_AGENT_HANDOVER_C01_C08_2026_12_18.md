@@ -4,7 +4,7 @@
 **Role:** INVESTIGATION (Role 6 in `memory/control/AGENT_PROMPT_ALPHA.md`). Documentation only. **No app code changes. No planning, no intake.**
 **Branch:** `20261218_054317` on `Abhi-mygenie/core-pos-front-end-`. Work and push only on this branch.
 
-**Progress:** OQ-1 to OQ-11 frozen 2026-12-19; next is OQ-12.
+**Progress:** OQ-1 to OQ-12 frozen 2026-12-19; next is OQ-13.
 
 **Your first job:** go through the open questions in section 4 of this file with the owner, **one question per turn**, and freeze each one: first OQ-1 to OQ-10 (P-1, C-01 to C-08, N-01 to N-03), then OQ-11 to OQ-13 (C-09, which is partly frozen). Only when every question in section 4 is frozen, parked or dropped by the owner do you move to **C-10**.
 
@@ -77,7 +77,7 @@ When every question in section 4 is closed, tell the owner, then start **C-09** 
 | OQ-8 | C-08 | Backend reconfirmation of accepted `role_name` values (Q-12). Owner question only if the backend answer differs from the frozen rule. Brief Q-2 asks the same thing from an earlier draft. | **FROZEN 2026-12-19 (owner).** Backend accepts all 6 types, so the owner chose option b: send the user's own role type. Q-2 merged into Q-12, which asks the backend how each type behaves. | Ask owner: a) Merge Q-2 into Q-12 in the brief b) Keep both |
 | OQ-9 | C-05 | Brief Q-5 ("are `Ready` and `Loyalty` the final strings?") overlaps Q-10 (count and rename lowercase roles). | **FROZEN 2026-12-19 (owner).** Use the backend's keys as they are. Q-5 dropped (no spelling question remains); Q-10 stays as the backend action (count and rename old lowercase roles). | a) Keep Q-5 as the confirmation, Q-10 as the action b) Merge |
 | OQ-11 | C-09 | Dashboard Display (`/visibility/status-config`) has no Flutter key. Which key? | **FROZEN 2026-12-19 (owner, option c).** No key: Dashboard Display is visible to every logged-in user (device-local, local storage). Parked note N-05: move these settings to the server in a separate CR later; gating decided in its phase two. | a) `restaurant_settings` b) New key `dashboard_display` c) no key (chosen) |
-| OQ-12 | C-09 | A user without the key for a Settings item or tab: what do they see? (The page itself is protected in C-10.) | Open. | a) Item / tab hidden b) Shown disabled with "No permission" |
+| OQ-12 | C-09 | A user without the key for a Settings item or tab: what do they see? (The page itself is protected in C-10.) | **FROZEN 2026-12-19 (a).** Hide the item / tab; page protected by redirect in C-10. | a) Item / tab hidden b) Shown disabled with "No permission" |
 | OQ-13 | C-09 | Owner's message "also need to check if mor..." was cut off. Agent's reading: check whether more Settings items or tabs need their own key. Confirm the reading, then investigate the other 10 All Settings tabs (Restaurant Info, Operating Hours, Tax & GST, Payment Methods, Discount Types, Cancellation Reasons, General Settings, Service Charge, Order Alerts, Test Notifications), `/local-printer-setup` (G-54) and unmapped Flutter section 5.5 keys (`coupon`), and present them one turn at a time. | Open. | a) Reading correct, investigate b) Owner meant something else |
 | OQ-10 | N-02, N-03 | Parked notes: confirm they stay parked until after C-14 and sections 5-9. | **FROZEN 2026-12-19 (a).** N-02, N-03 (and N-04) stay parked until after C-14 and report sections 5-9. | a) Keep parked until after C-14 b) Take earlier |
 

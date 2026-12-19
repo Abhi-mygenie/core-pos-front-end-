@@ -94,7 +94,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-06](CR-071_C-06_2026_12_18.html) | Role form missing keys | No change now. `order_edit_access` check stays (CR-489); the form gets both keys through BUG-766. `swiggy_zomato_price` is Flutter only for now. `order_edit_access`: no React change, form binds the backend key via BUG-766; backend confirms key and Owner / Manager grant (Q-4); owner confirmed 2026-12-19. | **FROZEN 2026-12-18** (OQ-1 confirmed 2026-12-19) |
 | [C-07](CR-071_C-07_2026_12_18.html) | `customer_management` unused | The 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions stay open (as Flutter). Unused line removed. Future customer edit in these reports gets a new key. Wallet and Loyalty later, together. | **FROZEN 2026-12-18** |
 | [C-08](CR-071_C-08_2026_12_18.html) | API `role_name` | **Changed 2026-12-19 (OQ-8):** one shared rule for every caller sends the user's own role type (`Manager`, `Waiter`, `Billing`, `STATION`, `Delivery`, `Buffet`); the backend accepts all 6. Backend to describe what each type returns (Q-12). *(Earlier rule, superseded: `Manager` else `Waiter`, as Flutter.)* | **FROZEN 2026-12-18**, changed 2026-12-19 (backend behaviour question open) |
-| [C-09](CR-071_C-09_2026_12_18.html) | Sidebar children not checked | Each Settings item gets its own existing key (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key, other tabs `restaurant_settings`. Dashboard Display: no key, visible to every logged-in user (device-local, OQ-11; server-side move is note N-05). Open: missing-key behaviour, check for more items. | **PARTLY FROZEN 2026-12-18** (2 open) |
+| [C-09](CR-071_C-09_2026_12_18.html) | Sidebar children not checked | Each Settings item gets its own existing key (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key, other tabs `restaurant_settings`. Dashboard Display: no key, visible to every logged-in user (device-local, OQ-11; server-side move is note N-05). Missing key: hide the item / tab (OQ-12). Open: check for more items. | **PARTLY FROZEN 2026-12-18** (1 open) |
 | C-10 | Sidebar and routes disagree | — | Pending |
 | C-11 | Aggregator ungated | — | Pending |
 | C-12 | Empty `search_by` | — | Pending |
@@ -941,6 +941,10 @@ Owner decision (**points 1 and 2 superseded 2026-12-19, see the confirmation blo
 
 Risk: Billing / Delivery / STATION / Buffet users without `Manager` will see only their own orders, as in Flutter. Roles must be checked before release.
 
+### C-09: missing key behaviour — confirmation 2026-12-19
+
+Open question OQ-12, answered by the owner: **option a, hide.** A user without the key for a Settings item or an All Settings tab does not see it. Example: without `printer_management`, the Printers item and the Printers tab are not shown. The page itself is protected by redirect in C-10 (typing the address does not open it). Same behaviour as Ready / Serve (C-05) and the Customer Intelligence reports (C-07). No "No permission" disabled state.
+
 ### C-09: Dashboard Display — confirmation 2026-12-19
 
 Open question OQ-11, answered by the owner: **no key. Dashboard Display is visible to every logged-in user**, because it is a local screen configuration that does not affect other users. The agent recommended this instead of `restaurant_settings` or a new `dashboard_display` key, and the owner confirmed it.
@@ -973,7 +977,7 @@ Owner decision:
 
 Open, for the next agent to confirm with the owner:
 3. **Dashboard Display** (`/visibility/status-config`, no Flutter key): a) `restaurant_settings` (recommended) b) new key `dashboard_display`.
-4. **Missing key:** a) hide the sidebar item / tab; the page itself is protected in C-10 (recommended) b) show disabled with a "No permission" message.
+4. **Missing key:** ~~a) hide / b) disabled~~ — **decided 2026-12-19 (OQ-12): a, hide** the sidebar item / tab; the page itself is protected in C-10.
 5. **"Also need to check if mor..."** — owner's message was cut off. Agent's reading: check whether more Settings items or tabs need their own key. Candidates to investigate and present: the other 10 All Settings tabs (for example Discount Types, Payment Methods, Cancellation Reasons, Tax & GST, Service Charge), the separate `/local-printer-setup` page (G-54), and Flutter keys in section 5.5 not yet mapped (`coupon`). Confirm the reading with the owner first.
 
 Risk: roles with `restaurant_settings` but without the other keys lose Employees, Tables, Printers or Delivery (matches Flutter). Roles with those keys but without `restaurant_settings` gain them. Hiding links does not protect the pages (C-10).
