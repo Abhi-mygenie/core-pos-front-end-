@@ -95,7 +95,8 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | C-10 sidebar and routes disagree (BUG-720) | FROZEN 2026-12-19. Every page needs the same key as its sidebar item; redirect with `PermissionRoute`; landing: `/dashboard` with `order`, else first allowed report, else "No access" page. User-defined landing page parked as N-06 |
 | N-06 user-defined landing page | PARKED 2026-12-19. Later CR; stored server-side |
 | C-11 aggregator | FROZEN 2026-12-19. `aggregator` = orders only (not loaded or shown without it; one-time grant to roles with `order`); section and setup page on `restaurant_settings`, setup key later; aggregator menu follows `menu`, inventory tab `inventory`, report tabs `report` (`aggregator_report` if a dedicated report is built) |
-| C-12 to C-14 | PENDING. **C-12 next** |
+| C-12 empty `search_by` | FROZEN 2026-12-19. Keep React behaviour (empty or missing = all four fields); deliberate difference from Flutter |
+| C-13, C-14 | PENDING. **C-13 next** |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
 Open confirmations waiting on the owner:

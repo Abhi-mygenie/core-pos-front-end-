@@ -82,6 +82,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#n-04-wallet-virtual_wallet-and-loyalty-loyalty-parked-2026-12-19">N-04: Wallet (virtual_wallet) and Loyalty (Loyalty) — PARKED 2026-12-19</a></li>
 <li><a href="#c-10-sidebar-and-routes-disagree-bug-720-frozen-2026-12-19">C-10: sidebar and routes disagree (BUG-720) — FROZEN 2026-12-19</a></li>
 <li><a href="#c-11-aggregator-section-has-no-permission-frozen-2026-12-19">C-11: Aggregator section has no permission — FROZEN 2026-12-19</a></li>
+<li><a href="#c-12-empty-search_by-frozen-2026-12-19">C-12: empty search_by — FROZEN 2026-12-19</a></li>
 <li><a href="#n-06-user-defined-landing-page-parked-2026-12-19">N-06: User-defined landing page — PARKED 2026-12-19</a></li>
 <li><a href="#n-05-move-the-local-dashboard-settings-to-server-side-settings-parked-2026-12-19">N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19</a></li>
 <li><a href="#c-08-api-role_name-parameter-confirmation-2026-12-19-rule-changed">C-08: API role_name parameter — confirmation 2026-12-19 (rule changed)</a></li>
@@ -99,7 +100,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; N-02, N-03, N-04, N-05, N-06 parked; C-12 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; C-12 frozen; N-02, N-03, N-04, N-05, N-06 parked; C-13, C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -395,10 +396,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>FROZEN 2026-12-19</strong></td>
 </tr>
 <tr>
-<td>C-12</td>
+<td><a href="CR-071_C-12_2026_12_18.html">C-12</a></td>
 <td>Empty <code>search_by</code></td>
-<td>—</td>
-<td>Pending</td>
+<td>Keep React's behaviour (empty or missing = all four fields); recorded as a deliberate difference from Flutter.</td>
+<td><strong>FROZEN 2026-12-19</strong></td>
 </tr>
 <tr>
 <td>C-13</td>
@@ -3248,6 +3249,10 @@ OD-19 (Billing / prepaid landing) and the STATION / Delivery landing (OD-03) sta
 <li><strong>Risk:</strong> an aggregator order nobody accepts in time is auto-rejected. If a restaurant's only logged-in screens belong to roles without <code>aggregator</code>, Swiggy and Zomato orders could be missed.</li>
 <li><strong>Existing roles (owner: option a):</strong> one-time backend grant of <code>aggregator</code> to every role that has <code>order</code> today, so nothing changes on day one. Owners can remove it per role (the role form shows every key, OQ-3). Added to the backend brief.</li>
 </ol>
+<h3 id="c-12-empty-search_by-frozen-2026-12-19">C-12: empty <code>search_by</code> — FROZEN 2026-12-19</h3>
+<p>Findings (code checked 2026-12-19): the profile field <code>search_by</code> lists the dashboard search fields (<code>order id</code>, <code>table no</code>, <code>phone no</code>, <code>user id</code>). React uses all four when the field is missing (<code>profileTransform.js</code> L239) and when the list is empty (<code>DashboardPage.jsx</code> L1249, "empty = no restriction", BUG-332 / BUG-586, so phone search is on by default). Flutter shows a search field only for entries the list contains; an empty list means no search box (Flutter document, <code>search_by</code>).</p>
+<p>Owner decision (option a): <strong>keep React's behaviour.</strong> An empty or missing <code>search_by</code> means all four fields. It is a deliberate difference from Flutter, not a role gate: searching is a convenience, not a permission. No code change, no backend ask.</p>
+<p>Note: a non-empty list is still respected, so a restaurant can narrow the fields by listing only some of them.</p>
 <h3 id="n-06-user-defined-landing-page-parked-2026-12-19">N-06: User-defined landing page — PARKED 2026-12-19</h3>
 <p>Owner requirement (C-10): ideally any user can choose what their landing page is, when they have the <code>order</code> right. For now the landing page is fixed by the C-10 rule (<code>/dashboard</code> for a user with <code>order</code>; first report page, else a "No access" page, for a user without <code>order</code>).</p>
 <p>Not decided, for the later CR: whose choice it is (the user's own, or set by the owner per role); where it is stored (server-side, like N-05, not device-local); which pages can be chosen (only pages the user's keys allow); how it interacts with the Flutter landing rules (STATION, Delivery, Billing, Buffet). The owner's wording was brief ("when he has order right"); this reading is the agent's and needs confirming when the CR is created.</p>

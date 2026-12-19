@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; N-02, N-03, N-04, N-05, N-06 parked; C-12 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; C-12 frozen; N-02, N-03, N-04, N-05, N-06 parked; C-13, C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -97,7 +97,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-09](CR-071_C-09_2026_12_18.html) | Sidebar children not checked | Each Settings item gets its own existing key (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key; every other All Settings tab gets its own key too (8 new keys, OQ-13, 2026-12-19). Dashboard Display: no key, visible to every logged-in user (device-local, OQ-11; server-side move is note N-05). Missing key: hide the item / tab (OQ-12). `/local-printer-setup` on `printer_management`; `coupon` waits for a screen (OQ-13). | **FROZEN 2026-12-19** (all open questions answered; route protection in C-10) |
 | [C-10](CR-071_C-10_2026_12_18.html) | Sidebar and routes disagree (BUG-720) | One rule: every page needs the same key as its sidebar item; a user without it is redirected (existing `PermissionRoute`). Pages with several tabs open with any tab's key. Dashboard Display stays open. Until a new key exists, the page stays on its current key. Where a redirected user lands: Flutter's rule, see the C-10 block (landing function); a configurable landing page is note N-06. | **FROZEN 2026-12-19** |
 | [C-11](CR-071_C-11_2026_12_18.html) | Aggregator ungated | `aggregator` key is for orders only. The Aggregator sidebar section and `/aggregator/setup` use `restaurant_settings` for now; a separate setup key later. Aggregator menu follows `menu`, aggregator inventory tab `inventory`, aggregator tabs in reports follow `report` (a dedicated report later gets `aggregator_report`). Without `aggregator`, aggregator orders are not loaded or shown (OD-14 a). One-time grant of `aggregator` to roles with `order`. | **FROZEN 2026-12-19** |
-| C-12 | Empty `search_by` | — | Pending |
+| [C-12](CR-071_C-12_2026_12_18.html) | Empty `search_by` | Keep React's behaviour (empty or missing = all four fields); recorded as a deliberate difference from Flutter. | **FROZEN 2026-12-19** |
 | C-13 | `gst_status` type | — | Pending |
 | C-14 | Registry says done, code says not | — | Pending |
 
@@ -948,6 +948,14 @@ Owner decision (option a):
    - Unchanged: the POS order flow and order merge; backend auto-print of aggregator KOT / bill (follows restaurant flags and the `auto_kot_id` allow-list, E-09, not this key).
 8. **Risk:** an aggregator order nobody accepts in time is auto-rejected. If a restaurant's only logged-in screens belong to roles without `aggregator`, Swiggy and Zomato orders could be missed.
 9. **Existing roles (owner: option a):** one-time backend grant of `aggregator` to every role that has `order` today, so nothing changes on day one. Owners can remove it per role (the role form shows every key, OQ-3). Added to the backend brief.
+
+### C-12: empty `search_by` — FROZEN 2026-12-19
+
+Findings (code checked 2026-12-19): the profile field `search_by` lists the dashboard search fields (`order id`, `table no`, `phone no`, `user id`). React uses all four when the field is missing (`profileTransform.js` L239) and when the list is empty (`DashboardPage.jsx` L1249, "empty = no restriction", BUG-332 / BUG-586, so phone search is on by default). Flutter shows a search field only for entries the list contains; an empty list means no search box (Flutter document, `search_by`).
+
+Owner decision (option a): **keep React's behaviour.** An empty or missing `search_by` means all four fields. It is a deliberate difference from Flutter, not a role gate: searching is a convenience, not a permission. No code change, no backend ask.
+
+Note: a non-empty list is still respected, so a restaurant can narrow the fields by listing only some of them.
 
 ### N-06: User-defined landing page — PARKED 2026-12-19
 
