@@ -33,7 +33,7 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
-- C-09 / OQ-13 (part) 2026-12-19: every All Settings tab gets its own key; 8 new keys (`operating_hours`, `tax_gst`, `payment_methods`, `discount_types`, `cancellation_reasons`, `service_charge`, `order_alerts`, `test_notifications`); Restaurant Info on `restaurant_setup`; grant to roles with `restaurant_settings`. Still open: `/local-printer-setup`, `coupon`.
+- C-09 / OQ-13 (part) 2026-12-19: every All Settings tab gets its own key; 8 new keys (`operating_hours`, `tax_gst`, `payment_methods`, `discount_types`, `cancellation_reasons`, `service_charge`, `order_alerts`, `test_notifications`); Restaurant Info on `restaurant_setup`; grant to roles with `restaurant_settings`. `/local-printer-setup` on `printer_management`; `coupon` waits for a screen (confirmed). All open questions OQ-1 to OQ-13 are frozen; next is C-10.
 - C-09 / OQ-12 confirmed 2026-12-19: a Settings item or tab without its key is hidden (page protected by redirect in C-10).
 - C-09 / OQ-11 confirmed 2026-12-19: Dashboard Display needs no key, visible to every logged-in user (device-local). N-05 parked: move local dashboard settings to the server in a separate CR; gating in its phase two.
 - OQ-10 confirmed 2026-12-19: N-02, N-03, N-04 stay parked until after C-14 and report sections 5-9.
