@@ -81,6 +81,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#n-03-one-key-per-report-in-insights-and-daily-report-parked-2026-12-18">N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18</a></li>
 <li><a href="#n-04-wallet-virtual_wallet-and-loyalty-loyalty-parked-2026-12-19">N-04: Wallet (virtual_wallet) and Loyalty (Loyalty) — PARKED 2026-12-19</a></li>
 <li><a href="#c-10-sidebar-and-routes-disagree-bug-720-frozen-2026-12-19">C-10: sidebar and routes disagree (BUG-720) — FROZEN 2026-12-19</a></li>
+<li><a href="#c-11-aggregator-section-has-no-permission-partly-frozen-2026-12-19">C-11: Aggregator section has no permission — PARTLY FROZEN 2026-12-19</a></li>
 <li><a href="#n-06-user-defined-landing-page-parked-2026-12-19">N-06: User-defined landing page — PARKED 2026-12-19</a></li>
 <li><a href="#n-05-move-the-local-dashboard-settings-to-server-side-settings-parked-2026-12-19">N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19</a></li>
 <li><a href="#c-08-api-role_name-parameter-confirmation-2026-12-19-rule-changed">C-08: API role_name parameter — confirmation 2026-12-19 (rule changed)</a></li>
@@ -98,7 +99,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; N-02, N-03, N-04, N-05, N-06 parked; C-11 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 partly frozen; N-02, N-03, N-04, N-05, N-06 parked; C-12 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -388,10 +389,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>FROZEN 2026-12-19</strong></td>
 </tr>
 <tr>
-<td>C-11</td>
+<td><a href="CR-071_C-11_2026_12_18.html">C-11</a></td>
 <td>Aggregator ungated</td>
-<td>—</td>
-<td>Pending</td>
+<td><code>aggregator</code> key is for orders only. The Aggregator sidebar section and <code>/aggregator/setup</code> use <code>restaurant_settings</code> for now; a separate setup key later. Open: whether aggregator orders stop loading without <code>aggregator</code> (OD-14).</td>
+<td><strong>PARTLY FROZEN 2026-12-19</strong> (OD-14 open)</td>
 </tr>
 <tr>
 <td>C-12</td>
@@ -1846,7 +1847,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>Aggregator</td>
 <td>none</td>
-<td><code>aggregator</code></td>
+<td><code>restaurant_settings</code> for the section and the setup page (C-11, 2026-12-19); <code>aggregator</code> is for orders only; a setup key later</td>
 </tr>
 <tr>
 <td>Rooms &amp; Reservations</td>
@@ -2181,7 +2182,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-14</strong></td>
 <td>No <code>aggregator</code>: also stop loading aggregator orders?</td>
 <td>a) Yes b) Hide the setup screen only</td>
-<td>a</td>
+<td>a. <strong>Setup part decided in C-11: the setup page uses <code>restaurant_settings</code>, not <code>aggregator</code>. Orders part still open.</strong></td>
 </tr>
 <tr>
 <td><strong>OD-15</strong></td>
@@ -3208,7 +3209,7 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tr>
 <tr>
 <td><code>/aggregator/setup</code></td>
-<td>C-11</td>
+<td><code>restaurant_settings</code> (C-11)</td>
 <td>login only</td>
 </tr>
 <tr>
@@ -3230,6 +3231,14 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 OD-19 (Billing / prepaid landing) and the STATION / Delivery landing (OD-03) stay as decided in section 5.9; no billing screen exists in React.</p>
 <p><strong>Ideal, later (owner):</strong> any user should be able to define what the landing page is, when they have <code>order</code>. Parked as note N-06.</p>
 <p>Consequences: roles lose direct-URL access to pages they have no key for; the sidebar and routes stay in step. Risk: roles that got a section only through the old <code>pos</code> key keep access until the new keys are granted (OQ-6, one-time grant), then lose nothing they should have. BUG-720 is unblocked once the redirect target is decided.</p>
+<h3 id="c-11-aggregator-section-has-no-permission-partly-frozen-2026-12-19">C-11: Aggregator section has no permission — PARTLY FROZEN 2026-12-19</h3>
+<p>Findings (code checked 2026-12-19): the Aggregator sidebar section (<code>Sidebar.jsx</code> L205-212, one child, Aggregator Setup <code>/aggregator/setup</code>) is not in the permission map, so everyone sees it; the route is login-only (<code>App.js</code>). In Flutter the backend key <code>aggregator</code> (id 17, "Access to aggregators") controls Swiggy / Zomato order fetch, the aggregator menu and the aggregator report sections. React never checks it and always loads aggregator orders at login (<code>LoadingPage.jsx</code> L499) and in polling.</p>
+<p>Owner decision (option a):
+1. <strong><code>aggregator</code> is for orders only.</strong> It does not open the setup page.
+2. <strong>For now the Aggregator sidebar section and <code>/aggregator/setup</code> need <code>restaurant_settings</code></strong> (the Settings key), shown or hidden by that key; the section stays a separate sidebar section (not moved under Settings). The route guard follows the same key (C-10); a user without it is redirected. No new key, no backend work.
+3. <strong>Later, a separate setup key</strong> for managing aggregator setup (name to decide then, for example <code>aggregator_setup</code>). Not asked of the backend yet; recorded here so it is not lost.
+4. Until the C-10 landing and role grants are in place nothing changes for roles that already hold <code>restaurant_settings</code>; roles without it lose the Aggregator section.</p>
+<p>Open: <strong>OD-14</strong>: should users without <code>aggregator</code> also have aggregator orders not loaded and hidden on the dashboard? (Section 9, OD-14; the setup part of OD-14 is answered by point 2.)</p>
 <h3 id="n-06-user-defined-landing-page-parked-2026-12-19">N-06: User-defined landing page — PARKED 2026-12-19</h3>
 <p>Owner requirement (C-10): ideally any user can choose what their landing page is, when they have the <code>order</code> right. For now the landing page is fixed by the C-10 rule (<code>/dashboard</code> for a user with <code>order</code>; first report page, else a "No access" page, for a user without <code>order</code>).</p>
 <p>Not decided, for the later CR: whose choice it is (the user's own, or set by the owner per role); where it is stored (server-side, like N-05, not device-local); which pages can be chosen (only pages the user's keys allow); how it interacts with the Flutter landing rules (STATION, Delivery, Billing, Buffet). The owner's wording was brief ("when he has order right"); this reading is the agent's and needs confirming when the CR is created.</p>
