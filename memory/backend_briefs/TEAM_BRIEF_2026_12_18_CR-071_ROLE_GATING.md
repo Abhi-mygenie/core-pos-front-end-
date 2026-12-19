@@ -69,7 +69,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | Q-10 | Roles saved with lowercase `ready` / `loyalty`: please count them and, if any exist, rename them once to `Ready` / `Loyalty`. | C-05: the old React role form saved the lowercase spelling, which neither Flutter nor React recognises. React will gate the Ready button on `Ready` and the Serve button on `serve`. |
 | Q-11 | Do the mark-ready and mark-served APIs (order and item) check `Ready` / `serve` on the server? | Same reason as Q-1. |
 | Q-12 | Order APIs `role_name` (running orders, confirm, cancel, ready, serve, dispatch). We understand the backend accepts all 6 role types: `STATION`, `Waiter`, `Manager`, `Billing`, `Buffet`, `Delivery`. For each type and each of these APIs, what does the backend return or allow (for example all orders or only the user's own orders)? What should React send for a user whose role list has no role type? | C-08 (changed 2026-12-19, OQ-8): React will send the user's own role type from one shared helper, for every caller (including socket reload, order-screen reload, reports and dispatch). We need this answer to confirm the rule is safe. |
-| Q-5 | Catalog key case: are `Ready` and `Loyalty` (capital first letter) the final strings? | The React role form currently saves `ready` and `loyalty`. |
+| Q-5 | *(Dropped 2026-12-19, OQ-9: `Ready` and `Loyalty` are the backend's own keys, already used by Flutter. Nothing to confirm. See Q-10.)* | |
 
 ---
 
@@ -85,7 +85,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
-| 2026-12-19 | OQ-9 confirmed: Q-5 (confirmation) and Q-10 (action) stay as two separate questions. Waiting on the backend's answers. |
+| 2026-12-19 | OQ-9 confirmed: use the backend's keys as they are. Q-5 dropped; Q-10 (count and rename lowercase `ready` / `loyalty` roles) stays. |
 | 2026-12-19 | OQ-8 confirmed: C-08 rule changed to the user's own role type for every caller; Q-2 merged into Q-12, which now asks how each of the 6 role types behaves on each API. |
 | 2026-12-19 | OQ-7 confirmed: the six key names in section 2 are final. |
 | 2026-12-19 | OQ-6 confirmed: one-time backend grant of A-1 to A-4 to every role with `pos`, and of A-5 / A-6 to every role with `expence`. |

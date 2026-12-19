@@ -2982,7 +2982,11 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 <p>Open question OQ-3, answered by the owner: <strong>confirmed (a).</strong></p>
 <p>The Add Role / Edit Role form (BUG-766) shows every key the backend offers plus every key the role already holds, including a held key the backend no longer lists. Nothing is hidden from the owner and any key can be seen and unticked. Today the form lists only its fixed catalog (<code>permissionCatalog.js</code>, <code>RoleFormView.jsx</code> L226-278) and silently keeps and re-sends other keys on save (L18-23, L132).</p>
 <h3 id="c-05-backend-questions-q-5-and-q-10-confirmation-2026-12-19">C-05: backend questions Q-5 and Q-10 — confirmation 2026-12-19</h3>
-<p>Open question OQ-9, answered by the owner: <strong>option a, keep both questions as they are.</strong> Q-5 is the confirmation (are <code>Ready</code> and <code>Loyalty</code> the final strings?) and Q-10 is the action (count and rename roles saved with lowercase <code>ready</code> / <code>loyalty</code>). The owner will wait for the backend's answers.</p>
+<p>Open question OQ-9, answered by the owner: <strong>use the backend's keys as they are; Q-5 is dropped, Q-10 stays.</strong></p>
+<ul>
+<li>The backend role list has <code>Ready</code> (id 43) and <code>Loyalty</code> (id 44), the 3 saved live profiles carry them, and Flutter already checks those exact strings. The only source of lowercase <code>ready</code> / <code>loyalty</code> is React's own fixed form list (<code>permissionCatalog.js</code> L20, L31), which BUG-766 replaces. So no spelling question remains: <strong>Q-5 ("are <code>Ready</code> and <code>Loyalty</code> the final strings?") is dropped from the brief.</strong></li>
+<li><strong>Q-10 stays as the one backend action:</strong> count the roles saved with lowercase <code>ready</code> / <code>loyalty</code>, rename them once to <code>Ready</code> / <code>Loyalty</code>, and report how many. Without it, users of those old roles lose the Ready button once React gates on <code>Ready</code>.</li>
+</ul>
 <h3 id="c-06-role-form-missing-order_edit_access-and-swiggy_zomato_price-frozen-2026-12-18">C-06: role form missing <code>order_edit_access</code> and <code>swiggy_zomato_price</code> — FROZEN 2026-12-18</h3>
 <p>Findings:</p>
 <div class="tw"><table>
