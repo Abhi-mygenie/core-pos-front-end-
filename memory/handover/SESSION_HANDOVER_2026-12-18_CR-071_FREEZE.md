@@ -11,7 +11,7 @@
 - All 13 open questions OQ-1 to OQ-13 frozen. Conflicts C-10 to C-14 frozen. Notes N-04, N-05, N-06 parked.
 - Section 9 decisions made: OD-03 (a), OD-04 (b), OD-10 (a), OD-12 (a), OD-13 (no change this phase), OD-18 (a, separate settings-parity CR), OD-19 (no change now, Q-17 later phase), OD-22 (a, next phase), G-21 (a), G-26 (a). Printer team brief created (OD-07, OD-09 held).
 - Pending: OD-08 part 2 (backend, Q-13), OD-11 / G-14 (backend and Flutter POS team, Q-16), OD-07 and OD-09 (printer team).
-- Not yet taken: nothing; all OD-01 to OD-22 and G-21 are taken. Pending only: OD-07, OD-09 (printer team), OD-08 part 2 (Q-13), OD-11 / G-14 (Q-16).
+- All OD-01 to OD-22 and G-21 are taken. Pending: OD-07, OD-09 (printer team), OD-08 part 2 (Q-13), OD-11 / G-14 (Q-16). **Still not taken (found in the revalidation):** G-19 / G-20 / E-07 (delivery-order visibility by employee), G-57 (`physicalqty_master`), R-05 (`room_report`).
 
 ## Frozen items (full list with one line each: next-agent handover section 2)
 P-1, C-01 to C-14 and N-01 are frozen. Per-item pages: `<REACT_APP_BACKEND_URL>/CR-071_<ID>_2026_12_18.html` for P-1, C-01 to C-14, N-01 to N-06.

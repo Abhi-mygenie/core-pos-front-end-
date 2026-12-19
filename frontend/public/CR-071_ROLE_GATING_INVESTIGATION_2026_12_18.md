@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: nothing (all OD-01 to OD-22 and G-21 taken). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: G-19 / G-20 / E-07 (delivery-order visibility by employee), G-57 (`physicalqty_master`), R-05 (`room_report`). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -15,7 +15,7 @@
 - **Route protection is the largest gap.** Only the report routes check a permission. `/menu`, `/settings`, `/restaurant-settings`, `/employees`, `/inventory-*`, `/recipes`, `/expenses`, `/credit`, `/day-closure`, `/aggregator/setup`, `/delivery-management`, `/local-printer-setup` and all `/pms/*` open for any logged-in user who types the URL (BUG-720, still open).
 - **There are 14 conflicts inside the current React gating** (section 4). The most serious: React uses `print_icon` for every print where Flutter uses `printer`; the sidebar uses `pos` where Flutter uses `order`, `expence` and others; the Add Role form saves `ready` and `loyalty` while the backend key is `Ready` and `Loyalty`; and the table-view cards (`TableCard`) ignore every permission passed to them.
 - **Landing screen:** React sends every user to `/dashboard`. Flutter sends a user without `order` to reports and a billing user to billing.
-- **22 owner decisions** are listed in section 9. **State at 2026-12-19:** 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. **4 are pending, waiting for the owner's team or the backend:** OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered.
+- **22 owner decisions** are listed in section 9. **State at 2026-12-19:** 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. **4 are pending, waiting for the owner's team or the backend:** OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered. **Also not yet taken (found in the 2026-12-19 revalidation, rows still without a decision):** G-19 / G-20 / E-07 (delivery-order visibility by employee, `delivery_man` and `show_online_order`), G-57 (`physicalqty_master`, physical-quantity fields on stock) and R-05 (`room_report`).
 
 Confidence: HIGH for what React does today (read from code, file and line given). HIGH for what Flutter does (taken from the owner's handover; the Flutter source was not available to me). Nothing was tested at runtime with a low-rights login.
 
@@ -141,8 +141,8 @@ Printer discussion brief for the owner's team: `backend_briefs/CR-071_PRINTER_TE
 | G-16 | `merge_table` | Merge control | `OrderEntry.jsx` L358, L2124; `OrderCard.jsx` L620 | ✅ | Keep | Hide (as today) | — |
 | G-17 | `transfer_table` | Move order to another table | `OrderEntry.jsx` L357, L2112; `OrderCard.jsx` L637 | ✅ | Keep. Flutter disables, React hides: accept the difference (OD-12). | Hide (as today) | — **OD-12 decided a (2026-12-19): keep hide** |
 | G-18 | `food_transfer` | Move items between orders | `OrderEntry.jsx` L359, L3030; `CartPanel.jsx` L69; `OrderCard.jsx` L787 | ✅ | Keep | Hide (as today) | — |
-| G-19 | `delivery_man` | With `delivery_assign` Yes, show only orders assigned to this employee | Not checked. No filtering by employee. | ❌ | When `deliveryAssign` is on and the user has `delivery_man`, show only delivery orders where rider = this employee | Filter list | CR-579 (related idea) |
-| G-20 | `show_online_order` | With `delivery_assign` Yes, also see unassigned online orders | Not checked | ❌ | Applies with G-19 | Filter list | — |
+| G-19 | `delivery_man` | With `delivery_assign` Yes, show only orders assigned to this employee | Not checked. No filtering by employee. | ❌ | When `deliveryAssign` is on and the user has `delivery_man`, show only delivery orders where rider = this employee | Filter list | CR-579 (related idea) **NOT YET TAKEN (2026-12-19): delivery-order visibility by employee, with G-20 and E-07. Out of scope of G-21.** |
+| G-20 | `show_online_order` | With `delivery_assign` Yes, also see unassigned online orders | Not checked | ❌ | Applies with G-19 | Filter list | — **NOT YET TAKEN (2026-12-19): see G-19.** |
 | G-21 | `assign_online_order` | With `delivery_assign` Yes, needed to edit / collect a delivery order | Not checked. Assign / Dispatch buttons open (`OrderCard` L1197-1271, `TableCard` L595-710). | ❌ | When `deliveryAssign` is on: edit, collect and assign-rider on a delivery order need this key | Hide | — **Decided 2026-12-19 (owner, a): when `delivery_assign` is ON, on a delivery order Assign Rider, Reassign, Change, Edit and Collect (with `clear_payment`) need `assign_online_order`, hidden when missing. When OFF nothing changes (Dispatch as today). Backend grant: Q-18.** |
 | G-22 | `table_view` | Fetch table list and live table updates | Not checked | ❌ | Table view toggle and table grid need `table_view`; without it the user gets order view only (OD-13) | Hide toggle | — **OD-13 decided (2026-12-19): no change this phase; view managed from Dashboard Display; revisit in N-05** |
 | G-23 | `order_unpaid` | Unpaid actions on paid / tab / room | `AllOrdersReportPage.jsx` L607; `OrderReportBetaPage.jsx` L790; `RoomOrdersReportPage.jsx` L385; `CreditCustomerDetailSheet.jsx` L224 | ✅ | Keep | Hide (as today) | CR-515, CR-526 |
@@ -167,17 +167,17 @@ React has two report keys in use: `report` (everything) and `show_daily_report` 
 | ID | Token | Flutter section | React screen it would map to | Status | Behaviour |
 |---|---|---|---|---|---|
 | G-32 | `report` | Main report entry | Reports and Insights sections; all report routes | ✅ | Hide + Redirect (as today) |
-| G-33 | `report_summery` | Report summary | Sales Summary `/reports/summary`; Insights Dashboard | ❌ | Hide + Redirect |
-| G-34 | `revenue_report` | Revenue report row | Insights > Sales group (Sales Overview, Daily, Hourly, Day-of-Week, Channel) | ❌ | Hide + Redirect |
-| G-35 | `revenue_report_average` | Average revenue block | Average tiles inside Insights Dashboard / Sales | ❌ | Hide block |
-| G-36 | `sales_report` | Sales charts | Items Ledger, Item Sales, Variation & Addon, Sales Audit | ❌ | Hide + Redirect |
-| G-37 | `cancellation_report` | Cancellation block | Cancellations, Item Cancel Detail | ❌ | Hide + Redirect |
-| G-38 | `consumption_report` | Consumption block | Consumption Report, Item Consumption, Ingredient Movement | ❌ | Hide + Redirect |
-| G-39 | `waiter_revenue_report` | Waiter-wise revenue | Server Performance, Cashier Activity | ❌ | Hide + Redirect |
+| G-33 | `report_summery` | Report summary | Sales Summary `/reports/summary`; Insights Dashboard | ❌ | Hide + Redirect **Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.** |
+| G-34 | `revenue_report` | Revenue report row | Insights > Sales group (Sales Overview, Daily, Hourly, Day-of-Week, Channel) | ❌ | Hide + Redirect **Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.** |
+| G-35 | `revenue_report_average` | Average revenue block | Average tiles inside Insights Dashboard / Sales | ❌ | Hide block **Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.** |
+| G-36 | `sales_report` | Sales charts | Items Ledger, Item Sales, Variation & Addon, Sales Audit | ❌ | Hide + Redirect **Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.** |
+| G-37 | `cancellation_report` | Cancellation block | Cancellations, Item Cancel Detail | ❌ | Hide + Redirect **Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.** |
+| G-38 | `consumption_report` | Consumption block | Consumption Report, Item Consumption, Ingredient Movement | ❌ | Hide + Redirect **Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.** |
+| G-39 | `waiter_revenue_report` | Waiter-wise revenue | Server Performance, Cashier Activity | ❌ | Hide + Redirect **Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.** |
 | G-40 | `wastage_report` | Wastage | No wastage report screen found | ➖ | — |
-| G-41 | `pl_report` | Profit and loss | P&L Report `/reports-module/profit-loss` | ❌ | Hide + Redirect |
-| G-42 | `sattle_report` | Settlement / day-settle | Settlement Report, Cashier Settlement, Day Closure `/day-closure` (today on `pos`) | ❌ | Hide + Redirect |
-| G-43 | `expence` | Expense module | Expenses, Expense Setup (today on `pos`), Expense Report | 🟡 | Hide + Redirect |
+| G-41 | `pl_report` | Profit and loss | P&L Report `/reports-module/profit-loss` | ❌ | Hide + Redirect **Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.** |
+| G-42 | `sattle_report` | Settlement / day-settle | Settlement Report, Cashier Settlement, Day Closure `/day-closure` (today on `pos`) | ❌ | Hide + Redirect **Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.** |
+| G-43 | `expence` | Expense module | Expenses, Expense Setup (today on `pos`), Expense Report | 🟡 | Hide + Redirect **Decided in C-01: `expence` for Expenses; Expense Setup on `expense_setup`.** |
 | G-44 | `aggregator` | Aggregator orders, menu, reports | Aggregator section, `/aggregator/setup`, aggregator orders on the dashboard | ❌ | Hide + Redirect; order fetch is OD-14 |
 | G-45 | `swiggy_zomato_price` | Amount on Swiggy / Zomato cards | Item price on aggregator cards. Code has a "permission guard placeholder" comment (`OrderCard.jsx` L809). | ❌ | Flutter only for now; no React change. **Frozen in C-06** |
 
@@ -197,18 +197,18 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 | G-53 | `delivery_management` | Delivery management | Sidebar child, not checked. Route login-only. | ❌ | Sidebar child + route guard. **Sidebar part frozen in C-09** | Hide + Redirect | — |
 | G-54 | `printer_management` | Printer management | Sidebar child "Printers", not checked. `/local-printer-setup` login-only. | ❌ | Sidebar child + route guard + Printers tile inside Settings. **Sidebar and tab frozen in C-09** | Hide + Redirect | — |
 | G-55 | `table_management` | Table management | Sidebar child, not checked. Lives inside `/settings`. | ❌ | Sidebar child + Table Management tile inside Settings. **Frozen in C-09** | Hide | CR-060 |
-| G-56 | `virtual_wallet` | Wallet controls in customer management | Not checked | ❌ | Wallet top-up / adjust controls need the key (OD-15) | Hide | — |
-| G-57 | `physicalqty_master` | Physical-quantity fields on add stock; sent on the stock POST | Sent when a physical quantity is entered, regardless of role (`inventoryTransform.js` L221-228) | ❌ | Show physical-quantity fields and send `true` only with the key | Hide fields | — |
+| G-56 | `virtual_wallet` | Wallet controls in customer management | Not checked | ❌ | Wallet top-up / adjust controls need the key (OD-15) | Hide | — **Parked: N-04 (Wallet and Loyalty).** |
+| G-57 | `physicalqty_master` | Physical-quantity fields on add stock; sent on the stock POST | Sent when a physical quantity is entered, regardless of role (`inventoryTransform.js` L221-228) | ❌ | Show physical-quantity fields and send `true` only with the key | Hide fields | — **NOT YET TAKEN (2026-12-19).** |
 
 ### 5.6 Keys React uses that are not in the Flutter document (6)
 
 | ID | Key | Where React uses it | Backend sends it? | Note |
 |---|---|---|---|---|
 | R-01 | `pos` | Sidebar gate for 5 sections (C-01) | Yes (role list and a root `pos` field) | Flutter does not gate on it |
-| R-02 | `food` | Role form only. Was the item-cancel gate until CR-515 moved it to `order_cancel`. | Yes | Not used |
+| R-02 | `food` | Role form only. Was the item-cancel gate until CR-515 moved it to `order_cancel`. | Yes | Not used **No action: not used.** |
 | R-03 | `serve` | Role form only. Serve buttons are open (`OrderCard` L1245, `TableCard` L651). | Yes | Serve button and per-item served need `serve`. **Frozen in C-05** (answers OD-16) |
-| R-04 | `restaurant_setup` | Role form only | Yes | Proposed: gate "Restaurant Setup" `/restaurant-settings` (OD-17) |
-| R-05 | `room_report` | Role form only | Yes | Proposed: gate Room Orders report and Room Transfers |
+| R-04 | `restaurant_setup` | Role form only | Yes | Proposed: gate "Restaurant Setup" `/restaurant-settings` (OD-17) **Decided in C-09 / OQ-13: `restaurant_setup` is used for the Restaurant Info tab; the sidebar Restaurant Setup item stays on `restaurant_settings` (OD-17).** |
+| R-05 | `room_report` | Role form only | Yes | Proposed: gate Room Orders report and Room Transfers **NOT YET TAKEN (2026-12-19): gate for the Room Orders report and Room Transfers.** |
 | R-06 | `show_daily_report` | Sidebar and `/reports/audit` | Yes (module 106) | CR-490, working |
 
 ### 5.7 Employee-level fields (10)
@@ -221,7 +221,7 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 | E-04 | `default_user` | With `printing_option` Fixed, this user prints | Parsed as `isDefaultUser` (`profileTransform.js` L96), **zero consumers** | ❌ | OD-07: React prints through printer agents, so this may not apply |
 | E-05 | `bill_user_view` | Billing experience without the `Billing` role | Only in the employee edit form | ❌ | Landing rule 5.9 |
 | E-06 | `edc_user` | Pine Labs on-device payment | Not read | ➖ | None unless EDC is planned for React |
-| E-07 | `emp_id` | Limits orders, prints and delivery to this person | Sent in payloads. No visibility filter found. | 🟡 | Needed for G-19 to G-21 |
+| E-07 | `emp_id` | Limits orders, prints and delivery to this person | Sent in payloads. No visibility filter found. | 🟡 | Needed for G-19 to G-21 **NOT YET TAKEN (2026-12-19): see G-19.** |
 | E-08 | `category_ids` | Only these menu categories are shown | Not applied to the POS menu | ❌ | Filter the category panel by `category_ids` (OD-08: an empty list hides everything in Flutter) **OD-08 (2026-12-19): React will apply it; empty-list meaning open (Q-13)** |
 | E-09 | `auto_kot_id` | Only listed employees auto-print aggregator KOT / bill | Config screen only. The runtime pop-out reads the restaurant flags and not the allow-list (`AggregatorOrderPopOut.jsx` L69). | ❌ | Auto-print only when `auto_kot_id` contains this employee (OD-09) |
 | E-10 | `employee_last_order_id` | Offline order numbering | Not read | ➖ | None (no offline orders) |
@@ -249,7 +249,7 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 
 | ID | Key | React today | Status |
 |---|---|---|---|
-| S-11 | `delivery_assign` | Switches the button label Assign / Dispatch only (`OrderCard.jsx` L132) | 🟡 (see G-19 to G-21) |
+| S-11 | `delivery_assign` | Switches the button label Assign / Dispatch only (`OrderCard.jsx` L132) | 🟡 (see G-19 to G-21) **G-21 decided: `assign_online_order` gate when `delivery_assign` is ON.** |
 | S-12 | `cancle_post_serve` | Used with `order_cancel` (`OrderEntry.jsx` L384) | ✅ BUG-330 |
 | S-13 | `billing_emp` | Not read | ➖ no billing home |
 
@@ -298,7 +298,7 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 | S-37 | `is_coupon` | Used | ✅ |
 | S-38 | `is_loyality` | Used (also behind an internal flag) | ✅ |
 | S-39 | `is_customer_wallet` | Used | ✅ |
-| S-40 | `aggregator_auto_kot`, `aggregator_auto_bill`, `..._stage` | Used, without the employee allow-list (E-09) | 🟡 |
+| S-40 | `aggregator_auto_kot`, `aggregator_auto_bill`, `..._stage` | Used, without the employee allow-list (E-09) | 🟡 **OD-09 pending (printer team).** |
 | S-41 | `auto_dispatch` | Sent on place order | ✅ |
 | S-42 | `auto_paid` | Settings screen only | ❌ |
 | S-43 | `use_token` | Used | ✅ |
@@ -450,9 +450,9 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 | **OD-04** | Billing users see offline printers only | a) Copy b) Skip (React uses printer agents) | b **Decided 2026-12-19 (owner): b. Skip; deliberate difference from Flutter, React prints through print agents.** |
 | **OD-05** | `clear_payment` meaning | a) Flutter meaning; Collect moves to `bill` b) Keep React meaning | a. **Decided in C-03: `clear_payment` is the one gate for collecting and clearing any payment; `bill` or `clear_payment` accepted for one release** |
 | **OD-06** | Per-report keys | a) Apply the mapping in 5.4 b) Keep `report` + `show_daily_report` only | a, after the owner checks the mapping. **Decided in C-07 / N-03: parked until after C-14 and sections 5-9; `report` + `show_daily_report` stay for now** |
-| **OD-07** | `default_user` and `printing_option` | a) Not applicable b) Implement | a |
+| **OD-07** | `default_user` and `printing_option` | a) Not applicable b) Implement | a **PENDING 2026-12-19: waiting for the owner's team (printer brief Q-P1). Not decided.** |
 | **OD-08** | `category_ids` empty list | a) Hide all categories (Flutter) b) Show all | b. Safer: an unconfigured employee can still sell. **2026-12-19 (owner): part 1 decided: React applies `category_ids` (an employee sees only the listed categories). Part 2 OPEN: what an empty list means. The owner believes the backend fills in all categories automatically and unneeded ones are removed; the owner will confirm with the backend (brief Q-13). Not decided.** |
-| **OD-09** | Aggregator auto-print allow-list (`auto_kot_id`) | a) Implement b) Skip | a. Prevents duplicate prints on several devices. |
+| **OD-09** | Aggregator auto-print allow-list (`auto_kot_id`) | a) Implement b) Skip | a. Prevents duplicate prints on several devices. **PENDING 2026-12-19: waiting for the owner's team (printer brief Q-P2). Not decided.** |
 | **OD-10** | Cancel blocked when a payment link was sent or the order is a child | a) Copy b) Skip | a **Decided 2026-12-19 (owner): a. Copy the rule: cancel is blocked while a payment link is pending and for child orders. Needs the backend to expose a "payment link sent" flag and a child-order flag on the order (brief Q-14).** |
 | **OD-11** | Unconfirmed orders without `confirm_order` | a) Hidden b) Visible, buttons hidden | b **PENDING 2026-12-19: the owner will ask the backend and the Flutter POS team how unconfirmed orders and `confirm_order` should be handled (brief Q-16). Not decided.** |
 | **OD-12** | Transfer table: Flutter disables, React hides | a) Keep hide b) Disable | a **Decided 2026-12-19 (owner): a. Keep hiding the Transfer Table button without `transfer_table`; deliberate difference from Flutter (which disables it). No code change.** |
@@ -517,7 +517,7 @@ Confidence: HIGH (code traced; not runtime-tested with a low-rights login)
 FE fix: yes, about 20 files (section 11 lists the additions of 2026-12-19). Backend ask: yes, brief Q-1 to Q-18 and the printer brief.
 Planning skip eligible: NO (CRITICAL, hotspots, financial). Full gate cycle.
 Retroactive candidates: none. Registry drift: BUG-470, CR-396, BUG-721.
-Next: the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
+Next: the 3 untaken gate rows (G-19 / G-20 / E-07, G-57, R-05) are decided with the owner, the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
 ```
 
 ---

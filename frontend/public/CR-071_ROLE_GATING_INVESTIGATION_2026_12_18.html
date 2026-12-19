@@ -103,7 +103,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: nothing (all OD-01 to OD-22 and G-21 taken). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: G-19 / G-20 / E-07 (delivery-order visibility by employee), G-57 (<code>physicalqty_master</code>), R-05 (<code>room_report</code>). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -113,7 +113,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><strong>Route protection is the largest gap.</strong> Only the report routes check a permission. <code>/menu</code>, <code>/settings</code>, <code>/restaurant-settings</code>, <code>/employees</code>, <code>/inventory-*</code>, <code>/recipes</code>, <code>/expenses</code>, <code>/credit</code>, <code>/day-closure</code>, <code>/aggregator/setup</code>, <code>/delivery-management</code>, <code>/local-printer-setup</code> and all <code>/pms/*</code> open for any logged-in user who types the URL (BUG-720, still open).</li>
 <li><strong>There are 14 conflicts inside the current React gating</strong> (section 4). The most serious: React uses <code>print_icon</code> for every print where Flutter uses <code>printer</code>; the sidebar uses <code>pos</code> where Flutter uses <code>order</code>, <code>expence</code> and others; the Add Role form saves <code>ready</code> and <code>loyalty</code> while the backend key is <code>Ready</code> and <code>Loyalty</code>; and the table-view cards (<code>TableCard</code>) ignore every permission passed to them.</li>
 <li><strong>Landing screen:</strong> React sends every user to <code>/dashboard</code>. Flutter sends a user without <code>order</code> to reports and a billing user to billing.</li>
-<li><strong>22 owner decisions</strong> are listed in section 9. <strong>State at 2026-12-19:</strong> 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. <strong>4 are pending, waiting for the owner's team or the backend:</strong> OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered.</li>
+<li><strong>22 owner decisions</strong> are listed in section 9. <strong>State at 2026-12-19:</strong> 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. <strong>4 are pending, waiting for the owner's team or the backend:</strong> OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered. <strong>Also not yet taken (found in the 2026-12-19 revalidation, rows still without a decision):</strong> G-19 / G-20 / E-07 (delivery-order visibility by employee, <code>delivery_man</code> and <code>show_online_order</code>), G-57 (<code>physicalqty_master</code>, physical-quantity fields on stock) and R-05 (<code>room_report</code>).</li>
 </ul>
 <p>Confidence: HIGH for what React does today (read from code, file and line given). HIGH for what Flutter does (taken from the owner's handover; the Flutter source was not available to me). Nothing was tested at runtime with a low-rights login.</p>
 <hr />
@@ -645,7 +645,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td class="miss">❌</td>
 <td>When <code>deliveryAssign</code> is on and the user has <code>delivery_man</code>, show only delivery orders where rider = this employee</td>
 <td>Filter list</td>
-<td>CR-579 (related idea)</td>
+<td>CR-579 (related idea) <strong>NOT YET TAKEN (2026-12-19): delivery-order visibility by employee, with G-20 and E-07. Out of scope of G-21.</strong></td>
 </tr>
 <tr>
 <td>G-20</td>
@@ -655,7 +655,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td class="miss">❌</td>
 <td>Applies with G-19</td>
 <td>Filter list</td>
-<td>—</td>
+<td>— <strong>NOT YET TAKEN (2026-12-19): see G-19.</strong></td>
 </tr>
 <tr>
 <td>G-21</td>
@@ -814,7 +814,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Report summary</td>
 <td>Sales Summary <code>/reports/summary</code>; Insights Dashboard</td>
 <td class="miss">❌</td>
-<td>Hide + Redirect</td>
+<td>Hide + Redirect <strong>Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.</strong></td>
 </tr>
 <tr>
 <td>G-34</td>
@@ -822,7 +822,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Revenue report row</td>
 <td>Insights &gt; Sales group (Sales Overview, Daily, Hourly, Day-of-Week, Channel)</td>
 <td class="miss">❌</td>
-<td>Hide + Redirect</td>
+<td>Hide + Redirect <strong>Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.</strong></td>
 </tr>
 <tr>
 <td>G-35</td>
@@ -830,7 +830,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Average revenue block</td>
 <td>Average tiles inside Insights Dashboard / Sales</td>
 <td class="miss">❌</td>
-<td>Hide block</td>
+<td>Hide block <strong>Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.</strong></td>
 </tr>
 <tr>
 <td>G-36</td>
@@ -838,7 +838,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Sales charts</td>
 <td>Items Ledger, Item Sales, Variation &amp; Addon, Sales Audit</td>
 <td class="miss">❌</td>
-<td>Hide + Redirect</td>
+<td>Hide + Redirect <strong>Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.</strong></td>
 </tr>
 <tr>
 <td>G-37</td>
@@ -846,7 +846,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Cancellation block</td>
 <td>Cancellations, Item Cancel Detail</td>
 <td class="miss">❌</td>
-<td>Hide + Redirect</td>
+<td>Hide + Redirect <strong>Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.</strong></td>
 </tr>
 <tr>
 <td>G-38</td>
@@ -854,7 +854,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Consumption block</td>
 <td>Consumption Report, Item Consumption, Ingredient Movement</td>
 <td class="miss">❌</td>
-<td>Hide + Redirect</td>
+<td>Hide + Redirect <strong>Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.</strong></td>
 </tr>
 <tr>
 <td>G-39</td>
@@ -862,7 +862,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Waiter-wise revenue</td>
 <td>Server Performance, Cashier Activity</td>
 <td class="miss">❌</td>
-<td>Hide + Redirect</td>
+<td>Hide + Redirect <strong>Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.</strong></td>
 </tr>
 <tr>
 <td>G-40</td>
@@ -878,7 +878,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Profit and loss</td>
 <td>P&amp;L Report <code>/reports-module/profit-loss</code></td>
 <td class="miss">❌</td>
-<td>Hide + Redirect</td>
+<td>Hide + Redirect <strong>Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.</strong></td>
 </tr>
 <tr>
 <td>G-42</td>
@@ -886,7 +886,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Settlement / day-settle</td>
 <td>Settlement Report, Cashier Settlement, Day Closure <code>/day-closure</code> (today on <code>pos</code>)</td>
 <td class="miss">❌</td>
-<td>Hide + Redirect</td>
+<td>Hide + Redirect <strong>Parked: N-03 (one key per report), decided 2026-12-19 to be taken after C-14 and sections 5-9.</strong></td>
 </tr>
 <tr>
 <td>G-43</td>
@@ -894,7 +894,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Expense module</td>
 <td>Expenses, Expense Setup (today on <code>pos</code>), Expense Report</td>
 <td class="part">🟡</td>
-<td>Hide + Redirect</td>
+<td>Hide + Redirect <strong>Decided in C-01: <code>expence</code> for Expenses; Expense Setup on <code>expense_setup</code>.</strong></td>
 </tr>
 <tr>
 <td>G-44</td>
@@ -1038,7 +1038,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td class="miss">❌</td>
 <td>Wallet top-up / adjust controls need the key (OD-15)</td>
 <td>Hide</td>
-<td>—</td>
+<td>— <strong>Parked: N-04 (Wallet and Loyalty).</strong></td>
 </tr>
 <tr>
 <td>G-57</td>
@@ -1048,7 +1048,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td class="miss">❌</td>
 <td>Show physical-quantity fields and send <code>true</code> only with the key</td>
 <td>Hide fields</td>
-<td>—</td>
+<td>— <strong>NOT YET TAKEN (2026-12-19).</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -1076,7 +1076,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><code>food</code></td>
 <td>Role form only. Was the item-cancel gate until CR-515 moved it to <code>order_cancel</code>.</td>
 <td>Yes</td>
-<td>Not used</td>
+<td>Not used <strong>No action: not used.</strong></td>
 </tr>
 <tr>
 <td>R-03</td>
@@ -1090,14 +1090,14 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><code>restaurant_setup</code></td>
 <td>Role form only</td>
 <td>Yes</td>
-<td>Proposed: gate "Restaurant Setup" <code>/restaurant-settings</code> (OD-17)</td>
+<td>Proposed: gate "Restaurant Setup" <code>/restaurant-settings</code> (OD-17) <strong>Decided in C-09 / OQ-13: <code>restaurant_setup</code> is used for the Restaurant Info tab; the sidebar Restaurant Setup item stays on <code>restaurant_settings</code> (OD-17).</strong></td>
 </tr>
 <tr>
 <td>R-05</td>
 <td><code>room_report</code></td>
 <td>Role form only</td>
 <td>Yes</td>
-<td>Proposed: gate Room Orders report and Room Transfers</td>
+<td>Proposed: gate Room Orders report and Room Transfers <strong>NOT YET TAKEN (2026-12-19): gate for the Room Orders report and Room Transfers.</strong></td>
 </tr>
 <tr>
 <td>R-06</td>
@@ -1175,7 +1175,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Limits orders, prints and delivery to this person</td>
 <td>Sent in payloads. No visibility filter found.</td>
 <td class="part">🟡</td>
-<td>Needed for G-19 to G-21</td>
+<td>Needed for G-19 to G-21 <strong>NOT YET TAKEN (2026-12-19): see G-19.</strong></td>
 </tr>
 <tr>
 <td>E-08</td>
@@ -1293,7 +1293,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>S-11</td>
 <td><code>delivery_assign</code></td>
 <td>Switches the button label Assign / Dispatch only (<code>OrderCard.jsx</code> L132)</td>
-<td class="part">🟡 (see G-19 to G-21)</td>
+<td class="part">🟡 (see G-19 to G-21) <strong>G-21 decided: <code>assign_online_order</code> gate when <code>delivery_assign</code> is ON.</strong></td>
 </tr>
 <tr>
 <td>S-12</td>
@@ -1519,7 +1519,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>S-40</td>
 <td><code>aggregator_auto_kot</code>, <code>aggregator_auto_bill</code>, <code>..._stage</code></td>
 <td>Used, without the employee allow-list (E-09)</td>
-<td class="part">🟡</td>
+<td class="part">🟡 <strong>OD-09 pending (printer team).</strong></td>
 </tr>
 <tr>
 <td>S-41</td>
@@ -2146,7 +2146,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-07</strong></td>
 <td><code>default_user</code> and <code>printing_option</code></td>
 <td>a) Not applicable b) Implement</td>
-<td>a</td>
+<td>a <strong>PENDING 2026-12-19: waiting for the owner's team (printer brief Q-P1). Not decided.</strong></td>
 </tr>
 <tr>
 <td><strong>OD-08</strong></td>
@@ -2158,7 +2158,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-09</strong></td>
 <td>Aggregator auto-print allow-list (<code>auto_kot_id</code>)</td>
 <td>a) Implement b) Skip</td>
-<td>a. Prevents duplicate prints on several devices.</td>
+<td>a. Prevents duplicate prints on several devices. <strong>PENDING 2026-12-19: waiting for the owner's team (printer brief Q-P2). Not decided.</strong></td>
 </tr>
 <tr>
 <td><strong>OD-10</strong></td>
@@ -2351,7 +2351,7 @@ Confidence: HIGH (code traced; not runtime-tested with a low-rights login)
 FE fix: yes, about 20 files (section 11 lists the additions of 2026-12-19). Backend ask: yes, brief Q-1 to Q-18 and the printer brief.
 Planning skip eligible: NO (CRITICAL, hotspots, financial). Full gate cycle.
 Retroactive candidates: none. Registry drift: BUG-470, CR-396, BUG-721.
-Next: the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
+Next: the 3 untaken gate rows (G-19 / G-20 / E-07, G-57, R-05) are decided with the owner, the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
 </code></pre>
 <hr />
 <h2 id="13-freeze-log-owner-decisions-recorded-as-they-are-made">13. Freeze log (owner decisions, recorded as they are made)</h2>
