@@ -64,6 +64,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#n-01-day-closure-lock-on-edits-findings-decision-frozen-below">N-01: Day-closure lock on edits — findings (decision frozen below)</a></li>
 <li><a href="#n-02-remaining-sidebar-sections-noted-2026-12-18-to-be-taken-later">N-02: Remaining sidebar sections — NOTED 2026-12-18, to be taken later</a></li>
 <li><a href="#n-01-day-lock-frozen-2026-12-18">N-01: Day lock — FROZEN 2026-12-18</a></li>
+<li><a href="#n-01-day-lock-confirmation-2026-12-19">N-01: Day lock — confirmation 2026-12-19</a></li>
 <li><a href="#c-02-print-permission-parked-2026-12-18-frozen-later-the-same-day-see-below">C-02: print permission — PARKED 2026-12-18 (frozen later the same day, see below)</a></li>
 <li><a href="#c-03-clear_payment-frozen-2026-12-18">C-03: clear_payment — FROZEN 2026-12-18</a></li>
 <li><a href="#c-03-pms-guest-folio-payments-confirmation-2026-12-19">C-03: PMS guest-folio payments — confirmation 2026-12-19</a></li>
@@ -2567,7 +2568,48 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tr>
 </tbody>
 </table></div>
-<p>Open point: the fallback compares against the current time. Until the backend sends server time, React can only use the device clock (converted to IST).</p>
+<p>Open point (answered 2026-12-19, OQ-5, see the confirmation below): the fallback compares against the current time; the owner chose to wait for server time, not to use the device clock.</p>
+<h3 id="n-01-day-lock-confirmation-2026-12-19">N-01: Day lock — confirmation 2026-12-19</h3>
+<p>Open question OQ-5 (point 6, device clock), answered by the owner: <strong>option b. The whole day lock waits for the backend.</strong> React does not ship the lock on the device clock, and it does not ship a partial lock (closed-day status only).</p>
+<p>What the backend must deliver before the day lock ships (backend brief section 3):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Brief ask</th>
+<th>What</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B-1</td>
+<td>"Day closed" status per business date</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>B-4</td>
+<td>Server time in IST (for the "next business-day start, default 6 am IST" rule)</td>
+<td>Required (was optional)</td>
+</tr>
+<tr>
+<td>B-3</td>
+<td>Server rejects edit, delete and back-dated create on a closed day</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>B-2</td>
+<td>What action closes a day</td>
+<td>Backend to answer</td>
+</tr>
+<tr>
+<td>B-5</td>
+<td>How support overrides a locked day</td>
+<td>Backend to confirm</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not blocking: new keys <code>expense_edit</code> and <code>expense_delete</code> (the lock itself does not depend on them). Business-day start is read from the restaurant schedule (<code>profileTransform.js</code> L338, <code>utils/businessDay.js</code>); the backend should confirm this is the "business-day start".</p>
+<p>Until the backend delivers B-1, B-4 and B-3, nothing changes in React: the current today-and-yesterday rule stays in place (<code>utils/businessDay.js</code> L124-132). The fallback line "React applies only the time rule" in the brief is withdrawn.</p>
 <h3 id="c-02-print-permission-parked-2026-12-18-frozen-later-the-same-day-see-below">C-02: print permission — PARKED 2026-12-18 (frozen later the same day, see below)</h3>
 <p>Explained to the owner; owner parked it without a decision. Brought forward because C-04 depends on it.</p>
 <p>Proposal presented:</p>

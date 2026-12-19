@@ -4,7 +4,7 @@
 **Role:** INVESTIGATION (Role 6 in `memory/control/AGENT_PROMPT_ALPHA.md`). Documentation only. **No app code changes. No planning, no intake.**
 **Branch:** `20261218_054317` on `Abhi-mygenie/core-pos-front-end-`. Work and push only on this branch.
 
-**Progress:** OQ-1 to OQ-4 frozen 2026-12-19; next is OQ-5.
+**Progress:** OQ-1 to OQ-5 frozen 2026-12-19; next is OQ-6.
 
 **Your first job:** go through the open questions in section 4 of this file with the owner, **one question per turn**, and freeze each one: first OQ-1 to OQ-10 (P-1, C-01 to C-08, N-01 to N-03), then OQ-11 to OQ-13 (C-09, which is partly frozen). Only when every question in section 4 is frozen, parked or dropped by the owner do you move to **C-10**.
 
@@ -71,7 +71,7 @@ When every question in section 4 is closed, tell the owner, then start **C-09** 
 | OQ-2 | C-05, C-07 | Wallet (`virtual_wallet`) and Loyalty (`Loyalty`): "taken later, together". Should this be recorded as its own parked note (N-04) so it is not lost, and when is it taken? | **FROZEN 2026-12-19 (a).** Parked as note N-04; taken after C-14 and sections 5-9, wallet and Loyalty together. | a) Park as note N-04 now, take after C-14 b) Take now |
 | OQ-3 | C-05 | The agent added to BUG-766 scope: the role form shows every key a role has, including keys it does not list (today they are kept but hidden, `RoleFormView.jsx` L15-21). The owner did not answer this explicitly. | **FROZEN 2026-12-19 (a).** Confirmed: role form shows every key the role holds plus every key the backend offers (BUG-766). | a) Confirm b) Drop |
 | OQ-4 | C-03 | PMS guest-folio payments stay outside C-03 and keep their current permissions. This was the agent's reading of "no, same permissions". | **FROZEN 2026-12-19 (b).** Owner chose b: PMS guest-folio checkout needs `clear_payment` (and `pms` to open the screens). No `bill` fallback. Other PMS actions stay for N-02. | a) Confirm b) Gate PMS folio payments on `clear_payment` too |
-| OQ-5 | N-01 | Point 6: until the backend sends server time, the fallback lock uses the device clock converted to IST. Owner's wording was brief. | Open confirmation. | a) Confirm device clock (IST) as interim b) Wait for server time before shipping the fallback |
+| OQ-5 | N-01 | Point 6: until the backend sends server time, the fallback lock uses the device clock converted to IST. Owner's wording was brief. | **FROZEN 2026-12-19 (b).** No device-clock fallback. The whole day lock waits for backend B-1 (closed status), B-4 (server time IST), B-3 (server enforcement). Until then today's rule stays. | a) Confirm device clock (IST) as interim b) Wait for server time before shipping the fallback |
 | OQ-6 | C-01, N-01 | New keys: one-time backend grant to roles that have `pos` / `expence` today, or owners set roles by hand per restaurant? | Open (brief section 2). | a) One-time backend grant b) Manual per restaurant |
 | OQ-7 | C-01, N-01 | Names of the 6 new keys (`day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`) were chosen by the agent. | Open. | a) Keep names b) Owner renames |
 | OQ-8 | C-08 | Backend reconfirmation of accepted `role_name` values (Q-12). Owner question only if the backend answer differs from the frozen rule. Brief Q-2 asks the same thing from an earlier draft. | Waiting on backend. | Ask owner: a) Merge Q-2 into Q-12 in the brief b) Keep both |

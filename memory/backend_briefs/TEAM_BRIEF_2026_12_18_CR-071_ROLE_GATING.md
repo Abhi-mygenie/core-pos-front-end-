@@ -44,13 +44,13 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 
 | # | Ask | Detail |
 |---|---|---|
-| B-1 | Return a "day closed" status per business date | React needs to ask "is business date X closed for this restaurant?". Either a field on the profile / settlement response or a small endpoint. React found no such status in any response it reads today. |
+| B-1 | **Required.** Return a "day closed" status per business date | React needs to ask "is business date X closed for this restaurant?". Either a field on the profile / settlement response or a small endpoint. React found no such status in any response it reads today. |
 | B-2 | Tell us what action closes a day | The Day Closure screen settles cash per waiter (`get-settlement-report`, `settlement`, `self-settlement`). Is there a separate "close day" action, or is the day closed when all waiters are settled? |
-| B-3 | Enforce the lock on the server | Reject edit, delete and back-dated create for a closed business date on these APIs: order payment change, mark unpaid, expense create / update / delete, purchase create, credit entry removal. A frontend-only lock can be bypassed by a direct API call. |
-| B-4 | Send server time (IST) | If the day was not closed, React locks it at the restaurant's business-day start on the next day (default 6 am IST). Without server time React must trust the device clock. |
+| B-3 | **Required.** Enforce the lock on the server | Reject edit, delete and back-dated create for a closed business date on these APIs: order payment change, mark unpaid, expense create / update / delete, purchase create, credit entry removal. A frontend-only lock can be bypassed by a direct API call. |
+| B-4 | **Required.** Send server time (IST) | If the day was not closed, React locks it at the restaurant's business-day start on the next day (default 6 am IST). Owner decision (OQ-5, 2026-12-19): React will not use the device clock. The whole day lock waits for B-1, B-3 and B-4. |
 | B-5 | Support override | The owner wants a locked day to be changeable only through support. Please confirm how support will do this. |
 
-**Fallback if B-1 is not available:** React applies only the time rule (business-day start next day, default 6 am IST).
+**No fallback (owner, OQ-5, 2026-12-19):** the day lock ships only when B-1, B-3 and B-4 are delivered. Until then React keeps today's today-and-yesterday rule. Please also confirm that the restaurant schedule's opening time is the "business-day start".
 
 ---
 
@@ -85,6 +85,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | OQ-5 confirmed: the whole day lock waits for the backend. B-1, B-3, B-4 are required; no device-clock fallback. |
 | 2026-12-19 | OQ-4 confirmed: PMS guest-folio payments need `clear_payment` (C-03 widened); Q-6 grant to include hotel front-desk roles. |
 | 2026-12-19 | OQ-3 confirmed: role form shows every key a role holds (BUG-766). No backend ask. |
 | 2026-12-19 | OQ-2 confirmed: Wallet (`virtual_wallet`) and Loyalty parked as note N-04; no backend ask now. |

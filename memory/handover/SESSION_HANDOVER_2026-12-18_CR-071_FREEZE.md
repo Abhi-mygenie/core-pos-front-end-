@@ -33,13 +33,15 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
+- N-01 / OQ-5 confirmed 2026-12-19: whole day lock waits for backend (closed-day status, server time, server enforcement); no device-clock fallback.
 - C-03 / OQ-4 confirmed 2026-12-19: PMS guest-folio checkout needs `clear_payment`.
 - C-05 / OQ-3 confirmed 2026-12-19: role form shows every key a role holds (BUG-766).
 - N-04 parked (2026-12-19): Wallet (`virtual_wallet`) and Loyalty together, after C-14 and sections 5-9.
 - C-08: backend reconfirmation of accepted `role_name` values (Q-12).
 - N-03 parked: one key per report in Insights and Daily Report; later investigation.
 - (closed 2026-12-19, OQ-1) `order_edit_access` grant: backend confirms key and grants once if missing (Q-4).
-- N-01 device clock until server time; one-time grant of new keys vs manual role setup; names of the agent-chosen new keys.
+- (N-01 device clock: closed 2026-12-19, OQ-5: whole day lock waits for backend B-1, B-3, B-4)
+-  one-time grant of new keys vs manual role setup; names of the agent-chosen new keys.
 
 ## Per-item review pages — DONE 2026-12-18
 Pages for P-1, C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, N-01, N-03, N-02, N-04 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
