@@ -80,6 +80,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-07-customer_management-computed-and-never-used-frozen-2026-12-18">C-07: customer_management computed and never used — FROZEN 2026-12-18</a></li>
 <li><a href="#n-03-one-key-per-report-in-insights-and-daily-report-parked-2026-12-18">N-03: One key per report in Insights and Daily Report — PARKED 2026-12-18</a></li>
 <li><a href="#n-04-wallet-virtual_wallet-and-loyalty-loyalty-parked-2026-12-19">N-04: Wallet (virtual_wallet) and Loyalty (Loyalty) — PARKED 2026-12-19</a></li>
+<li><a href="#c-10-sidebar-and-routes-disagree-bug-720-partly-frozen-2026-12-19">C-10: sidebar and routes disagree (BUG-720) — PARTLY FROZEN 2026-12-19</a></li>
 <li><a href="#n-05-move-the-local-dashboard-settings-to-server-side-settings-parked-2026-12-19">N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19</a></li>
 <li><a href="#c-08-api-role_name-parameter-confirmation-2026-12-19-rule-changed">C-08: API role_name parameter — confirmation 2026-12-19 (rule changed)</a></li>
 <li><a href="#c-08-api-role_name-parameter-frozen-2026-12-18">C-08: API role_name parameter — FROZEN 2026-12-18</a></li>
@@ -96,7 +97,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 partly frozen; N-02, N-03, N-04, N-05 parked; C-10 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 partly frozen; N-02, N-03, N-04, N-05 parked; C-11 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -380,10 +381,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>FROZEN 2026-12-19</strong> (all open questions answered; route protection in C-10)</td>
 </tr>
 <tr>
-<td>C-10</td>
-<td>Sidebar and routes disagree</td>
-<td>—</td>
-<td>Pending</td>
+<td><a href="CR-071_C-10_2026_12_18.html">C-10</a></td>
+<td>Sidebar and routes disagree (BUG-720)</td>
+<td>One rule: every page needs the same key as its sidebar item; a user without it is redirected (existing <code>PermissionRoute</code>). Pages with several tabs open with any tab's key. Dashboard Display stays open. Until a new key exists, the page stays on its current key. Open: where a redirected user lands.</td>
+<td><strong>PARTLY FROZEN 2026-12-19</strong> (redirect target open)</td>
 </tr>
 <tr>
 <td>C-11</td>
@@ -1750,7 +1751,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tr>
 </tbody>
 </table></div>
-<p>This table answers the unanswered team brief for BUG-720, using the Flutter keys.</p>
+<p>This table answers the unanswered team brief for BUG-720, using the Flutter keys. <strong>The final key per route is the C-10 table in section 13</strong> (decided 2026-12-19, using the new keys and the C-09 tab keys). Rows here are the earlier proposal.</p>
 <h3 id="511-sidebar">5.11 Sidebar</h3>
 <div class="tw"><table>
 <thead>
@@ -1961,8 +1962,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>BUG-720</strong> route bypass</td>
 <td>Gate 1, blocked on key mapping</td>
 <td>Open</td>
-<td>5.10</td>
-<td>Unblocked by 5.10 once frozen</td>
+<td>5.10, C-10</td>
+<td>Rule frozen in C-10 (2026-12-19): every page needs the same key as its sidebar item. Redirect target still to decide.</td>
 </tr>
 <tr>
 <td><strong>BUG-721</strong> TableCard print / cancel</td>
@@ -2197,7 +2198,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-17</strong></td>
 <td><code>restaurant_setup</code> vs <code>restaurant_settings</code></td>
 <td>a) <code>restaurant_setup</code> for Restaurant Setup, <code>restaurant_settings</code> for the rest b) One key for both</td>
-<td>a</td>
+<td>a. <strong>Decided in C-09 (OQ-13): the Restaurant Setup sidebar item stays on <code>restaurant_settings</code>; <code>restaurant_setup</code> is used for the Restaurant Info tab</strong></td>
 </tr>
 <tr>
 <td><strong>OD-18</strong></td>
@@ -3119,6 +3120,110 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 - Related: C-05 (spelling), C-07 (customer actions stay open), brief Q-5 / Q-10.</p>
 <p>Nothing changes in React or the backend for this note now.</p>
 <p>Confirmed 2026-12-19 (OQ-10): stays parked until after C-14 and report sections 5 to 9 (same plan as N-02 and N-03).</p>
+<h3 id="c-10-sidebar-and-routes-disagree-bug-720-partly-frozen-2026-12-19">C-10: sidebar and routes disagree (BUG-720) — PARTLY FROZEN 2026-12-19</h3>
+<p>Findings (code checked 2026-12-19, <code>App.js</code>, <code>components/guards/PermissionRoute.jsx</code>, <code>Sidebar.jsx</code> L41-52):
+- The sidebar hides a section when the key is missing, but the pages behind the links check only that the user is logged in. Typing the address opens the page (hidden link, open URL).
+- A guard already exists: <code>PermissionRoute</code> redirects a user without the key to <code>/dashboard</code>. It protects only the report routes (<code>/reports/*</code>, <code>/reports-module/*</code>).
+- Routes that are login-only today: <code>/menu</code>, <code>/day-closure</code>, <code>/expenses</code>, <code>/expense-setup</code>, <code>/credit</code>, <code>/employees</code>, <code>/settings</code>, <code>/restaurant-settings</code>, <code>/delivery-management</code>, <code>/local-printer-setup</code>, <code>/visibility/status-config</code>, <code>/dashboard</code>, <code>/aggregator/setup</code>, 9 inventory routes (<code>/inventory*</code>, <code>/recipes</code>) and 13 <code>/pms/*</code> routes.</p>
+<p>Owner decision (option a): <strong>one rule, every page needs the same key as its sidebar item.</strong> A user without the key is redirected by <code>PermissionRoute</code>. The sidebar and the route use the same key table, so they cannot disagree again.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Key (after the keys exist)</th>
+<th>Until the new key exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/menu</code></td>
+<td><code>menu</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>/employees</code></td>
+<td><code>employee</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>/inventory</code>, <code>/inventory-*</code>, <code>/recipes</code> (9 routes)</td>
+<td><code>inventory</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>/day-closure</code></td>
+<td><code>day_closure</code> (new, C-01)</td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td><code>/expenses</code></td>
+<td><code>expence</code></td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td><code>/expense-setup</code></td>
+<td><code>expense_setup</code> (new, C-01)</td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td><code>/credit</code></td>
+<td><code>credit_management</code> (new, C-01)</td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td><code>/pms/*</code> (13 routes)</td>
+<td><code>pms</code> (new, C-01)</td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td><code>/settings</code> (13 tabs)</td>
+<td>any of the tab keys: <code>restaurant_setup</code>, <code>operating_hours</code>, <code>tax_gst</code>, <code>payment_methods</code>, <code>discount_types</code>, <code>printer_management</code>, <code>cancellation_reasons</code>, <code>table_management</code>, <code>delivery_management</code>, <code>restaurant_settings</code>, <code>service_charge</code>, <code>order_alerts</code>, <code>test_notifications</code> (C-09); tabs hidden per key</td>
+<td><code>restaurant_settings</code></td>
+</tr>
+<tr>
+<td><code>/restaurant-settings</code></td>
+<td><code>restaurant_settings</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>/delivery-management</code></td>
+<td><code>delivery_management</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>/local-printer-setup</code></td>
+<td><code>printer_management</code> (OQ-13)</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>/visibility/status-config</code></td>
+<td>none: open to every logged-in user (OQ-11)</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>/dashboard</code></td>
+<td><code>order</code> (C-01)</td>
+<td><code>pos</code>. Landing / redirect rules still to decide (below).</td>
+</tr>
+<tr>
+<td><code>/aggregator/setup</code></td>
+<td>C-11</td>
+<td>login only</td>
+</tr>
+<tr>
+<td><code>/reports/*</code>, <code>/reports-module/*</code></td>
+<td>unchanged (<code>report</code> / <code>show_daily_report</code>); per-report keys follow N-03</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td><code>/loading</code>, restaurant picker, login pages</td>
+<td>login only (system pages)</td>
+<td>same</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not decided yet (next question in C-10): <strong>where a redirected user lands.</strong> The existing guard sends everyone to <code>/dashboard</code>, but a user without <code>order</code> cannot use <code>/dashboard</code> (C-01), which would bounce. Related earlier rows: OD-19 (landing for Billing and prepaid users), section 5.9 (landing after login).</p>
+<p>Consequences: roles lose direct-URL access to pages they have no key for; the sidebar and routes stay in step. Risk: roles that got a section only through the old <code>pos</code> key keep access until the new keys are granted (OQ-6, one-time grant), then lose nothing they should have. BUG-720 is unblocked once the redirect target is decided.</p>
 <h3 id="n-05-move-the-local-dashboard-settings-to-server-side-settings-parked-2026-12-19">N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19</h3>
 <p>Owner direction (OQ-11): everything configured on the local Dashboard Display page needs to move to server-side settings. This needs <strong>a different CR, to be created later</strong>. How these settings are gated is decided in phase two of that CR, not now. Until then they stay on the device and Dashboard Display is open to everyone (C-09).</p>
 <p>Inventory as found in <code>StatusConfigPage.jsx</code> and <code>utils/orderEntryPrefs.js</code> (browser local storage keys, 2026-12-19; not yet traced to every reader):</p>

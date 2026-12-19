@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 partly frozen; N-02, N-03, N-04, N-05 parked; C-10 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 partly frozen; N-02, N-03, N-04, N-05 parked; C-11 to C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -95,7 +95,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-07](CR-071_C-07_2026_12_18.html) | `customer_management` unused | The 4 Customer Intelligence reports need `report` + `customer_management`; hide + redirect. Order-screen customer actions stay open (as Flutter). Unused line removed. Future customer edit in these reports gets a new key. Wallet and Loyalty later, together. | **FROZEN 2026-12-18** |
 | [C-08](CR-071_C-08_2026_12_18.html) | API `role_name` | **Changed 2026-12-19 (OQ-8):** one shared rule for every caller sends the user's own role type (`Manager`, `Waiter`, `Billing`, `STATION`, `Delivery`, `Buffet`); the backend accepts all 6. Backend to describe what each type returns (Q-12). *(Earlier rule, superseded: `Manager` else `Waiter`, as Flutter.)* | **FROZEN 2026-12-18**, changed 2026-12-19 (backend behaviour question open) |
 | [C-09](CR-071_C-09_2026_12_18.html) | Sidebar children not checked | Each Settings item gets its own existing key (`restaurant_settings`, `delivery_management`, `table_management`, `printer_management`, `employee`); section shown if the user has any. In All Settings, Printers / Table Management / Delivery Settings tabs follow their own key; every other All Settings tab gets its own key too (8 new keys, OQ-13, 2026-12-19). Dashboard Display: no key, visible to every logged-in user (device-local, OQ-11; server-side move is note N-05). Missing key: hide the item / tab (OQ-12). `/local-printer-setup` on `printer_management`; `coupon` waits for a screen (OQ-13). | **FROZEN 2026-12-19** (all open questions answered; route protection in C-10) |
-| C-10 | Sidebar and routes disagree | — | Pending |
+| [C-10](CR-071_C-10_2026_12_18.html) | Sidebar and routes disagree (BUG-720) | One rule: every page needs the same key as its sidebar item; a user without it is redirected (existing `PermissionRoute`). Pages with several tabs open with any tab's key. Dashboard Display stays open. Until a new key exists, the page stays on its current key. Open: where a redirected user lands. | **PARTLY FROZEN 2026-12-19** (redirect target open) |
 | C-11 | Aggregator ungated | — | Pending |
 | C-12 | Empty `search_by` | — | Pending |
 | C-13 | `gst_status` type | — | Pending |
@@ -352,7 +352,7 @@ React code: `LoginPage.jsx` L89 always goes to `/loading`; `LoadingPage.jsx` L17
 | `/inventory-*`, `/recipes` | Login only | `inventory` |
 | `/pms/*` (13 routes) | Login only | OD-20 (no Flutter key; today sidebar `pos` + `features.room`) |
 
-This table answers the unanswered team brief for BUG-720, using the Flutter keys.
+This table answers the unanswered team brief for BUG-720, using the Flutter keys. **The final key per route is the C-10 table in section 13** (decided 2026-12-19, using the new keys and the C-09 tab keys). Rows here are the earlier proposal.
 
 ### 5.11 Sidebar
 
@@ -396,7 +396,7 @@ This table answers the unanswered team brief for BUG-720, using the Flutter keys
 | BUG-286 aggregator print bypass | QA pass | Aggregator prints skip the print key by design | G-28 | Keep the bypass |
 | **BUG-470** edit without right | Gate 6 smoke | **No frontend gate exists** | G-11 | Registry drift (C-14) |
 | **CR-396** waiter scoped serve | Gate 6 smoke | No frontend code | G-19, R-03 | Registry drift (C-14) |
-| **BUG-720** route bypass | Gate 1, blocked on key mapping | Open | 5.10 | Unblocked by 5.10 once frozen |
+| **BUG-720** route bypass | Gate 1, blocked on key mapping | Open | 5.10, C-10 | Rule frozen in C-10 (2026-12-19): every page needs the same key as its sidebar item. Redirect target still to decide. |
 | **BUG-721** TableCard print / cancel | Gate 1 | Open, and wider than reported (C-04) | G-09, G-13, G-28 | Widen scope |
 | **BUG-766** role form not dynamic | Gate 1 | Open | C-05, C-06 | Fix before or with CR-071, otherwise roles cannot be configured correctly |
 | BUG-628 dispatch `role_name` | Implemented | Uses `permissions[0]` | C-08, G-06 | Moves to the C-08 rule |
@@ -456,7 +456,7 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 | **OD-14** | No `aggregator`: also stop loading aggregator orders? | a) Yes b) Hide the setup screen only | a |
 | **OD-15** | `customer_management` and `virtual_wallet` in order entry | a) Gate customer add/edit and wallet b) Leave open | a. **Decided in C-07: b (leave open); wallet later with Loyalty** |
 | **OD-16** | `serve` key (not in Flutter doc) gates the Serve button | a) Yes b) No | a. **Decided in C-05: a** |
-| **OD-17** | `restaurant_setup` vs `restaurant_settings` | a) `restaurant_setup` for Restaurant Setup, `restaurant_settings` for the rest b) One key for both | a |
+| **OD-17** | `restaurant_setup` vs `restaurant_settings` | a) `restaurant_setup` for Restaurant Setup, `restaurant_settings` for the rest b) One key for both | a. **Decided in C-09 (OQ-13): the Restaurant Setup sidebar item stays on `restaurant_settings`; `restaurant_setup` is used for the Restaurant Info tab** |
 | **OD-18** | Restaurant switches not yet used in React (5.8 ❌ rows) | a) Separate CR b) Inside CR-071 | a. They are features, not role gates. |
 | **OD-19** | Landing for `Billing` / `bill_user_view` / prepaid | a) Dashboard (no billing screen in React) b) Build a billing landing | a |
 | **OD-20** | Credit and PMS have no Flutter key | a) Ask backend for new keys b) Credit on `bill`, PMS on `order` c) Keep `pos` | a, with c until the keys exist |
@@ -890,6 +890,39 @@ What is known now:
 Nothing changes in React or the backend for this note now.
 
 Confirmed 2026-12-19 (OQ-10): stays parked until after C-14 and report sections 5 to 9 (same plan as N-02 and N-03).
+
+### C-10: sidebar and routes disagree (BUG-720) — PARTLY FROZEN 2026-12-19
+
+Findings (code checked 2026-12-19, `App.js`, `components/guards/PermissionRoute.jsx`, `Sidebar.jsx` L41-52):
+- The sidebar hides a section when the key is missing, but the pages behind the links check only that the user is logged in. Typing the address opens the page (hidden link, open URL).
+- A guard already exists: `PermissionRoute` redirects a user without the key to `/dashboard`. It protects only the report routes (`/reports/*`, `/reports-module/*`).
+- Routes that are login-only today: `/menu`, `/day-closure`, `/expenses`, `/expense-setup`, `/credit`, `/employees`, `/settings`, `/restaurant-settings`, `/delivery-management`, `/local-printer-setup`, `/visibility/status-config`, `/dashboard`, `/aggregator/setup`, 9 inventory routes (`/inventory*`, `/recipes`) and 13 `/pms/*` routes.
+
+Owner decision (option a): **one rule, every page needs the same key as its sidebar item.** A user without the key is redirected by `PermissionRoute`. The sidebar and the route use the same key table, so they cannot disagree again.
+
+| Route | Key (after the keys exist) | Until the new key exists |
+|---|---|---|
+| `/menu` | `menu` | same |
+| `/employees` | `employee` | same |
+| `/inventory`, `/inventory-*`, `/recipes` (9 routes) | `inventory` | same |
+| `/day-closure` | `day_closure` (new, C-01) | `pos` |
+| `/expenses` | `expence` | `pos` |
+| `/expense-setup` | `expense_setup` (new, C-01) | `pos` |
+| `/credit` | `credit_management` (new, C-01) | `pos` |
+| `/pms/*` (13 routes) | `pms` (new, C-01) | `pos` |
+| `/settings` (13 tabs) | any of the tab keys: `restaurant_setup`, `operating_hours`, `tax_gst`, `payment_methods`, `discount_types`, `printer_management`, `cancellation_reasons`, `table_management`, `delivery_management`, `restaurant_settings`, `service_charge`, `order_alerts`, `test_notifications` (C-09); tabs hidden per key | `restaurant_settings` |
+| `/restaurant-settings` | `restaurant_settings` | same |
+| `/delivery-management` | `delivery_management` | same |
+| `/local-printer-setup` | `printer_management` (OQ-13) | same |
+| `/visibility/status-config` | none: open to every logged-in user (OQ-11) | same |
+| `/dashboard` | `order` (C-01) | `pos`. Landing / redirect rules still to decide (below). |
+| `/aggregator/setup` | C-11 | login only |
+| `/reports/*`, `/reports-module/*` | unchanged (`report` / `show_daily_report`); per-report keys follow N-03 | unchanged |
+| `/loading`, restaurant picker, login pages | login only (system pages) | same |
+
+Not decided yet (next question in C-10): **where a redirected user lands.** The existing guard sends everyone to `/dashboard`, but a user without `order` cannot use `/dashboard` (C-01), which would bounce. Related earlier rows: OD-19 (landing for Billing and prepaid users), section 5.9 (landing after login).
+
+Consequences: roles lose direct-URL access to pages they have no key for; the sidebar and routes stay in step. Risk: roles that got a section only through the old `pos` key keep access until the new keys are granted (OQ-6, one-time grant), then lose nothing they should have. BUG-720 is unblocked once the redirect target is decided.
 
 ### N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19
 

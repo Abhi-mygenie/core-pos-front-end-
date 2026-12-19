@@ -60,6 +60,7 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 - **C-05, Ready / Serve.** Ready buttons need `Ready`, Serve buttons need `serve` (backend spelling, exact match). Missing key hides the button.
 - **C-06, form keys.** No React change; form keys come from the backend (BUG-766). `swiggy_zomato_price` is Flutter only for now.
 - **C-07, customer reports.** The 4 Customer Intelligence reports need `report` + `customer_management`.
+- **C-10, routes.** Every page uses the same key as its sidebar item (table in the report section 13); a user without it is redirected by `PermissionRoute`; until a new key exists the page stays on its current key. Redirect target still open.
 - **C-08, role_name.** Changed 2026-12-19 (OQ-8): send the user's own role type (all 6 accepted by the backend) from one shared rule for every caller. Earlier rule (`Manager` else `Waiter`) superseded. Backend to describe each type's behaviour (Q-12).
 - **C-09, Settings items.** Each Settings item and its All Settings tab use their own existing key; the section shows if the user has any.
 - **C-03, payments.** `clear_payment` is the single gate for collecting or clearing any payment in React. `bill` is not used in React after one release where `bill` OR `clear_payment` is accepted. PMS guest-folio checkout also needs `clear_payment` (OQ-4, 2026-12-19; a role needs `pms` and `clear_payment`).
@@ -90,7 +91,8 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | C-08 API `role_name` | FROZEN 2026-12-18, changed 2026-12-19 (OQ-8): user's own role type for every caller; backend to describe each type (Q-12) |
 | C-09 Settings children | PARTLY FROZEN 2026-12-18. Dashboard Display: no key, visible to everyone (OQ-11, 2026-12-19). Missing key: hide item / tab (OQ-12). All Settings tabs: one key each, 8 new keys; `/local-printer-setup` on `printer_management`; `coupon` waits for a screen (OQ-13, 2026-12-19). Each item on its own existing key; section shown with any; All Settings tabs Printers / Tables / Delivery on their own key. Open: OQ-11 to OQ-13 |
 | Open questions OQ-1 to OQ-13 | ALL FROZEN 2026-12-19 (N-02, N-03, N-04, N-05 stay parked until after C-14 and sections 5-9). **Next: C-10** |
-| C-10 to C-14 | PENDING. **C-10 (sidebar and routes disagree, BUG-720) is next**; open questions are done |
+| C-10 sidebar and routes disagree (BUG-720) | PARTLY FROZEN 2026-12-19. Every page needs the same key as its sidebar item; redirect with `PermissionRoute`. Open: where a redirected user lands |
+| C-11 to C-14 | PENDING |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
 Open confirmations waiting on the owner:

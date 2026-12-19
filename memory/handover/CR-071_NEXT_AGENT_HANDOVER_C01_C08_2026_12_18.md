@@ -4,7 +4,7 @@
 **Role:** INVESTIGATION (Role 6 in `memory/control/AGENT_PROMPT_ALPHA.md`). Documentation only. **No app code changes. No planning, no intake.**
 **Branch:** `20261218_054317` on `Abhi-mygenie/core-pos-front-end-`. Work and push only on this branch.
 
-**Progress:** ALL OQ-1 to OQ-13 frozen 2026-12-19. Next is C-10.
+**Progress:** ALL OQ-1 to OQ-13 frozen 2026-12-19. C-10 partly frozen 2026-12-19 (rule: every page needs the same key as its sidebar item). Next: C-10 redirect target (where a redirected user lands), then C-11 to C-14.
 
 **Your first job:** go through the open questions in section 4 of this file with the owner, **one question per turn**, and freeze each one: first OQ-1 to OQ-10 (P-1, C-01 to C-08, N-01 to N-03), then OQ-11 to OQ-13 (C-09, which is partly frozen). Only when every question in section 4 is frozen, parked or dropped by the owner do you move to **C-10**.
 

@@ -33,6 +33,7 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
+- C-10 (part) 2026-12-19: every page needs the same key as its sidebar item; redirect by `PermissionRoute`; open: where a redirected user lands.
 - C-09 / OQ-13 (part) 2026-12-19: every All Settings tab gets its own key; 8 new keys (`operating_hours`, `tax_gst`, `payment_methods`, `discount_types`, `cancellation_reasons`, `service_charge`, `order_alerts`, `test_notifications`); Restaurant Info on `restaurant_setup`; grant to roles with `restaurant_settings`. `/local-printer-setup` on `printer_management`; `coupon` waits for a screen (confirmed). All open questions OQ-1 to OQ-13 are frozen; next is C-10.
 - C-09 / OQ-12 confirmed 2026-12-19: a Settings item or tab without its key is hidden (page protected by redirect in C-10).
 - C-09 / OQ-11 confirmed 2026-12-19: Dashboard Display needs no key, visible to every logged-in user (device-local). N-05 parked: move local dashboard settings to the server in a separate CR; gating in its phase two.
@@ -52,7 +53,7 @@
 -  one-time grant of new keys vs manual role setup; (names of the 6 new keys: confirmed final 2026-12-19, OQ-7).
 
 ## Per-item review pages — DONE 2026-12-18
-Pages for P-1, C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, N-01, N-03, N-02, N-04, N-05 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
+Pages for P-1, C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, C-10, N-01, N-03, N-02, N-04, N-05 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
 
 ## Next item
 First the open questions OQ-1 to OQ-13 (see `CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md`), one per turn. Then C-10 (sidebar and routes disagree, BUG-720). Old line kept for history: C-09 — sidebar children are not checked (Settings children: Employees, Tables, Printers, Delivery). Follow the process note, one item per turn.
