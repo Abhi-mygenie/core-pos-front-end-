@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>CR-071 C-14</title><style>
+:root{--ink:#1c1b19;--mute:#6b665e;--line:#e3ddd2;--bg:#faf7f2;--card:#fff;--acc:#c2410c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 Georgia,'Iowan Old Style',serif;color:var(--ink);background:var(--bg)}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1500px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);font:13px/1.5 system-ui,sans-serif}
+nav .t{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--acc);margin-bottom:10px}
+nav ul{list-style:none;margin:0;padding-left:0}nav ul ul{padding-left:12px}nav li{margin:3px 0}
+nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--acc)}
+main{padding:40px 44px 100px;min-width:0}
+h1{font-size:30px;line-height:1.25;margin:0 0 14px}h2{font-size:22px;margin:46px 0 12px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:17px;margin:28px 0 8px;color:var(--acc)}
+code{font:12.5px ui-monospace,Menlo,monospace;background:#f1ece3;padding:1px 5px;border-radius:3px}
+pre{background:#1c1b19;color:#f3efe7;padding:16px;border-radius:6px;overflow:auto}pre code{background:none;color:inherit}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font:13px/1.45 system-ui,sans-serif}
+th{background:#1c1b19;color:#fff;text-align:left;padding:8px 10px;white-space:nowrap;position:sticky;top:0}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fcfaf6}
+td.ok{background:#e7f5ea!important}td.part{background:#fff4d6!important}td.miss{background:#fde5e1!important}td.na{background:#eee!important}
+.legend{font:13px system-ui,sans-serif;display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.legend span{padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+@media(max-width:900px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 16px}}
+@media print{nav{display:none}.wrap{display:block}th{position:static}}
+</style></head><body><div class="wrap">
+<nav data-testid="report-toc"><div class="t">Contents</div><div class="toc">
+<ul>
+<li><a href="#c-14-registry-says-done-code-says-not-frozen-2026-12-19">C-14: registry says done, code says not — FROZEN 2026-12-19</a></li>
+</ul>
+</div>
+</nav>
+<main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_C-14_2026_12_18.md">Markdown file</a></div><h1 id="cr-071-c-14-review-page">CR-071 — C-14 review page</h1>
+<p><strong>Generated copy</strong> of the C-14 entry in section 13 (Freeze log) of the <a href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">investigation report</a>. Section 13 is the source; do not edit this page.</p>
+<hr />
+<h2 id="c-14-registry-says-done-code-says-not-frozen-2026-12-19">C-14: registry says done, code says not — FROZEN 2026-12-19</h2>
+<p>Findings (<code>memory/control/registry.json</code> and the code, checked 2026-12-19):
+- <strong>BUG-470</strong> ("Waiter role can edit orders despite lacking edit permission", P0, high risk) is at <code>GATE_6_AWAITING_OWNER_SMOKE</code> after "Backend reports CLOSED" (22 Oct). React has no <code>order_edit</code> check anywhere: opening a placed order, adding items, changing quantity and editing item price are open to everyone (row G-11). The owner smoke would fail on the frontend.
+- <strong>CR-396</strong> ("Waiter: Order Taking access with serve-only permission scope", P0) is at <code>GATE_6_AWAITING_OWNER_SMOKE</code> after "External team reports DONE" (22 Oct). There is no frontend code; rows G-19 and R-03 cover it only in part.
+- <strong>BUG-721</strong> (TableCard Print KOT and YTC Cancel not gated) is at Gate 1; its scope was too narrow, widened in C-04 (collect and settle on <code>TableCard</code> too).</p>
+<p>Owner decision (option a):
+1. <strong>BUG-470</strong> moves back to open, covered by G-11 (<code>order_edit</code>) in this CR.
+2. <strong>CR-396</strong> is marked "backend done, frontend open", covered by the delivery and serve rows (G-19, R-03).
+3. <strong>BUG-721</strong> stays open with its widened scope (C-04).
+4. The registry is edited only when the whole document is frozen (handover: update the CR-071 registry entry, then INTAKE re-scopes CR-071, then PLANNING Gate 2). This block is the note for that step. No registry change is made now.</p></main></div></body></html>

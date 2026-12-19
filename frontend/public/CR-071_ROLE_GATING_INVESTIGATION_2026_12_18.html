@@ -84,6 +84,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-11-aggregator-section-has-no-permission-frozen-2026-12-19">C-11: Aggregator section has no permission — FROZEN 2026-12-19</a></li>
 <li><a href="#c-12-empty-search_by-frozen-2026-12-19">C-12: empty search_by — FROZEN 2026-12-19</a></li>
 <li><a href="#c-13-gst_status-type-frozen-2026-12-19">C-13: gst_status type — FROZEN 2026-12-19</a></li>
+<li><a href="#c-14-registry-says-done-code-says-not-frozen-2026-12-19">C-14: registry says done, code says not — FROZEN 2026-12-19</a></li>
 <li><a href="#n-06-user-defined-landing-page-parked-2026-12-19">N-06: User-defined landing page — PARKED 2026-12-19</a></li>
 <li><a href="#n-05-move-the-local-dashboard-settings-to-server-side-settings-parked-2026-12-19">N-05: Move the local dashboard settings to server-side settings — PARKED 2026-12-19</a></li>
 <li><a href="#c-08-api-role_name-parameter-confirmation-2026-12-19-rule-changed">C-08: API role_name parameter — confirmation 2026-12-19 (rule changed)</a></li>
@@ -101,7 +102,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; C-12 frozen; C-13 frozen; N-02, N-03, N-04, N-05, N-06 parked; C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; C-12 frozen; C-13 frozen; C-14 frozen; N-02, N-03, N-04, N-05, N-06 parked; report sections 5 to 9 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -409,10 +410,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>FROZEN 2026-12-19</strong></td>
 </tr>
 <tr>
-<td>C-14</td>
+<td><a href="CR-071_C-14_2026_12_18.html">C-14</a></td>
 <td>Registry says done, code says not</td>
-<td>—</td>
-<td>Pending</td>
+<td>BUG-470 moves back to open (covered by G-11); CR-396 marked backend done, frontend open; BUG-721 stays open with its widened scope (C-04). Registry edit happens when the whole document is frozen.</td>
+<td><strong>FROZEN 2026-12-19</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -2254,12 +2255,12 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>BUG-470</td>
 <td>Registry at Gate 6 smoke; no <code>order_edit</code> gate in the frontend</td>
-<td>Move back to open; covered by G-11</td>
+<td>Move back to open; covered by G-11. <strong>Decided in C-14: a</strong></td>
 </tr>
 <tr>
 <td>CR-396</td>
 <td>Registry at Gate 6 smoke; no frontend code</td>
-<td>Move back to open or mark backend-only</td>
+<td>Move back to open or mark backend-only. <strong>Decided in C-14: backend done, frontend open</strong></td>
 </tr>
 <tr>
 <td>BUG-721</td>
@@ -3258,6 +3259,16 @@ OD-19 (Billing / prepaid landing) and the STATION / Delivery landing (OD-03) sta
 <p>Findings (code and saved samples checked 2026-12-19): <code>gst_status</code> switches GST on (<code>CartPanel.jsx</code> L483, <code>BulkEditor.jsx</code> L227). React reads it as <code>api.gst_status === true</code> (<code>profileTransform.js</code> L188), so only the boolean <code>true</code> counts. Flutter compares the string <code>'true'</code>. In the saved profile responses <code>gst_status</code> is a real boolean (<code>true</code> or <code>false</code>); the separate settings-list endpoint, which React does not read for this, sends the number <code>1</code> in some samples. A string or <code>1</code> in the profile would turn GST off in React without any error.</p>
 <p>Owner decision (option b): <strong>React accepts <code>true</code>, <code>'true'</code> and <code>1</code> as GST on</strong>; anything else (false, <code>'false'</code>, <code>0</code>, missing) is off. One shared reading of the field, used wherever <code>gst_status</code> is parsed. This is a small code change for the build phase, not done now (documentation only). The backend is still asked to confirm the type (brief Q-3) so both sides agree. <code>vat_info.status</code> (boolean, BUG-683) is not part of this decision.</p>
 <p>Risk: a value of <code>1</code> or <code>'true'</code> that was meant as something else would turn GST on; low, because the saved samples never show that.</p>
+<h3 id="c-14-registry-says-done-code-says-not-frozen-2026-12-19">C-14: registry says done, code says not — FROZEN 2026-12-19</h3>
+<p>Findings (<code>memory/control/registry.json</code> and the code, checked 2026-12-19):
+- <strong>BUG-470</strong> ("Waiter role can edit orders despite lacking edit permission", P0, high risk) is at <code>GATE_6_AWAITING_OWNER_SMOKE</code> after "Backend reports CLOSED" (22 Oct). React has no <code>order_edit</code> check anywhere: opening a placed order, adding items, changing quantity and editing item price are open to everyone (row G-11). The owner smoke would fail on the frontend.
+- <strong>CR-396</strong> ("Waiter: Order Taking access with serve-only permission scope", P0) is at <code>GATE_6_AWAITING_OWNER_SMOKE</code> after "External team reports DONE" (22 Oct). There is no frontend code; rows G-19 and R-03 cover it only in part.
+- <strong>BUG-721</strong> (TableCard Print KOT and YTC Cancel not gated) is at Gate 1; its scope was too narrow, widened in C-04 (collect and settle on <code>TableCard</code> too).</p>
+<p>Owner decision (option a):
+1. <strong>BUG-470</strong> moves back to open, covered by G-11 (<code>order_edit</code>) in this CR.
+2. <strong>CR-396</strong> is marked "backend done, frontend open", covered by the delivery and serve rows (G-19, R-03).
+3. <strong>BUG-721</strong> stays open with its widened scope (C-04).
+4. The registry is edited only when the whole document is frozen (handover: update the CR-071 registry entry, then INTAKE re-scopes CR-071, then PLANNING Gate 2). This block is the note for that step. No registry change is made now.</p>
 <h3 id="n-06-user-defined-landing-page-parked-2026-12-19">N-06: User-defined landing page — PARKED 2026-12-19</h3>
 <p>Owner requirement (C-10): ideally any user can choose what their landing page is, when they have the <code>order</code> right. For now the landing page is fixed by the C-10 rule (<code>/dashboard</code> for a user with <code>order</code>; first report page, else a "No access" page, for a user without <code>order</code>).</p>
 <p>Not decided, for the later CR: whose choice it is (the user's own, or set by the owner per role); where it is stored (server-side, like N-05, not device-local); which pages can be chosen (only pages the user's keys allow); how it interacts with the Flutter landing rules (STATION, Delivery, Billing, Buffet). The owner's wording was brief ("when he has order right"); this reading is the agent's and needs confirming when the CR is created.</p>

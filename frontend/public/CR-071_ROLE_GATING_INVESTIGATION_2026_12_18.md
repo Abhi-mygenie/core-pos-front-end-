@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; C-12 frozen; C-13 frozen; N-02, N-03, N-04, N-05, N-06 parked; C-14 pending). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS (P-1, C-01, N-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08 frozen; C-09 frozen; C-10 frozen; C-11 frozen; C-12 frozen; C-13 frozen; C-14 frozen; N-02, N-03, N-04, N-05, N-06 parked; report sections 5 to 9 pending). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -99,7 +99,7 @@ These are places where React already gates something but the gate disagrees with
 | [C-11](CR-071_C-11_2026_12_18.html) | Aggregator ungated | `aggregator` key is for orders only. The Aggregator sidebar section and `/aggregator/setup` use `restaurant_settings` for now; a separate setup key later. Aggregator menu follows `menu`, aggregator inventory tab `inventory`, aggregator tabs in reports follow `report` (a dedicated report later gets `aggregator_report`). Without `aggregator`, aggregator orders are not loaded or shown (OD-14 a). One-time grant of `aggregator` to roles with `order`. | **FROZEN 2026-12-19** |
 | [C-12](CR-071_C-12_2026_12_18.html) | Empty `search_by` | Keep React's behaviour (empty or missing = all four fields); recorded as a deliberate difference from Flutter. | **FROZEN 2026-12-19** |
 | [C-13](CR-071_C-13_2026_12_18.html) | `gst_status` type | React will accept `true`, `'true'` and `1` as GST on (not only boolean `true`). Backend still asked to confirm the type (Q-3). | **FROZEN 2026-12-19** |
-| C-14 | Registry says done, code says not | — | Pending |
+| [C-14](CR-071_C-14_2026_12_18.html) | Registry says done, code says not | BUG-470 moves back to open (covered by G-11); CR-396 marked backend done, frontend open; BUG-721 stays open with its widened scope (C-04). Registry edit happens when the whole document is frozen. | **FROZEN 2026-12-19** |
 
 Other frozen items: rule [P-1](CR-071_P-1_2026_12_18.html) (one function, one permission) and [N-01](CR-071_N-01_2026_12_18.html) (day lock). Parked: [N-02](CR-071_N-02_2026_12_18.html) (actions inside the remaining sidebar sections) [N-03](CR-071_N-03_2026_12_18.html) (one key per report in Insights and Daily Report) and [N-04](CR-071_N-04_2026_12_18.html) (Wallet and Loyalty) and [N-05](CR-071_N-05_2026_12_18.html) (move local dashboard settings to the server; separate CR) and [N-06](CR-071_N-06_2026_12_18.html) (user-defined landing page). Details in section 13.
 
@@ -474,8 +474,8 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 
 | Item | Finding | Recommendation |
 |---|---|---|
-| BUG-470 | Registry at Gate 6 smoke; no `order_edit` gate in the frontend | Move back to open; covered by G-11 |
-| CR-396 | Registry at Gate 6 smoke; no frontend code | Move back to open or mark backend-only |
+| BUG-470 | Registry at Gate 6 smoke; no `order_edit` gate in the frontend | Move back to open; covered by G-11. **Decided in C-14: a** |
+| CR-396 | Registry at Gate 6 smoke; no frontend code | Move back to open or mark backend-only. **Decided in C-14: backend done, frontend open** |
 | BUG-721 | Scope too narrow | Add bill, collect and settle on `TableCard` |
 | CR-071 impact analysis (14 Nov) | Lists `food` as a consumed key and item cancel on `food` | Out of date since CR-515 |
 | 17 Dec intake | "35 `hasPermission(` call sites" | Count not re-verified; what matters is 15 distinct keys in components (19 with the sidebar) |
@@ -964,6 +964,19 @@ Findings (code and saved samples checked 2026-12-19): `gst_status` switches GST 
 Owner decision (option b): **React accepts `true`, `'true'` and `1` as GST on**; anything else (false, `'false'`, `0`, missing) is off. One shared reading of the field, used wherever `gst_status` is parsed. This is a small code change for the build phase, not done now (documentation only). The backend is still asked to confirm the type (brief Q-3) so both sides agree. `vat_info.status` (boolean, BUG-683) is not part of this decision.
 
 Risk: a value of `1` or `'true'` that was meant as something else would turn GST on; low, because the saved samples never show that.
+
+### C-14: registry says done, code says not — FROZEN 2026-12-19
+
+Findings (`memory/control/registry.json` and the code, checked 2026-12-19):
+- **BUG-470** ("Waiter role can edit orders despite lacking edit permission", P0, high risk) is at `GATE_6_AWAITING_OWNER_SMOKE` after "Backend reports CLOSED" (22 Oct). React has no `order_edit` check anywhere: opening a placed order, adding items, changing quantity and editing item price are open to everyone (row G-11). The owner smoke would fail on the frontend.
+- **CR-396** ("Waiter: Order Taking access with serve-only permission scope", P0) is at `GATE_6_AWAITING_OWNER_SMOKE` after "External team reports DONE" (22 Oct). There is no frontend code; rows G-19 and R-03 cover it only in part.
+- **BUG-721** (TableCard Print KOT and YTC Cancel not gated) is at Gate 1; its scope was too narrow, widened in C-04 (collect and settle on `TableCard` too).
+
+Owner decision (option a):
+1. **BUG-470** moves back to open, covered by G-11 (`order_edit`) in this CR.
+2. **CR-396** is marked "backend done, frontend open", covered by the delivery and serve rows (G-19, R-03).
+3. **BUG-721** stays open with its widened scope (C-04).
+4. The registry is edited only when the whole document is frozen (handover: update the CR-071 registry entry, then INTAKE re-scopes CR-071, then PLANNING Gate 2). This block is the note for that step. No registry change is made now.
 
 ### N-06: User-defined landing page — PARKED 2026-12-19
 

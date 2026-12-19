@@ -33,6 +33,7 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
+- C-14 FROZEN 2026-12-19: BUG-470 back to open (G-11); CR-396 backend done / frontend open; BUG-721 open (widened by C-04); registry edit at the end.
 - C-13 FROZEN 2026-12-19: React accepts `true`, `'true'` and `1` for `gst_status`; Q-3 stays.
 - C-12 FROZEN 2026-12-19: empty or missing `search_by` keeps React's behaviour (search all four fields); deliberate difference from Flutter.
 - C-11 FROZEN 2026-12-19: `aggregator` is for orders only (orders not loaded or shown without it; one-time grant to roles with `order`); Aggregator section and setup page on `restaurant_settings`; setup key later; aggregator menu follows `menu`, inventory tab `inventory`, report tabs `report` (`aggregator_report` if a dedicated report is built).
@@ -56,7 +57,7 @@
 -  one-time grant of new keys vs manual role setup; (names of the 6 new keys: confirmed final 2026-12-19, OQ-7).
 
 ## Per-item review pages — DONE 2026-12-18
-Pages for P-1, C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, C-10, C-11, C-12, C-13, N-01, N-03, N-02, N-04, N-05, N-06 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
+Pages for P-1, C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, C-10, C-11, C-12, C-13, C-14, N-01, N-03, N-02, N-04, N-05, N-06 generated from section 13 by the builder; linked from section 4.1. Process note step 7 now requires a page and link for every future item.
 
 ## Next item
 First the open questions OQ-1 to OQ-13 (see `CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md`), one per turn. Then C-10 (sidebar and routes disagree, BUG-720). Old line kept for history: C-09 — sidebar children are not checked (Settings children: Employees, Tables, Printers, Delivery). Follow the process note, one item per turn.

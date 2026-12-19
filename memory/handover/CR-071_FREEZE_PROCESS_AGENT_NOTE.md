@@ -97,7 +97,8 @@ If the owner raises something new in the middle (a screenshot, a new requirement
 | C-11 aggregator | FROZEN 2026-12-19. `aggregator` = orders only (not loaded or shown without it; one-time grant to roles with `order`); section and setup page on `restaurant_settings`, setup key later; aggregator menu follows `menu`, inventory tab `inventory`, report tabs `report` (`aggregator_report` if a dedicated report is built) |
 | C-12 empty `search_by` | FROZEN 2026-12-19. Keep React behaviour (empty or missing = all four fields); deliberate difference from Flutter |
 | C-13 `gst_status` type | FROZEN 2026-12-19. React accepts `true`, `'true'` and `1` as GST on; backend asked to confirm the type (Q-3) |
-| C-14 | PENDING. **C-14 next** |
+| C-14 registry drift | FROZEN 2026-12-19. BUG-470 back to open (G-11); CR-396 backend done / frontend open; BUG-721 open (widened). Registry edited at the end |
+| Report sections 5 to 9 | PENDING. **Next: go through the gate matrix, bug map, hyperlinks, backend points and OD-01 to OD-22 with the owner** |
 | Sections 5 to 9 of the report (gate matrix, bug map, hyperlinks, backend points, OD-01 to OD-22) | PENDING, after the conflicts |
 
 Open confirmations waiting on the owner:
