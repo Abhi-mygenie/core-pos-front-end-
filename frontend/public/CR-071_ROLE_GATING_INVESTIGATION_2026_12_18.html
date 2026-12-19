@@ -2107,13 +2107,13 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-01</strong></td>
 <td>Sidebar and Dashboard: replace <code>pos</code> with the Flutter keys?</td>
 <td>a) Replace b) Keep <code>pos</code> c) Require both</td>
-<td>a</td>
+<td>a. <strong>Decided in C-01 (2026-12-18): replaced, with new keys; <code>pos</code> stays until a new key exists</strong></td>
 </tr>
 <tr>
 <td><strong>OD-02</strong></td>
 <td>Print gate</td>
 <td>a) <code>printer</code> for all printing, <code>print_icon</code> only for the card icon (Flutter) b) Keep <code>print_icon</code> for everything c) Either key allows printing</td>
-<td>c for one release, then a. Roles set up for either app keep working.</td>
+<td>c for one release, then a. Roles set up for either app keep working. <strong>Decided in C-02: <code>printer</code> is the one key for every print; <code>print_icon</code> or <code>printer</code> accepted for one release</strong></td>
 </tr>
 <tr>
 <td><strong>OD-03</strong></td>
@@ -2131,13 +2131,13 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-05</strong></td>
 <td><code>clear_payment</code> meaning</td>
 <td>a) Flutter meaning; Collect moves to <code>bill</code> b) Keep React meaning</td>
-<td>a</td>
+<td>a. <strong>Decided in C-03: <code>clear_payment</code> is the one gate for collecting and clearing any payment; <code>bill</code> or <code>clear_payment</code> accepted for one release</strong></td>
 </tr>
 <tr>
 <td><strong>OD-06</strong></td>
 <td>Per-report keys</td>
 <td>a) Apply the mapping in 5.4 b) Keep <code>report</code> + <code>show_daily_report</code> only</td>
-<td>a, after the owner checks the mapping</td>
+<td>a, after the owner checks the mapping. <strong>Decided in C-07 / N-03: parked until after C-14 and sections 5-9; <code>report</code> + <code>show_daily_report</code> stay for now</strong></td>
 </tr>
 <tr>
 <td><strong>OD-07</strong></td>
@@ -2221,13 +2221,13 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-20</strong></td>
 <td>Credit and PMS have no Flutter key</td>
 <td>a) Ask backend for new keys b) Credit on <code>bill</code>, PMS on <code>order</code> c) Keep <code>pos</code></td>
-<td>a, with c until the keys exist</td>
+<td>a, with c until the keys exist. <strong>Decided in C-01: new keys <code>credit_management</code> and <code>pms</code>, <code>pos</code> until they exist</strong></td>
 </tr>
 <tr>
 <td><strong>OD-21</strong></td>
 <td>Day Closure</td>
 <td>a) <code>sattle_report</code> and <code>settelment_report</code> switch b) <code>sattle_report</code> only</td>
-<td>a</td>
+<td>a. <strong>Decided in C-01: new key <code>day_closure</code>; Settlement Report stays on <code>sattle_report</code></strong></td>
 </tr>
 <tr>
 <td><strong>OD-22</strong></td>

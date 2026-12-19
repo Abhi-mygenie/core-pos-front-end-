@@ -440,12 +440,12 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 
 | # | Decision | Options | Recommendation |
 |---|---|---|---|
-| **OD-01** | Sidebar and Dashboard: replace `pos` with the Flutter keys? | a) Replace b) Keep `pos` c) Require both | a |
-| **OD-02** | Print gate | a) `printer` for all printing, `print_icon` only for the card icon (Flutter) b) Keep `print_icon` for everything c) Either key allows printing | c for one release, then a. Roles set up for either app keep working. |
+| **OD-01** | Sidebar and Dashboard: replace `pos` with the Flutter keys? | a) Replace b) Keep `pos` c) Require both | a. **Decided in C-01 (2026-12-18): replaced, with new keys; `pos` stays until a new key exists** |
+| **OD-02** | Print gate | a) `printer` for all printing, `print_icon` only for the card icon (Flutter) b) Keep `print_icon` for everything c) Either key allows printing | c for one release, then a. Roles set up for either app keep working. **Decided in C-02: `printer` is the one key for every print; `print_icon` or `printer` accepted for one release** |
 | **OD-03** | `STATION`, `Delivery`, `Buffet` logins in React | a) Block with "use the mobile app" b) Let them in as today | a |
 | **OD-04** | Billing users see offline printers only | a) Copy b) Skip (React uses printer agents) | b |
-| **OD-05** | `clear_payment` meaning | a) Flutter meaning; Collect moves to `bill` b) Keep React meaning | a |
-| **OD-06** | Per-report keys | a) Apply the mapping in 5.4 b) Keep `report` + `show_daily_report` only | a, after the owner checks the mapping |
+| **OD-05** | `clear_payment` meaning | a) Flutter meaning; Collect moves to `bill` b) Keep React meaning | a. **Decided in C-03: `clear_payment` is the one gate for collecting and clearing any payment; `bill` or `clear_payment` accepted for one release** |
+| **OD-06** | Per-report keys | a) Apply the mapping in 5.4 b) Keep `report` + `show_daily_report` only | a, after the owner checks the mapping. **Decided in C-07 / N-03: parked until after C-14 and sections 5-9; `report` + `show_daily_report` stay for now** |
 | **OD-07** | `default_user` and `printing_option` | a) Not applicable b) Implement | a |
 | **OD-08** | `category_ids` empty list | a) Hide all categories (Flutter) b) Show all | b. Safer: an unconfigured employee can still sell. |
 | **OD-09** | Aggregator auto-print allow-list (`auto_kot_id`) | a) Implement b) Skip | a. Prevents duplicate prints on several devices. |
@@ -459,8 +459,8 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 | **OD-17** | `restaurant_setup` vs `restaurant_settings` | a) `restaurant_setup` for Restaurant Setup, `restaurant_settings` for the rest b) One key for both | a. **Decided in C-09 (OQ-13): the Restaurant Setup sidebar item stays on `restaurant_settings`; `restaurant_setup` is used for the Restaurant Info tab** |
 | **OD-18** | Restaurant switches not yet used in React (5.8 ❌ rows) | a) Separate CR b) Inside CR-071 | a. They are features, not role gates. |
 | **OD-19** | Landing for `Billing` / `bill_user_view` / prepaid | a) Dashboard (no billing screen in React) b) Build a billing landing | a |
-| **OD-20** | Credit and PMS have no Flutter key | a) Ask backend for new keys b) Credit on `bill`, PMS on `order` c) Keep `pos` | a, with c until the keys exist |
-| **OD-21** | Day Closure | a) `sattle_report` and `settelment_report` switch b) `sattle_report` only | a |
+| **OD-20** | Credit and PMS have no Flutter key | a) Ask backend for new keys b) Credit on `bill`, PMS on `order` c) Keep `pos` | a, with c until the keys exist. **Decided in C-01: new keys `credit_management` and `pms`, `pos` until they exist** |
+| **OD-21** | Day Closure | a) `sattle_report` and `settelment_report` switch b) `sattle_report` only | a. **Decided in C-01: new key `day_closure`; Settlement Report stays on `sattle_report`** |
 | **OD-22** | Messy hyperlinks | Confirm the reading in section 7; a) separate CR for H-2 to H-6 b) inside CR-071 | a |
 
 **Default behaviour when a permission is missing (owner to accept or change per gate in section 5):**
