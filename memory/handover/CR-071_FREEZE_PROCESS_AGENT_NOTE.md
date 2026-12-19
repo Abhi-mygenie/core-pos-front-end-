@@ -8,6 +8,7 @@
 
 ## 1. Files
 
+**Phase plan (owner, 2026-12-19):** Phase 1 = all decided work incl. backend-dependent; Phase 2 = OD-08 part 2, OD-11 / G-14, OD-07, OD-09. If their answers are not ready, freeze for Phase 1 and carve them out; if ready, they move into Phase 1 before intake (details: next-agent handover section 0).
 **Current state:** `CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md` (read it with this note; section 0 has the four questions to ask the owner first; the 2026-12-19 session is closed). Printer brief for the owner's team: `../backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`.
 
 | What | Path | Note |

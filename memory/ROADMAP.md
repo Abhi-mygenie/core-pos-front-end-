@@ -23,6 +23,6 @@ Updated 2026-09-28. This file prioritizes the active **CR-390 MM recovery** only
 
 Potential later enhancement: expose a per-FAQ evidence revision/approval badge in the review interface so scripts and images cannot silently drift apart. Suggestion only; no scope approval.
 ## CR-071 follow-ups (2026-12-19)
-- P0: answer the four pending questions (OD-08 part 2, OD-11 / G-14, OD-07, OD-09), freeze the CR-071 report, update the registry, then INTAKE and PLANNING Gate 2 (risk CRITICAL).
+- P0 (phase plan: if not answered, freeze for Phase 1 and carry them to Phase 2; if answered, they join Phase 1 before intake): answer the four pending questions (OD-08 part 2, OD-11 / G-14, OD-07, OD-09), freeze the CR-071 report, update the registry, then INTAKE and PLANNING Gate 2 (risk CRITICAL).
 - P1: backend asks in brief Q-1 to Q-19 (new keys A-1 to A-14, one-time grants, server enforcement, day-lock fields).
 - P2: separate CRs for later phases: settings parity (15 restaurant switches), navigation clean-up (H-2 to H-6), move local dashboard settings to the server (N-05), user-defined landing page (N-06), delivery-order visibility by employee (N-07), per-report keys (N-03), Wallet and Loyalty (N-04), back-office action keys (N-02).

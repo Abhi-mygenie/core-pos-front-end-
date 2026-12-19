@@ -5,9 +5,19 @@
 **Branch:** `20261218_054317` on `Abhi-mygenie/core-pos-front-end-`. Work and push only on this branch (use the `GITHUB_PAT` secret; never print or store the token).
 **Read first:** `CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (the method: one question per turn, explain in plain English, give lettered options with a recommendation, wait for the owner, then record everywhere).
 
-## 0. FIRST THING TO DO: ask the owner these four questions (plain English), then freeze
+## 0. FIRST THING TO DO: phase plan (owner decision 2026-12-19) and the four pending questions
 
-The owner closed the 2026-12-19 session and will answer these with you. Everything else in CR-071 is decided, parked or moved to a separate CR. Ask them one at a time (the method is in the process note), explain in plain words, wait, then record each answer (section 7). The owner may answer "still waiting" for an item; then leave it pending.
+### Phase plan, decided by the owner
+- **Phase 1 = everything decided, including the work that needs the backend.** The owner will provide all the backend keys (A-1 to A-14, grants). The other backend asks in the brief that are not keys (day-lock fields and server enforcement, the Q-14 flags, the Q-12 `role_name` behaviour, Q-10 role renames, Q-1 / Q-7 / Q-9 / Q-11 server-side enforcement, Q-4 / Q-15 / Q-18 / Q-19 grants) are also treated as Phase 1: the owner said "in phase one we have to take the backend". **The owner was asked whether any of the non-key asks should move to Phase 2 if the backend cannot deliver; no exception was named. Confirm this once with the owner at the start, then follow it.**
+- **Phase 2 = the four open items and what depends on them:** OD-08 part 2 (the `category_ids` filter), OD-11 / G-14 (the `confirm_order` gate), OD-07 and OD-09 (printer points).
+
+### Rule for the next agent (owner instruction)
+1. **Ask the owner first whether the four answers are ready** (Q1 to Q4 below).
+2. **If the answers are NOT ready:** take the Phase 2 route. Freeze the report as "FROZEN for Phase 1", list the four items under a "Phase 2 (waiting for answers)" heading in the report status line, the process note and both handovers, update the registry (section 0, step 3 below), and move on to INTAKE with the Phase 1 scope only. The four items stay pending and are added as an addendum, and as a Phase 2 slice at planning, when the answers arrive. Note for planning: OD-11 touches the same order and table card code as C-04, so plan it as a small follow-up on those cards.
+3. **If the answers ARE ready (all four or some):** record them (section 7); the answered items **move into Phase 1 before intake starts**. Any item still "waiting" stays in Phase 2.
+4. In both cases the owner must freeze the report before the registry is touched and before INTAKE starts.
+
+The owner closed the 2026-12-19 session. Everything else in CR-071 is decided, parked or moved to a separate CR. Ask the questions below one at a time (method in the process note), explain in plain words, wait, then record each answer (section 7). The owner may answer "still waiting"; then that item goes to Phase 2.
 
 **Q1. Which categories does a user see when their list is empty? (OD-08 part 2, brief Q-13)**
 Each employee can be limited to certain menu categories, and React will now apply that list (decided). What if an employee's list is empty?
@@ -40,7 +50,7 @@ Record in: OD-09 row; row E-09 and S-40; printer brief Q-P2; both handovers.
 
 The printer brief also holds Q-P3 to Q-P6 (auto prints and permission, print agents and Billing, reprint after day closure, message when no printer matches). The owner said only the open printer points are held; the frozen printer gates stay in the release. Ask the owner whether to confirm the recommendations for Q-P3 to Q-P6 when you take Q3 and Q4.
 
-**After all four are answered (or the owner decides to freeze with some "still waiting"):**
+**After the answers (or "still waiting" for some), follow the rule above, then:**
 1. Run the audit script described in section 7 (links, pages, Q and A numbering, no "NOT YET TAKEN" markers) and push.
 2. Ask the owner to freeze the document. Change the report status line from "FREEZE IN PROGRESS" to "FROZEN <date>", and state any items left waiting.
 3. Update the CR-071 registry entry (`memory/control/registry.json`): BUG-470 back to open (covered by G-11), CR-396 "backend done, frontend open", BUG-721 open with its widened scope (C-04, C-14). Do not edit anything else in the registry.
