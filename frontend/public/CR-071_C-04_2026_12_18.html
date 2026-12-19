@@ -26,6 +26,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <nav data-testid="report-toc"><div class="t">Contents</div><div class="toc">
 <ul>
 <li><a href="#c-04-table-view-ignores-permissions-frozen-2026-12-18">C-04: table view ignores permissions — FROZEN 2026-12-18</a></li>
+<li><a href="#c-04-assign-dispatch-gate-g-21-confirmation-2026-12-19">C-04: Assign / Dispatch gate (G-21) — confirmation 2026-12-19</a></li>
 </ul>
 </div>
 </nav>
@@ -93,4 +94,15 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 2. Keys as in the table above. No new keys.
 3. <strong>Card tap:</strong> not gated. The tap may open the payment screen, but collecting or clearing the payment there needs <code>clear_payment</code>. Today the payment screen's collect action has no check (<code>CollectPaymentPanel.jsx</code>; the tap path <code>DashboardPage.jsx</code> L1662-1664 skips the cart's Collect gate at <code>CartPanel.jsx</code> L1717). This is covered by C-03 ("<code>clear_payment</code> gates every collect").
 4. <strong>Bug:</strong> BUG-721 scope widens from print and cancel to every button in the table above and the payment-screen collect.</p>
-<p>Risk: users who work in table view and lack a key lose that button. They already cannot do it in order view, so the views now match. Not tested with a low-rights login.</p></main></div></body></html>
+<p>Risk: users who work in table view and lack a key lose that button. They already cannot do it in order view, so the views now match. Not tested with a low-rights login.</p>
+<h2 id="c-04-assign-dispatch-gate-g-21-confirmation-2026-12-19">C-04: Assign / Dispatch gate (G-21) — confirmation 2026-12-19</h2>
+<p>The gate left from C-04 for section 5, decided by the owner (option a).</p>
+<p>How React works today (code checked 2026-12-19): the restaurant setting <code>delivery_assign</code> (<code>features.deliveryAssign</code>, <code>profileTransform.js</code> L138) decides the button on a delivery order whose food is ready (status 2, or status 5 with no rider yet): ON shows <strong>Assign Rider</strong> (after assignment <strong>Reassign</strong> / <strong>Change</strong>, own-delivery orders only), which opens <code>AssignRiderModal</code> (delivery employees from <code>getDeliveryEmployees</code>, then <code>assignDeliveryRider</code>); OFF shows <strong>Dispatch</strong>. Same logic on <code>OrderCard.jsx</code> L1195-1271 and <code>TableCard.jsx</code> L595-710. Aggregator orders show none of these. No user check exists: the key <code>assign_online_order</code> is only listed on the role form, and the delivery-visibility keys <code>delivery_man</code> and <code>show_online_order</code> are not applied either (row E-07).</p>
+<p>Flutter: with <code>delivery_assign</code> Yes, <code>assign_online_order</code> is needed to edit and collect on a delivery order. Backend description: "Permission to assign online orders" (id 21).</p>
+<p>Decision:
+1. <strong>When <code>delivery_assign</code> is ON and the order is a delivery order:</strong> Assign Rider, Reassign, Change, Edit and Collect payment need <code>assign_online_order</code> (Collect also needs <code>clear_payment</code>, C-03). Hidden when the key is missing, on both card views.
+2. <strong>When <code>delivery_assign</code> is OFF:</strong> nothing changes; Dispatch stays as today.
+3. <strong>Existing roles:</strong> one-time backend grant of <code>assign_online_order</code> to the roles that handle delivery today (brief Q-18; the agent's proposal is every role that has <code>order</code>, as for <code>aggregator</code>; the owner can narrow it).
+4. Out of scope: showing delivery orders only to the assigned employee (<code>delivery_man</code>, <code>show_online_order</code>); not decided and not part of this item.
+5. The role form label will come from the backend list after BUG-766, so "Accept Online Orders" (the old React label) goes away.</p>
+<p>Risk: roles that assign riders or take delivery orders today lose those buttons until the grant is done.</p></main></div></body></html>

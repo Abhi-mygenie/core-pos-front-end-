@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: nothing (all OD-01 to OD-22 and G-21 taken). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -143,7 +143,7 @@ Printer discussion brief for the owner's team: `backend_briefs/CR-071_PRINTER_TE
 | G-18 | `food_transfer` | Move items between orders | `OrderEntry.jsx` L359, L3030; `CartPanel.jsx` L69; `OrderCard.jsx` L787 | ✅ | Keep | Hide (as today) | — |
 | G-19 | `delivery_man` | With `delivery_assign` Yes, show only orders assigned to this employee | Not checked. No filtering by employee. | ❌ | When `deliveryAssign` is on and the user has `delivery_man`, show only delivery orders where rider = this employee | Filter list | CR-579 (related idea) |
 | G-20 | `show_online_order` | With `delivery_assign` Yes, also see unassigned online orders | Not checked | ❌ | Applies with G-19 | Filter list | — |
-| G-21 | `assign_online_order` | With `delivery_assign` Yes, needed to edit / collect a delivery order | Not checked. Assign / Dispatch buttons open (`OrderCard` L1197-1271, `TableCard` L595-710). | ❌ | When `deliveryAssign` is on: edit, collect and assign-rider on a delivery order need this key | Hide | — |
+| G-21 | `assign_online_order` | With `delivery_assign` Yes, needed to edit / collect a delivery order | Not checked. Assign / Dispatch buttons open (`OrderCard` L1197-1271, `TableCard` L595-710). | ❌ | When `deliveryAssign` is on: edit, collect and assign-rider on a delivery order need this key | Hide | — **Decided 2026-12-19 (owner, a): when `delivery_assign` is ON, on a delivery order Assign Rider, Reassign, Change, Edit and Collect (with `clear_payment`) need `assign_online_order`, hidden when missing. When OFF nothing changes (Dispatch as today). Backend grant: Q-18.** |
 | G-22 | `table_view` | Fetch table list and live table updates | Not checked | ❌ | Table view toggle and table grid need `table_view`; without it the user gets order view only (OD-13) | Hide toggle | — **OD-13 decided (2026-12-19): no change this phase; view managed from Dashboard Display; revisit in N-05** |
 | G-23 | `order_unpaid` | Unpaid actions on paid / tab / room | `AllOrdersReportPage.jsx` L607; `OrderReportBetaPage.jsx` L790; `RoomOrdersReportPage.jsx` L385; `CreditCustomerDetailSheet.jsx` L224 | ✅ | Keep | Hide (as today) | CR-515, CR-526 |
 | G-24 | `update_payment` | Change payment on a paid order | `AllOrdersReportPage.jsx` L606; `OrderReportBetaPage.jsx` L780 | ✅ | Keep | Hide (as today) | CR-515 |
@@ -799,6 +799,23 @@ Risk: a role without `Ready` / `serve` loses the Ready / Serve buttons in React.
 Open question OQ-3, answered by the owner: **confirmed (a).**
 
 The Add Role / Edit Role form (BUG-766) shows every key the backend offers plus every key the role already holds, including a held key the backend no longer lists. Nothing is hidden from the owner and any key can be seen and unticked. Today the form lists only its fixed catalog (`permissionCatalog.js`, `RoleFormView.jsx` L226-278) and silently keeps and re-sends other keys on save (L18-23, L132).
+
+### C-04: Assign / Dispatch gate (G-21) — confirmation 2026-12-19
+
+The gate left from C-04 for section 5, decided by the owner (option a).
+
+How React works today (code checked 2026-12-19): the restaurant setting `delivery_assign` (`features.deliveryAssign`, `profileTransform.js` L138) decides the button on a delivery order whose food is ready (status 2, or status 5 with no rider yet): ON shows **Assign Rider** (after assignment **Reassign** / **Change**, own-delivery orders only), which opens `AssignRiderModal` (delivery employees from `getDeliveryEmployees`, then `assignDeliveryRider`); OFF shows **Dispatch**. Same logic on `OrderCard.jsx` L1195-1271 and `TableCard.jsx` L595-710. Aggregator orders show none of these. No user check exists: the key `assign_online_order` is only listed on the role form, and the delivery-visibility keys `delivery_man` and `show_online_order` are not applied either (row E-07).
+
+Flutter: with `delivery_assign` Yes, `assign_online_order` is needed to edit and collect on a delivery order. Backend description: "Permission to assign online orders" (id 21).
+
+Decision:
+1. **When `delivery_assign` is ON and the order is a delivery order:** Assign Rider, Reassign, Change, Edit and Collect payment need `assign_online_order` (Collect also needs `clear_payment`, C-03). Hidden when the key is missing, on both card views.
+2. **When `delivery_assign` is OFF:** nothing changes; Dispatch stays as today.
+3. **Existing roles:** one-time backend grant of `assign_online_order` to the roles that handle delivery today (brief Q-18; the agent's proposal is every role that has `order`, as for `aggregator`; the owner can narrow it).
+4. Out of scope: showing delivery orders only to the assigned employee (`delivery_man`, `show_online_order`); not decided and not part of this item.
+5. The role form label will come from the backend list after BUG-766, so "Accept Online Orders" (the old React label) goes away.
+
+Risk: roles that assign riders or take delivery orders today lose those buttons until the grant is done.
 
 ### C-05: backend questions Q-5 and Q-10 — confirmation 2026-12-19
 

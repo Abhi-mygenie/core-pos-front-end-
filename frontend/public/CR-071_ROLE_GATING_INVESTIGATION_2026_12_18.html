@@ -74,6 +74,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-04-table-view-ignores-permissions-frozen-2026-12-18">C-04: table view ignores permissions — FROZEN 2026-12-18</a></li>
 <li><a href="#c-05-role-form-key-case-ready-and-serve-buttons-frozen-2026-12-18">C-05: role form key case; Ready and Serve buttons — FROZEN 2026-12-18</a></li>
 <li><a href="#c-05-role-form-shows-every-key-a-role-has-confirmation-2026-12-19">C-05: role form shows every key a role has — confirmation 2026-12-19</a></li>
+<li><a href="#c-04-assign-dispatch-gate-g-21-confirmation-2026-12-19">C-04: Assign / Dispatch gate (G-21) — confirmation 2026-12-19</a></li>
 <li><a href="#c-05-backend-questions-q-5-and-q-10-confirmation-2026-12-19">C-05: backend questions Q-5 and Q-10 — confirmation 2026-12-19</a></li>
 <li><a href="#c-06-role-form-missing-order_edit_access-and-swiggy_zomato_price-frozen-2026-12-18">C-06: role form missing order_edit_access and swiggy_zomato_price — FROZEN 2026-12-18</a></li>
 <li><a href="#c-06-order_edit_access-grant-confirmation-2026-12-19">C-06: order_edit_access grant — confirmation 2026-12-19</a></li>
@@ -102,7 +103,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: nothing (all OD-01 to OD-22 and G-21 taken). Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -664,7 +665,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td class="miss">❌</td>
 <td>When <code>deliveryAssign</code> is on: edit, collect and assign-rider on a delivery order need this key</td>
 <td>Hide</td>
-<td>—</td>
+<td>— <strong>Decided 2026-12-19 (owner, a): when <code>delivery_assign</code> is ON, on a delivery order Assign Rider, Reassign, Change, Edit and Collect (with <code>clear_payment</code>) need <code>assign_online_order</code>, hidden when missing. When OFF nothing changes (Dispatch as today). Backend grant: Q-18.</strong></td>
 </tr>
 <tr>
 <td>G-22</td>
@@ -2999,6 +3000,17 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 <h3 id="c-05-role-form-shows-every-key-a-role-has-confirmation-2026-12-19">C-05: role form shows every key a role has — confirmation 2026-12-19</h3>
 <p>Open question OQ-3, answered by the owner: <strong>confirmed (a).</strong></p>
 <p>The Add Role / Edit Role form (BUG-766) shows every key the backend offers plus every key the role already holds, including a held key the backend no longer lists. Nothing is hidden from the owner and any key can be seen and unticked. Today the form lists only its fixed catalog (<code>permissionCatalog.js</code>, <code>RoleFormView.jsx</code> L226-278) and silently keeps and re-sends other keys on save (L18-23, L132).</p>
+<h3 id="c-04-assign-dispatch-gate-g-21-confirmation-2026-12-19">C-04: Assign / Dispatch gate (G-21) — confirmation 2026-12-19</h3>
+<p>The gate left from C-04 for section 5, decided by the owner (option a).</p>
+<p>How React works today (code checked 2026-12-19): the restaurant setting <code>delivery_assign</code> (<code>features.deliveryAssign</code>, <code>profileTransform.js</code> L138) decides the button on a delivery order whose food is ready (status 2, or status 5 with no rider yet): ON shows <strong>Assign Rider</strong> (after assignment <strong>Reassign</strong> / <strong>Change</strong>, own-delivery orders only), which opens <code>AssignRiderModal</code> (delivery employees from <code>getDeliveryEmployees</code>, then <code>assignDeliveryRider</code>); OFF shows <strong>Dispatch</strong>. Same logic on <code>OrderCard.jsx</code> L1195-1271 and <code>TableCard.jsx</code> L595-710. Aggregator orders show none of these. No user check exists: the key <code>assign_online_order</code> is only listed on the role form, and the delivery-visibility keys <code>delivery_man</code> and <code>show_online_order</code> are not applied either (row E-07).</p>
+<p>Flutter: with <code>delivery_assign</code> Yes, <code>assign_online_order</code> is needed to edit and collect on a delivery order. Backend description: "Permission to assign online orders" (id 21).</p>
+<p>Decision:
+1. <strong>When <code>delivery_assign</code> is ON and the order is a delivery order:</strong> Assign Rider, Reassign, Change, Edit and Collect payment need <code>assign_online_order</code> (Collect also needs <code>clear_payment</code>, C-03). Hidden when the key is missing, on both card views.
+2. <strong>When <code>delivery_assign</code> is OFF:</strong> nothing changes; Dispatch stays as today.
+3. <strong>Existing roles:</strong> one-time backend grant of <code>assign_online_order</code> to the roles that handle delivery today (brief Q-18; the agent's proposal is every role that has <code>order</code>, as for <code>aggregator</code>; the owner can narrow it).
+4. Out of scope: showing delivery orders only to the assigned employee (<code>delivery_man</code>, <code>show_online_order</code>); not decided and not part of this item.
+5. The role form label will come from the backend list after BUG-766, so "Accept Online Orders" (the old React label) goes away.</p>
+<p>Risk: roles that assign riders or take delivery orders today lose those buttons until the grant is done.</p>
 <h3 id="c-05-backend-questions-q-5-and-q-10-confirmation-2026-12-19">C-05: backend questions Q-5 and Q-10 — confirmation 2026-12-19</h3>
 <p>Open question OQ-9, answered by the owner: <strong>use the backend's keys as they are; Q-5 is dropped, Q-10 stays.</strong></p>
 <ul>
