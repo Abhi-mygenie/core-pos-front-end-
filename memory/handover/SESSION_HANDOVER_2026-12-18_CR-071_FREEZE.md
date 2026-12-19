@@ -33,6 +33,7 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
+- C-05 / OQ-9 confirmed 2026-12-19: Q-5 and Q-10 stay separate (confirmation vs action); waiting on the backend.
 - C-08 / OQ-8 confirmed 2026-12-19: backend accepts all 6 types; rule changed to the user's own role type; Q-2 merged into Q-12.
 - C-01 / OQ-7 confirmed 2026-12-19: the 6 new key names are final.
 - C-01 / OQ-6 confirmed 2026-12-19: one-time backend grant of the new keys (A-1 to A-4 to roles with `pos`; A-5 / A-6 to roles with `expence`).

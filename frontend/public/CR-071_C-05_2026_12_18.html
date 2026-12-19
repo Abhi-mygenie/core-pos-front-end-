@@ -27,6 +27,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <ul>
 <li><a href="#c-05-role-form-key-case-ready-and-serve-buttons-frozen-2026-12-18">C-05: role form key case; Ready and Serve buttons — FROZEN 2026-12-18</a></li>
 <li><a href="#c-05-role-form-shows-every-key-a-role-has-confirmation-2026-12-19">C-05: role form shows every key a role has — confirmation 2026-12-19</a></li>
+<li><a href="#c-05-backend-questions-q-5-and-q-10-confirmation-2026-12-19">C-05: backend questions Q-5 and Q-10 — confirmation 2026-12-19</a></li>
 </ul>
 </div>
 </nav>
@@ -114,4 +115,6 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p>Risk: a role without <code>Ready</code> / <code>serve</code> loses the Ready / Serve buttons in React. Kitchen and waiter roles must be checked before release. Roles saved with lowercase <code>ready</code> lose Ready until the backend rename.</p>
 <h2 id="c-05-role-form-shows-every-key-a-role-has-confirmation-2026-12-19">C-05: role form shows every key a role has — confirmation 2026-12-19</h2>
 <p>Open question OQ-3, answered by the owner: <strong>confirmed (a).</strong></p>
-<p>The Add Role / Edit Role form (BUG-766) shows every key the backend offers plus every key the role already holds, including a held key the backend no longer lists. Nothing is hidden from the owner and any key can be seen and unticked. Today the form lists only its fixed catalog (<code>permissionCatalog.js</code>, <code>RoleFormView.jsx</code> L226-278) and silently keeps and re-sends other keys on save (L18-23, L132).</p></main></div></body></html>
+<p>The Add Role / Edit Role form (BUG-766) shows every key the backend offers plus every key the role already holds, including a held key the backend no longer lists. Nothing is hidden from the owner and any key can be seen and unticked. Today the form lists only its fixed catalog (<code>permissionCatalog.js</code>, <code>RoleFormView.jsx</code> L226-278) and silently keeps and re-sends other keys on save (L18-23, L132).</p>
+<h2 id="c-05-backend-questions-q-5-and-q-10-confirmation-2026-12-19">C-05: backend questions Q-5 and Q-10 — confirmation 2026-12-19</h2>
+<p>Open question OQ-9, answered by the owner: <strong>option a, keep both questions as they are.</strong> Q-5 is the confirmation (are <code>Ready</code> and <code>Loyalty</code> the final strings?) and Q-10 is the action (count and rename roles saved with lowercase <code>ready</code> / <code>loyalty</code>). The owner will wait for the backend's answers.</p></main></div></body></html>

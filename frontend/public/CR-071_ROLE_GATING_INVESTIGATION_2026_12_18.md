@@ -792,6 +792,10 @@ Open question OQ-3, answered by the owner: **confirmed (a).**
 
 The Add Role / Edit Role form (BUG-766) shows every key the backend offers plus every key the role already holds, including a held key the backend no longer lists. Nothing is hidden from the owner and any key can be seen and unticked. Today the form lists only its fixed catalog (`permissionCatalog.js`, `RoleFormView.jsx` L226-278) and silently keeps and re-sends other keys on save (L18-23, L132).
 
+### C-05: backend questions Q-5 and Q-10 — confirmation 2026-12-19
+
+Open question OQ-9, answered by the owner: **option a, keep both questions as they are.** Q-5 is the confirmation (are `Ready` and `Loyalty` the final strings?) and Q-10 is the action (count and rename roles saved with lowercase `ready` / `loyalty`). The owner will wait for the backend's answers.
+
 ### C-06: role form missing `order_edit_access` and `swiggy_zomato_price` — FROZEN 2026-12-18
 
 Findings:

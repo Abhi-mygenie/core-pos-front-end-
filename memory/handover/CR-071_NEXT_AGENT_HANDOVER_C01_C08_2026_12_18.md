@@ -4,7 +4,7 @@
 **Role:** INVESTIGATION (Role 6 in `memory/control/AGENT_PROMPT_ALPHA.md`). Documentation only. **No app code changes. No planning, no intake.**
 **Branch:** `20261218_054317` on `Abhi-mygenie/core-pos-front-end-`. Work and push only on this branch.
 
-**Progress:** OQ-1 to OQ-8 frozen 2026-12-19; next is OQ-9.
+**Progress:** OQ-1 to OQ-9 frozen 2026-12-19; next is OQ-10.
 
 **Your first job:** go through the open questions in section 4 of this file with the owner, **one question per turn**, and freeze each one: first OQ-1 to OQ-10 (P-1, C-01 to C-08, N-01 to N-03), then OQ-11 to OQ-13 (C-09, which is partly frozen). Only when every question in section 4 is frozen, parked or dropped by the owner do you move to **C-10**.
 
@@ -75,7 +75,7 @@ When every question in section 4 is closed, tell the owner, then start **C-09** 
 | OQ-6 | C-01, N-01 | New keys: one-time backend grant to roles that have `pos` / `expence` today, or owners set roles by hand per restaurant? | **FROZEN 2026-12-19 (a).** One-time backend grant: A-1 to A-4 to every role with `pos`; A-5 / A-6 to every role with `expence`. | a) One-time backend grant b) Manual per restaurant |
 | OQ-7 | C-01, N-01 | Names of the 6 new keys (`day_closure`, `expense_setup`, `credit_management`, `pms`, `expense_edit`, `expense_delete`) were chosen by the agent. | **FROZEN 2026-12-19 (a).** Names confirmed final. | a) Keep names b) Owner renames |
 | OQ-8 | C-08 | Backend reconfirmation of accepted `role_name` values (Q-12). Owner question only if the backend answer differs from the frozen rule. Brief Q-2 asks the same thing from an earlier draft. | **FROZEN 2026-12-19 (owner).** Backend accepts all 6 types, so the owner chose option b: send the user's own role type. Q-2 merged into Q-12, which asks the backend how each type behaves. | Ask owner: a) Merge Q-2 into Q-12 in the brief b) Keep both |
-| OQ-9 | C-05 | Brief Q-5 ("are `Ready` and `Loyalty` the final strings?") overlaps Q-10 (count and rename lowercase roles). | Both in the brief. | a) Keep Q-5 as the confirmation, Q-10 as the action b) Merge |
+| OQ-9 | C-05 | Brief Q-5 ("are `Ready` and `Loyalty` the final strings?") overlaps Q-10 (count and rename lowercase roles). | **FROZEN 2026-12-19 (a).** Keep both: Q-5 is the confirmation, Q-10 the action. Waiting on the backend. | a) Keep Q-5 as the confirmation, Q-10 as the action b) Merge |
 | OQ-11 | C-09 | Dashboard Display (`/visibility/status-config`) has no Flutter key. Which key? | Open. | a) `restaurant_settings` b) New key `dashboard_display` |
 | OQ-12 | C-09 | A user without the key for a Settings item or tab: what do they see? (The page itself is protected in C-10.) | Open. | a) Item / tab hidden b) Shown disabled with "No permission" |
 | OQ-13 | C-09 | Owner's message "also need to check if mor..." was cut off. Agent's reading: check whether more Settings items or tabs need their own key. Confirm the reading, then investigate the other 10 All Settings tabs (Restaurant Info, Operating Hours, Tax & GST, Payment Methods, Discount Types, Cancellation Reasons, General Settings, Service Charge, Order Alerts, Test Notifications), `/local-printer-setup` (G-54) and unmapped Flutter section 5.5 keys (`coupon`), and present them one turn at a time. | Open. | a) Reading correct, investigate b) Owner meant something else |
