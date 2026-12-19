@@ -583,7 +583,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td class="part">🟡</td>
 <td>Add to <code>TableCard</code>. Payment-link / child-order rule is OD-10.</td>
 <td>Hide</td>
-<td>CR-068, CR-515, BUG-721</td>
+<td>CR-068, CR-515, BUG-721 <strong>OD-10 decided a (2026-12-19): block cancel when a payment link was sent or the order is a child; needs backend flags (Q-14)</strong></td>
 </tr>
 <tr>
 <td>G-14</td>
@@ -2161,7 +2161,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-10</strong></td>
 <td>Cancel blocked when a payment link was sent or the order is a child</td>
 <td>a) Copy b) Skip</td>
-<td>a</td>
+<td>a <strong>Decided 2026-12-19 (owner): a. Copy the rule: cancel is blocked while a payment link is pending and for child orders. Needs the backend to expose a "payment link sent" flag and a child-order flag on the order (brief Q-14).</strong></td>
 </tr>
 <tr>
 <td><strong>OD-11</strong></td>

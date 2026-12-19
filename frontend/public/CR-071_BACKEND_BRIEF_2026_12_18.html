@@ -273,6 +273,11 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>OD-08 (2026-12-19): React will show an employee only the categories in this list. What an empty list means in React is open until this is answered. Flutter shows no categories for an empty list.</td>
 </tr>
 <tr>
+<td>Q-14</td>
+<td>Cancel order / cancel item: please add two fields to the order response React reads: (1) a flag that a payment link was sent for this order, and (2) a flag that the order is a child of a parent order. Please also say whether the cancel API already rejects these cases.</td>
+<td>OD-10 (owner, 2026-12-19): React will block cancel when a payment link was sent or the order is a child order, as Flutter does. React found no such field in the order data today.</td>
+</tr>
+<tr>
 <td>Q-5</td>
 <td><em>(Dropped 2026-12-19, OQ-9: <code>Ready</code> and <code>Loyalty</code> are the backend's own keys, already used by Flutter. Nothing to confirm. See Q-10.)</em></td>
 <td></td>
@@ -320,6 +325,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>2026-12-18</td>
 <td>C-06 frozen: no change now. <code>order_edit_access</code> stays as built; <code>swiggy_zomato_price</code> Flutter only. Q-4 grant open. No new key.</td>
+</tr>
+<tr>
+<td>2026-12-19</td>
+<td>OD-10 decided: block cancel after a payment link or for child orders. New question Q-14 (two flags on the order).</td>
 </tr>
 <tr>
 <td>2026-12-19</td>

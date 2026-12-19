@@ -33,6 +33,7 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
+- OD-10 decided 2026-12-19 (a): cancel blocked when a payment link was sent or the order is a child order; the backend must expose both flags (Q-14).
 - OD-08 (2026-12-19): React will apply `category_ids` (decided). What an empty list means is OPEN: the owner believes the backend auto-fills all categories and unneeded ones are removed, and will confirm with the backend (brief Q-13).
 - 2026-12-19: owner confirmed only the open printer points (OD-07, OD-09, Q-P3 to Q-P6) are held; frozen printer gates stay in the release.
 - 2026-12-19: printer discussion brief for the owner's team created (`backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`, page `CR-071_PRINTER_TEAM_BRIEF_2026_12_19.html`). OD-07 (`default_user` / `printing_option`) and OD-09 (aggregator `auto_kot_id`) are NOT decided; they wait for the team.
