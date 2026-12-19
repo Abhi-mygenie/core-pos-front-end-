@@ -15,7 +15,7 @@
 - **Route protection is the largest gap.** Only the report routes check a permission. `/menu`, `/settings`, `/restaurant-settings`, `/employees`, `/inventory-*`, `/recipes`, `/expenses`, `/credit`, `/day-closure`, `/aggregator/setup`, `/delivery-management`, `/local-printer-setup` and all `/pms/*` open for any logged-in user who types the URL (BUG-720, still open).
 - **There are 14 conflicts inside the current React gating** (section 4). The most serious: React uses `print_icon` for every print where Flutter uses `printer`; the sidebar uses `pos` where Flutter uses `order`, `expence` and others; the Add Role form saves `ready` and `loyalty` while the backend key is `Ready` and `Loyalty`; and the table-view cards (`TableCard`) ignore every permission passed to them.
 - **Landing screen:** React sends every user to `/dashboard`. Flutter sends a user without `order` to reports and a billing user to billing.
-- **22 owner decisions** are listed in section 9. The document cannot be frozen until those are answered.
+- **22 owner decisions** are listed in section 9. **State at 2026-12-19:** 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. **4 are pending, waiting for the owner's team or the backend:** OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered.
 
 Confidence: HIGH for what React does today (read from code, file and line given). HIGH for what Flutter does (taken from the owner's handover; the Flutter source was not available to me). Nothing was tested at runtime with a low-rights login.
 
@@ -430,11 +430,13 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 
 | # | Question | Why |
 |---|---|---|
-| B-1 | Does the backend enforce these permissions on its APIs, or is the frontend the only gate? | CR-492 found `complementary_food` is not enforced server-side. If the same holds elsewhere, hidden buttons are the only protection and a direct API call bypasses them. |
-| B-2 | Exact `role_name` values the order APIs accept (`Manager` / `Waiter` only?) | C-08 |
-| B-3 | Is `gst_status` sent as a boolean or the string `'true'`? | C-13 |
-| B-4 | Is there a permission key for Credit, PMS and Purchase Orders, or should new keys be added? | OD-20 |
-| B-5 | Does `order_edit_access` exist in every restaurant's catalog? Owner logins in the samples do not have it. | When the setting is switched on, the owner is locked out of editing printed orders. |
+| B-1 | (= brief Q-1) Does the backend enforce these permissions on its APIs, or is the frontend the only gate? | CR-492 found `complementary_food` is not enforced server-side. If the same holds elsewhere, hidden buttons are the only protection and a direct API call bypasses them. |
+| B-2 | (= brief Q-12, Q-2 merged into it) Which `role_name` values the order APIs accept. Answered by the owner: all 6 types | C-08 (rule changed: the user's own role type) |
+| B-3 | (= brief Q-3) Is `gst_status` sent as a boolean or the string `'true'`? | C-13 (React will accept `true`, `'true'`, `1`) |
+| B-4 | Is there a permission key for Credit, PMS and Purchase Orders, or should new keys be added? | OD-20 (decided in C-01: new keys `credit_management`, `pms`; brief A-3, A-4) |
+| B-5 | (= brief Q-4) Does `order_edit_access` exist in every restaurant's catalog? Owner logins in the samples do not have it. | When the setting is switched on, the owner is locked out of editing printed orders. |
+
+**Update 2026-12-19:** the full, current list of backend and team questions is brief section 4, **Q-1 to Q-18** (`TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md`), plus the printer questions Q-P1 to Q-P6 (`CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`). B-1 to B-5 above are the first five of them.
 
 ---
 
@@ -478,7 +480,7 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 |---|---|---|
 | BUG-470 | Registry at Gate 6 smoke; no `order_edit` gate in the frontend | Move back to open; covered by G-11. **Decided in C-14: a** |
 | CR-396 | Registry at Gate 6 smoke; no frontend code | Move back to open or mark backend-only. **Decided in C-14: backend done, frontend open** |
-| BUG-721 | Scope too narrow | Add bill, collect and settle on `TableCard` |
+| BUG-721 | Scope too narrow | Add bill, collect and settle on `TableCard`. **Decided in C-04: stays open with the widened scope** |
 | CR-071 impact analysis (14 Nov) | Lists `food` as a consumed key and item cancel on `food` | Out of date since CR-515 |
 | 17 Dec intake | "35 `hasPermission(` call sites" | Count not re-verified; what matters is 15 distinct keys in components (19 with the sidebar) |
 
@@ -500,6 +502,8 @@ No item was found where code is complete but the registry still says not started
 | API role parameter | 7 call sites | HIGH |
 | Other | `inventoryTransform.js`, `AggregatorOrderPopOut.jsx`, category panel | MEDIUM |
 
+**Added by the decisions of 2026-12-19** (the table above is the original estimate): the login block for `STATION`, `Delivery` and `Buffet` (`LoginPage.jsx` / `AuthContext.jsx`, MEDIUM); aggregator orders not loaded without `aggregator` (`LoadingPage.jsx`, `useRefreshAllData.js`, `useOrderPollingReconciliation.js`, `useSocketEvents.js`, `reportService.js`, HIGH); one key per All Settings tab and `/settings` tab filtering (`SettingsPanel.jsx`, MEDIUM); `category_ids` filter on the POS menu (HIGH, empty-list meaning still open); `gst_status` reading (`profileTransform.js`, LOW); cancel blocked after a payment link or for a child order (`OrderCard.jsx`, `TableCard.jsx`, `OrderEntry.jsx`, needs backend flags, MEDIUM); payment-link button on `whatsapp_icon` (`OrderCard.jsx`, `OrderReportBetaPage.jsx`, LOW); assign and delivery gate on `assign_online_order` (`OrderCard.jsx`, `TableCard.jsx`, HIGH). The day lock (N-01) waits for the backend and is not counted. Printer hold items (OD-07, OD-09) and OD-11 are not counted either.
+
 About 20 files. The largest release risk is that existing roles were built in the React role form with React's key choices (`pos`, `print_icon`). Switching to Flutter keys can remove access from working users on the day of release. Each restaurant's roles should be checked against the new gates before go-live, and OD-02 option c exists to soften this.
 
 ---
@@ -510,10 +514,10 @@ About 20 files. The largest release risk is that existing roles were built in th
 Root cause: React fully gates 9 of the 57 Flutter permission strings and partly gates 9 more; routes, sidebar children, TableCard and landing are largely ungated; 14 conflicts in existing gates.
 Classification: FE_BUG (missing consumer wiring) + OWNER_DECISION (22 items)
 Confidence: HIGH (code traced; not runtime-tested with a low-rights login)
-FE fix: yes, about 20 files. Backend ask: yes, section 8 (5 questions).
+FE fix: yes, about 20 files (section 11 lists the additions of 2026-12-19). Backend ask: yes, brief Q-1 to Q-18 and the printer brief.
 Planning skip eligible: NO (CRITICAL, hotspots, financial). Full gate cycle.
 Retroactive candidates: none. Registry drift: BUG-470, CR-396, BUG-721.
-Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-scope CR-071) and PLANNING Gate 2.
+Next: the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
 ```
 
 ---

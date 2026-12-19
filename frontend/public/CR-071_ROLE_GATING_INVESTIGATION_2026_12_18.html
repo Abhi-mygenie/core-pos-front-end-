@@ -113,7 +113,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><strong>Route protection is the largest gap.</strong> Only the report routes check a permission. <code>/menu</code>, <code>/settings</code>, <code>/restaurant-settings</code>, <code>/employees</code>, <code>/inventory-*</code>, <code>/recipes</code>, <code>/expenses</code>, <code>/credit</code>, <code>/day-closure</code>, <code>/aggregator/setup</code>, <code>/delivery-management</code>, <code>/local-printer-setup</code> and all <code>/pms/*</code> open for any logged-in user who types the URL (BUG-720, still open).</li>
 <li><strong>There are 14 conflicts inside the current React gating</strong> (section 4). The most serious: React uses <code>print_icon</code> for every print where Flutter uses <code>printer</code>; the sidebar uses <code>pos</code> where Flutter uses <code>order</code>, <code>expence</code> and others; the Add Role form saves <code>ready</code> and <code>loyalty</code> while the backend key is <code>Ready</code> and <code>Loyalty</code>; and the table-view cards (<code>TableCard</code>) ignore every permission passed to them.</li>
 <li><strong>Landing screen:</strong> React sends every user to <code>/dashboard</code>. Flutter sends a user without <code>order</code> to reports and a billing user to billing.</li>
-<li><strong>22 owner decisions</strong> are listed in section 9. The document cannot be frozen until those are answered.</li>
+<li><strong>22 owner decisions</strong> are listed in section 9. <strong>State at 2026-12-19:</strong> 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. <strong>4 are pending, waiting for the owner's team or the backend:</strong> OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered.</li>
 </ul>
 <p>Confidence: HIGH for what React does today (read from code, file and line given). HIGH for what Flutter does (taken from the owner's handover; the Flutter source was not available to me). Nothing was tested at runtime with a low-rights login.</p>
 <hr />
@@ -2068,31 +2068,32 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tbody>
 <tr>
 <td>B-1</td>
-<td>Does the backend enforce these permissions on its APIs, or is the frontend the only gate?</td>
+<td>(= brief Q-1) Does the backend enforce these permissions on its APIs, or is the frontend the only gate?</td>
 <td>CR-492 found <code>complementary_food</code> is not enforced server-side. If the same holds elsewhere, hidden buttons are the only protection and a direct API call bypasses them.</td>
 </tr>
 <tr>
 <td>B-2</td>
-<td>Exact <code>role_name</code> values the order APIs accept (<code>Manager</code> / <code>Waiter</code> only?)</td>
-<td>C-08</td>
+<td>(= brief Q-12, Q-2 merged into it) Which <code>role_name</code> values the order APIs accept. Answered by the owner: all 6 types</td>
+<td>C-08 (rule changed: the user's own role type)</td>
 </tr>
 <tr>
 <td>B-3</td>
-<td>Is <code>gst_status</code> sent as a boolean or the string <code>'true'</code>?</td>
-<td>C-13</td>
+<td>(= brief Q-3) Is <code>gst_status</code> sent as a boolean or the string <code>'true'</code>?</td>
+<td>C-13 (React will accept <code>true</code>, <code>'true'</code>, <code>1</code>)</td>
 </tr>
 <tr>
 <td>B-4</td>
 <td>Is there a permission key for Credit, PMS and Purchase Orders, or should new keys be added?</td>
-<td>OD-20</td>
+<td>OD-20 (decided in C-01: new keys <code>credit_management</code>, <code>pms</code>; brief A-3, A-4)</td>
 </tr>
 <tr>
 <td>B-5</td>
-<td>Does <code>order_edit_access</code> exist in every restaurant's catalog? Owner logins in the samples do not have it.</td>
+<td>(= brief Q-4) Does <code>order_edit_access</code> exist in every restaurant's catalog? Owner logins in the samples do not have it.</td>
 <td>When the setting is switched on, the owner is locked out of editing printed orders.</td>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Update 2026-12-19:</strong> the full, current list of backend and team questions is brief section 4, <strong>Q-1 to Q-18</strong> (<code>TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md</code>), plus the printer questions Q-P1 to Q-P6 (<code>CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md</code>). B-1 to B-5 above are the first five of them.</p>
 <hr />
 <h2 id="9-owner-decisions-needed-to-freeze">9. Owner decisions needed to freeze</h2>
 <div class="tw"><table>
@@ -2267,7 +2268,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>BUG-721</td>
 <td>Scope too narrow</td>
-<td>Add bill, collect and settle on <code>TableCard</code></td>
+<td>Add bill, collect and settle on <code>TableCard</code>. <strong>Decided in C-04: stays open with the widened scope</strong></td>
 </tr>
 <tr>
 <td>CR-071 impact analysis (14 Nov)</td>
@@ -2340,16 +2341,17 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tr>
 </tbody>
 </table></div>
+<p><strong>Added by the decisions of 2026-12-19</strong> (the table above is the original estimate): the login block for <code>STATION</code>, <code>Delivery</code> and <code>Buffet</code> (<code>LoginPage.jsx</code> / <code>AuthContext.jsx</code>, MEDIUM); aggregator orders not loaded without <code>aggregator</code> (<code>LoadingPage.jsx</code>, <code>useRefreshAllData.js</code>, <code>useOrderPollingReconciliation.js</code>, <code>useSocketEvents.js</code>, <code>reportService.js</code>, HIGH); one key per All Settings tab and <code>/settings</code> tab filtering (<code>SettingsPanel.jsx</code>, MEDIUM); <code>category_ids</code> filter on the POS menu (HIGH, empty-list meaning still open); <code>gst_status</code> reading (<code>profileTransform.js</code>, LOW); cancel blocked after a payment link or for a child order (<code>OrderCard.jsx</code>, <code>TableCard.jsx</code>, <code>OrderEntry.jsx</code>, needs backend flags, MEDIUM); payment-link button on <code>whatsapp_icon</code> (<code>OrderCard.jsx</code>, <code>OrderReportBetaPage.jsx</code>, LOW); assign and delivery gate on <code>assign_online_order</code> (<code>OrderCard.jsx</code>, <code>TableCard.jsx</code>, HIGH). The day lock (N-01) waits for the backend and is not counted. Printer hold items (OD-07, OD-09) and OD-11 are not counted either.</p>
 <p>About 20 files. The largest release risk is that existing roles were built in the React role form with React's key choices (<code>pos</code>, <code>print_icon</code>). Switching to Flutter keys can remove access from working users on the day of release. Each restaurant's roles should be checked against the new gates before go-live, and OD-02 option c exists to soften this.</p>
 <hr />
 <h2 id="12-handover">12. Handover</h2>
 <pre><code>Root cause: React fully gates 9 of the 57 Flutter permission strings and partly gates 9 more; routes, sidebar children, TableCard and landing are largely ungated; 14 conflicts in existing gates.
 Classification: FE_BUG (missing consumer wiring) + OWNER_DECISION (22 items)
 Confidence: HIGH (code traced; not runtime-tested with a low-rights login)
-FE fix: yes, about 20 files. Backend ask: yes, section 8 (5 questions).
+FE fix: yes, about 20 files (section 11 lists the additions of 2026-12-19). Backend ask: yes, brief Q-1 to Q-18 and the printer brief.
 Planning skip eligible: NO (CRITICAL, hotspots, financial). Full gate cycle.
 Retroactive candidates: none. Registry drift: BUG-470, CR-396, BUG-721.
-Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-scope CR-071) and PLANNING Gate 2.
+Next: the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
 </code></pre>
 <hr />
 <h2 id="13-freeze-log-owner-decisions-recorded-as-they-are-made">13. Freeze log (owner decisions, recorded as they are made)</h2>
