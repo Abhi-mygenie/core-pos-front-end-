@@ -603,6 +603,16 @@ Backend asks from N-01:
 
 Open point (answered 2026-12-19, OQ-5, see the confirmation below): the fallback compares against the current time; the owner chose to wait for server time, not to use the device clock.
 
+### C-01: existing roles and the new keys — confirmation 2026-12-19
+
+Open question OQ-6 (also covers N-01), answered by the owner: **option a, one-time backend grant.**
+
+When the new keys go live, the backend grants once:
+- `day_closure`, `expense_setup`, `credit_management` and `pms` to every role that has `pos` today.
+- `expense_edit` and `expense_delete` to every role that has `expence` today.
+
+Nobody loses a section on the day the keys go live. Owners can then remove keys from roles that should not have them, because the role form shows every key a role holds (OQ-3). Until a new key exists in the backend, React keeps the section on `pos` (C-01). Roles start with somewhat more access than strictly needed; owners tighten it.
+
 ### N-01: Day lock — confirmation 2026-12-19
 
 Open question OQ-5 (point 6, device clock), answered by the owner: **option b. The whole day lock waits for the backend.** React does not ship the lock on the device clock, and it does not ship a partial lock (closed-day status only).

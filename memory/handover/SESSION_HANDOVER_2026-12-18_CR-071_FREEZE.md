@@ -33,6 +33,7 @@
 4. Role-form label for `clear_payment`: "Collect payment".
 
 ## Still open from earlier (ask when relevant)
+- C-01 / OQ-6 confirmed 2026-12-19: one-time backend grant of the new keys (A-1 to A-4 to roles with `pos`; A-5 / A-6 to roles with `expence`).
 - N-01 / OQ-5 confirmed 2026-12-19: whole day lock waits for backend (closed-day status, server time, server enforcement); no device-clock fallback.
 - C-03 / OQ-4 confirmed 2026-12-19: PMS guest-folio checkout needs `clear_payment`.
 - C-05 / OQ-3 confirmed 2026-12-19: role form shows every key a role holds (BUG-766).

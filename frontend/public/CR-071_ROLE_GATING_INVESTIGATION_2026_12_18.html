@@ -64,6 +64,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#n-01-day-closure-lock-on-edits-findings-decision-frozen-below">N-01: Day-closure lock on edits — findings (decision frozen below)</a></li>
 <li><a href="#n-02-remaining-sidebar-sections-noted-2026-12-18-to-be-taken-later">N-02: Remaining sidebar sections — NOTED 2026-12-18, to be taken later</a></li>
 <li><a href="#n-01-day-lock-frozen-2026-12-18">N-01: Day lock — FROZEN 2026-12-18</a></li>
+<li><a href="#c-01-existing-roles-and-the-new-keys-confirmation-2026-12-19">C-01: existing roles and the new keys — confirmation 2026-12-19</a></li>
 <li><a href="#n-01-day-lock-confirmation-2026-12-19">N-01: Day lock — confirmation 2026-12-19</a></li>
 <li><a href="#c-02-print-permission-parked-2026-12-18-frozen-later-the-same-day-see-below">C-02: print permission — PARKED 2026-12-18 (frozen later the same day, see below)</a></li>
 <li><a href="#c-03-clear_payment-frozen-2026-12-18">C-03: clear_payment — FROZEN 2026-12-18</a></li>
@@ -2569,6 +2570,12 @@ Next: owner answers OD-01 to OD-22 and freezes this document, then INTAKE (re-sc
 </tbody>
 </table></div>
 <p>Open point (answered 2026-12-19, OQ-5, see the confirmation below): the fallback compares against the current time; the owner chose to wait for server time, not to use the device clock.</p>
+<h3 id="c-01-existing-roles-and-the-new-keys-confirmation-2026-12-19">C-01: existing roles and the new keys — confirmation 2026-12-19</h3>
+<p>Open question OQ-6 (also covers N-01), answered by the owner: <strong>option a, one-time backend grant.</strong></p>
+<p>When the new keys go live, the backend grants once:
+- <code>day_closure</code>, <code>expense_setup</code>, <code>credit_management</code> and <code>pms</code> to every role that has <code>pos</code> today.
+- <code>expense_edit</code> and <code>expense_delete</code> to every role that has <code>expence</code> today.</p>
+<p>Nobody loses a section on the day the keys go live. Owners can then remove keys from roles that should not have them, because the role form shows every key a role holds (OQ-3). Until a new key exists in the backend, React keeps the section on <code>pos</code> (C-01). Roles start with somewhat more access than strictly needed; owners tighten it.</p>
 <h3 id="n-01-day-lock-confirmation-2026-12-19">N-01: Day lock — confirmation 2026-12-19</h3>
 <p>Open question OQ-5 (point 6, device clock), answered by the owner: <strong>option b. The whole day lock waits for the backend.</strong> React does not ship the lock on the device clock, and it does not ship a partial lock (closed-day status only).</p>
 <p>What the backend must deliver before the day lock ships (backend brief section 3):</p>
