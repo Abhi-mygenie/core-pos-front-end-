@@ -302,6 +302,11 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><code>assign_online_order</code> (id 21, "Permission to assign online orders"): please grant it once to the roles that handle delivery today (proposal: every role that has <code>order</code>), and confirm the backend rejects edit, collect and rider-assign on a delivery order for a user without it when <code>delivery_assign</code> is Yes.</td>
 <td>G-21 (owner, 2026-12-19): when <code>delivery_assign</code> is ON, React will hide Assign Rider, Reassign, Change, Edit and Collect on a delivery order without this key.</td>
 </tr>
+<tr>
+<td>Q-19</td>
+<td><code>physicalqty_master</code> (id 99): please grant it once to the roles that do stock recounts today, and confirm the stock APIs reject a recount (<code>physical_qty</code>) from a user without it.</td>
+<td>G-57 (owner, 2026-12-19): React will hide the Stock Audit recount and the sub-recipe recount without this key, and send <code>physicalqty_master: true</code> only with it.</td>
+</tr>
 </tbody>
 </table></div>
 <hr />
@@ -345,6 +350,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>2026-12-18</td>
 <td>C-06 frozen: no change now. <code>order_edit_access</code> stays as built; <code>swiggy_zomato_price</code> Flutter only. Q-4 grant open. No new key.</td>
+</tr>
+<tr>
+<td>2026-12-19</td>
+<td>G-57 decided: stock recount needs <code>physicalqty_master</code>. New question Q-19 (grant).</td>
 </tr>
 <tr>
 <td>2026-12-19</td>

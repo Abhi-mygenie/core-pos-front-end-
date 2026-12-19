@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; parked: N-07 (delivery-order visibility by employee, G-19 / G-20 / E-07); not yet taken: G-57 (`physicalqty_master`), R-05 (`room_report`). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; parked: N-07 (delivery-order visibility by employee, G-19 / G-20 / E-07); decided: G-57 (a); not yet taken: R-05 (`room_report`). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -15,7 +15,7 @@
 - **Route protection is the largest gap.** Only the report routes check a permission. `/menu`, `/settings`, `/restaurant-settings`, `/employees`, `/inventory-*`, `/recipes`, `/expenses`, `/credit`, `/day-closure`, `/aggregator/setup`, `/delivery-management`, `/local-printer-setup` and all `/pms/*` open for any logged-in user who types the URL (BUG-720, still open).
 - **There are 14 conflicts inside the current React gating** (section 4). The most serious: React uses `print_icon` for every print where Flutter uses `printer`; the sidebar uses `pos` where Flutter uses `order`, `expence` and others; the Add Role form saves `ready` and `loyalty` while the backend key is `Ready` and `Loyalty`; and the table-view cards (`TableCard`) ignore every permission passed to them.
 - **Landing screen:** React sends every user to `/dashboard`. Flutter sends a user without `order` to reports and a billing user to billing.
-- **22 owner decisions** are listed in section 9. **State at 2026-12-19:** 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. **4 are pending, waiting for the owner's team or the backend:** OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered. **Also found in the 2026-12-19 revalidation:** G-19 / G-20 / E-07 (delivery-order visibility by employee) are parked as note N-07; G-57 (`physicalqty_master`, physical-quantity fields on stock) and R-05 (`room_report`) are not yet taken.
+- **22 owner decisions** are listed in section 9. **State at 2026-12-19:** 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. **4 are pending, waiting for the owner's team or the backend:** OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered. **Also found in the 2026-12-19 revalidation:** G-19 / G-20 / E-07 (delivery-order visibility by employee) are parked as note N-07; G-57 (`physicalqty_master`) is decided (2026-12-19, a: the right to recount stock) and R-05 (`room_report`) is not yet taken.
 
 Confidence: HIGH for what React does today (read from code, file and line given). HIGH for what Flutter does (taken from the owner's handover; the Flutter source was not available to me). Nothing was tested at runtime with a low-rights login.
 
@@ -198,7 +198,7 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 | G-54 | `printer_management` | Printer management | Sidebar child "Printers", not checked. `/local-printer-setup` login-only. | ❌ | Sidebar child + route guard + Printers tile inside Settings. **Sidebar and tab frozen in C-09** | Hide + Redirect | — |
 | G-55 | `table_management` | Table management | Sidebar child, not checked. Lives inside `/settings`. | ❌ | Sidebar child + Table Management tile inside Settings. **Frozen in C-09** | Hide | CR-060 |
 | G-56 | `virtual_wallet` | Wallet controls in customer management | Not checked | ❌ | Wallet top-up / adjust controls need the key (OD-15) | Hide | — **Parked: N-04 (Wallet and Loyalty).** |
-| G-57 | `physicalqty_master` | Physical-quantity fields on add stock; sent on the stock POST | Sent when a physical quantity is entered, regardless of role (`inventoryTransform.js` L221-228) | ❌ | Show physical-quantity fields and send `true` only with the key | Hide fields | — **NOT YET TAKEN (2026-12-19).** |
+| G-57 | `physicalqty_master` | Physical-quantity fields on add stock; sent on the stock POST | Sent when a physical quantity is entered, regardless of role (`inventoryTransform.js` L221-228) | ❌ | Show physical-quantity fields and send `true` only with the key | Hide fields | — **Decided 2026-12-19 (owner, a): the right to recount / audit stock. The Stock Audit recount and the sub-recipe recount need `physicalqty_master`, hidden without it; `physicalqty_master: true` is sent only with it. Adding stock stays open to `inventory`. Backend grant: Q-19.** |
 
 ### 5.6 Keys React uses that are not in the Flutter document (6)
 
@@ -517,7 +517,7 @@ Confidence: HIGH (code traced; not runtime-tested with a low-rights login)
 FE fix: yes, about 20 files (section 11 lists the additions of 2026-12-19). Backend ask: yes, brief Q-1 to Q-18 and the printer brief.
 Planning skip eligible: NO (CRITICAL, hotspots, financial). Full gate cycle.
 Retroactive candidates: none. Registry drift: BUG-470, CR-396, BUG-721.
-Next: the 2 untaken gate rows (G-57, R-05) are decided with the owner, the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
+Next: the untaken gate row R-05 is decided with the owner, the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
 ```
 
 ---
@@ -1000,6 +1000,20 @@ Owner decision (option a):
 2. **CR-396** is marked "backend done, frontend open", covered by the delivery and serve rows (G-19, R-03).
 3. **BUG-721** stays open with its widened scope (C-04).
 4. The registry is edited only when the whole document is frozen (handover: update the CR-071 registry entry, then INTAKE re-scopes CR-071, then PLANNING Gate 2). This block is the note for that step. No registry change is made now.
+
+### C-14: stock recount gate (G-57) — confirmation 2026-12-19
+
+Decided by the owner (option a), in plain words: **the right to audit (recount) stock.**
+
+Background (code checked 2026-12-19): a recount replaces the book quantity with a counted shelf quantity. In Flutter the key `physicalqty_master` ("PhysicalQty Master", id 99) shows the physical-quantity fields on add stock; without it they are hidden and `physicalqty_master: false` is sent. React never checks it: `StockAuditPanel.jsx` and the recount mode of `SubRecipeStockPanel.jsx` are open to everyone with `inventory`, and `inventoryTransform.js` L221-228 sends `physicalqty_master: true` with the counted quantity whenever one is entered.
+
+Decision:
+1. The **Stock Audit recount** and the **sub-recipe recount mode** need `physicalqty_master`: hidden without it (Stock Audit tab hidden, sub-recipe produce mode stays).
+2. `physicalqty_master: true` is sent only for a user who holds the key.
+3. Adding stock (quantity only) stays open to users with `inventory`.
+4. Existing roles: the backend grants `physicalqty_master` once to the roles that recount today (brief Q-19). The route guard for `/inventory-audit` follows C-10.
+
+Risk: staff who recount today lose it until the grant is done.
 
 ### N-07: Delivery orders visible only to the assigned employee — PARKED 2026-12-19
 

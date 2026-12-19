@@ -26,6 +26,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <nav data-testid="report-toc"><div class="t">Contents</div><div class="toc">
 <ul>
 <li><a href="#c-14-registry-says-done-code-says-not-frozen-2026-12-19">C-14: registry says done, code says not — FROZEN 2026-12-19</a></li>
+<li><a href="#c-14-stock-recount-gate-g-57-confirmation-2026-12-19">C-14: stock recount gate (G-57) — confirmation 2026-12-19</a></li>
 </ul>
 </div>
 </nav>
@@ -41,4 +42,13 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 1. <strong>BUG-470</strong> moves back to open, covered by G-11 (<code>order_edit</code>) in this CR.
 2. <strong>CR-396</strong> is marked "backend done, frontend open", covered by the delivery and serve rows (G-19, R-03).
 3. <strong>BUG-721</strong> stays open with its widened scope (C-04).
-4. The registry is edited only when the whole document is frozen (handover: update the CR-071 registry entry, then INTAKE re-scopes CR-071, then PLANNING Gate 2). This block is the note for that step. No registry change is made now.</p></main></div></body></html>
+4. The registry is edited only when the whole document is frozen (handover: update the CR-071 registry entry, then INTAKE re-scopes CR-071, then PLANNING Gate 2). This block is the note for that step. No registry change is made now.</p>
+<h2 id="c-14-stock-recount-gate-g-57-confirmation-2026-12-19">C-14: stock recount gate (G-57) — confirmation 2026-12-19</h2>
+<p>Decided by the owner (option a), in plain words: <strong>the right to audit (recount) stock.</strong></p>
+<p>Background (code checked 2026-12-19): a recount replaces the book quantity with a counted shelf quantity. In Flutter the key <code>physicalqty_master</code> ("PhysicalQty Master", id 99) shows the physical-quantity fields on add stock; without it they are hidden and <code>physicalqty_master: false</code> is sent. React never checks it: <code>StockAuditPanel.jsx</code> and the recount mode of <code>SubRecipeStockPanel.jsx</code> are open to everyone with <code>inventory</code>, and <code>inventoryTransform.js</code> L221-228 sends <code>physicalqty_master: true</code> with the counted quantity whenever one is entered.</p>
+<p>Decision:
+1. The <strong>Stock Audit recount</strong> and the <strong>sub-recipe recount mode</strong> need <code>physicalqty_master</code>: hidden without it (Stock Audit tab hidden, sub-recipe produce mode stays).
+2. <code>physicalqty_master: true</code> is sent only for a user who holds the key.
+3. Adding stock (quantity only) stays open to users with <code>inventory</code>.
+4. Existing roles: the backend grants <code>physicalqty_master</code> once to the roles that recount today (brief Q-19). The route guard for <code>/inventory-audit</code> follows C-10.</p>
+<p>Risk: staff who recount today lose it until the grant is done.</p></main></div></body></html>
