@@ -98,6 +98,7 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-18 | C-08 frozen: `role_name` = `Manager` if the list contains `Manager`, else `Waiter`, for every caller. Q-12 added (backend to reconfirm). No new key. |
 | 2026-12-18 | C-07 frozen: the 4 Customer Intelligence reports need `report` + `customer_management` (existing). No backend ask now. N-03 parked: one key per Insights / Daily Report report; new keys likely later. |
 | 2026-12-18 | C-06 frozen: no change now. `order_edit_access` stays as built; `swiggy_zomato_price` Flutter only. Q-4 grant open. No new key. |
+| 2026-12-19 | OD-22 decided: navigation clean-up (H-2 to H-6) is a separate CR in the next phase. No backend ask. |
 | 2026-12-19 | OD-19 decided: no change now. New question Q-17 for the backend and Flutter teams (later phase). |
 | 2026-12-19 | OD-18 decided: the unused restaurant switches (5.8 ❌ rows) move to a separate settings-parity CR. No backend ask. |
 | 2026-12-19 | OD-13 decided: no change this phase; `table_view` is not gated in React (view managed from Dashboard Display). No backend ask. |

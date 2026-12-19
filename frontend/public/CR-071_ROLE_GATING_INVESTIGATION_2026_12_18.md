@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: OD-22 and the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; not yet taken: the Assign / Dispatch gate (G-21). Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -422,7 +422,7 @@ My reading, from the code, is that it refers to the **sidebar links**, which hav
 | H-5 | The same report under two sections | Settlement Report sits under Daily Report but its route is under Insights; Expense Report likewise |
 | H-6 | Redirect-only and preview routes left in the router | `/reports`, `/reports/all-orders`, `/inventory-purchase`, `/inventory-physical`, and 11 `/reports-module/*/preview` routes |
 
-H-1 is role gating and is covered by this document. H-2 to H-6 are navigation tidy-up and do not depend on roles. **OD-22** asks the owner to confirm this reading and decide whether H-2 to H-6 stay in CR-071 or become a separate CR.
+H-1 is role gating and is covered by this document. H-2 to H-6 are navigation tidy-up and do not depend on roles. **OD-22** asked the owner to confirm this reading and decide whether H-2 to H-6 stay in CR-071 or become a separate CR. **Decided 2026-12-19: H-2 to H-6 go to a separate navigation clean-up CR in the next phase; H-1 stays here.**
 
 ---
 
@@ -463,7 +463,7 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 | **OD-19** | Landing for `Billing` / `bill_user_view` / prepaid | a) Dashboard (no billing screen in React) b) Build a billing landing | a **Decided 2026-12-19 (owner): no change now. Billing, `bill_user_view` and prepaid users keep landing on `/dashboard`; QSR mode, order taking and the default view stay managed from Dashboard Display (device-local). Question Q-17 goes to the backend and Flutter teams; taken in a different phase (with N-05 and N-06).** |
 | **OD-20** | Credit and PMS have no Flutter key | a) Ask backend for new keys b) Credit on `bill`, PMS on `order` c) Keep `pos` | a, with c until the keys exist. **Decided in C-01: new keys `credit_management` and `pms`, `pos` until they exist** |
 | **OD-21** | Day Closure | a) `sattle_report` and `settelment_report` switch b) `sattle_report` only | a. **Decided in C-01: new key `day_closure`; Settlement Report stays on `sattle_report`** |
-| **OD-22** | Messy hyperlinks | Confirm the reading in section 7; a) separate CR for H-2 to H-6 b) inside CR-071 | a |
+| **OD-22** | Messy hyperlinks | Confirm the reading in section 7; a) separate CR for H-2 to H-6 b) inside CR-071 | a **Decided 2026-12-19 (owner): a, next phase. H-1 stays in CR-071; H-2 to H-6 become a separate navigation clean-up CR in a later phase.** |
 
 **Default behaviour when a permission is missing (owner to accept or change per gate in section 5):**
 - Navigation entries, action buttons and report tiles: **Hide**.
