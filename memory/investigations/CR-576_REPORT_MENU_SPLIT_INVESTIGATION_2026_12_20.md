@@ -40,3 +40,8 @@
 - **Phase 1: Order Report Beta** (filter on the report, backend adds an order-level menu value to the Beta list and Beta Excel).
 - **Phase 2: all Insights reports** (backend menu input or breakdown for Insights Sales, Daily Sales and the other Insights pages; scope of "all" to be listed at Gate 2).
 - Still open: filter only vs also a Menu column / totals per menu; Aggregator menu vs Swiggy/Zomato orders; display for orders from before the field existed.
+
+## Owner decision: Beta display (2026-12-20)
+- **Option C for Order Report Beta (Phase 1):** Menu filter + Menu column on each order row (also in the Excel export) + per-menu totals summary (orders and revenue per menu).
+- Feasibility note (code): the Beta page already totals filtered rows in the browser (`totalFilteredOrders`, `totalFilteredAmount`), so per-menu totals can be computed from rows once each row has a menu value; no extra backend totals are needed for Phase 1. Revenue basis (which amount field, how cancelled/unpaid orders count) is still to be decided at Gate 2.
+- Backend need for Phase 1 stays one thing: an order-level menu value on every row of the Beta list and the Beta Excel.
