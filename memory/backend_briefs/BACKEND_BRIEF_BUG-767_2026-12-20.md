@@ -57,6 +57,19 @@ The POS produces **2-decimal quantities only** (steps of 0.05 Kg; the weight win
 - **Open for the backend to propose:** field names and exact endpoints; whether the restaurant-level setting lives in `restaurant-settings` or in the menu config.
 - **Frontend (Phase 2, not this brief):** the POS reads the values and a menu-management screen edits them.
 
+### B4 — How are quantity and unit printed on the KOT and the bill? (new, 2026-12-20)
+
+- **Observed (owner photos, bill #001479 and its KOT, 20/12/2026):** a weighted item entered as **100 gm** on the POS screen prints as **0.1Kg** on both the KOT and the bill. The POS screen shows 100gm for anything under 1 Kg.
+- **What the POS sends:** `POST /api/v1/vendoremployee/order-temp-store` with `order_id`, `print_type`, `billFoodList` (the raw order rows: `quantity: 0.1`, `item_unit: "Kg"`, `item_unit_price`), `printer_agent`, and other fields. The POS does not format quantity or unit.
+- **Questions:**
+  1. Who draws the KOT and the bill text: the backend template, or the print-agent software? Is it the same for KOT and bill?
+  2. Which fields does it print for quantity and unit? Is there any rule that shows gm / ml for small quantities?
+  3. Can it print a ready display string if the POS sends one per line (for example `qty_display: "100 gm"`), and fall back to the current text when the field is absent?
+  4. Can a restaurant-level setting later choose: "always base unit" / "small unit under 1 Kg (1 L)" / "as entered"? (Part of the Phase 2 weight configuration, B3.)
+  5. Do KDS screens, the Flutter apps and reports show the same "0.1Kg" form?
+- **Owner preference (to confirm):** under 1 Kg / 1 L print gm / ml, the same rule the POS screen uses; restaurant setting in Phase 2.
+- **Analysis:** `memory/investigations/BUG-767_PRINT_UNIT_INVESTIGATION_2026_12_20.md`.
+
 ---
 
 ## Evidence
@@ -64,6 +77,7 @@ The POS produces **2-decimal quantities only** (steps of 0.05 Kg; the weight win
 - Frontend code (read-only): `WeightEntryModal.jsx` (weight window), `orderTransform.js` (`quantity`, `item_unit`, `item_unit_price`), `CartPanel.jsx` (stepper), `CancelFoodModal.jsx` (cancel quantity).
 
 ## What we need back
+0. B4: who draws the KOT and the bill text and whether it can print a given display string (this sprint, it decides who owns the change).
 1. B1: yes or no for 3-decimal quantity, plus the answers to points 1 to 4, **this sprint**.
 2. B2: yes or no, and a date (can wait).
 3. B3: a proposed contract and a date (Phase 2).
