@@ -2,6 +2,7 @@
 
 **Role:** PLANNING, stage = Impact Analysis only (no implementation plan, no code).
 **Date:** 2026-12-20 | **Repo HEAD:** `937549720ae2` (branch `20261218_054317`)
+**STATUS: PARKED 2026-12-20 at the owner's request (Gate 2 draft kept open; the owner will resume later).** Resume at: section 6 (open decisions OD-421-02 to 13, starting with OD-421-09), section 5 (13 backend questions, none sent yet) and section 7 (working test login for the R11 probe). Nothing else is pending in this document.
 **Item:** CR-421 | P0 (owner 2026-12-17) | Risk **CRITICAL** (receive records vendor payments and credits stock) | Client ALL | Assignee Abhishek | Sprint `dec_sprint`
 **Intake:** `change_requests/DEC_SPRINT_BATCH_INTAKE_2026-12-17.md` | **Backend brief:** `evidence/CR-421/purchase-order-api-frontend.md` (11 endpoints; import / template routes out of scope)
 
