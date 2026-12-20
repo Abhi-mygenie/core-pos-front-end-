@@ -42847,7 +42847,7 @@
       "source": "OWNER-REPORTED 2026-12-17",
       "evidence": "evidence/CR-576/menu_management_multi_menu.png",
       "intake_doc": "change_requests/DEC_SPRINT_BATCH_INTAKE_2026-12-17.md",
-      "notes": "P0 owner override (agent P2). Orders/report API need a food-menu field. | 2026-12-20 INVESTIGATION: scope assumes one menu per order (mixed-menu orders deferred). Order Report Beta rows and Insights Sales have no menu field; Beta filters are client-side so a Menu filter works once backend adds an order-level menu value; Insights Sales needs a backend param. See investigations/CR-576_REPORT_MENU_SPLIT_INVESTIGATION_2026_12_20.md | 2026-12-20 OWNER DECISION: Phase 1 = Order Report Beta (backend order-level menu field + Beta filter); Phase 2 = all Insights reports. | Beta display decision: filter + Menu column (and Excel) + per-menu totals (orders, revenue)."
+      "notes": "P0 owner override (agent P2). Orders/report API need a food-menu field. | 2026-12-20 INVESTIGATION: scope assumes one menu per order (mixed-menu orders deferred). Order Report Beta rows and Insights Sales have no menu field; Beta filters are client-side so a Menu filter works once backend adds an order-level menu value; Insights Sales needs a backend param. See investigations/CR-576_REPORT_MENU_SPLIT_INVESTIGATION_2026_12_20.md | 2026-12-20 OWNER DECISION: Phase 1 = Order Report Beta (backend order-level menu field + Beta filter); Phase 2 = all Insights reports. | Beta display decision: filter + Menu column (and Excel) + per-menu totals (orders, revenue). | Owner: Aggregator menu = aggregator platform orders (Platform filter already covers it); backend to confirm menu value on aggregator orders."
     },
     {
       "id": "BUG-765",

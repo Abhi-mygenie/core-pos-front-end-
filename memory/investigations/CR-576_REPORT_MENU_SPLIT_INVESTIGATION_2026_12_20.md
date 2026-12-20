@@ -45,3 +45,9 @@
 - **Option C for Order Report Beta (Phase 1):** Menu filter + Menu column on each order row (also in the Excel export) + per-menu totals summary (orders and revenue per menu).
 - Feasibility note (code): the Beta page already totals filtered rows in the browser (`totalFilteredOrders`, `totalFilteredAmount`), so per-menu totals can be computed from rows once each row has a menu value; no extra backend totals are needed for Phase 1. Revenue basis (which amount field, how cancelled/unpaid orders count) is still to be decided at Gate 2.
 - Backend need for Phase 1 stays one thing: an order-level menu value on every row of the Beta list and the Beta Excel.
+
+## Owner decision: Aggregator menu (2026-12-20)
+- **Owner states:** aggregator orders already appear in Order Report Beta and are **definitely from the Aggregator menu**, so Aggregator menu = aggregator (Swiggy/Zomato) orders, and the existing **Platform filter** already covers that case.
+- **Effect on scope:** the Menu filter still lists Normal / Party / Premium / Aggregator for consistency (the backend sends one value per order); no separate aggregator logic is needed on the frontend.
+- **Evidence limit (not verified):** the preprod Beta data had only 1 Zomato row in the checked range, and report rows carry no menu value, so "aggregator order = Aggregator menu" could not be confirmed from data. Ask the backend to confirm the order-level menu is "Aggregator" for every aggregator order.
+- Still open: what to show for orders from before the field existed.
