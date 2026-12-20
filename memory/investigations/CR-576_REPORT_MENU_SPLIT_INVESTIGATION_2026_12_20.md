@@ -51,3 +51,8 @@
 - **Effect on scope:** the Menu filter still lists Normal / Party / Premium / Aggregator for consistency (the backend sends one value per order); no separate aggregator logic is needed on the frontend.
 - **Evidence limit (not verified):** the preprod Beta data had only 1 Zomato row in the checked range, and report rows carry no menu value, so "aggregator order = Aggregator menu" could not be confirmed from data. Ask the backend to confirm the order-level menu is "Aggregator" for every aggregator order.
 - Still open: what to show for orders from before the field existed.
+
+## Owner decision: older orders (2026-12-20)
+- **Backend adds the menu value for old orders too (backfill).** To be confirmed with the backend: can it be worked out from each order's items for orders already stored?
+- **If a row still has no menu value, the Beta report shows it exactly as it does today** (nothing added, no "Unknown" label on the row).
+- Still open: how rows with no menu value behave when a menu is selected in the filter and in the per-menu totals.
