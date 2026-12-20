@@ -38,6 +38,15 @@
   .nums { margin-top:10px; } .res { display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; }
   .res label { font-weight:600; cursor:pointer; } .res input { margin-right:4px; }
   @media print { .bar, button { display:none; } body { background:#fff; } .box { break-inside:avoid; } }
+
+.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+.cmp th,.cmp td{border:1px solid #d9d9d9;padding:4px 6px;text-align:left;vertical-align:middle}
+.cmp th{background:#f3f3f3}
+.cmp input{width:100%;box-sizing:border-box;padding:4px 6px;font:inherit}
+.cmp .opt td:first-child{color:#666}
+.cmp .ok{color:#0a7a2f;font-weight:700}
+.cmp .bad{color:#c0262d;font-weight:700}
+@media print{.cmp input{border:none}}
 </style>
 </head>
 <body>
@@ -48,14 +57,15 @@
 <main>
   <div class="box" style="border-left:5px solid var(--p0)">
     <strong>The rule being tested (owner, 2026-12-20): zero difference.</strong>
-    The backend's total and the POS total must be <b>identical</b> after round-off. If they ever differ, the order must be <b>blocked</b>. Round-off ON: the two final amounts must be the same rupee. Round-off OFF: the same to the paisa. Any difference, even ₹0.01, is a <b>Fail</b>: write both numbers and the order number in Notes. Items 19 to 24 were added to cover add-ons, many items, combined charges, QSR, pay later and weighted items with tax and discount.
+    The backend's total and the POS total must be <b>identical</b> after round-off. If they ever differ, the order must be <b>blocked</b>. Round-off ON: the two final amounts must be the same rupee. Round-off OFF: the same to the paisa. Any difference, even ₹0.01, is a <b>Fail</b>: write both numbers and the order number in Notes. The <b>quantities, Item Total, Subtotal and Grand Total must all match</b>, not only the Grand Total. Items 19 to 24 were added to cover add-ons, many items, combined charges, QSR, pay later and weighted items with tax and discount.
   </div>
   <div class="box how">
     <strong>How to use this page</strong>
     <ol>
       <li>Fill the three boxes below. Your answers are saved in this browser automatically.</li>
-      <li>For each item, set up the case, then write down the <b>four numbers</b> for the same order: <b>A</b> the "Collect Bill ₹" button in the order panel, <b>B</b> the grand total on the Collect Payment screen, <b>C</b> the amount on the order card (Dashboard or Order Report), <b>D</b> the total on the printed bill.</li>
-      <li><b>Pass</b> = A, B, C and D are the same and the breakdown (tax, service charge, discount, round-off) adds up. <b>Fail</b> = any difference, even ₹1 or ₹0.01. Write the difference and the order number in Notes.</li>
+      <li>For each item, set up the case, then fill the <b>comparison table</b> for the same order. Rows: <b>Quantity</b> of every line (type them in order, e.g. <i>2, 1, 143 gm</i>), <b>Item Total</b>, <b>Subtotal</b> and <b>Grand Total</b> (these four are required). Discount, Service charge, GST and Round-off are optional but fill them when the case is about them. Columns: the <b>order panel</b> (Collect Bill button), the <b>Collect Payment</b> screen, the <b>order details / report</b> (this is what the backend stored), and the <b>printed bill</b>. Leave a box empty where that screen does not show the value.</li>
+      <li><b>Meaning of the words</b> (as on the Collect Payment screen): <b>Item Total</b> = sum of price × quantity of all lines. <b>Subtotal</b> = Item Total − discount + service charge + tip + delivery, before GST. <b>Grand Total</b> = Subtotal + GST ± round-off.</li>
+      <li>The page checks each row for you: green <b>Match</b> or red <b>MISMATCH</b>. <b>Pass</b> = every row you filled matches in every column, even ₹0.01, and the quantities are the same on every screen. <b>Fail</b> = any red row. Write the difference and the order number in Notes.</li>
       <li>Choose Pass, Fail or Blocked (cannot test) for each item. Use "Download results" at the end and send the file back.</li>
     </ol>
   </div>
@@ -196,12 +206,17 @@ const ITEMS = [
  expect:["All four numbers equal, line total = rate × weight, tax after discount."],
  why:"Weighted lines combine the rate rounding problem with discount and service charge."}
 ];
-const KEY='collectbill_tests_v1';
+const KEY='collectbill_tests_v2';
 let S = JSON.parse(localStorage.getItem(KEY)||'{}');
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
 const g=(i,k)=> (S['i'+i]||{})[k]||'';
 const set=(i,k,v)=>{S['i'+i]=S['i'+i]||{};S['i'+i][k]=v;save();paint();};
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+const COLS=[['p','Order panel (Collect Bill button)'],['q','Collect Payment screen'],['c','Order details / report (backend)'],['d','Printed bill']];
+const ROWS=[['qty','Quantity of each line',1,1],['it','Item Total ₹',1,0],['dis','Discount ₹',0,0],['sc','Service charge ₹',0,0],['sub','Subtotal ₹',1,0],['gst','GST ₹',0,0],['ro','Round-off ₹',0,0],['gt','Grand Total ₹',1,0]];
+const norm=(v,t)=>{v=String(v||'').trim().toLowerCase();if(!v)return null;if(t)return v.replace(/\s+/g,'');const n=parseFloat(v.replace(/[₹,\s]/g,''));return isNaN(n)?v:n;};
+function verdict(id,r,t){const vals=COLS.map(c=>norm(g(id,r+'_'+c[0]),t)).filter(v=>v!==null);if(vals.length<2)return '';return vals.every(v=>typeof v==='number'?Math.abs(v-vals[0])<0.005:v===vals[0])?'<span class="ok">Match</span>':'<span class="bad">MISMATCH</span>';}
+function cmpTable(id){return `<table class="cmp"><tr><th>Value</th>${COLS.map(c=>`<th>${c[1]}</th>`).join('')}<th>Check</th></tr>`+ROWS.map(r=>`<tr class="${r[2]?'req':'opt'}"><td>${r[2]?'<b>'+r[1]+'</b>':r[1]+' (optional)'}</td>${COLS.map(c=>`<td><input type="text" data-i="${id}" data-k="${r[0]}_${c[0]}" value="${esc(g(id,r[0]+'_'+c[0]))}"></td>`).join('')}<td id="v_${id}_${r[0]}">${verdict(id,r[0],r[3])}</td></tr>`).join('')+'</table>';}
 function render(){
   document.getElementById('items').innerHTML = ITEMS.map(it=>`
   <div class="box item ${it.p}" id="it${it.id}">
@@ -211,13 +226,8 @@ function render(){
     <h4>Steps</h4><ol>${it.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
     <h4>Pass when</h4><ul>${it.expect.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
     <p class="why"><b>Why it matters:</b> ${esc(it.why)}</p>
-    <div class="nums grid">
-      <div><label class="f">Order number(s)</label><input type="text" data-i="${it.id}" data-k="ord" value="${esc(g(it.id,'ord'))}"></div>
-      <div><label class="f">A: Collect Bill button ₹</label><input type="text" data-i="${it.id}" data-k="a" value="${esc(g(it.id,'a'))}"></div>
-      <div><label class="f">B: Collect Payment total ₹</label><input type="text" data-i="${it.id}" data-k="b" value="${esc(g(it.id,'b'))}"></div>
-      <div><label class="f">C: Order card / report ₹</label><input type="text" data-i="${it.id}" data-k="c" value="${esc(g(it.id,'c'))}"></div>
-      <div><label class="f">D: Printed bill ₹</label><input type="text" data-i="${it.id}" data-k="d" value="${esc(g(it.id,'d'))}"></div>
-    </div>
+    <div class="nums grid"><div><label class="f">Order number(s)</label><input type="text" data-i="${it.id}" data-k="ord" value="${esc(g(it.id,'ord'))}"></div></div>
+    ${cmpTable(it.id)}
     <div class="res">
       ${['pass','fail','blocked'].map(r=>`<label><input type="radio" name="r${it.id}" value="${r}" ${g(it.id,'r')===r?'checked':''} data-i="${it.id}" data-k="r">${r[0].toUpperCase()+r.slice(1)}</label>`).join('')}
     </div>
@@ -231,13 +241,14 @@ function render(){
   paint();
 }
 function paint(){
+  ITEMS.forEach(it=>ROWS.forEach(r=>{const e=document.getElementById('v_'+it.id+'_'+r[0]);if(e)e.innerHTML=verdict(it.id,r[0],r[3]);}));
   let c={pass:0,fail:0,blocked:0,todo:0};
   ITEMS.forEach(it=>{const r=g(it.id,'r');c[r||'todo']++;const el=document.getElementById('it'+it.id);if(el){el.classList.remove('done-pass','done-fail','done-blocked');if(r)el.classList.add('done-'+r);}});
   document.getElementById('sum').innerHTML=`<span class="pill pass">Pass ${c.pass}</span><span class="pill fail">Fail ${c.fail}</span><span class="pill blocked">Blocked ${c.blocked}</span><span class="pill">Not done ${c.todo}</span>`;
 }
 function asText(){
   let t=`Collect Bill backend tests\nTester: ${S.tester||''} | Outlet: ${S.outlet||''} | Date: ${S.tdate||''}\n\n`;
-  ITEMS.forEach(it=>{const d=S['i'+it.id]||{};t+=`#${it.id} [${it.p}] ${it.title}\n  Result: ${(d.r||'not done').toUpperCase()} | Orders: ${d.ord||''}\n  A=${d.a||''} B=${d.b||''} C=${d.c||''} D=${d.d||''}\n  Notes: ${d.n||''}\n\n`;});
+  ITEMS.forEach(it=>{const d=S['i'+it.id]||{};t+=`#${it.id} [${it.p}] ${it.title}\n  Result: ${(d.r||'not done').toUpperCase()} | Orders: ${d.ord||''}\n  `+ROWS.map(r=>r[1]+': '+COLS.map(c=>c[0].toUpperCase()+'='+(d[r[0]+'_'+c[0]]||'')).join(' ')+'  -> '+(verdict(it.id,r[0],r[3]).replace(/<[^>]+>/g,'')||'-')).join('\n  ')+`\n  Notes: ${d.n||''}\n\n`;});
   return t;
 }
 document.getElementById('dl').onclick=()=>{const b=new Blob([asText()],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='collect-bill-test-results.txt';a.click();};
