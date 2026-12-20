@@ -16133,7 +16133,11 @@
         }
       ],
       "area": "Printing / Printer Agent",
-      "assignee": ""
+      "assignee": "",
+      "notes": "2026-12-20: receipt half (printed decimal Kg) superseded by CR-582; on-screen half unchanged.",
+      "related": [
+        "CR-582"
+      ]
     },
     {
       "id": "BUG-210",
@@ -43040,6 +43044,7 @@
       "code_reality": "PARTIAL — frontend computes it: weight modal (OrderEntry.jsx) 1000gm × ₹0.67 = ₹670.00; CartPanel.jsx taxTotals (L475-505) adds 5% when tax.isInclusive is false → ₹703.50 → rounded ₹704. Product 'test m' (id 233055) and 'test m 2' (id 233056) stored as item_unit_price 0.67, tax 5.00, tax_calc Exclusive. | 2026-12-20: root cause = per-gram rate stored at 2dp (0.67 vs 0.666667) x 1000 gm + 5% GST + round-off. Kg pricing fixes the rate error; 4 files lose gram precision for Kg items (WeightEntryModal toFixed(2), CartPanel/CollectPaymentPanel/CancelFoodModal display and stepper rounding).",
       "duplicate_check": "RELATED - CR-577 (reverse gram / price precision; investigation report covers the arithmetic). Owner classifies this as a separate frontend bug.",
       "related": [
+        "CR-582",
         "CR-577"
       ],
       "blocked_on": "Gate 2: decide expected behaviour — should frontend treat weighted-item price as inclusive, show tax line in cart, and/or keep 4-decimal per-gm precision so 1000gm = ₹700 incl.",
@@ -43052,7 +43057,39 @@
       ],
       "investigation_ref": "",
       "intake_doc": "memory/change_requests/BUG-767_INTAKE_2026-12-18_WEIGHT_ITEM_APPROX_TOTAL.md",
-      "notes": "Reproducible purely in frontend cart pre-order. Line price ₹670 vs Collect Bill ₹704 with no visible tax explanation. Root arithmetic per CR-577 investigation: 2-decimal unit price + Exclusive tax. | 2026-12-20: scope = BUG-767 alone (owner). Impact: memory/impact/BUG-767_IMPACT_ANALYSIS.md. Fix needs 4 small frontend edits; backend must confirm 3-decimal quantity. | 2026-12-20 owner smoke: after correcting the Kg rate to 666.67 (was saved as 667.67), 100 gm bills 70. Per-Kg data change works for tested weights; precision fixes for odd weights still pending (4 files). Round-off rule CR-170 (under 10 paise down, otherwise up) documented in IA 3b. | 2026-12-20 owner: Kg weight window to open at 50 gm with buttons 50/100/250/500/750 gm + 1/2/5 Kg (item 6 in IA). Phase 2: configurable tiles need a backend brief (B-767-3). | 2026-12-20: decisions OD-767-01/03/04/05/07/08 recorded; backend brief written (memory/backend_briefs/BACKEND_BRIEF_BUG-767_2026-12-20.md). Open: OD-767-02 tax hint (unconfirmed), B-767-1 answer, R11 probe."
+      "notes": "Reproducible purely in frontend cart pre-order. Line price ₹670 vs Collect Bill ₹704 with no visible tax explanation. Root arithmetic per CR-577 investigation: 2-decimal unit price + Exclusive tax. | 2026-12-20: scope = BUG-767 alone (owner). Impact: memory/impact/BUG-767_IMPACT_ANALYSIS.md. Fix needs 4 small frontend edits; backend must confirm 3-decimal quantity. | 2026-12-20 owner smoke: after correcting the Kg rate to 666.67 (was saved as 667.67), 100 gm bills 70. Per-Kg data change works for tested weights; precision fixes for odd weights still pending (4 files). Round-off rule CR-170 (under 10 paise down, otherwise up) documented in IA 3b. | 2026-12-20 owner: Kg weight window to open at 50 gm with buttons 50/100/250/500/750 gm + 1/2/5 Kg (item 6 in IA). Phase 2: configurable tiles need a backend brief (B-767-3). | 2026-12-20: decisions OD-767-01/03/04/05/07/08 recorded; backend brief written (memory/backend_briefs/BACKEND_BRIEF_BUG-767_2026-12-20.md). Open: OD-767-02 tax hint (unconfirmed), B-767-1 answer, R11 probe. | 2026-12-20: print unit/quantity on KOT and bill moved to CR-582 (not part of BUG-767 code)."
+    },
+    {
+      "id": "CR-582",
+      "type": "CR",
+      "title": "Weighted item quantity and unit on KOT, bill and screens: one rule (1 Kg/1 L or more = big unit, under 1 = gm/ml); Sold By unit used only for pricing",
+      "status": "GATE_1_INTAKE — BACKEND-BLOCKED (B4: who draws the KOT / bill text)",
+      "gate": "GATE_1_INTAKE",
+      "priority": "P2",
+      "severity": "P2",
+      "risk": "HIGH",
+      "area": "Print / Order Entry",
+      "sprint_key": "dec_sprint",
+      "client": "ALL",
+      "assignee": "Abhishek",
+      "registered_date": "2026-12-20",
+      "code_reality": "PARTIAL: on-screen rule exists for Kg/L items only (CartPanel L189-191, CollectPaymentPanel formatQty, CancelFoodModal L104-106); gm/ml items do not convert upward; KOT and bill are drawn outside this repo from raw billFoodList (quantity + item_unit) and print \"0.1Kg\".",
+      "duplicate_check": "DISTINCT (related: BUG-209 receipt half superseded, BUG-767, CR-010)",
+      "related": [
+        "BUG-209",
+        "BUG-767",
+        "CR-010"
+      ],
+      "blocked_on": "BACKEND / PRINT: B4 in backend_briefs/BACKEND_BRIEF_BUG-767_2026-12-20.md (who draws the text; can it print a POS-sent display string)",
+      "blast_radius": "MEDIUM-LARGE (3 POS display files + backend print template; all restaurants)",
+      "source": "OWNER-REPORTED 2026-12-20",
+      "evidence": [
+        "memory/evidence/BUG-767/03_bill_print_0.1Kg.webp",
+        "memory/evidence/BUG-767/04_kot_print_0.1Kg.png"
+      ],
+      "intake_doc": "memory/change_requests/CR-582_INTAKE_2026-12-20_WEIGHT_UNIT_ON_KOT_BILL.md",
+      "notes": "Owner decisions 2026-12-20 OD-582-01..06: Sold By unit = pricing only; print/screen rule by quantity (>=1 Kg/L big unit, under 1 small unit in whole gm/ml); gm/ml items follow the same rule; Litre same; no restaurant setting (Phase 2, not this CR); new CR, BUG-209 receipt half superseded. Open: B4 answer, severity/assignee confirmation.",
+      "investigation_ref": "memory/investigations/BUG-767_PRINT_UNIT_INVESTIGATION_2026_12_20.md"
     }
   ],
   "meta": {

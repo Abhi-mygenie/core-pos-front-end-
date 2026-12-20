@@ -79,3 +79,7 @@ So the **same line reads "100gm" on the screen and "0.1Kg" on both papers.**
 - The print template or the print-agent code (not in this repo, no access).
 - Live responses: preprod login still returns 401 for the saved test account, so no order was fetched and no print was triggered.
 - Which restaurants and printers use which template.
+
+## 9. Owner decisions (2026-12-20) and outcome
+
+Registered as **CR-582** (`change_requests/CR-582_INTAKE_2026-12-20_WEIGHT_UNIT_ON_KOT_BILL.md`). Decided: "Sold By" unit = unit pricing only; display and print follow **option B** by quantity (1 Kg / 1 L or more: big unit, e.g. 1.5 Kg; under 1: small unit in whole gm / ml); gm / ml items follow the same rule (1500 gm = 1.5 Kg); Litre same; no restaurant setting (option D is Phase 2, not this CR); new CR, BUG-209's receipt half superseded. Open: backend / print answer (B4).

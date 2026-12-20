@@ -67,7 +67,8 @@ The POS produces **2-decimal quantities only** (steps of 0.05 Kg; the weight win
   3. Can it print a ready display string if the POS sends one per line (for example `qty_display: "100 gm"`), and fall back to the current text when the field is absent?
   4. Can a restaurant-level setting later choose: "always base unit" / "small unit under 1 Kg (1 L)" / "as entered"? (Part of the Phase 2 weight configuration, B3.)
   5. Do KDS screens, the Flutter apps and reports show the same "0.1Kg" form?
-- **Owner preference (to confirm):** under 1 Kg / 1 L print gm / ml, the same rule the POS screen uses; restaurant setting in Phase 2.
+- **Owner decision (2026-12-20, tracked as CR-582):** the item's Sold By unit is used only for pricing. Print rule, by **quantity**: **1 Kg / 1 L or more → big unit (1.5 Kg)**; **under 1 → small unit in whole gm / ml (100 gm, 250 ml)**. Same rule for KOT and bill, for Kg, L, gm and ml items (1500 gm prints as 1.5 Kg). No restaurant setting in this item.
+- **We need to know:** whether you apply this rule in the template / print agent, or print a display string the POS sends per line (`qty_display`). Either is acceptable to us; tell us which.
 - **Analysis:** `memory/investigations/BUG-767_PRINT_UNIT_INVESTIGATION_2026_12_20.md`.
 
 ---

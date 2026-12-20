@@ -1449,5 +1449,6 @@ BUG-765 (hard-coded Cash/Card/UPI in credit payment + Change Payment Method) is 
 | **CR-579** | Role-based table area — waiter sees/operates only assigned area | P1 | HIGH | GATE_1_INTAKE — BACKEND-BLOCKED | Gyan |
 | **CR-580** | Table reservation for a customer at a specified time (related CR-385) | P2 | MEDIUM | GATE_1_INTAKE — BACKEND-BLOCKED | Gyan |
 | **CR-581** | POS feedback / order-source capture (Aarva): mandatory before bill, per order, source report by date/outlet, repeat-customer handling | P1 | HIGH | GATE_1_INTAKE — BACKEND-BLOCKED | Gyan |
+| **CR-582** | Weighted item quantity and unit on KOT, bill and screens: one rule (1 Kg/1 L or more = big unit, under 1 = gm/ml); Sold By = pricing only (related BUG-209, BUG-767) | P2 | HIGH | GATE_1_INTAKE — BACKEND-BLOCKED (B4) | Abhishek |
 
 BUG-766 (Add Role permissions not dynamic — frozen static catalog) is in `BUG_TRACKER.md`. Next: owner severity confirmation + Gate 2, frontend-ready first (BUG-766, CR-577, CR-578).
