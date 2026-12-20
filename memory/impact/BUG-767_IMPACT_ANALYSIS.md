@@ -12,6 +12,7 @@
 | **Root cause (verified by arithmetic and code)** | The price entered was ₹0.67 per **gram**. The exact ex-tax rate is ₹700 ÷ 1.05 ÷ 1000 = ₹0.666667/gm. Rounding to 2 decimals adds ₹0.0033/gm, which is **₹3.33 per kg**, ₹3.50 with 5% GST, plus ₹0.50 whole-rupee round-off = the ₹4. Tax math is correct. The app only supports tax *added on top* for products (the Inclusive option was removed from the product form in BUG-359 / CR-394, so no inclusive setting exists to choose). |
 | **Owner decision (2026-12-20)** | **Price weighted items per Kg** ("Sold By" = Kg, Price = inclusive price ÷ 1.05, for example 666.67). The rate error shrinks to about ₹0.003 per kg (1 kg: 666.67 + 33.33 = ₹700). Done by the owner as a data change; no code is needed for this part. |
 | **Code reality** | PARTIAL. Weight billing exists (CR-010). The Kg rate path already works. **Four places lose gram precision for Kg items** (section 3), so the Kg-pricing decision is only safe for weights in 10 gm steps until they are fixed. |
+| **Owner smoke 2026-12-20** | Item re-priced per Kg at **666.67**: 100 gm now bills ₹70 (an earlier attempt showed ₹71 because the rate was saved as 667.67, one rupee too high; Item Total ₹66.767 + GST 3.34 = ₹70.11, then the round-off rule rounded it up). **The data change works for the weights tested.** Other weights (125 gm, 255 gm, 1.5 kg) were not tested; the precision issues in section 3 are code-confirmed, not smoke-confirmed. |
 | **Is a code change needed?** | **Yes, a small one** (display and rounding in 4 files, no tax math). Without it, Kg pricing is correct for 100 gm / 250 gm / 500 gm / 1 kg and any multiple of 10 gm, and **wrong for other weights** (125 gm is billed as 130 gm). |
 | **R11 probe** | **BLOCKED.** Preprod login returns 401 for the saved Cafe 103 account (same as for CR-421); the backend question B-767-1 cannot be answered from a real response yet. |
 | **Risk** | The intake says MEDIUM. **Recommend HIGH:** pricing, order quantity sent to the backend, order entry and Collect Payment are hotspot files. Owner to confirm. |
@@ -42,6 +43,10 @@ A weighted item priced per Kg must bill exactly what the cashier sees, for **any
 
 Unchanged on purpose: tax math in `CartPanel` `taxTotals` (L475-505) and `OrderEntry` `localTax` / `unplacedTax` (L1150-1180); `orderTransform.js` (`quantity: item.qty`, decimals already pass through); the product form and `menuManagementTransform` (`item_unit_price` is written from the Price field in the chosen unit, so a Kg item stores 666.67).
 
+### 3b. Round-off rule that amplifies small differences (found 2026-12-20)
+
+`utils/roundOffUtils.js` (`applyGrandTotalRoundOff`, CR-170, owner-confirmed): grand total paise **under 10 round down, 10 or more round up to the next rupee**. So a rate that is only ₹1/kg too high can move the bill by a full rupee (₹70.01 → ₹70, but ₹70.11 → ₹71). Not a bug and **not to be changed**, but the plan must test a spread of weights and rates, and the owner should enter the ex-tax Kg rate exactly (666.67, not 667.67). Per-item tax is rounded to 2 decimals first (BUG-684), then the split into CGST / SGST is rounded again, so tax can differ by a paisa between the hint and Collect Bill; the hint must reuse the same rounding.
+
 ## 4. Files
 
 - **WILL change (small, display and rounding only):** `WeightEntryModal.jsx`, `CartPanel.jsx` (display + stepper rounding + hint), `CollectPaymentPanel.jsx` (`formatQty` only), `CancelFoodModal.jsx` (display + rounding).
@@ -70,7 +75,7 @@ The weight window and the cart line show **"+ 5% GST ≈ ₹X, total ≈ ₹Y"**
 
 ## 8. Verification the later plan must include
 
-1. Kg item at 666.67 (5% GST exclusive): 1 kg shows ₹700; 125 gm shows ₹87.50; 255 gm ₹178.50; 1 gm accepted; 1.255 kg label reads "1.255 Kg".
+1. Kg item at 666.67 (5% GST exclusive): 1 kg shows ₹700, 100 gm shows ₹70 (owner-verified); round-off behaves per section 3b; 125 gm shows ₹87.50; 255 gm ₹178.50; 1 gm accepted; 1.255 kg label reads "1.255 Kg".
 2. Cart stepper: 0.125 kg then "+" gives 0.175 kg, not 0.18; "-" goes back to 0.125.
 3. Cancel one weighted line quantity (CancelFoodModal) with a 3-decimal weight.
 4. Modal preview equals cart line equals Collect Bill equals the placed order total equals the backend echo; also after reload of the placed order.
