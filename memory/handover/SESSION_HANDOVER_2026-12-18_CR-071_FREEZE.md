@@ -1,12 +1,13 @@
 # Session handover — CR-071 role gating freeze (updated 2026-12-19, SESSION CLOSED)
 
+**2026-12-20 update: the four pending questions were answered (OD-08 part 2 b, OD-11 / G-14 a, OD-07 a, OD-09 b) and Q-P3 to Q-P6 confirmed; all four are in Phase 1, Phase 2 is empty. Next: audit, owner freezes, registry, INTAKE. See `CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md` section 0.**
 **Session closed by the owner on 2026-12-19.** The owner will take the four pending questions (OD-08 part 2, OD-11 / G-14, OD-07, OD-09) with the next agent and freeze the document. The next agent starts with section 0 of `CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md`, which has the four questions in plain English with options and where to record each answer.
 
 **Read first:** `memory/handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (the method). **Current state for the next agent:** `memory/handover/CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md`. This file is the short session log.
 **Role:** INVESTIGATION. Documentation only. No app code has been changed for CR-071. Do not plan, intake or implement until the owner freezes the whole report.
 
 ## Phase plan (owner, 2026-12-19)
-Phase 1 = everything decided, including backend-dependent work (the owner provides the backend keys). Phase 2 = OD-08 part 2, OD-11 / G-14, OD-07, OD-09. If those answers are not ready when the next agent starts, freeze for Phase 1 and carve them out; if ready, they move into Phase 1 before intake. See next-agent handover section 0.
+Phase 1 = everything decided, including backend-dependent work (the owner provides the backend keys). Phase 2 = empty (2026-12-20: OD-08 part 2, OD-11 / G-14, OD-07, OD-09 were answered and moved into Phase 1). See next-agent handover section 0.
 
 ## Branch
 - Working branch: `20261218_054317` on `Abhi-mygenie/core-pos-front-end-` (pushed). Source branch was `intake_17_dec_end_week_release`.

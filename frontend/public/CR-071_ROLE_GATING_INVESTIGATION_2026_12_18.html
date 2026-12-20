@@ -96,6 +96,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#c-09-missing-key-behaviour-confirmation-2026-12-19">C-09: missing key behaviour — confirmation 2026-12-19</a></li>
 <li><a href="#c-09-dashboard-display-confirmation-2026-12-19">C-09: Dashboard Display — confirmation 2026-12-19</a></li>
 <li><a href="#c-09-settings-sidebar-children-not-checked-frozen-2026-12-18-completed-2026-12-19-see-the-confirmation-blocks-above">C-09: Settings sidebar children not checked — FROZEN 2026-12-18, completed 2026-12-19 (see the confirmation blocks above)</a></li>
+<li><a href="#c-04-confirm-accept-gate-od-11-g-14-confirmation-2026-12-20">C-04: Confirm / Accept gate (OD-11 / G-14) — confirmation 2026-12-20</a></li>
+<li><a href="#od-07-od-08-od-09-and-printer-points-q-p3-to-q-p6-confirmation-2026-12-20">OD-07, OD-08, OD-09 and printer points Q-P3 to Q-P6 — confirmation 2026-12-20</a></li>
 </ul>
 </li>
 </ul>
@@ -105,7 +107,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p><strong>Role:</strong> INVESTIGATION (no code changed) | <strong>Date:</strong> 2026-12-18 | <strong>Branch:</strong> <code>20261218_054317</code>
 <strong>Backend brief:</strong> <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">CR-071 backend brief</a>
 <strong>Process note for agents:</strong> <code>handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md</code> (read before continuing this work)
-<strong>Status:</strong> FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; parked: N-07 (delivery-order visibility by employee, G-19 / G-20 / E-07); decided: G-57 (a); parked in N-03: R-05 (<code>room_report</code>). Nothing is left untaken. <strong>Phase plan (owner, 2026-12-19):</strong> Phase 1 = everything decided, including the backend-dependent work (the owner provides the backend keys); Phase 2 = the four pending items. If their answers are not ready when the next agent starts, the report is frozen for Phase 1 and the four go to Phase 2; if ready, the answered items move into Phase 1 before intake. Nothing moves to Intake or Planning until the owner freezes this document.
+<strong>Status:</strong> FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; answered 2026-12-20: OD-07 (a, no change), OD-08 part 2 (b, empty list shows everything), OD-09 (b, leave as is), OD-11 / G-14 (a, <code>confirm_order</code> gates Accept / Reject; not Swiggy / Zomato) and printer points Q-P3 to Q-P6 (recommendations confirmed); parked: N-07 (delivery-order visibility by employee, G-19 / G-20 / E-07); decided: G-57 (a); parked in N-03: R-05 (<code>room_report</code>). Nothing is left untaken. <strong>Phase plan (owner, 2026-12-19):</strong> Phase 1 = everything decided, including the backend-dependent work (the owner provides the backend keys); Phase 2 = the four pending items. <strong>2026-12-20: all four answers arrived, so all four are in Phase 1 and Phase 2 is empty;</strong> all non-key backend asks also stay in Phase 1 (owner confirmed 2026-12-20). The document is ready for the owner to freeze. Nothing moves to Intake or Planning until the owner freezes this document.
 <strong>Risk:</strong> CRITICAL (permissions, billing, discount, print). <strong>Step budget:</strong> owner approved an extended, end-to-end investigation.</p>
 <hr />
 <h2 id="1-summary">1. Summary</h2>
@@ -115,7 +117,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><strong>Route protection is the largest gap.</strong> Only the report routes check a permission. <code>/menu</code>, <code>/settings</code>, <code>/restaurant-settings</code>, <code>/employees</code>, <code>/inventory-*</code>, <code>/recipes</code>, <code>/expenses</code>, <code>/credit</code>, <code>/day-closure</code>, <code>/aggregator/setup</code>, <code>/delivery-management</code>, <code>/local-printer-setup</code> and all <code>/pms/*</code> open for any logged-in user who types the URL (BUG-720, still open).</li>
 <li><strong>There are 14 conflicts inside the current React gating</strong> (section 4). The most serious: React uses <code>print_icon</code> for every print where Flutter uses <code>printer</code>; the sidebar uses <code>pos</code> where Flutter uses <code>order</code>, <code>expence</code> and others; the Add Role form saves <code>ready</code> and <code>loyalty</code> while the backend key is <code>Ready</code> and <code>Loyalty</code>; and the table-view cards (<code>TableCard</code>) ignore every permission passed to them.</li>
 <li><strong>Landing screen:</strong> React sends every user to <code>/dashboard</code>. Flutter sends a user without <code>order</code> to reports and a billing user to billing.</li>
-<li><strong>22 owner decisions</strong> are listed in section 9. <strong>State at 2026-12-19:</strong> 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. <strong>4 are pending, waiting for the owner's team or the backend:</strong> OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered. <strong>Also found in the 2026-12-19 revalidation:</strong> G-19 / G-20 / E-07 (delivery-order visibility by employee) are parked as note N-07; G-57 (<code>physicalqty_master</code>) is decided (2026-12-19, a: the right to recount stock) and R-05 (<code>room_report</code>) is parked under N-03 (2026-12-19, option b). Nothing is left untaken.</li>
+<li><strong>22 owner decisions</strong> are listed in section 9. <strong>State at 2026-12-19:</strong> 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. <strong>The 4 items that were pending were answered on 2026-12-20:</strong> OD-07 a (no change), OD-08 part 2 b (empty list shows everything), OD-09 b (leave as is) and OD-11 / G-14 a (<code>confirm_order</code> gates Accept / Reject; not Swiggy / Zomato). The document is ready for the owner to freeze. <strong>Also found in the 2026-12-19 revalidation:</strong> G-19 / G-20 / E-07 (delivery-order visibility by employee) are parked as note N-07; G-57 (<code>physicalqty_master</code>) is decided (2026-12-19, a: the right to recount stock) and R-05 (<code>room_report</code>) is parked under N-03 (2026-12-19, option b). Nothing is left untaken.</li>
 </ul>
 <p>Confidence: HIGH for what React does today (read from code, file and line given). HIGH for what Flutter does (taken from the owner's handover; the Flutter source was not available to me). Nothing was tested at runtime with a low-rights login.</p>
 <hr />
@@ -597,7 +599,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td class="miss">❌</td>
 <td>Accept / Confirm / Reject need <code>confirm_order</code></td>
 <td>Hide buttons; order stays visible read-only (OD-11)</td>
-<td>— <strong>PENDING 2026-12-19 (OD-11): waiting for the backend and Flutter POS team (Q-16); not decided. C-04 keeps Confirm out of the card gates until then.</strong></td>
+<td>— <strong>DECIDED 2026-12-20 (OD-11 a):</strong> only users with <code>confirm_order</code> can Accept / Reject unconfirmed scan, QR and app orders (the pop-up and the card buttons); others see the order without the buttons. Not for Swiggy / Zomato orders. See C-04 confirmation block (2026-12-20).</td>
 </tr>
 <tr>
 <td>G-15</td>
@@ -1153,7 +1155,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>With <code>printing_option</code> Fixed, this user prints</td>
 <td>Parsed as <code>isDefaultUser</code> (<code>profileTransform.js</code> L96), <strong>zero consumers</strong></td>
 <td class="miss">❌</td>
-<td>OD-07: React prints through printer agents, so this may not apply</td>
+<td>OD-07 decided 2026-12-20 (a): not applicable; React stays as it is (print agents decide)</td>
 </tr>
 <tr>
 <td>E-05</td>
@@ -1185,7 +1187,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Only these menu categories are shown</td>
 <td>Not applied to the POS menu</td>
 <td class="miss">❌</td>
-<td>Filter the category panel by <code>category_ids</code> (OD-08: an empty list hides everything in Flutter) <strong>OD-08 (2026-12-19): React will apply it; empty-list meaning open (Q-13)</strong></td>
+<td>Filter the category panel by <code>category_ids</code> <strong>OD-08 decided 2026-12-20: React applies it; an empty list shows every category (owner confirmed with the team that Flutter does the same: all categories show until a category is selected)</strong></td>
 </tr>
 <tr>
 <td>E-09</td>
@@ -1193,7 +1195,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>Only listed employees auto-print aggregator KOT / bill</td>
 <td>Config screen only. The runtime pop-out reads the restaurant flags and not the allow-list (<code>AggregatorOrderPopOut.jsx</code> L69).</td>
 <td class="miss">❌</td>
-<td>Auto-print only when <code>auto_kot_id</code> contains this employee (OD-09)</td>
+<td><strong>Decided 2026-12-20 (OD-09 b): leave as it is</strong> (every device that receives the order may auto-print; duplicates possible). Not applied in React</td>
 </tr>
 <tr>
 <td>E-10</td>
@@ -1326,7 +1328,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>S-14</td>
 <td><code>printing_option</code></td>
 <td>Station config screen only</td>
-<td class="na">➖ / OD-07</td>
+<td class="na">➖ / OD-07 (decided 2026-12-20: not applicable)</td>
 </tr>
 <tr>
 <td>S-15</td>
@@ -1521,7 +1523,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td>S-40</td>
 <td><code>aggregator_auto_kot</code>, <code>aggregator_auto_bill</code>, <code>..._stage</code></td>
 <td>Used, without the employee allow-list (E-09)</td>
-<td class="part">🟡 <strong>OD-09 pending (printer team).</strong></td>
+<td class="ok">✅ <strong>OD-09 decided 2026-12-20 (b): leave as is.</strong></td>
 </tr>
 <tr>
 <td>S-41</td>
@@ -2148,19 +2150,19 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-07</strong></td>
 <td><code>default_user</code> and <code>printing_option</code></td>
 <td>a) Not applicable b) Implement</td>
-<td>a <strong>PENDING 2026-12-19: waiting for the owner's team (printer brief Q-P1). Not decided.</strong></td>
+<td>a <strong>DECIDED 2026-12-20 (a): leave React as it is; the print agents decide which device prints (printer brief Q-P1).</strong></td>
 </tr>
 <tr>
 <td><strong>OD-08</strong></td>
 <td><code>category_ids</code> empty list</td>
 <td>a) Hide all categories (Flutter) b) Show all</td>
-<td>b. Safer: an unconfigured employee can still sell. <strong>2026-12-19 (owner): part 1 decided: React applies <code>category_ids</code> (an employee sees only the listed categories). Part 2 OPEN: what an empty list means. The owner believes the backend fills in all categories automatically and unneeded ones are removed; the owner will confirm with the backend (brief Q-13). Not decided.</strong></td>
+<td>b. Safer: an unconfigured employee can still sell. <strong>DECIDED 2026-12-20 (b): React applies <code>category_ids</code>; an employee with an empty list sees all categories. The owner confirmed with the team that Flutter behaves the same (all categories show until one is selected). Brief Q-13 answered.</strong></td>
 </tr>
 <tr>
 <td><strong>OD-09</strong></td>
 <td>Aggregator auto-print allow-list (<code>auto_kot_id</code>)</td>
 <td>a) Implement b) Skip</td>
-<td>a. Prevents duplicate prints on several devices. <strong>PENDING 2026-12-19: waiting for the owner's team (printer brief Q-P2). Not decided.</strong></td>
+<td><strong>DECIDED 2026-12-20 (b): leave as it is.</strong> Every device that receives an aggregator order may auto-print it; duplicates are possible (printer brief Q-P2). The agent had recommended a.</td>
 </tr>
 <tr>
 <td><strong>OD-10</strong></td>
@@ -2172,7 +2174,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <td><strong>OD-11</strong></td>
 <td>Unconfirmed orders without <code>confirm_order</code></td>
 <td>a) Hidden b) Visible, buttons hidden</td>
-<td>b <strong>PENDING 2026-12-19: the owner will ask the backend and the Flutter POS team how unconfirmed orders and <code>confirm_order</code> should be handled (brief Q-16). Not decided.</strong></td>
+<td><strong>DECIDED 2026-12-20 (b): only users with <code>confirm_order</code> can Accept / Reject; others see the order without the buttons.</strong> Scope: scan, QR and app orders (the Accept pop-up and the card buttons); not Swiggy / Zomato. Brief Q-16 reduced to the grant and server enforcement.</td>
 </tr>
 <tr>
 <td><strong>OD-12</strong></td>
@@ -2353,7 +2355,7 @@ Confidence: HIGH (code traced; not runtime-tested with a low-rights login)
 FE fix: yes, about 20 files (section 11 lists the additions of 2026-12-19). Backend ask: yes, brief Q-1 to Q-18 and the printer brief.
 Planning skip eligible: NO (CRITICAL, hotspots, financial). Full gate cycle.
 Retroactive candidates: none. Registry drift: BUG-470, CR-396, BUG-721.
-Next: the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
+Next: the owner freezes this document (the 4 items were answered 2026-12-20), then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
 </code></pre>
 <hr />
 <h2 id="13-freeze-log-owner-decisions-recorded-as-they-are-made">13. Freeze log (owner decisions, recorded as they are made)</h2>
@@ -3538,4 +3540,25 @@ OD-19 (Billing / prepaid landing) stays as in section 5.9; no billing screen exi
 3. <strong>Dashboard Display</strong> (<code>/visibility/status-config</code>, no Flutter key): a) <code>restaurant_settings</code> (recommended) b) new key <code>dashboard_display</code>.
 4. <strong>Missing key:</strong> ~~a) hide / b) disabled~~ — <strong>decided 2026-12-19 (OQ-12): a, hide</strong> the sidebar item / tab; the page itself is protected in C-10.
 5. <strong>"Also need to check if mor..."</strong> — owner's message was cut off. Agent's reading: check whether more Settings items or tabs need their own key. Candidates to investigate and present: the other 10 All Settings tabs (for example Discount Types, Payment Methods, Cancellation Reasons, Tax &amp; GST, Service Charge), the separate <code>/local-printer-setup</code> page (G-54), and Flutter keys in section 5.5 not yet mapped (<code>coupon</code>). Confirm the reading with the owner first.</p>
-<p>Risk: roles with <code>restaurant_settings</code> but without the other keys lose Employees, Tables, Printers or Delivery (matches Flutter). Roles with those keys but without <code>restaurant_settings</code> gain them. Hiding links does not protect the pages (C-10).</p></main></div></body></html>
+<p>Risk: roles with <code>restaurant_settings</code> but without the other keys lose Employees, Tables, Printers or Delivery (matches Flutter). Roles with those keys but without <code>restaurant_settings</code> gain them. Hiding links does not protect the pages (C-10).</p>
+<h3 id="c-04-confirm-accept-gate-od-11-g-14-confirmation-2026-12-20">C-04: Confirm / Accept gate (OD-11 / G-14) — confirmation 2026-12-20</h3>
+<p>Question Q2 of the handover, answered by the owner: <strong>only users with <code>confirm_order</code> can accept (option a).</strong></p>
+<p>How React works today (code checked 2026-12-20): scan, QR and app orders arrive as <code>yetToConfirm</code>. The Accept pop-up (<code>ScanOrderPopOut.jsx</code>: Accept calls <code>handleConfirmOrder</code>, Reject calls the cancel-modal path) and the card buttons (<code>OrderCard</code> accept / confirm, <code>TableCard</code> confirm) are open to every user.</p>
+<p>Decision:
+1. <strong>Accept and Reject on unconfirmed orders need <code>confirm_order</code></strong> (the pop-up and the card buttons, both views). A user without it still sees the order and its details, but not the buttons.
+2. <strong>Not for Swiggy and Zomato (aggregator) orders:</strong> the owner said the Accept pop-up is not applicable to them; they keep their own flow (C-11).
+3. <strong>Agent's reading, not objected by the owner (check at planning):</strong> Reject in the pop-up needs <code>confirm_order</code> too, because it is the same pop-up.
+4. <strong>Backend:</strong> grant <code>confirm_order</code> once to the roles that confirm orders today and enforce it on the confirm and reject APIs (brief Q-16, now a grant and enforcement ask, Phase 1).</p>
+<p>Risk: roles that accept online orders today lose the buttons until the grant is done. CRITICAL gate flow applies.</p>
+<h3 id="od-07-od-08-od-09-and-printer-points-q-p3-to-q-p6-confirmation-2026-12-20">OD-07, OD-08, OD-09 and printer points Q-P3 to Q-P6 — confirmation 2026-12-20</h3>
+<ul>
+<li><strong>OD-08 part 2 (Q1):</strong> an empty <code>category_ids</code> list shows every category. The owner confirmed with the team that Flutter does the same until a category is selected (this corrects the earlier note that Flutter shows nothing). Brief Q-13 answered.</li>
+<li><strong>OD-11 / G-14 (Q2):</strong> see the C-04 block above.</li>
+<li><strong>OD-07 (Q3):</strong> leave React as it is; the print agents decide which device prints. Printer brief Q-P1: not applicable to React.</li>
+<li><strong>OD-09 (Q4):</strong> leave as it is; duplicates on several devices are possible. Printer brief Q-P2 closed with no change.</li>
+<li><strong>Q-P3:</strong> auto prints always print, whether or not the user has <code>printer</code> (F-4 kept).</li>
+<li><strong>Q-P4:</strong> keep skipping the Billing printer filter (OD-04 b, F-7 confirmed).</li>
+<li><strong>Q-P5:</strong> a reprint of a paid bill or KOT from a closed day is allowed with <code>printer</code> only (re-check when N-01 is built).</li>
+<li><strong>Q-P6:</strong> hide the Print button without <code>printer</code>; a "no printer found" message is a separate item, not part of this CR.</li>
+<li><strong>Phase plan:</strong> all four items move into Phase 1; Phase 2 is empty. All non-key backend asks stay in Phase 1 (owner, 2026-12-20).</li>
+</ul></main></div></body></html>

@@ -274,8 +274,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tr>
 <tr>
 <td>Q-13</td>
-<td><code>category_ids</code> on the profile: for a new employee, is the list filled in automatically with every category (and the owner removes the ones not needed), or is it empty until someone sets it? When a new category is added later, is it added to existing employees' lists automatically?</td>
-<td>OD-08 (2026-12-19): React will show an employee only the categories in this list. What an empty list means in React is open until this is answered. Flutter shows no categories for an empty list.</td>
+<td><strong>ANSWERED 2026-12-20 by the owner</strong> (confirmed with the team): an empty <code>category_ids</code> list means every category shows, as in Flutter. Still open for the backend: when a new category is added, is it added to existing employees' lists automatically?</td>
+<td>OD-08 (2026-12-20): React shows an employee only the categories in the list; an empty list shows all.</td>
 </tr>
 <tr>
 <td>Q-14</td>
@@ -289,8 +289,8 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 </tr>
 <tr>
 <td>Q-16</td>
-<td>Unconfirmed orders (scan, QR, app orders waiting for acceptance) and <code>confirm_order</code>: in Flutter, who can see them, who can Accept / Confirm / Reject, and what does a user without <code>confirm_order</code> see: nothing, or the order without the buttons? Does the backend enforce <code>confirm_order</code> on the confirm and reject APIs? (Also for the Flutter POS team.)</td>
-<td>OD-11 / G-14: pending. React has no <code>confirm_order</code> check today, so everyone can confirm. The owner will ask the backend and the Flutter POS team before deciding.</td>
+<td><code>confirm_order</code> (OD-11 / G-14, decided 2026-12-20): React will show Accept / Reject on unconfirmed scan, QR and app orders only to users with <code>confirm_order</code>; others see the order without the buttons (not for Swiggy / Zomato). Please (a) grant <code>confirm_order</code> once to every role that confirms orders today, (b) enforce it on the confirm and reject APIs, and (c) confirm the Flutter POS behaves the same.</td>
+<td>OD-11 / G-14: decided, Phase 1. Without the grant, roles that accept online orders today lose the buttons.</td>
 </tr>
 <tr>
 <td>Q-17</td>
@@ -390,6 +390,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>2026-12-19</td>
 <td>OD-11 / G-14 pending: new question Q-16 on <code>confirm_order</code>, for the backend and the Flutter POS team.</td>
+</tr>
+<tr>
+<td>2026-12-20</td>
+<td>OD-08 part 2 answered (empty list shows all; Q-13 answered). OD-11 / G-14 decided: <code>confirm_order</code> gates Accept / Reject (Q-16 now a grant and enforcement ask). OD-07 and OD-09 decided with no React change. All non-key asks stay in Phase 1.</td>
 </tr>
 <tr>
 <td>2026-12-19</td>

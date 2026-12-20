@@ -3,7 +3,7 @@
 **Role:** INVESTIGATION (no code changed) | **Date:** 2026-12-18 | **Branch:** `20261218_054317`
 **Backend brief:** [CR-071 backend brief](CR-071_BACKEND_BRIEF_2026_12_18.html)
 **Process note for agents:** `handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (read before continuing this work)
-**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; pending (waiting for the owner's team or the backend): OD-07, OD-08 part 2, OD-09, OD-11 / G-14; parked: N-07 (delivery-order visibility by employee, G-19 / G-20 / E-07); decided: G-57 (a); parked in N-03: R-05 (`room_report`). Nothing is left untaken. **Phase plan (owner, 2026-12-19):** Phase 1 = everything decided, including the backend-dependent work (the owner provides the backend keys); Phase 2 = the four pending items. If their answers are not ready when the next agent starts, the report is frozen for Phase 1 and the four go to Phase 2; if ready, the answered items move into Phase 1 before intake. Nothing moves to Intake or Planning until the owner freezes this document.
+**Status:** FREEZE IN PROGRESS. Frozen: rule P-1, C-01 to C-14, N-01 (day lock). Parked notes: N-02, N-03, N-04, N-05, N-06. Section 9 owner decisions: decided OD-01 to OD-06, OD-10, OD-12, OD-13, OD-14 to OD-17, OD-18, OD-19, OD-20, OD-21, OD-22, G-21 and G-26; answered 2026-12-20: OD-07 (a, no change), OD-08 part 2 (b, empty list shows everything), OD-09 (b, leave as is), OD-11 / G-14 (a, `confirm_order` gates Accept / Reject; not Swiggy / Zomato) and printer points Q-P3 to Q-P6 (recommendations confirmed); parked: N-07 (delivery-order visibility by employee, G-19 / G-20 / E-07); decided: G-57 (a); parked in N-03: R-05 (`room_report`). Nothing is left untaken. **Phase plan (owner, 2026-12-19):** Phase 1 = everything decided, including the backend-dependent work (the owner provides the backend keys); Phase 2 = the four pending items. **2026-12-20: all four answers arrived, so all four are in Phase 1 and Phase 2 is empty;** all non-key backend asks also stay in Phase 1 (owner confirmed 2026-12-20). The document is ready for the owner to freeze. Nothing moves to Intake or Planning until the owner freezes this document.
 **Risk:** CRITICAL (permissions, billing, discount, print). **Step budget:** owner approved an extended, end-to-end investigation.
 
 ---
@@ -15,7 +15,7 @@
 - **Route protection is the largest gap.** Only the report routes check a permission. `/menu`, `/settings`, `/restaurant-settings`, `/employees`, `/inventory-*`, `/recipes`, `/expenses`, `/credit`, `/day-closure`, `/aggregator/setup`, `/delivery-management`, `/local-printer-setup` and all `/pms/*` open for any logged-in user who types the URL (BUG-720, still open).
 - **There are 14 conflicts inside the current React gating** (section 4). The most serious: React uses `print_icon` for every print where Flutter uses `printer`; the sidebar uses `pos` where Flutter uses `order`, `expence` and others; the Add Role form saves `ready` and `loyalty` while the backend key is `Ready` and `Loyalty`; and the table-view cards (`TableCard`) ignore every permission passed to them.
 - **Landing screen:** React sends every user to `/dashboard`. Flutter sends a user without `order` to reports and a billing user to billing.
-- **22 owner decisions** are listed in section 9. **State at 2026-12-19:** 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. **4 are pending, waiting for the owner's team or the backend:** OD-07 and OD-09 (printer team), OD-08 part 2 (backend, Q-13) and OD-11 / G-14 (backend and Flutter POS team, Q-16). The document cannot be frozen until those four are answered. **Also found in the 2026-12-19 revalidation:** G-19 / G-20 / E-07 (delivery-order visibility by employee) are parked as note N-07; G-57 (`physicalqty_master`) is decided (2026-12-19, a: the right to recount stock) and R-05 (`room_report`) is parked under N-03 (2026-12-19, option b). Nothing is left untaken.
+- **22 owner decisions** are listed in section 9. **State at 2026-12-19:** 18 are decided (OD-01 to OD-06, OD-10, OD-12 to OD-22 except the pending ones below), plus G-21 and G-26. **The 4 items that were pending were answered on 2026-12-20:** OD-07 a (no change), OD-08 part 2 b (empty list shows everything), OD-09 b (leave as is) and OD-11 / G-14 a (`confirm_order` gates Accept / Reject; not Swiggy / Zomato). The document is ready for the owner to freeze. **Also found in the 2026-12-19 revalidation:** G-19 / G-20 / E-07 (delivery-order visibility by employee) are parked as note N-07; G-57 (`physicalqty_master`) is decided (2026-12-19, a: the right to recount stock) and R-05 (`room_report`) is parked under N-03 (2026-12-19, option b). Nothing is left untaken.
 
 Confidence: HIGH for what React does today (read from code, file and line given). HIGH for what Flutter does (taken from the owner's handover; the Flutter source was not available to me). Nothing was tested at runtime with a low-rights login.
 
@@ -136,7 +136,7 @@ Printer discussion brief for the owner's team: `backend_briefs/CR-071_PRINTER_TE
 | G-11 | `order_edit` | Edit button while the order is not served (status 2 needs `order`) | Not checked anywhere. Opening a running order, adding items and changing quantity are open. | ❌ | Opening a placed order for edit, add item to a placed order, quantity change and item price edit need `order_edit`. New orders need only `order`. | Disable with toast | BUG-470, C-14 |
 | G-12 | `order_edit_access` | Edit after bill print, only when `settings.order_edit_access` is Yes | `OrderEntry.jsx` L367-370; `OrderCard.jsx` L128; `TableCard.jsx` L147 | ✅ | Keep. The form gets the key through BUG-766. **Frozen in C-06** | Disable with toast (as today) | CR-489 |
 | G-13 | `order_cancel` | Cancel order and item. Blocked when a payment link was sent or the order is a child order | `OrderEntry.jsx` L355-356, L376-386; `OrderCard.jsx` L1115. `TableCard` cancel at L470 not gated. Payment-link and child-order blocks not found. | 🟡 | Add to `TableCard`. Payment-link / child-order rule is OD-10. | Hide | CR-068, CR-515, BUG-721 **OD-10 decided a (2026-12-19): block cancel when a payment link was sent or the order is a child; needs backend flags (Q-14)** |
-| G-14 | `confirm_order` | See and confirm unconfirmed orders | Not checked. Accept / confirm buttons (`OrderCard` accept-btn L1061, pos-confirm-btn L1084; `TableCard` confirm-btn L479; scan pop-out) open to all. | ❌ | Accept / Confirm / Reject need `confirm_order` | Hide buttons; order stays visible read-only (OD-11) | — **PENDING 2026-12-19 (OD-11): waiting for the backend and Flutter POS team (Q-16); not decided. C-04 keeps Confirm out of the card gates until then.** |
+| G-14 | `confirm_order` | See and confirm unconfirmed orders | Not checked. Accept / confirm buttons (`OrderCard` accept-btn L1061, pos-confirm-btn L1084; `TableCard` confirm-btn L479; scan pop-out) open to all. | ❌ | Accept / Confirm / Reject need `confirm_order` | Hide buttons; order stays visible read-only (OD-11) | — **DECIDED 2026-12-20 (OD-11 a):** only users with `confirm_order` can Accept / Reject unconfirmed scan, QR and app orders (the pop-up and the card buttons); others see the order without the buttons. Not for Swiggy / Zomato orders. See C-04 confirmation block (2026-12-20). |
 | G-15 | `Ready` | Ready action | Not checked. `ready-btn` (`OrderCard` L1182, `TableCard` L564) open. | ❌ | Ready button and per-item ready need `Ready` (capital R). **Frozen in C-05** | Hide | C-05 |
 | G-16 | `merge_table` | Merge control | `OrderEntry.jsx` L358, L2124; `OrderCard.jsx` L620 | ✅ | Keep | Hide (as today) | — |
 | G-17 | `transfer_table` | Move order to another table | `OrderEntry.jsx` L357, L2112; `OrderCard.jsx` L637 | ✅ | Keep. Flutter disables, React hides: accept the difference (OD-12). | Hide (as today) | — **OD-12 decided a (2026-12-19): keep hide** |
@@ -218,12 +218,12 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 | E-01 | `role` | The permission list | `permissions` | ✅ | Keep |
 | E-02 | `role_name` | KDS station identity | Display only (`Sidebar.jsx` L910) | ➖ | None (no KDS) |
 | E-03 | `station_role` | Buffet station list | Not read | ➖ | None |
-| E-04 | `default_user` | With `printing_option` Fixed, this user prints | Parsed as `isDefaultUser` (`profileTransform.js` L96), **zero consumers** | ❌ | OD-07: React prints through printer agents, so this may not apply |
+| E-04 | `default_user` | With `printing_option` Fixed, this user prints | Parsed as `isDefaultUser` (`profileTransform.js` L96), **zero consumers** | ❌ | OD-07 decided 2026-12-20 (a): not applicable; React stays as it is (print agents decide) |
 | E-05 | `bill_user_view` | Billing experience without the `Billing` role | Only in the employee edit form | ❌ | Landing rule 5.9 |
 | E-06 | `edc_user` | Pine Labs on-device payment | Not read | ➖ | None unless EDC is planned for React |
 | E-07 | `emp_id` | Limits orders, prints and delivery to this person | Sent in payloads. No visibility filter found. | 🟡 | Needed for G-19 to G-21 **Parked 2026-12-19: N-07 (see G-19).** |
-| E-08 | `category_ids` | Only these menu categories are shown | Not applied to the POS menu | ❌ | Filter the category panel by `category_ids` (OD-08: an empty list hides everything in Flutter) **OD-08 (2026-12-19): React will apply it; empty-list meaning open (Q-13)** |
-| E-09 | `auto_kot_id` | Only listed employees auto-print aggregator KOT / bill | Config screen only. The runtime pop-out reads the restaurant flags and not the allow-list (`AggregatorOrderPopOut.jsx` L69). | ❌ | Auto-print only when `auto_kot_id` contains this employee (OD-09) |
+| E-08 | `category_ids` | Only these menu categories are shown | Not applied to the POS menu | ❌ | Filter the category panel by `category_ids` **OD-08 decided 2026-12-20: React applies it; an empty list shows every category (owner confirmed with the team that Flutter does the same: all categories show until a category is selected)** |
+| E-09 | `auto_kot_id` | Only listed employees auto-print aggregator KOT / bill | Config screen only. The runtime pop-out reads the restaurant flags and not the allow-list (`AggregatorOrderPopOut.jsx` L69). | ❌ | **Decided 2026-12-20 (OD-09 b): leave as it is** (every device that receives the order may auto-print; duplicates possible). Not applied in React |
 | E-10 | `employee_last_order_id` | Offline order numbering | Not read | ➖ | None (no offline orders) |
 
 ### 5.8 Restaurant and settings switches
@@ -257,7 +257,7 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 
 | ID | Key | React today | Status |
 |---|---|---|---|
-| S-14 | `printing_option` | Station config screen only | ➖ / OD-07 |
+| S-14 | `printing_option` | Station config screen only | ➖ / OD-07 (decided 2026-12-20: not applicable) |
 | S-15 | `print_kot` | Used (`autoKot`) | ✅ |
 | S-16 | `billing_auto_bill_print` | Used (`autoBill`) | ✅ |
 | S-17 | `show_address_on_bill` | Not found at runtime | ❌ (print payload, not a role gate) |
@@ -298,7 +298,7 @@ The React report-to-key mapping above is my proposal. React has about 45 report 
 | S-37 | `is_coupon` | Used | ✅ |
 | S-38 | `is_loyality` | Used (also behind an internal flag) | ✅ |
 | S-39 | `is_customer_wallet` | Used | ✅ |
-| S-40 | `aggregator_auto_kot`, `aggregator_auto_bill`, `..._stage` | Used, without the employee allow-list (E-09) | 🟡 **OD-09 pending (printer team).** |
+| S-40 | `aggregator_auto_kot`, `aggregator_auto_bill`, `..._stage` | Used, without the employee allow-list (E-09) | ✅ **OD-09 decided 2026-12-20 (b): leave as is.** |
 | S-41 | `auto_dispatch` | Sent on place order | ✅ |
 | S-42 | `auto_paid` | Settings screen only | ❌ |
 | S-43 | `use_token` | Used | ✅ |
@@ -450,11 +450,11 @@ H-1 is role gating and is covered by this document. H-2 to H-6 are navigation ti
 | **OD-04** | Billing users see offline printers only | a) Copy b) Skip (React uses printer agents) | b **Decided 2026-12-19 (owner): b. Skip; deliberate difference from Flutter, React prints through print agents.** |
 | **OD-05** | `clear_payment` meaning | a) Flutter meaning; Collect moves to `bill` b) Keep React meaning | a. **Decided in C-03: `clear_payment` is the one gate for collecting and clearing any payment; `bill` or `clear_payment` accepted for one release** |
 | **OD-06** | Per-report keys | a) Apply the mapping in 5.4 b) Keep `report` + `show_daily_report` only | a, after the owner checks the mapping. **Decided in C-07 / N-03: parked until after C-14 and sections 5-9; `report` + `show_daily_report` stay for now** |
-| **OD-07** | `default_user` and `printing_option` | a) Not applicable b) Implement | a **PENDING 2026-12-19: waiting for the owner's team (printer brief Q-P1). Not decided.** |
-| **OD-08** | `category_ids` empty list | a) Hide all categories (Flutter) b) Show all | b. Safer: an unconfigured employee can still sell. **2026-12-19 (owner): part 1 decided: React applies `category_ids` (an employee sees only the listed categories). Part 2 OPEN: what an empty list means. The owner believes the backend fills in all categories automatically and unneeded ones are removed; the owner will confirm with the backend (brief Q-13). Not decided.** |
-| **OD-09** | Aggregator auto-print allow-list (`auto_kot_id`) | a) Implement b) Skip | a. Prevents duplicate prints on several devices. **PENDING 2026-12-19: waiting for the owner's team (printer brief Q-P2). Not decided.** |
+| **OD-07** | `default_user` and `printing_option` | a) Not applicable b) Implement | a **DECIDED 2026-12-20 (a): leave React as it is; the print agents decide which device prints (printer brief Q-P1).** |
+| **OD-08** | `category_ids` empty list | a) Hide all categories (Flutter) b) Show all | b. Safer: an unconfigured employee can still sell. **DECIDED 2026-12-20 (b): React applies `category_ids`; an employee with an empty list sees all categories. The owner confirmed with the team that Flutter behaves the same (all categories show until one is selected). Brief Q-13 answered.** |
+| **OD-09** | Aggregator auto-print allow-list (`auto_kot_id`) | a) Implement b) Skip | **DECIDED 2026-12-20 (b): leave as it is.** Every device that receives an aggregator order may auto-print it; duplicates are possible (printer brief Q-P2). The agent had recommended a. |
 | **OD-10** | Cancel blocked when a payment link was sent or the order is a child | a) Copy b) Skip | a **Decided 2026-12-19 (owner): a. Copy the rule: cancel is blocked while a payment link is pending and for child orders. Needs the backend to expose a "payment link sent" flag and a child-order flag on the order (brief Q-14).** |
-| **OD-11** | Unconfirmed orders without `confirm_order` | a) Hidden b) Visible, buttons hidden | b **PENDING 2026-12-19: the owner will ask the backend and the Flutter POS team how unconfirmed orders and `confirm_order` should be handled (brief Q-16). Not decided.** |
+| **OD-11** | Unconfirmed orders without `confirm_order` | a) Hidden b) Visible, buttons hidden | **DECIDED 2026-12-20 (b): only users with `confirm_order` can Accept / Reject; others see the order without the buttons.** Scope: scan, QR and app orders (the Accept pop-up and the card buttons); not Swiggy / Zomato. Brief Q-16 reduced to the grant and server enforcement. |
 | **OD-12** | Transfer table: Flutter disables, React hides | a) Keep hide b) Disable | a **Decided 2026-12-19 (owner): a. Keep hiding the Transfer Table button without `transfer_table`; deliberate difference from Flutter (which disables it). No code change.** |
 | **OD-13** | No `table_view` | a) Order view only b) Ignore the key | a **Decided 2026-12-19 (owner): b for this phase. `table_view` is not gated in React. The Table / Order view is managed from Dashboard Display (device-local); no change now. To be revisited in N-05 (move to server-side settings, gating in its phase two).** |
 | **OD-14** | No `aggregator`: also stop loading aggregator orders? | a) Yes b) Hide the setup screen only | a. **Decided in C-11: orders are not loaded or shown without `aggregator`; the setup page uses `restaurant_settings`.** |
@@ -517,7 +517,7 @@ Confidence: HIGH (code traced; not runtime-tested with a low-rights login)
 FE fix: yes, about 20 files (section 11 lists the additions of 2026-12-19). Backend ask: yes, brief Q-1 to Q-18 and the printer brief.
 Planning skip eligible: NO (CRITICAL, hotspots, financial). Full gate cycle.
 Retroactive candidates: none. Registry drift: BUG-470, CR-396, BUG-721.
-Next: the 4 pending items (OD-07, OD-08 part 2, OD-09, OD-11 / G-14) are answered by the owner's team and backend, the owner freezes this document, then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
+Next: the owner freezes this document (the 4 items were answered 2026-12-20), then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
 ```
 
 ---
@@ -1155,3 +1155,30 @@ Open, for the next agent to confirm with the owner:
 5. **"Also need to check if mor..."** — owner's message was cut off. Agent's reading: check whether more Settings items or tabs need their own key. Candidates to investigate and present: the other 10 All Settings tabs (for example Discount Types, Payment Methods, Cancellation Reasons, Tax & GST, Service Charge), the separate `/local-printer-setup` page (G-54), and Flutter keys in section 5.5 not yet mapped (`coupon`). Confirm the reading with the owner first.
 
 Risk: roles with `restaurant_settings` but without the other keys lose Employees, Tables, Printers or Delivery (matches Flutter). Roles with those keys but without `restaurant_settings` gain them. Hiding links does not protect the pages (C-10).
+
+
+### C-04: Confirm / Accept gate (OD-11 / G-14) — confirmation 2026-12-20
+
+Question Q2 of the handover, answered by the owner: **only users with `confirm_order` can accept (option a).**
+
+How React works today (code checked 2026-12-20): scan, QR and app orders arrive as `yetToConfirm`. The Accept pop-up (`ScanOrderPopOut.jsx`: Accept calls `handleConfirmOrder`, Reject calls the cancel-modal path) and the card buttons (`OrderCard` accept / confirm, `TableCard` confirm) are open to every user.
+
+Decision:
+1. **Accept and Reject on unconfirmed orders need `confirm_order`** (the pop-up and the card buttons, both views). A user without it still sees the order and its details, but not the buttons.
+2. **Not for Swiggy and Zomato (aggregator) orders:** the owner said the Accept pop-up is not applicable to them; they keep their own flow (C-11).
+3. **Agent's reading, not objected by the owner (check at planning):** Reject in the pop-up needs `confirm_order` too, because it is the same pop-up.
+4. **Backend:** grant `confirm_order` once to the roles that confirm orders today and enforce it on the confirm and reject APIs (brief Q-16, now a grant and enforcement ask, Phase 1).
+
+Risk: roles that accept online orders today lose the buttons until the grant is done. CRITICAL gate flow applies.
+
+### OD-07, OD-08, OD-09 and printer points Q-P3 to Q-P6 — confirmation 2026-12-20
+
+- **OD-08 part 2 (Q1):** an empty `category_ids` list shows every category. The owner confirmed with the team that Flutter does the same until a category is selected (this corrects the earlier note that Flutter shows nothing). Brief Q-13 answered.
+- **OD-11 / G-14 (Q2):** see the C-04 block above.
+- **OD-07 (Q3):** leave React as it is; the print agents decide which device prints. Printer brief Q-P1: not applicable to React.
+- **OD-09 (Q4):** leave as it is; duplicates on several devices are possible. Printer brief Q-P2 closed with no change.
+- **Q-P3:** auto prints always print, whether or not the user has `printer` (F-4 kept).
+- **Q-P4:** keep skipping the Billing printer filter (OD-04 b, F-7 confirmed).
+- **Q-P5:** a reprint of a paid bill or KOT from a closed day is allowed with `printer` only (re-check when N-01 is built).
+- **Q-P6:** hide the Print button without `printer`; a "no printer found" message is a separate item, not part of this CR.
+- **Phase plan:** all four items move into Phase 1; Phase 2 is empty. All non-key backend asks stay in Phase 1 (owner, 2026-12-20).

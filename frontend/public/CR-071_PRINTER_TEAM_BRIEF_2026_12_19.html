@@ -47,6 +47,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <main data-testid="report-body"><div style="font:13px system-ui,sans-serif;margin:0 0 14px"><a data-testid="link-investigation" href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a> &nbsp;|&nbsp; <a data-testid="link-backend-brief" href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a> &nbsp;|&nbsp; <a data-testid="link-printer-brief" href="CR-071_PRINTER_TEAM_BRIEF_2026_12_19.html">Printer brief</a> &nbsp;|&nbsp; <a data-testid="link-markdown" href="CR-071_PRINTER_TEAM_BRIEF_2026_12_19.md">Markdown file</a></div><h1 id="cr-071-printer-discussion-brief-for-the-team">CR-071: Printer discussion brief for the team</h1>
 <p><strong>Status:</strong> DRAFT for the owner's team discussion, 2026-12-19. Created at the owner's request so the printer points can be discussed with the team in one place.
 <strong>Branch:</strong> <code>20261218_054317</code>. <strong>Source:</strong> the CR-071 investigation report (frozen decisions C-02, C-04, C-06, C-09, C-10, N-01, OD-04) and the Flutter access-gate document.
+<strong>Owner answers (2026-12-20): all six printer points are decided (Q-P1 not applicable, Q-P2 leave as is, Q-P3 to Q-P6 recommendations confirmed); see the status line under each question. The team may still confirm the backend asks in section 4.</strong>
 <strong>Owner direction (2026-12-19):</strong> only the open points below (OD-07, OD-09, Q-P3 to Q-P6) are held for the team; nothing changes for them in this release. The frozen decisions in section 2 stay in the release.
 <strong>Rule for this document:</strong> only decisions the owner has already frozen are marked FROZEN. Everything else is an open question for the team. Nothing here changes code.</p>
 <p>Related: <a href="CR-071_ROLE_GATING_INVESTIGATION_2026_12_18.html">Investigation report</a>, <a href="CR-071_BACKEND_BRIEF_2026_12_18.html">Backend brief</a>.</p>
@@ -196,8 +197,9 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <p>Risk the team should know: a user with neither <code>print_icon</code> nor <code>printer</code> can print today from table view, the payment screen and two reports; after the change they cannot. A role with <code>print_icon</code> but not <code>printer</code> loses printing after the changeover release unless the backend grant is done (ask B-P1).</p>
 <hr />
 <h2 id="3-questions-for-the-team-not-decided">3. Questions for the team (not decided)</h2>
-<p>Each question has the agent's recommendation. The owner has not decided Q-P1 and Q-P2; they are OD-07 and OD-09 in the report and are waiting for this discussion.</p>
+<p>Each question has the agent's recommendation. <strong>Owner decided on 2026-12-20:</strong> Q-P1 (OD-07) a, Q-P2 (OD-09) b, Q-P3 to Q-P6 confirmed as recommended.</p>
 <h3 id="q-p1-od-07-default_user-and-printing_option-should-react-follow-flutters-fixed-station-printing">Q-P1 (OD-07): <code>default_user</code> and <code>printing_option</code>: should React follow Flutter's Fixed / Station printing?</h3>
+<p><strong>DECIDED 2026-12-20 (owner, a):</strong> not applicable to React. React stays as it is; the print agents decide which device prints.</p>
 <ul>
 <li><strong>Flutter:</strong> when <code>printing_option</code> is <code>Fixed</code> and the employee is <code>default_user</code> (<code>Yes</code>), that device receives the socket auto-KOT and prints locally. Any other user in Fixed mode asks the API to print from a fixed station instead. <code>Station</code> printing matches food lines against the employee's station (<code>role_name</code>) and the printer's area name.</li>
 <li><strong>React:</strong> parses <code>default_user</code> as <code>isDefaultUser</code> (<code>profileTransform.js</code> L96) but nothing reads it. Printing goes through print agents. The Settings "default users" picker only configures the value.</li>
@@ -205,6 +207,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><strong>Recommendation:</strong> not applicable to React (print agents handle it). If the team says the backend does not route, treat it as a separate printing CR, not part of the role gates.</li>
 </ul>
 <h3 id="q-p2-od-09-aggregator-auto-print-allow-list-auto_kot_id">Q-P2 (OD-09): aggregator auto-print allow-list (<code>auto_kot_id</code>)</h3>
+<p><strong>DECIDED 2026-12-20 (owner, b):</strong> leave as it is. React does not apply <code>auto_kot_id</code>; every device that gets the order may auto-print, duplicates are possible. (The agent had recommended a.)</p>
 <ul>
 <li><strong>Flutter:</strong> only employees listed in <code>auto_kot_id</code> auto-print aggregator KOT and bill, so several devices do not print the same order twice.</li>
 <li><strong>React:</strong> the Aggregator pop-out reads only the restaurant flags (<code>aggregatorAutoKot</code>, <code>aggregatorAutoBill</code>, <code>AggregatorOrderPopOut.jsx</code> L69-71). The <code>auto_kot_id</code> list is kept in the config but not shown in the UI and not applied at runtime.</li>
@@ -213,23 +216,27 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><strong>Recommendation:</strong> a. Auto-print only when <code>auto_kot_id</code> contains this employee, so duplicates are avoided. This matters because aggregator orders will load only for users with <code>aggregator</code> (C-11), which already reduces the number of devices.</li>
 </ul>
 <h3 id="q-p3-do-automatic-prints-need-a-permission-f-4-revisited">Q-P3: do automatic prints need a permission? (F-4 revisited)</h3>
+<p><strong>CONFIRMED 2026-12-20 (owner):</strong> keep F-4. Auto prints always print, with or without <code>printer</code>.</p>
 <ul>
 <li>The owner froze "auto prints always print" (F-4). The team should confirm this suits kitchens where a user without <code>printer</code> still places an order that auto-prints a KOT.</li>
 <li><strong>Recommendation:</strong> keep F-4. Auto-KOT is a kitchen process, not a user action.</li>
 </ul>
 <h3 id="q-p4-print-agents-and-the-billing-role">Q-P4: print agents and the Billing role</h3>
+<p><strong>CONFIRMED 2026-12-20 (owner):</strong> F-7 stays. Keep skipping the Billing printer filter (OD-04 b).</p>
 <ul>
 <li>Flutter uses <code>printer_type</code> (<code>online</code> / <code>offline</code>) to filter by login; React does not (F-7). Flutter also reads bill-printer fields from the profile root (IP, paper roll, vendor id, product id).</li>
 <li><strong>Question for the team:</strong> confirm that the React print-agent path does not need those fields, and that skipping the Billing filter does not leave a Billing user without a printer.</li>
 <li><strong>Recommendation:</strong> confirm F-7.</li>
 </ul>
 <h3 id="q-p5-printing-after-the-day-is-closed">Q-P5: printing after the day is closed</h3>
+<p><strong>CONFIRMED 2026-12-20 (owner):</strong> a reprint of a paid bill or KOT from a closed day is allowed with <code>printer</code> only. Re-check when N-01 is built.</p>
 <ul>
 <li>N-01 locks edit, delete and back-dated adds on a closed day. Reprinting a paid bill or KOT from an earlier day is not an edit. The report does not say whether it stays allowed.</li>
 <li><strong>Question for the team:</strong> may a reprint of a paid bill from a closed day be done, and by whom (<code>printer</code> only)?</li>
 <li><strong>Recommendation:</strong> allow it with <code>printer</code> only. It is a read of existing data. Re-check when N-01 is built.</li>
 </ul>
 <h3 id="q-p6-what-the-permission-gate-does-when-the-print-agent-is-offline">Q-P6: what the permission gate does when the print agent is offline</h3>
+<p><strong>CONFIRMED 2026-12-20 (owner):</strong> hide the Print button without <code>printer</code>; a 'no printer found' message is a separate item for the team.</p>
 <ul>
 <li>When agents exist but none match, React only logs a console warning (<code>orderService.js</code> L208); the user sees no message. The new <code>printer</code> gate hides the button; it does not change what happens when the printer is offline.</li>
 <li><strong>Question for the team:</strong> should the user see a message when no printer matches (today: silent), separate from "no permission" (button hidden)?</li>

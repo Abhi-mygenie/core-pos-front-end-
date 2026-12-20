@@ -27,6 +27,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <ul>
 <li><a href="#c-04-table-view-ignores-permissions-frozen-2026-12-18">C-04: table view ignores permissions — FROZEN 2026-12-18</a></li>
 <li><a href="#c-04-assign-dispatch-gate-g-21-confirmation-2026-12-19">C-04: Assign / Dispatch gate (G-21) — confirmation 2026-12-19</a></li>
+<li><a href="#c-04-confirm-accept-gate-od-11-g-14-confirmation-2026-12-20">C-04: Confirm / Accept gate (OD-11 / G-14) — confirmation 2026-12-20</a></li>
 </ul>
 </div>
 </nav>
@@ -105,4 +106,13 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 3. <strong>Existing roles:</strong> one-time backend grant of <code>assign_online_order</code> to the roles that handle delivery today (brief Q-18; the agent's proposal is every role that has <code>order</code>, as for <code>aggregator</code>; the owner can narrow it).
 4. Out of scope: showing delivery orders only to the assigned employee (<code>delivery_man</code>, <code>show_online_order</code>); not decided and not part of this item.
 5. The role form label will come from the backend list after BUG-766, so "Accept Online Orders" (the old React label) goes away.</p>
-<p>Risk: roles that assign riders or take delivery orders today lose those buttons until the grant is done.</p></main></div></body></html>
+<p>Risk: roles that assign riders or take delivery orders today lose those buttons until the grant is done.</p>
+<h2 id="c-04-confirm-accept-gate-od-11-g-14-confirmation-2026-12-20">C-04: Confirm / Accept gate (OD-11 / G-14) — confirmation 2026-12-20</h2>
+<p>Question Q2 of the handover, answered by the owner: <strong>only users with <code>confirm_order</code> can accept (option a).</strong></p>
+<p>How React works today (code checked 2026-12-20): scan, QR and app orders arrive as <code>yetToConfirm</code>. The Accept pop-up (<code>ScanOrderPopOut.jsx</code>: Accept calls <code>handleConfirmOrder</code>, Reject calls the cancel-modal path) and the card buttons (<code>OrderCard</code> accept / confirm, <code>TableCard</code> confirm) are open to every user.</p>
+<p>Decision:
+1. <strong>Accept and Reject on unconfirmed orders need <code>confirm_order</code></strong> (the pop-up and the card buttons, both views). A user without it still sees the order and its details, but not the buttons.
+2. <strong>Not for Swiggy and Zomato (aggregator) orders:</strong> the owner said the Accept pop-up is not applicable to them; they keep their own flow (C-11).
+3. <strong>Agent's reading, not objected by the owner (check at planning):</strong> Reject in the pop-up needs <code>confirm_order</code> too, because it is the same pop-up.
+4. <strong>Backend:</strong> grant <code>confirm_order</code> once to the roles that confirm orders today and enforce it on the confirm and reject APIs (brief Q-16, now a grant and enforcement ask, Phase 1).</p>
+<p>Risk: roles that accept online orders today lose the buttons until the grant is done. CRITICAL gate flow applies.</p></main></div></body></html>

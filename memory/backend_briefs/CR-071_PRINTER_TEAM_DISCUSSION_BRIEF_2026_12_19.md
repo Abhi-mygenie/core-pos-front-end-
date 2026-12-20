@@ -2,6 +2,7 @@
 
 **Status:** DRAFT for the owner's team discussion, 2026-12-19. Created at the owner's request so the printer points can be discussed with the team in one place.
 **Branch:** `20261218_054317`. **Source:** the CR-071 investigation report (frozen decisions C-02, C-04, C-06, C-09, C-10, N-01, OD-04) and the Flutter access-gate document.
+**Owner answers (2026-12-20): all six printer points are decided (Q-P1 not applicable, Q-P2 leave as is, Q-P3 to Q-P6 recommendations confirmed); see the status line under each question. The team may still confirm the backend asks in section 4.**
 **Owner direction (2026-12-19):** only the open points below (OD-07, OD-09, Q-P3 to Q-P6) are held for the team; nothing changes for them in this release. The frozen decisions in section 2 stay in the release.
 **Rule for this document:** only decisions the owner has already frozen are marked FROZEN. Everything else is an open question for the team. Nothing here changes code.
 
@@ -52,9 +53,11 @@ Risk the team should know: a user with neither `print_icon` nor `printer` can pr
 
 ## 3. Questions for the team (not decided)
 
-Each question has the agent's recommendation. The owner has not decided Q-P1 and Q-P2; they are OD-07 and OD-09 in the report and are waiting for this discussion.
+Each question has the agent's recommendation. **Owner decided on 2026-12-20:** Q-P1 (OD-07) a, Q-P2 (OD-09) b, Q-P3 to Q-P6 confirmed as recommended.
 
 ### Q-P1 (OD-07): `default_user` and `printing_option`: should React follow Flutter's Fixed / Station printing?
+
+**DECIDED 2026-12-20 (owner, a):** not applicable to React. React stays as it is; the print agents decide which device prints.
 
 - **Flutter:** when `printing_option` is `Fixed` and the employee is `default_user` (`Yes`), that device receives the socket auto-KOT and prints locally. Any other user in Fixed mode asks the API to print from a fixed station instead. `Station` printing matches food lines against the employee's station (`role_name`) and the printer's area name.
 - **React:** parses `default_user` as `isDefaultUser` (`profileTransform.js` L96) but nothing reads it. Printing goes through print agents. The Settings "default users" picker only configures the value.
@@ -62,6 +65,8 @@ Each question has the agent's recommendation. The owner has not decided Q-P1 and
 - **Recommendation:** not applicable to React (print agents handle it). If the team says the backend does not route, treat it as a separate printing CR, not part of the role gates.
 
 ### Q-P2 (OD-09): aggregator auto-print allow-list (`auto_kot_id`)
+
+**DECIDED 2026-12-20 (owner, b):** leave as it is. React does not apply `auto_kot_id`; every device that gets the order may auto-print, duplicates are possible. (The agent had recommended a.)
 
 - **Flutter:** only employees listed in `auto_kot_id` auto-print aggregator KOT and bill, so several devices do not print the same order twice.
 - **React:** the Aggregator pop-out reads only the restaurant flags (`aggregatorAutoKot`, `aggregatorAutoBill`, `AggregatorOrderPopOut.jsx` L69-71). The `auto_kot_id` list is kept in the config but not shown in the UI and not applied at runtime.
@@ -71,10 +76,14 @@ Each question has the agent's recommendation. The owner has not decided Q-P1 and
 
 ### Q-P3: do automatic prints need a permission? (F-4 revisited)
 
+**CONFIRMED 2026-12-20 (owner):** keep F-4. Auto prints always print, with or without `printer`.
+
 - The owner froze "auto prints always print" (F-4). The team should confirm this suits kitchens where a user without `printer` still places an order that auto-prints a KOT.
 - **Recommendation:** keep F-4. Auto-KOT is a kitchen process, not a user action.
 
 ### Q-P4: print agents and the Billing role
+
+**CONFIRMED 2026-12-20 (owner):** F-7 stays. Keep skipping the Billing printer filter (OD-04 b).
 
 - Flutter uses `printer_type` (`online` / `offline`) to filter by login; React does not (F-7). Flutter also reads bill-printer fields from the profile root (IP, paper roll, vendor id, product id).
 - **Question for the team:** confirm that the React print-agent path does not need those fields, and that skipping the Billing filter does not leave a Billing user without a printer.
@@ -82,11 +91,15 @@ Each question has the agent's recommendation. The owner has not decided Q-P1 and
 
 ### Q-P5: printing after the day is closed
 
+**CONFIRMED 2026-12-20 (owner):** a reprint of a paid bill or KOT from a closed day is allowed with `printer` only. Re-check when N-01 is built.
+
 - N-01 locks edit, delete and back-dated adds on a closed day. Reprinting a paid bill or KOT from an earlier day is not an edit. The report does not say whether it stays allowed.
 - **Question for the team:** may a reprint of a paid bill from a closed day be done, and by whom (`printer` only)?
 - **Recommendation:** allow it with `printer` only. It is a read of existing data. Re-check when N-01 is built.
 
 ### Q-P6: what the permission gate does when the print agent is offline
+
+**CONFIRMED 2026-12-20 (owner):** hide the Print button without `printer`; a 'no printer found' message is a separate item for the team.
 
 - When agents exist but none match, React only logs a console warning (`orderService.js` L208); the user sees no message. The new `printer` gate hides the button; it does not change what happens when the printer is offline.
 - **Question for the team:** should the user see a message when no printer matches (today: silent), separate from "no permission" (button hidden)?
