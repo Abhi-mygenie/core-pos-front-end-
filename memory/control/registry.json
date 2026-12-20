@@ -32817,7 +32817,7 @@
       "title": "Inventory — Purchase Order route / workflow required",
       "area": "Inventory / Stock",
       "sprint_key": "dec_sprint",
-      "status": "GATE_2_IA_DRAFT 2026-12-20 — Impact Analysis written; awaiting owner decisions OD-421-01..08, backend questions B-1..B-9 and an R11 probe (login 401)",
+      "status": "GATE_2_IA_DRAFT 2026-12-20 — IA updated with owner workflow; awaiting open decisions OD-421-02..13, backend questions B-1..B-13 and an R11 probe (login 401)",
       "description": "A purchase-order route or workflow is needed in Inventory. Owner wants to raise purchase orders within the app. 2026-12-17: backend ready - 11 endpoints under /api/v2/vendoremployee/inventory/purchase-order (create, check-invoice-number, list, show, update, delete, approve, send, receive, cancel, close); lifecycle draft -> approved -> sent -> partially_received/received -> closed | cancelled. Import/template routes out of scope.",
       "registered": "2026-10-15",
       "registered_by": "INTAKE agent",
@@ -32828,7 +32828,7 @@
       "code_reality": "NONE",
       "backend_brief": "evidence/CR-421/purchase-order-api-frontend.md",
       "intake_doc": "change_requests/DEC_SPRINT_BATCH_INTAKE_2026-12-17.md",
-      "notes": "2026-12-17 owner: PO doc merged into CR-421 (no new ID); P2 -> P0 (release this week); risk MEDIUM -> CRITICAL (receive records vendor payments incl. partial); assignee Parth -> Abhishek (backend not blocked); sprint oct_cr_batch -> dec_sprint. | 2026-12-20: Gate 2 Impact Analysis drafted (code reality NONE; adjacent Stock Update / Receive code; 8 owner decisions; 9 backend questions). R11 probe BLOCKED: preprod login 401 with saved Cafe 103 owner creds.",
+      "notes": "2026-12-17 owner: PO doc merged into CR-421 (no new ID); P2 -> P0 (release this week); risk MEDIUM -> CRITICAL (receive records vendor payments incl. partial); assignee Parth -> Abhishek (backend not blocked); sprint oct_cr_batch -> dec_sprint. | 2026-12-20: Gate 2 Impact Analysis drafted (code reality NONE; adjacent Stock Update / Receive code; 8 owner decisions; 9 backend questions). R11 probe BLOCKED: preprod login 401 with saved Cafe 103 owner creds. | 2026-12-20 (owner): workflow decided: per-restaurant PO setting, Purchase Orders tab, Suggested / Manual toggle, own keyboard-first grid, GST and fare in Stock Update only, PO quantity only, receive pre-filled with Review & Confirm, inline new ingredient. IA updated (13 backend questions, decisions OD-421-09..13 open).",
       "gate": "GATE_2",
       "artifact_refs": [
         {

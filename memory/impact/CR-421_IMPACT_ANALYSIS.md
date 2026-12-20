@@ -12,11 +12,25 @@
 | **Code Reality** | **NONE** for purchase orders: no `purchase-order` endpoint, service, page, route or tab exists in `frontend/src` (grep: 0 hits for `purchase-order`, `purchaseOrder`, `require_po_approval`, `po_variance`, `allow_over_receive`). **Adjacent code exists** and must not be confused with it (section 3). |
 | **Conflict pre-check** | Shared files: `InventoryTabBar.jsx`, `App.js` (inventory routes L262-274), `api/constants.js` (`INVENTORY_ENDPOINTS` L190-232). Open items touching inventory or the same files: **CR-071** (frozen role-gating; gates the `/inventory-*` routes and the `inventory` sidebar key, BUG-720, parked note N-02), **CR-570** (SKU + FEFO; backend-blocked; PO receive already carries `batch` and `expiry_date`), **CR-154** (central-inventory settings flags, intake), **CR-519** (update stock without a purchase, intake), **BUG-243 / CR-091 / BUG-473 / BUG-552** (smoke-pending, `add-purchase` and stock behaviour), **CR-076** (invoice attachments, parked). Execution order proposed: CR-421 does not need to wait for them, but it must **follow CR-071's route-gating decision for `/inventory-*`** (section 6, OD-421-03) and must not edit `SmartPurchasePanel.jsx` or `addPurchase()`. |
 | **R11 curl-probe** | **BLOCKED.** Login to preprod with the saved Cafe 103 owner account returned 401 on both `/login` and `/common-login` (2026-12-20); no endpoint could be probed. Everything below comes from the backend brief and code reading, **not from live responses**. Request in section 7 (R-1). |
-| **Owner decisions** | 8 open (section 6). Backend questions: 9 (section 5). |
+| **Owner decisions** | Workflow decided 2026-12-20 (section 1b); 7 still open (section 6). Backend questions: 13 (section 5). |
 
 ## 1. What the owner gets
 
 Raise purchase orders to a vendor inside the app, follow them through `draft → approved → sent → partially_received / received → closed | cancelled`, and receive goods against them (quantity, actual rate, batch, expiry, invoice number, payment). Today the app has no way to raise or track a purchase order.
+
+## 1b. Workflow agreed with the owner (2026-12-20)
+
+1. **A per-restaurant setting** decides the mode. ON: the **Purchase Orders** tab appears and Stock Update receives against orders. OFF: no Purchase Orders tab; Stock Update stays as today (direct purchase).
+2. **Two ways to fill the lines, with a toggle** ("any one can use any screen"):
+   - **Suggested**: the existing planner (horizon, suggested quantities, **+ Add**, vendor grouping).
+   - **Manual grid**: a new keyboard-first grid **built for our own APIs** (the Central Store "Procurement - Add Stock" screen is a reference only; screenshot `evidence/CR-421/reference_manual_entry_grid_inventory_mygenie.png`). For restaurants that do not use recipes, where suggestions give nothing. Tab / Enter move through the cells; a new row follows the last cell.
+3. **Purchase order creation (PO mode): vendor + items + quantity only.** No payment, no GST, no fare. Saved as a **draft** (stock does not change).
+4. **Stock Update (receive or direct)** carries the money fields: invoice number, payment (with split), **GST and fare** (these exist only in Stock Update, not in the PO). Batch and expiry per line.
+5. **Receiving against a PO:** the user expands the order in Stock Update; lines are **pre-filled with the ordered quantity**, editable to what actually arrived (partial receive allowed), then **Review & Confirm** before saving.
+6. **New ingredient inline:** while buying or updating stock the user can add a missing ingredient on the spot (existing add-inventory API), then continue.
+7. The Purchase Orders tab itself is the list and status view (approve, send, cancel, close, edit draft); orders are built in the shared entry screen above.
+
+Reference grid fields seen in the screenshot (for design only): Vendor, Purchase Date, Invoice #, Fare, Total GST, Payment + Split; rows `Item, Qty, Unit, Unit Price, Amount, GST, Batch, Expiry`; Grand Total excluding fare; Reset; Review & Confirm. "Upload Invoice" is out of scope (CR-076, parked).
 
 ## 2. API surface (from the brief, not verified live)
 
@@ -53,10 +67,10 @@ Raise purchase orders to a vendor inside the app, follow them through `draft →
 `purchase-order API` → **new** `purchaseOrderTransform` (snake_case ↔ camelCase, money as numbers) → **new** `purchaseOrderService` → page state (list filters, selected PO) → list table / detail drawer / create-edit form / receive drawer → UI. **Break points to design for:** list returns headers only (a detail call per open PO); `update` replaces all lines (line IDs change, so receive must always use the latest detail); `receive` result returns the full detail plus `transaction_id` and saved payment legs.
 
 ### 4.2 Files (scope estimate for the later plan, not an approved plan)
-- **WILL be new:** `api/services/purchaseOrderService.js`, `api/transforms/purchaseOrderTransform.js`, `pages/PurchaseOrdersPage.jsx`, `components/inventory/po/*` (list, status badge, create / edit form, detail drawer, receive drawer, cancel dialog), unit tests for the transform (money and variance).
-- **WILL be edited (small, additive):** `api/constants.js` (+`PURCHASE_ORDER_ENDPOINTS`), `App.js` (+route), `InventoryTabBar.jsx` (+tab). All three are shared with CR-071; keep edits additive.
-- **WILL NOT be touched:** `SmartPurchasePanel.jsx`, `PurchaseEntryPanel.jsx`, `inventoryTransform.addPurchase`, `ReceiveStockPanel.jsx` / `ReceiveDrawer.jsx`, `Sidebar.jsx`, order entry, billing, `PurchaseReportPage.jsx` (unless the report turns out to need a PO column; owner decision).
-- **Size:** about 10 to 14 new files, 3 edited. Blast radius MEDIUM-LARGE (a new module; no existing hotspot file is edited). Risk stays CRITICAL because of money and stock.
+- **WILL be new:** `api/services/purchaseOrderService.js`, `api/transforms/purchaseOrderTransform.js`, `pages/PurchaseOrdersPage.jsx` (list and status view), `components/inventory/po/*` (list, status badge, detail drawer, cancel dialog), a **shared keyboard-first entry grid** (`components/inventory/entry/*`: item search with inline new ingredient, quantity / unit / rate cells, keyboard navigation, totals) used by create-PO, receive-against-PO and direct stock entry, a receive section for expanded orders, and unit tests (transform, totals, partial-payment sum).
+- **WILL be edited:** `api/constants.js` (+`PURCHASE_ORDER_ENDPOINTS`), `App.js` (+route), `InventoryTabBar.jsx` (+tab, shown only when the setting is ON), **`SmartPurchasePanel.jsx` / `SmartPurchasePage.jsx`** (the Suggested / Manual toggle, the "Create Purchase Order" button in PO mode and the receive-against-PO section; **this panel posts real purchases today, so the edit is risk HIGH**), possibly `GroupedVendorPreview.jsx` (payment section reuse) and `inventoryTransform.js` (additive only; `addPurchase` must keep its current payload). Shared with CR-071: `constants.js`, `App.js`, `InventoryTabBar.jsx`.
+- **WILL NOT be touched:** `PurchaseEntryPanel.jsx`, `ReceiveStockPanel.jsx` / `ReceiveDrawer.jsx` (franchise transfer receive), `Sidebar.jsx`, order entry, billing, `PurchaseReportPage.jsx` (unless the owner asks, OD-421-08).
+- **Size:** about 14 to 20 new files, 4 to 6 edited. Blast radius LARGE for the inventory module (a new entry grid used by three flows plus an edit to the existing purchase screen). Risk stays CRITICAL (money and stock).
 
 ### 4.3 Contract differences that can cause bugs (the existing `add-purchase` vs the PO API)
 | Item | Existing `add-purchase` (code) | PO API (brief) | Risk |
@@ -91,12 +105,16 @@ Receive creates a purchase (`purchase_id`, `stock_vendor_id`) and, we assume, cr
 | B-7 | How do the nine allowed payment modes map to the restaurant's payment methods? What do `Unpaid` and `TAB` create (vendor credit)? |
 | B-8 | Does receive credit stock and create an entry in the purchase report? How do batch and expiry appear in stock (CR-570 FEFO)? |
 | B-9 | Is `RESTAURANT_FROZEN` (423) tied to the stock-audit session, and is there a way to read the freeze state so the UI can warn up front? |
+| B-10 | Is there a per-restaurant setting meaning "use purchase orders" (versus direct stock update)? The brief lists only `require_po_approval` and `allow_child_direct_vendor_purchase`, which are different. If not, can the backend add one (and a way to read it)? |
+| B-11 | **GST and fare in receive:** the PO receive body has no `tot_tax` or fare (only `purchase_date`, `payment_type`, `invoice_number`, `partial_payments`, `receive_lines`). How are GST and fare recorded when receiving against a PO? (The old `add-purchase` has `tot_tax` and `tot_fair`.) |
+| B-12 | **PO with quantity only:** `expected_rate` is required (min 0). Is `0` allowed, and how are `variance_pct` and `expected_line_total` computed when the expected rate is 0 (division by zero)? |
+| B-13 | Receiving a PO line with an ingredient that is **created inline** in the same session: any rule on `inventory_master_id` (it must exist before the PO is created)? |
 
 ## 6. Owner decisions needed (do not guess: Rule R3). Recommendation first.
 
 | # | Decision | Options | Recommendation |
 |---|---|---|---|
-| **OD-421-01** | How should purchase orders sit beside the existing "Stock Update" (direct purchase)? | a) New "Purchase Orders" tab; Stock Update stays for direct buying. b) PO replaces Stock Update later. c) Merge into one screen. | **a.** No change to the existing, working direct-purchase flow. Decide b later. |
+| **OD-421-01** | How POs sit beside Stock Update | **DECIDED 2026-12-20:** a per-restaurant setting decides the mode (ON: Purchase Orders tab, Stock Update receives against orders; OFF: Stock Update as today). Entry has a Suggested / Manual toggle (section 1b). | |
 | **OD-421-02** | First release scope | a) Full lifecycle in one go. b) Slice A: list, create, edit, delete draft, approve, send, cancel, close. Slice B (separate Gate 4): receive and payments. | **b.** Receive is the money and stock step; ship and smoke the safe part first. |
 | **OD-421-03** | Permissions | a) Gate everything with `inventory` now; ask the backend for per-action keys; add React gates when they exist (same transition as CR-071). b) Wait for the backend keys before building. | **a**, with approve / receive / cancel hidden for roles that later get no key. Coordinate with CR-071 N-02. |
 | **OD-421-04** | PO settings | a) React only reads them (needs B-2). b) React lets the owner edit them. c) Not in React; backend / admin only. | **c** for now, **a** if B-2 exists. |
@@ -104,12 +122,19 @@ Receive creates a purchase (`purchase_id`, `stock_vendor_id`) and, we assume, cr
 | **OD-421-06** | Franchise / central stores | a) v1: own store only. b) Show child-store POs too (`restaurant_ids[]`). | **a.** Add b later once B-6 is answered. |
 | **OD-421-07** | Print / share the PO (PDF, WhatsApp) | a) Out of scope. b) Include. | **a** unless B-5 says Send does nothing, then ask again. |
 | **OD-421-08** | PO column in the Purchase Report | a) Out of scope. b) Include. | **a.** |
+| **OD-421-09** | Where does the "use purchase orders" setting live? | a) Backend setting (needs B-10). b) Stored in the app (per device or per restaurant in local settings). | **a.** A per-device switch can differ between tablets of the same restaurant. |
+| **OD-421-10** | In PO mode, can the user still buy directly (no order) in Stock Update? | a) No, an order is required. b) Yes, both. | **a.** (agent's assumption, not yet confirmed) |
+| **OD-421-11** | Which entry mode opens first, and is the toggle remembered? | a) Suggested first. b) Manual first. c) Remember the last choice per device. | **c.** |
+| **OD-421-12** | Inline "new ingredient": available also while creating a PO, or only in Stock Update? | a) Both. b) Stock Update only. | **a.** A PO line needs an existing ingredient, so a missing one would otherwise block the order (owner said "during purchase / stock update"). |
+| **OD-421-13** | Expected rate on a PO line (the API requires it) | a) Optional field, default 0 (needs B-12). b) Required. c) Hidden, 0 sent. | **a.** Owner said "PO only quantity". |
+
+**Decided by the owner on 2026-12-20 (recorded here):** workflow in section 1b; our own grid (not the reference screen); suggestions and manual grid both available with a toggle; GST and fare belong to Stock Update only; PO carries quantity only; receive pre-fills the ordered quantity; Review & Confirm is wanted; a new ingredient can be added inline.
 
 ## 7. Requests to the owner before Gate 3
 
 - **R-1 (probe):** provide a working login for a test outlet (the saved Cafe 103 owner credentials return 401) so the PO endpoints can be probed read-only (list, show, check-invoice-number) and B-1 / B-4 answered from a real response. Gate 3 should not close on assumptions for date format and units.
-- Answer OD-421-01 to OD-421-08 (one at a time works best).
-- Confirm that backend questions B-1 to B-9 go to the backend team.
+- Answer the open decisions OD-421-02 to OD-421-13 that are still open (OD-421-01 is decided; one at a time works best).
+- Confirm that backend questions B-1 to B-13 go to the backend team.
 
 ## 8. Risk summary
 
@@ -125,4 +150,4 @@ Receive creates a purchase (`purchase_id`, `stock_vendor_id`) and, we assume, cr
 
 ## 9. Handover
 
-Impact Analysis (Gate 2) written for CR-421. Code reality NONE (adjacent purchase code exists). Risk CRITICAL. 10-14 new files, 3 small edits; no hotspot edited. **Not yet closed:** R11 probe blocked (login 401), 8 owner decisions and 9 backend questions open. Next: owner answers section 6 and 7, then Gate 3 (Implementation Plan).
+Impact Analysis (Gate 2) written for CR-421. Code reality NONE (adjacent purchase code exists). Risk CRITICAL. 14-20 new files, 4-6 edited (including `SmartPurchasePanel.jsx`, which posts real purchases today). **Not yet closed:** R11 probe blocked (login 401), open owner decisions (section 6) and 13 backend questions. Next: owner answers section 6 and 7, then Gate 3 (Implementation Plan).
