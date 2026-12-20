@@ -42887,15 +42887,18 @@
       "client": "ALL",
       "assignee": "Abhishek",
       "registered_date": "2026-12-18",
-      "code_reality": "NONE (no weight/gram pricing in order entry; grep found only consumption-report weight)",
+      "code_reality": "PARTIAL: weight to price exists (CR-010: WeightEntryModal, CartPanel, orderTransform); the amount to weight mode and tappable cart weight do not exist. Cart stepper is +/- 50 gm only. Line amount is always price x quantity (orderTransform L747); POS sends food_amount and tax amounts itself; backend behaviour unknown.",
       "duplicate_check": "DISTINCT",
-      "related": [],
-      "blocked_on": "TBD (needs per-gram rate source — confirm at Gate 2)",
+      "related": [
+        "BUG-767",
+        "CR-582"
+      ],
+      "blocked_on": "BACKEND: B5-B7 in backend_briefs/BACKEND_BRIEF_CR-577_2026-12-20.md (can a line carry a fixed amount), plus B1 (3-decimal quantity) from BUG-767. Rate source question CLOSED.",
       "blast_radius": "MEDIUM (order-entry pricing input + calc)",
       "source": "OWNER-REPORTED 2026-12-18",
       "evidence": "owner description only",
-      "intake_doc": "change_requests/DEC_SPRINT_BATCH_INTAKE_2_2026-12-18.md",
-      "notes": "Owner: 'put price and weight gets calculated' — bidirectional. OPEN: is item rate per-gram from backend, or client-side from a unit price? Risk HIGH (pricing)."
+      "intake_doc": "memory/change_requests/CR-577_INTAKE_ADDENDUM_2026-12-20.md",
+      "notes": "Owner: 'put price and weight gets calculated' — bidirectional. OPEN: is item rate per-gram from backend, or client-side from a unit price? Risk HIGH (pricing). | 2026-12-20 owner decisions OD-577-01..05: typed amount = final incl GST; price must stay exactly the typed amount; weight rounded to whole gm/ml without changing the price; amount box in weight window + tappable weight in cart (replace line); placed lines locked. Needs backend to accept a fixed line amount (B5-B7)."
     },
     {
       "id": "CR-578",
