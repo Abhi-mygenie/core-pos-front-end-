@@ -17,13 +17,22 @@
 | **R11 probe (updated 2026-12-20)** | **Partly done** with a working preprod login (outlet 69). **B-767-2 is answered by data:** the backend stores and returns `item_unit_price` with **6 decimals** (item `maka`, id 248339, Sold By gm: `item_unit_price "0.666667"`, price 0.666667, GST 5% Exclusive). So per-gram pricing at 0.666667 is possible without a backend change. **B-767-1 (3-decimal quantity) is NOT answered:** that outlet has no weighted order lines (316 running orders, 0 with a unit), so it needs a test order (a write); not done. Earlier text: **BLOCKED.** Preprod login returns 401 for the saved Cafe 103 account (same as for CR-421); the backend question B-767-1 cannot be answered from a real response yet. |
 | **Risk** | The intake says MEDIUM. **Recommend HIGH:** pricing, order quantity sent to the backend, order entry and Collect Payment are hotspot files. Owner to confirm. |
 
-## 0b. New evidence 2026-12-20 (real preprod orders, outlet 69)
+## 0b. New evidence 2026-12-20: real preprod orders, outlet 69 (**corrects an earlier note in this section**)
 
-- **Order #000330** (item `maka` sold by **Kg at 670**): bill **704** (670 + 33.50 = 703.50, round-up). The wrong Kg rate (670 instead of 666.67) is the whole cause.
-- **Order #000331** (same item re-set to **gm at 0.666667**, saved with 6 decimals): quantity **1000 gm**, GST 33.33, **bill 700.00**. This is the owner's exact ₹700 example, now correct.
-- **Consequence for the plan:** pricing **per gram with the 6-decimal rate** works end to end and has **no 10 gm rounding problem** (quantity is a whole number of grams, so section 3 item 1 does not apply to gm-sold items; the B-767-1 3-decimal quantity question is not needed on this path). The Kg-pricing decision (666.67 per Kg) stays valid but still needs the section 3 fixes for odd weights. **The owner should choose per-gram (recommended now) or per-Kg**; open as OD-767-09.
-- **Cosmetic:** the order line stores the per-gram rate rounded to 2 decimals (`item_unit_price 0.67`, `unit_price "0.67"`) while the amounts are correct (666.67 / 33.33), so a printed "PRICE" column may show 0.67.
-- **Not seen:** the owner's latest 704 screenshot and order id did not arrive; the only 704 order on the outlet is #000330 above. If a newer order shows 704, the POS may still hold the old Kg rate until the menu is reloaded (not verified).
+- **Order #000330** (item `maka` sold by **Kg at 670**): bill **704**. The Kg rate of 670 (not 666.67) is the cause.
+- **Order #000331** (same item re-set to **gm at 0.666667**, product saved with 6 decimals; owner's exact ₹700 example): the backend order is **correct**: quantity 1000 gm, `food_amount` **666.67**, GST **33.33**, `order_amount` **700.00**. **But the POS shows three different numbers for this one order (owner screenshots 2026-12-20):**
+
+| Screen | Shows | Source |
+|---|---|---|
+| Order panel, line price | **₹670.00** | POS: rate 0.67 × 1000 |
+| Order panel, "Collect Bill" button | **₹700** | backend `order_amount` |
+| Collect Payment, bill summary and "Pay" | **₹704** (Item Total 670, CGST 16.75, SGST 16.75, round-off +0.50) | POS recomputes from the line rate |
+
+- **Root cause (verified in code and data):** the backend stores the **per-unit rate on the order line rounded to 2 decimals** (`unit_price "0.67"`, `item_unit_price 0.67`) even though the product has 0.666667. `fromAPI` builds a placed line's price from `detail.unit_price` (`orderTransform.js` ~L131-132) and the screens compute line = rate × quantity = 0.67 × 1000 = **670**, ignoring the stored `food_amount` (666.67) that the backend kept correctly. 670 + 33.50 GST = 703.50, +0.50 round-up = **704**. So **per-gram pricing at 6 decimals does NOT survive the round trip**; **this is a POS recompute bug on placed weighted lines**, plus a backend 2-decimal limit on the line rate.
+- **Money risk:** the screen asks the cashier to collect **₹704** while the backend order says ₹700. The amount sent on payment is not checked yet.
+- **Backend finding (B5, partly answered):** place-order **keeps `food_amount` and tax amounts as the POS sent them**; it does not recompute price × quantity.
+- **Fix options:** (1) **POS (recommended):** for weight items, a placed line's total comes from the backend `food_amount` (and rate = `food_amount` ÷ quantity), not from `unit_price` × quantity. Same rule is needed by CR-577 (fixed-amount lines). Files: `orderTransform.js` (keep `food_amount` on the placed item), `CollectPaymentPanel.jsx` and `CartPanel.jsx` (line total), possibly `OrderEntry.jsx` totals. (2) **Backend:** store the line rate with 6 decimals (`unit_price` / `item_unit_price` on order lines). (3) **Workaround today:** price per Kg (666.67): the 2-decimal rate is then accurate to ₹0.003 per Kg, so the recompute stays within a paisa.
+- **Not seen:** the amount charged on Pay (₹704 against 700): to be checked by the owner or by a test payment.
 
 ## 1. What the owner needs
 

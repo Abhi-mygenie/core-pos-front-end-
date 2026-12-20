@@ -43034,7 +43034,7 @@
       "id": "BUG-767",
       "type": "BUG",
       "title": "Order Entry (frontend, pre-order): weighted item entered as ₹700 incl. shows ₹0.67/gm → 1000gm line ₹670.00 but Collect Bill shows ₹704 — cart total diverges from intended inclusive price before any order is placed",
-      "status": "GATE_2_IA_DRAFT 2026-12-20 — Impact Analysis written (BUG-767 alone); owner decided to price weighted items per Kg; awaiting OD-767-01..05 and backend B-767-1 (3-decimal quantity); R11 probe blocked (login 401)",
+      "status": "GATE_2_IA_DRAFT 2026-12-20 — root cause of the 704 on order #000331 found (POS recomputes placed weighted lines from the 2-decimal line rate); fix options in IA 0b; awaiting owner choice",
       "gate": "GATE_2",
       "priority": "P1",
       "severity": "P1",
@@ -43060,7 +43060,7 @@
       ],
       "investigation_ref": "",
       "intake_doc": "memory/change_requests/BUG-767_INTAKE_2026-12-18_WEIGHT_ITEM_APPROX_TOTAL.md",
-      "notes": "Reproducible purely in frontend cart pre-order. Line price ₹670 vs Collect Bill ₹704 with no visible tax explanation. Root arithmetic per CR-577 investigation: 2-decimal unit price + Exclusive tax. | 2026-12-20: scope = BUG-767 alone (owner). Impact: memory/impact/BUG-767_IMPACT_ANALYSIS.md. Fix needs 4 small frontend edits; backend must confirm 3-decimal quantity. | 2026-12-20 owner smoke: after correcting the Kg rate to 666.67 (was saved as 667.67), 100 gm bills 70. Per-Kg data change works for tested weights; precision fixes for odd weights still pending (4 files). Round-off rule CR-170 (under 10 paise down, otherwise up) documented in IA 3b. | 2026-12-20 owner: Kg weight window to open at 50 gm with buttons 50/100/250/500/750 gm + 1/2/5 Kg (item 6 in IA). Phase 2: configurable tiles need a backend brief (B-767-3). | 2026-12-20: decisions OD-767-01/03/04/05/07/08 recorded; backend brief written (memory/backend_briefs/BACKEND_BRIEF_BUG-767_2026-12-20.md). Open: OD-767-02 tax hint (unconfirmed), B-767-1 answer, R11 probe. | 2026-12-20: print unit/quantity on KOT and bill moved to CR-582 (not part of BUG-767 code)."
+      "notes": "Reproducible purely in frontend cart pre-order. Line price ₹670 vs Collect Bill ₹704 with no visible tax explanation. Root arithmetic per CR-577 investigation: 2-decimal unit price + Exclusive tax. | 2026-12-20: scope = BUG-767 alone (owner). Impact: memory/impact/BUG-767_IMPACT_ANALYSIS.md. Fix needs 4 small frontend edits; backend must confirm 3-decimal quantity. | 2026-12-20 owner smoke: after correcting the Kg rate to 666.67 (was saved as 667.67), 100 gm bills 70. Per-Kg data change works for tested weights; precision fixes for odd weights still pending (4 files). Round-off rule CR-170 (under 10 paise down, otherwise up) documented in IA 3b. | 2026-12-20 owner: Kg weight window to open at 50 gm with buttons 50/100/250/500/750 gm + 1/2/5 Kg (item 6 in IA). Phase 2: configurable tiles need a backend brief (B-767-3). | 2026-12-20: decisions OD-767-01/03/04/05/07/08 recorded; backend brief written (memory/backend_briefs/BACKEND_BRIEF_BUG-767_2026-12-20.md). Open: OD-767-02 tax hint (unconfirmed), B-767-1 answer, R11 probe. | 2026-12-20: print unit/quantity on KOT and bill moved to CR-582 (not part of BUG-767 code). | 2026-12-20 evidence: order #000331 backend 700.00 but POS shows 670 / 700 / 704: placed weighted lines are rebuilt from unit_price (0.67, rounded by backend) instead of the stored food_amount (666.67)."
     },
     {
       "id": "CR-582",
