@@ -42724,8 +42724,8 @@
     {
       "id": "CR-572",
       "type": "CR",
-      "title": "Order entry: selective KOT print (choose items to send to kitchen)",
-      "status": "GATE_1_INTAKE",
+      "title": "Print failure feedback: tell the user when an auto-print or KOT print did not happen (OWNER CORRECTED 2026-12-20; was recorded as selective KOT print)",
+      "status": "GATE_1_INTAKE — BLOCKED ON PRINTER TEAM",
       "gate": "GATE_1_INTAKE",
       "priority": "P0",
       "severity": "P0",
@@ -42735,16 +42735,18 @@
       "client": "ALL",
       "assignee": "Abhishek",
       "registered_date": "2026-12-17",
-      "code_reality": "PARTIAL (item selection exists only in ScanOrderPopOut.jsx via CR-547)",
-      "duplicate_check": "RELATED - CR-547, CR-130",
+      "code_reality": "NOT YET INVESTIGATED for the corrected scope (how print success/failure is known to the POS today)",
+      "duplicate_check": "RELATED - CR-071 (printer permissions/unreachable-printer messaging was kept separate), BUG-554 (unstable-connection print duplicate/fail), CR-547/CR-130 (original selective-KOT wording)",
       "related": [
+        "CR-071",
+        "BUG-554",
         "CR-547",
         "CR-130"
       ],
-      "blast_radius": "MEDIUM (OrderEntry.jsx hotspot + KOT print payload)",
+      "blast_radius": "UNKNOWN until Gate 2 (auto-print and KOT print paths; likely OrderEntry.jsx hotspot)",
       "source": "OWNER-REPORTED 2026-12-17",
       "intake_doc": "change_requests/DEC_SPRINT_BATCH_INTAKE_2026-12-17.md",
-      "notes": "P0 owner override (agent P2). Reuse CR-547 selection pattern."
+      "notes": "P0 owner override (agent P2). 2026-12-20 OWNER CORRECTION: intent is print-failure feedback (auto-print or KOT does not print because of connectivity or printer fault and the user is never told). Printer team is working on it; this CR depends on their work. Selective KOT item picking (original title) is NOT part of this CR; whether it is wanted at all is an open question. See change_requests/CR-572_INTAKE_CORRECTION_2026-12-20.md."
     },
     {
       "id": "CR-573",

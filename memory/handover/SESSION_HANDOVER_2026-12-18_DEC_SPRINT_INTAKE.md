@@ -36,7 +36,7 @@ Collected the full end-week-release intake set onto `intake_17_dec_end_week_rele
 | CR-569 | Order Report + Beta: exact-order search | P0 | MEDIUM | Abhishek | no |
 | CR-570 | Inventory SKU ID + FEFO consumption | P0 | HIGH | Parth | backend |
 | CR-571 | Order entry multi-select item cancel | P0 | HIGH | Abhishek | partial |
-| CR-572 | Order entry selective KOT print | P0 | CRITICAL | Abhishek | no |
+| CR-572 | Print failure feedback (corrected 2026-12-20; was selective KOT print) | P0 | CRITICAL | Abhishek | printer team |
 | CR-573 | WhatsApp on check-in via CRM | P0 | HIGH | Parth | backend |
 | CR-574 | Tab account per-diner payment clearing | P0 | CRITICAL | Gyan | backend |
 | CR-575 | Clear credit with discount | P0 | CRITICAL | Gyan | backend |
@@ -62,8 +62,8 @@ Confirmed in code: `src/constants/permissionCatalog.js` hardcodes `PERMISSION_GR
 
 ## 5. Where the next agent picks up — PLANNING (Gate 2)
 Recommended Gate 2 order (frontend-ready first, then backend-blocked):
-1. **Frontend-ready:** BUG-765, CR-569, CR-572, CR-571, CR-421, BUG-766, CR-577, CR-578
-2. **Backend-blocked (start once APIs land):** CR-570, CR-573, CR-574, CR-575, CR-576, CR-579, CR-580, CR-581
+1. **Frontend-ready:** BUG-765, CR-569, CR-571, CR-421, BUG-766, CR-577, CR-578
+2. **Backend-blocked (start once APIs land):** CR-572 (printer team), CR-570, CR-573, CR-574, CR-575, CR-576, CR-579, CR-580, CR-581
 3. **Awaiting owner doc:** CR-071 (Flutter role-module mapping)
 
 Per AGENT_PROMPT_ALPHA, PLANNING writes Impact Analysis (Gate 2) then Implementation Plan (Gate 3). **No code until Gate 4 GO.**

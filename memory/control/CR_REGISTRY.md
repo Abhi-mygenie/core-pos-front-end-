@@ -1429,13 +1429,13 @@ Duplicate check: RELATED (not duplicate) to the FCM Phase 1-3 pack items above. 
 | **CR-569** | Order Report + Order Report Beta: exact-order search | **P0** | MEDIUM | GATE_1_INTAKE | Abhishek |
 | **CR-570** | Inventory SKU ID + FEFO consumption | **P0** | HIGH | GATE_1_INTAKE - BACKEND-BLOCKED | Parth |
 | **CR-571** | Order entry: multi-select item cancel | **P0** | HIGH | GATE_1_INTAKE | Abhishek |
-| **CR-572** | Order entry: selective KOT print (related CR-547) | **P0** | CRITICAL | GATE_1_INTAKE | Abhishek |
+| **CR-572** | Print failure feedback: tell the user when an auto-print / KOT did not print (OWNER CORRECTED 2026-12-20; was "selective KOT print") | **P0** | CRITICAL | GATE_1_INTAKE - BLOCKED ON PRINTER TEAM | Abhishek |
 | **CR-573** | WhatsApp on check-in and other ops through CRM (related CR-367, CR-427) | **P0** | HIGH | GATE_1_INTAKE - BACKEND-BLOCKED | Parth |
 | **CR-574** | Tab account with multiple diners: choose whose orders a payment clears (FIFO only today) | **P0** | CRITICAL | GATE_1_INTAKE - BACKEND-BLOCKED | Gyan |
 | **CR-575** | Clear credit with discount | **P0** | CRITICAL | GATE_1_INTAKE - BACKEND-BLOCKED | Gyan |
 | **CR-576** | Multi-menu report: split by food menu | **P0** | HIGH | GATE_1_INTAKE - BACKEND-BLOCKED | Gyan |
 
-BUG-765 (hard-coded Cash/Card/UPI in credit payment + Change Payment Method) is in `BUG_TRACKER.md`. Next: Planning Gate 2, frontend-ready items first (BUG-765, CR-569, CR-572, CR-571, CR-421).
+BUG-765 (hard-coded Cash/Card/UPI in credit payment + Change Payment Method) is in `BUG_TRACKER.md`. Next: Planning Gate 2, frontend-ready items first (BUG-765, CR-569, CR-571, CR-421). CR-572 is no longer frontend-ready: it waits on the printer team (owner correction 2026-12-20).
 
 
 ---
