@@ -60,3 +60,17 @@
 ## Owner decision: filter and rows without a menu value (2026-12-20)
 - **Option B:** when a menu is selected in the filter, orders with **no menu value stay visible** in the list (no sale disappears).
 - Open: how the per-menu totals count those orders (separate "No menu value" line vs left out of menu totals).
+
+## Owner decision: per-menu totals (2026-12-20)
+- **Option A:** a separate **"No menu value" line** in the per-menu totals, so the menu lines plus this line equal the full report total.
+
+## Phase 1 decisions summary (Order Report Beta)
+1. One menu per order (mixed-menu orders deferred).
+2. Menu filter + Menu column (also in Excel) + per-menu totals (orders, revenue) with a "No menu value" line.
+3. Rows with no menu value stay visible when a menu is selected; they display as today.
+4. Backend: one order-level menu value on every row of the Beta list and Excel, backfilled for old orders; confirm "Aggregator" on aggregator orders.
+5. Aggregator menu = aggregator platform orders; Platform filter already exists.
+## Still open for Gate 2 / backend brief
+- Revenue basis for per-menu totals (which amount field; how cancelled, unpaid and hold orders count).
+- Phase 2: which Insights reports are included in "all", and the backend input/breakdown shape.
+- Priority/risk/assignee (registered P0, HIGH, Gyan, backend-blocked).
