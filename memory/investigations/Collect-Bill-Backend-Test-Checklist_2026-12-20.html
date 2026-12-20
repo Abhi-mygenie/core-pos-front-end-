@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collect Bill: backend test checklist (18 items)</title>
+<style>
+  :root { --ink:#1b2430; --mute:#5b6675; --line:#d9dee5; --bg:#f4f6f8; --card:#fff; --p0:#b42318; --p1:#b54708; --p2:#475467; --ok:#067647; --bad:#b42318; --blk:#7a5af8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#10202e; color:#fff; padding:20px 16px; }
+  header h1 { margin:0 0 6px; font-size:20px; }
+  header p { margin:0; color:#c6d2de; font-size:13px; }
+  main { max-width:980px; margin:0 auto; padding:16px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:14px; }
+  .how ol { margin:6px 0 0 18px; padding:0; } .how li { margin:3px 0; }
+  .grid { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
+  label.f { display:block; font-size:12px; color:var(--mute); margin-bottom:2px; }
+  input[type=text], textarea { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  textarea { min-height:60px; resize:vertical; }
+  .sum { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; }
+  .pill { padding:4px 10px; border-radius:99px; font-size:13px; font-weight:600; background:#eef1f5; }
+  .pill.pass { color:var(--ok); background:#e7f6ee; } .pill.fail { color:var(--bad); background:#fdeceb; } .pill.blocked { color:var(--blk); background:#f1edff; }
+  .bar { position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0; display:flex; gap:8px; flex-wrap:wrap; }
+  button { padding:9px 14px; border:1px solid #98a2b3; background:#fff; border-radius:8px; font:inherit; cursor:pointer; }
+  button.main { background:#10202e; color:#fff; border-color:#10202e; }
+  .item { border-left:5px solid #98a2b3; }
+  .item.P0 { border-left-color:var(--p0); } .item.P1 { border-left-color:var(--p1); } .item.P2 { border-left-color:var(--p2); }
+  .item.done-pass { background:#f4fbf7; } .item.done-fail { background:#fff5f4; } .item.done-blocked { background:#f7f5ff; }
+  .head { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .num { font-weight:700; font-size:17px; } .tag { font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px; color:#fff; }
+  .tag.P0 { background:var(--p0); } .tag.P1 { background:var(--p1); } .tag.P2 { background:var(--p2); }
+  .src { font-size:12px; color:var(--mute); }
+  h3 { margin:0; font-size:16px; }
+  h4 { margin:10px 0 2px; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); }
+  ul, ol { margin:2px 0 0 18px; padding:0; } li { margin:2px 0; }
+  .why { color:var(--mute); font-size:13px; margin:4px 0 0; }
+  .nums { margin-top:10px; } .res { display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; }
+  .res label { font-weight:600; cursor:pointer; } .res input { margin-right:4px; }
+  @media print { .bar, button { display:none; } body { background:#fff; } .box { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Collect Bill: backend test checklist (18 items)</h1>
+  <p>Purpose: find where the backend's own figures are wrong or differ from the POS, before the front-end calculation is removed. Source: <code>INV_COLLECT_BILL_FE_CALC_BACKEND_DEPENDENCIES_2026_12_20.md</code> (2026-12-20). Test on <strong>preprod</strong>, not on a live outlet.</p>
+</header>
+<main>
+  <div class="box how">
+    <strong>How to use this page</strong>
+    <ol>
+      <li>Fill the three boxes below. Your answers are saved in this browser automatically.</li>
+      <li>For each item, set up the case, then write down the <b>four numbers</b> for the same order: <b>A</b> the "Collect Bill ₹" button in the order panel, <b>B</b> the grand total on the Collect Payment screen, <b>C</b> the amount on the order card (Dashboard or Order Report), <b>D</b> the total on the printed bill.</li>
+      <li><b>Pass</b> = A, B, C and D are the same and the breakdown (tax, service charge, discount, round-off) adds up. <b>Fail</b> = any difference, even ₹1 or ₹0.01. Write the difference and the order number in Notes.</li>
+      <li>Choose Pass, Fail or Blocked (cannot test) for each item. Use "Download results" at the end and send the file back.</li>
+    </ol>
+  </div>
+  <div class="box grid">
+    <div><label class="f" for="tester">Tester name</label><input type="text" id="tester"></div>
+    <div><label class="f" for="outlet">Outlet / preprod account</label><input type="text" id="outlet"></div>
+    <div><label class="f" for="tdate">Date</label><input type="text" id="tdate" placeholder="e.g. 21-12-2026"></div>
+  </div>
+  <div class="bar">
+    <button class="main" id="dl">Download results</button>
+    <button id="cp">Copy results as text</button>
+    <button id="pr">Print</button>
+    <button id="rs">Clear all answers</button>
+  </div>
+  <div class="box"><strong>Progress</strong><div class="sum" id="sum"></div></div>
+  <div id="items"></div>
+</main>
+<script>
+const ITEMS = [
+{id:1,p:"P1",title:"Weighted item: line rate precision (BUG-767)",src:"BUG-767. Backend is fixing (owner, 2026-12-20).",
+ setup:["Item sold by gram, price 0.666667 per gram, GST 5% Exclusive.","Item sold by Kg, price 666.67 per Kg, GST 5% Exclusive."],
+ steps:["Place an order with 1000 gm of the gram item. Note A, B, C, D.","Place another with 100 gm, and one with 250 gm of the Kg item.","Open the order details (or ask the backend) and read the rate stored on the line."],
+ expect:["1000 gm gives ₹700 everywhere; 100 gm gives ₹70; 250 gm of the Kg item gives ₹175.","The rate stored on the order line keeps six decimals (0.666667), not 0.67."],
+ why:"Today the order line stores 0.67, so Collect Payment shows ₹704 while the backend order says ₹700."},
+{id:2,p:"P1",title:"Editing a placed order: backend recalculates wrongly",src:"OG-BE-02 (P1), open since 2026-06-04.",
+ setup:["One item with 0% tax, one item with 5% GST, one normal item."],
+ steps:["Place an order with 2 of item A (5%) and 1 of the 0% item.","Edit the order (add items): reduce item A from 2 to 1 and save.","Edit again: add a second item. Note A, B, C, D after each edit.","Check that no GST appears on the 0% item."],
+ expect:["The total drops when quantity is reduced.","No GST on the 0% item.","C (order card) equals the sum of the lines plus their stored GST."],
+ why:"The backend was found to recompute an edited order from the catalog tax rate, which raised totals and added phantom GST."},
+{id:3,p:"P0",title:"Split order: children copy the parent's totals",src:"OG-BE-01 (P0).",
+ setup:["A dine-in order with 2 items at different prices, GST 5%."],
+ steps:["Place the order, then split it into two orders (one item each).","For each child order note A, B, C, D, and the sub-total and GST shown on its bill."],
+ expect:["Each child shows only its own sub-total and GST.","The two children add up to the original order."],
+ why:"The backend was found to copy the parent's sub-total and GST to every child."},
+{id:4,p:"P2",title:"Table transfer: GST counted twice",src:"OG-BE-03 (P2).",
+ setup:["A dine-in order that has been edited at least once."],
+ steps:["Edit a placed order (add one item), then transfer it to another table.","Note the order amount before and after the transfer."],
+ expect:["The amount before and after the transfer is the same.","No extra GST added by the transfer."],
+ why:"GST was found to be counted twice when an edited order was transferred."},
+{id:5,p:"P1",title:"Discounts: amount, percent, preset, role-based",src:"BUG-680, BUG-138, BUG-538, BUG-606, 'restaurant_discount_amount = 0'.",
+ setup:["Order of about ₹500 with 5% GST. A cashier role that can give discounts; one preset discount."],
+ steps:["Place the order. In Collect Payment apply a 10% discount, then pay.","Repeat with a flat ₹50 discount, and with a preset discount.","Reopen each paid order on the dashboard and in the order report; read the discount shown."],
+ expect:["A, B, C, D are equal.","The discount amount is shown on the order card, the bill and the report.","Order amount is after discount."],
+ why:"The old discount call did not update the order amount; the backend discount field was found as 0 although a discount was applied."},
+{id:6,p:"P1",title:"Service charge in the order amount",src:"BUG-532 (backend ask), BUG-006, BUG-013, CR-013.",
+ setup:["A restaurant with service charge ON (for example 10%)."],
+ steps:["Dine-in order with a discount: check service charge is after discount, then tax.","Takeaway and delivery orders: service charge must not apply.","Compare A, B, C, D and the service charge lines on the printed bill."],
+ expect:["Dine-in: service charge applied after discount and taxed.","Takeaway and delivery: no service charge.","The order card amount includes service charge."],
+ why:"The dashboard order amount was found to exclude service charge, so the card and Collect Payment differed."},
+{id:7,p:"P1",title:"GST off, VAT-only and item-level GST restaurants",src:"BUG-647 (smoke fail), BUG-683, BUG-607, BUG-608.",
+ setup:["Three accounts or settings: GST switched off; VAT-only; mixed items (GST, VAT, no tax)."],
+ steps:["For each setup place an order with one of each kind of item and collect payment.","Compare A, B, C, D and the tax lines on the bill."],
+ expect:["GST off: no GST in the order amount or the payload.","VAT-only: only VAT.","Mixed: each item taxed at its own rate."],
+ why:"The POS was found to send GST even when the restaurant had GST off, so the backend amount was higher than the cashier saw."},
+{id:8,p:"P1",title:"Round-off rule and 'total round off' off",src:"CR-170, BUG-684 (reopened), CR-513.",
+ setup:["One restaurant with round-off ON, one with it OFF (for example the Ruby account)."],
+ steps:["Make orders whose totals end in about .05, .09, .10, .50 and .99 paise.","Compare A (cart button), B, C, D and the round-off line."],
+ expect:["Under 10 paise rounds down; 10 paise or more rounds up.","With round-off OFF the total keeps its paise.","The cart button and the Pay screen agree to the rupee."],
+ why:"The cart button once showed ₹1 different from the billed amount; the backend must produce the same rounded total."},
+{id:9,p:"P1",title:"Split payments: 1-paisa mismatches",src:"BUG-665, BUG-666, BUG-368.",
+ setup:["Items such as ₹114.29 at 5% GST; service charge ON."],
+ steps:["Collect with Cash + Card, then Cash + UPI, splitting the total unevenly.","Also try a split on a prepaid order with service charge."],
+ expect:["The split is accepted without a ₹0.01 error.","The saved payment records add up to the order amount."],
+ why:"The POS and the backend round CGST/SGST differently, which made split payments fail by one paisa."},
+{id:10,p:"P1",title:"Tip and delivery charge: GST",src:"CR-013, BUG-019, BUG-269.",
+ setup:["A delivery order with a delivery charge; an order with a tip."],
+ steps:["Place a delivery order with a delivery charge, then collect payment with a tip.","Compare A, B, C, D and the GST on delivery and tip."],
+ expect:["Delivery charge and tip are taxed the same way on the screen, the order card and the bill."],
+ why:"The backend must tax tip and delivery the same way as the POS."},
+{id:11,p:"P2",title:"Complimentary items",src:"BUG-298, BUG-018, CR-104, CR-492.",
+ setup:["An order with 3 of the same item."],
+ steps:["Mark 1 of 3 complimentary and collect.","Mark a whole item complimentary and collect.","Compare A, B, C, D and the tax."],
+ expect:["Only the charged quantity is billed and taxed.","The complimentary reason is saved."],
+ why:"The charged quantity changes the amount; backend and POS must agree."},
+{id:12,p:"P1",title:"Loyalty, coupon and wallet",src:"BUG-108, CR-409, CR-410, open backend items.",
+ setup:["A customer with loyalty points, a valid coupon, and a wallet balance."],
+ steps:["Collect an order using loyalty only, coupon only, wallet only and all three.","Also open a scan order that already has a coupon or loyalty.","Compare A, B, C, D and the coupon line on the printed bill."],
+ expect:["The stored discount amounts equal what the screen showed.","The coupon line prints on the bill.","Scan orders pre-load their coupon and loyalty."],
+ why:"These amounts come from the CRM and are posted by the POS; the loyalty idempotency key was seen empty."},
+{id:13,p:"P0",title:"Pay, make unpaid, pay again",src:"BUG-481, BUG-482.",
+ setup:["A normal paid order."],
+ steps:["Pay an order, make it unpaid, then pay again with a different method.","Open the payment records for the order."],
+ expect:["One payment record only, with the new method.","No duplicate amount (a ₹160 order must not show ₹320).","Payment method is not 'Cash on Delivery' by default."],
+ why:"Making an order unpaid was found not to reverse the earlier payment, so records doubled."},
+{id:14,p:"P1",title:"Room orders (food + room)",src:"BUG-484, BUG-499, BUG-518, BUG-529, BUG-532.",
+ setup:["A checked-in room with food orders; a check-in discount."],
+ steps:["Collect a room's food order alone, then check out with food and room together.","Apply a food discount and a room discount.","Compare the room tile on the dashboard with Collect Payment."],
+ expect:["The food payment amount contains food only, not room rent.","Discounts apply to the right part.","The dashboard tile equals Collect Payment."],
+ why:"A room bill has two parts and the backend returns only part of it."},
+{id:15,p:"P1",title:"Printed bill and reprint",src:"CR-513, BUG-659, BUG-592.",
+ setup:["An order with a discount and a round-off."],
+ steps:["Print the bill, pay, then reprint from the Order Report.","Compare discount, discount percent, round-off and total on both prints with the screen."],
+ expect:["Both prints show the same discount (rupees), percent, round-off and total as the screen."],
+ why:"The print uses the numbers the POS sends; if the POS stops calculating, the backend must supply them."},
+{id:16,p:"P0",title:"Does the backend check the amount paid?",src:"Not recorded anywhere.",
+ setup:["A placed order of ₹100 on preprod only."],
+ steps:["Pay the order with an amount that differs from the order amount (for example ₹104, then ₹96) using the test environment's tools or the backend team.","Record whether the backend accepts, rejects or adjusts."],
+ expect:["The backend rejects or corrects an amount that differs from its own order amount."],
+ why:"If the backend accepts any amount, a POS mismatch (₹704 against ₹700) silently loses money."},
+{id:17,p:"P1",title:"Cancelled and partly cancelled items",src:"OG-BE-02 (cancelled items), cancel flows.",
+ setup:["An order with 3 items; one item with quantity 3."],
+ steps:["Cancel one whole item. Check A, B, C, D.","Cancel 1 of 3 of another item. Check again.","Edit the order after the cancel and check the total again."],
+ expect:["Cancelled lines are not in the total or the tax.","The order card amount equals Collect Payment."],
+ why:"The backend was found to apply GST on cancelled items."},
+{id:18,p:"P2",title:"Aggregator and prepaid orders",src:"CR-008, BUG-019.",
+ setup:["A prepaid scan order and an aggregator (Swiggy / Zomato) order."],
+ steps:["Open Collect Bill on each without changing anything.","Compare A, B, C, D with the amount the platform sent."],
+ expect:["Collect Bill equals the backend amount; delivery charge is locked for prepaid."],
+ why:"These orders already trust backend values; confirm nothing recalculates over them."}
+];
+const KEY='collectbill_tests_v1';
+let S = JSON.parse(localStorage.getItem(KEY)||'{}');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const g=(i,k)=> (S['i'+i]||{})[k]||'';
+const set=(i,k,v)=>{S['i'+i]=S['i'+i]||{};S['i'+i][k]=v;save();paint();};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function render(){
+  document.getElementById('items').innerHTML = ITEMS.map(it=>`
+  <div class="box item ${it.p}" id="it${it.id}">
+    <div class="head"><span class="num">#${it.id}</span><span class="tag ${it.p}">${it.p}</span><h3>${esc(it.title)}</h3></div>
+    <div class="src">Source: ${esc(it.src)}</div>
+    <h4>Set up</h4><ul>${it.setup.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+    <h4>Steps</h4><ol>${it.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    <h4>Pass when</h4><ul>${it.expect.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+    <p class="why"><b>Why it matters:</b> ${esc(it.why)}</p>
+    <div class="nums grid">
+      <div><label class="f">Order number(s)</label><input type="text" data-i="${it.id}" data-k="ord" value="${esc(g(it.id,'ord'))}"></div>
+      <div><label class="f">A: Collect Bill button ₹</label><input type="text" data-i="${it.id}" data-k="a" value="${esc(g(it.id,'a'))}"></div>
+      <div><label class="f">B: Collect Payment total ₹</label><input type="text" data-i="${it.id}" data-k="b" value="${esc(g(it.id,'b'))}"></div>
+      <div><label class="f">C: Order card / report ₹</label><input type="text" data-i="${it.id}" data-k="c" value="${esc(g(it.id,'c'))}"></div>
+      <div><label class="f">D: Printed bill ₹</label><input type="text" data-i="${it.id}" data-k="d" value="${esc(g(it.id,'d'))}"></div>
+    </div>
+    <div class="res">
+      ${['pass','fail','blocked'].map(r=>`<label><input type="radio" name="r${it.id}" value="${r}" ${g(it.id,'r')===r?'checked':''} data-i="${it.id}" data-k="r">${r[0].toUpperCase()+r.slice(1)}</label>`).join('')}
+    </div>
+    <div style="margin-top:8px"><label class="f">Notes (difference, what you saw, screenshot name)</label><textarea data-i="${it.id}" data-k="n">${esc(g(it.id,'n'))}</textarea></div>
+  </div>`).join('');
+  document.querySelectorAll('[data-i]').forEach(el=>{
+    const h=()=>{S['i'+el.dataset.i]=S['i'+el.dataset.i]||{};S['i'+el.dataset.i][el.dataset.k]=el.value;save();paint();};
+    el.addEventListener(el.type==='radio'?'change':'input',h);
+  });
+  ['tester','outlet','tdate'].forEach(id=>{const e=document.getElementById(id);e.value=S[id]||'';e.addEventListener('input',()=>{S[id]=e.value;save();});});
+  paint();
+}
+function paint(){
+  let c={pass:0,fail:0,blocked:0,todo:0};
+  ITEMS.forEach(it=>{const r=g(it.id,'r');c[r||'todo']++;const el=document.getElementById('it'+it.id);if(el){el.classList.remove('done-pass','done-fail','done-blocked');if(r)el.classList.add('done-'+r);}});
+  document.getElementById('sum').innerHTML=`<span class="pill pass">Pass ${c.pass}</span><span class="pill fail">Fail ${c.fail}</span><span class="pill blocked">Blocked ${c.blocked}</span><span class="pill">Not done ${c.todo}</span>`;
+}
+function asText(){
+  let t=`Collect Bill backend tests\nTester: ${S.tester||''} | Outlet: ${S.outlet||''} | Date: ${S.tdate||''}\n\n`;
+  ITEMS.forEach(it=>{const d=S['i'+it.id]||{};t+=`#${it.id} [${it.p}] ${it.title}\n  Result: ${(d.r||'not done').toUpperCase()} | Orders: ${d.ord||''}\n  A=${d.a||''} B=${d.b||''} C=${d.c||''} D=${d.d||''}\n  Notes: ${d.n||''}\n\n`;});
+  return t;
+}
+document.getElementById('dl').onclick=()=>{const b=new Blob([asText()],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='collect-bill-test-results.txt';a.click();};
+document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(asText());alert('Copied');}catch(e){alert('Copy not allowed; use Download');}};
+document.getElementById('pr').onclick=()=>window.print();
+document.getElementById('rs').onclick=()=>{if(confirm('Clear all answers on this page?')){S={};save();render();}};
+render();
+</script>
+</body>
+</html>
