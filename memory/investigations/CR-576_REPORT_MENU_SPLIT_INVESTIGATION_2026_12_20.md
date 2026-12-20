@@ -1,0 +1,37 @@
+# CR-576 investigation: split reports by food menu (2026-12-20)
+
+**Role:** INVESTIGATION. No code changed. Read-only calls to the preprod API (outlet with Normal menu only; no credentials recorded here).
+
+## Owner decisions
+1. Scope **assumes every order contains items from one menu only**. Orders mixing menus (half one menu, half another) are **out of scope for now** (second use case deferred).
+2. Before asking the backend, find **where the report shows** and whether a **filter** in Order Report Beta is enough.
+
+## Where reports get their data (code + live probe)
+| Report | Data source | Menu info in data today? | Where a filter would be applied |
+|--------|-------------|--------------------------|---------------------------------|
+| **Order Report Beta** (`OrderReportBetaPage.jsx`) | one backend call, `daily-order-report-details-combined` (rows per order, grouped by day) | **No.** 70 row fields checked, none is a menu/food-for field. Rows carry only a text `food_name` ("name (qty), ...") and a `quantity`. `order_details` lines appear only on some rows (61 of 320, all cancelled) with `food_id` and `quantity`, **no `food_details` / `food_for`** | **In the browser**: all existing filters (Pay type, Channel, Platform, Payment, Punched by, Collected by, Status, PG) are applied client-side on the rows (`applyFilters`). A Menu filter fits the same pattern **if each row has a menu value** |
+| **Insights > Sales / Daily Sales** (`SalesMockup.jsx`, `DailySalesMockup.jsx`) | backend-aggregated `insights-sales` (summary, daily, channels, payments, hourly, tab settlements); request only has `from_date`/`to_date` | **No** | **Backend only**: the numbers are already totals, the browser cannot split them. Needs a menu parameter or a menu breakdown from the backend |
+| Beta Excel export | backend (`ORDER_REPORT_BETA_EXCEL`) | No | Backend must add the column |
+| Item Consumption report (CR-475) | item rows | **Yes**, item-level `food_for`, menu filter already exists | Already done at item level |
+
+## Where menu data does exist
+- Every **menu item** has `food_for` (Normal / Party / Premium / Aggregator).
+- **Single-order and running-order responses** carry `orderDetails[].food_details.food_for` per line (checked on 316 orders: all Normal in this outlet, none mixed).
+- The login gives the employee an `assign_food_menu`; the product list is auto-filtered by it (so the browser cannot map food ids from other menus reliably).
+
+## Findings
+1. **A Menu filter in Order Report Beta will solve the Beta case**, but only after the backend puts **one menu value on each order row** (and in the Excel). The frontend cannot work it out today: the report rows have no menu, and matching text names against the product list is unreliable (only the logged-in employee's menu items are returned).
+2. Because of decision 1, **one order-level value is enough** (no per-line split). Later, for mixed orders, the same field could be "Mixed".
+3. **Insights Sales** cannot be filtered in the browser. If you want the split there, the backend must take a menu input or return a breakdown by menu. This is a separate, larger backend ask.
+4. Not testable here: this outlet has only Normal items, so Party / Premium / Aggregator values were not seen in real data.
+5. Open question: is the **Aggregator menu** the same as orders coming from Swiggy / Zomato? Beta already has a Platform filter (`order_plateform`). Do not assume they are the same.
+
+## Suggested shape (not decided)
+- **Phase 1:** backend adds an order-level menu field to `daily-order-report-details-combined` and the Beta Excel; frontend adds a Menu filter (and optionally a column) to Order Report Beta.
+- **Phase 2 (if wanted):** Insights Sales / Daily Sales get a menu filter or breakdown via a backend parameter.
+
+## Open decisions for the owner
+- Which reports need the split: Beta only, or also Insights Sales / Dashboard / Item reports?
+- Filter only, or also a Menu column, or totals per menu?
+- Is Aggregator menu the same as Swiggy/Zomato orders?
+- What should show for old orders placed before the field existed?
