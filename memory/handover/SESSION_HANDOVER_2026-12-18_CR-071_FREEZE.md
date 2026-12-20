@@ -1,7 +1,7 @@
 # Session handover — CR-071 role gating freeze (updated 2026-12-19, SESSION CLOSED)
 
 **2026-12-20 update: the four pending questions were answered (OD-08 part 2 b, OD-11 / G-14 a, OD-07 a, OD-09 b) and Q-P3 to Q-P6 confirmed; all four are in Phase 1, Phase 2 is empty. Next: audit, owner freezes, registry, INTAKE. See `CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md` section 0.**
-**Session closed by the owner on 2026-12-19.** The owner will take the four pending questions (OD-08 part 2, OD-11 / G-14, OD-07, OD-09) with the next agent and freeze the document. The next agent starts with section 0 of `CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md`, which has the four questions in plain English with options and where to record each answer.
+**Session closed by the owner on 2026-12-19; the four questions were taken on 2026-12-20 (see the update above).**
 
 **Read first:** `memory/handover/CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (the method). **Current state for the next agent:** `memory/handover/CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md`. This file is the short session log.
 **Role:** INVESTIGATION. Documentation only. No app code has been changed for CR-071. Do not plan, intake or implement until the owner freezes the whole report.
@@ -15,9 +15,9 @@ Phase 1 = everything decided, including backend-dependent work (the owner provid
 
 ## Done in this session (2026-12-19)
 - All 13 open questions OQ-1 to OQ-13 frozen. Conflicts C-10 to C-14 frozen. Notes N-04, N-05, N-06 parked.
-- Section 9 decisions made: OD-03 (a), OD-04 (b), OD-10 (a), OD-12 (a), OD-13 (no change this phase), OD-18 (a, separate settings-parity CR), OD-19 (no change now, Q-17 later phase), OD-22 (a, next phase), G-21 (a), G-26 (a). Printer team brief created (OD-07, OD-09 held).
-- Pending: OD-08 part 2 (backend, Q-13), OD-11 / G-14 (backend and Flutter POS team, Q-16), OD-07 and OD-09 (printer team).
-- All OD-01 to OD-22 and G-21 are taken. Pending: OD-07, OD-09 (printer team), OD-08 part 2 (Q-13), OD-11 / G-14 (Q-16). N-07 parked 2026-12-19 (G-19 / G-20 / E-07, delivery-order visibility by employee, next phase). G-57 decided 2026-12-19 (a: the right to recount stock, `physicalqty_master`; Q-19). R-05 (`room_report`) parked under N-03 (option b). **Nothing is left untaken.**
+- Section 9 decisions made: OD-03 (a), OD-04 (b), OD-10 (a), OD-12 (a), OD-13 (no change this phase), OD-18 (a, separate settings-parity CR), OD-19 (no change now, Q-17 later phase), OD-22 (a, next phase), G-21 (a), G-26 (a). Printer team brief created (OD-07, OD-09 decided 2026-12-20).
+- 2026-12-20: OD-08 part 2 (b), OD-11 / G-14 (a), OD-07 (a) and OD-09 (b) decided; nothing pending.
+- All OD-01 to OD-22 and G-21 are taken. Decided 2026-12-20: OD-07 a, OD-09 b, OD-08 part 2 b (Q-13 answered), OD-11 / G-14 a (Q-16 now a grant and enforcement ask). N-07 parked 2026-12-19 (G-19 / G-20 / E-07, delivery-order visibility by employee, next phase). G-57 decided 2026-12-19 (a: the right to recount stock, `physicalqty_master`; Q-19). R-05 (`room_report`) parked under N-03 (option b). **Nothing is left untaken.**
 
 ## Frozen items (full list with one line each: next-agent handover section 2)
 P-1, C-01 to C-14 and N-01 are frozen. Per-item pages: `<REACT_APP_BACKEND_URL>/CR-071_<ID>_2026_12_18.html` for P-1, C-01 to C-14, N-01 to N-06.

@@ -21,7 +21,7 @@
 | Q-P3 to Q-P6 | printer points | All four recommendations confirmed: auto prints always print; Billing printer filter stays skipped; reprint on a closed day allowed with `printer`; hide Print without `printer`, "no printer found" message is a separate item. |
 
 ### What the next agent does
-1. Run the audit script described in section 7 (links, pages, Q and A numbering, no "NOT YET TAKEN" markers) and push.
+1. Run the audit script described in section 7 (links, pages, Q and A numbering, no stale pending markers) and push.
 2. **Ask the owner to freeze the document.** Change the report status line from "FREEZE IN PROGRESS" to "FROZEN <date>"; no item is left waiting.
 3. Update the CR-071 registry entry (`memory/control/registry.json`): BUG-470 back to open (covered by G-11), CR-396 "backend done, frontend open", BUG-721 open with its widened scope (C-04, C-14). Do not edit anything else in the registry.
 4. Hand over to INTAKE (re-scope CR-071) and then PLANNING Gate 2. Risk is CRITICAL, so planning cannot be skipped. Planning note: the `confirm_order` gate (OD-11) touches the same order and table card code as C-04, so plan it with C-04.
@@ -72,10 +72,10 @@
 | Status | Items |
 |---|---|
 | **Decided** | OD-01 (C-01), OD-02 (C-02), OD-03 (a: block `STATION`, `Delivery`, `Buffet` logins with "Please use the mobile app"), OD-04 (b: skip the Billing offline-printer filter), OD-05 (C-03), OD-06 (parked as N-03), OD-10 (a: block cancel when a payment link was sent or the order is a child; Q-14), OD-12 (a: keep hiding Transfer Table without `transfer_table`), OD-13 (no change this phase: `table_view` stays ungated, the view is managed from Dashboard Display; revisit in N-05), OD-14 (a: no aggregator orders without `aggregator`), OD-15 (C-07), OD-16 (C-05), OD-17 (C-09), OD-18 (a: the 15 unused restaurant switches in 5.8 go to a separate "settings parity" CR), OD-19 (no change now: Billing, `bill_user_view` and prepaid keep landing on `/dashboard`; QSR / order taking managed from Dashboard Display; Q-17 to the backend and Flutter teams, later phase), OD-20 and OD-21 (C-01), OD-22 (a, next phase: H-2 to H-6 navigation clean-up becomes a separate CR; H-1 stays in CR-071). Also G-57 (a: the Stock Audit recount and sub-recipe recount need `physicalqty_master`; Q-19), G-21 (a: when `delivery_assign` is ON, Assign Rider / Reassign / Change / Edit / Collect on a delivery order need `assign_online_order`; Q-18) and G-26 (a: the WhatsApp payment-link button needs the setting AND `whatsapp_icon`; Q-15). |
-| **Pending (ask in section 0), waiting for the owner's team** | **OD-07** (`default_user`, `printing_option`) and **OD-09** (aggregator `auto_kot_id` allow-list), with printer questions Q-P3 to Q-P6: see `backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`. Only the open printer points are held; the frozen printer gates stay in the release. |
-| **Decided 2026-12-20: OD-08 part 2 (b, empty list shows everything)** | **OD-08 part 2** (what an empty `category_ids` means; part 1 decided: React applies `category_ids`) with Q-13. The owner believes the backend auto-fills all categories and unneeded ones are removed. |
-| **Decided 2026-12-20: OD-11 / G-14 (a, `confirm_order` gates Accept / Reject; not Swiggy / Zomato)** | **OD-11 / G-14** (the `confirm_order` gate and what a user without it sees) with Q-16. Not decided; C-04 keeps Confirm out of the card gates until then. |
-| **Not yet taken** | Nothing. All OD-01 to OD-22, G-21, G-57 are taken; G-19 / G-20 / E-07 are parked as N-07 and R-05 (`room_report`) as part of N-03. |
+| **Decided 2026-12-20: OD-07 (a, no change) and OD-09 (b, leave as is)** | **OD-07** (`default_user`, `printing_option`) and **OD-09** (aggregator `auto_kot_id` allow-list), with printer questions Q-P3 to Q-P6 (all confirmed as recommended): see `backend_briefs/CR-071_PRINTER_TEAM_DISCUSSION_BRIEF_2026_12_19.md`. The frozen printer gates stay in the release. |
+| **Decided 2026-12-20: OD-08 part 2 (b, empty list shows everything)** | **OD-08 part 2** (what an empty `category_ids` means; part 1 decided: React applies `category_ids`) with Q-13. The owner confirmed with the team that Flutter shows all categories until one is selected, so React does the same. |
+| **Decided 2026-12-20: OD-11 / G-14 (a, `confirm_order` gates Accept / Reject; not Swiggy / Zomato)** | **OD-11 / G-14** (the `confirm_order` gate and what a user without it sees) with Q-16. Confirm / Accept / Reject join the C-04 card gates (block `C-04: Confirm / Accept gate`, 2026-12-20). |
+| **Open items** | None. Nothing is left untaken. All OD-01 to OD-22, G-21, G-57 are taken; G-19 / G-20 / E-07 are parked as N-07 and R-05 (`room_report`) as part of N-03. |
 
 ## 5. New keys for the backend (all names confirmed by the owner)
 
@@ -95,7 +95,7 @@ Edit only the master documents, never the generated HTML.
 | Report, section 13 (freeze log) | Add a block. For an answer on an existing item use `### <ID>: <topic> — confirmation <date>` (same ID, so it lands on that item's page; the builder only makes pages for IDs like `C-09`, `N-04`, not for `OD-..` or `G-..`). For a new note use `### N-0x: <topic> — PARKED/FROZEN <date>`. |
 | Report, section 4.1 (decision tracker) | Update the decision text of the row; keep the ID a link `[C-0x](CR-071_C-0x_2026_12_18.html)`. P-x / N-xx links go in the line under the table. |
 | Report, status line (top) | Keep the frozen / parked / pending list correct. |
-| Report, section 5 rows and section 9 (OD-xx) | Add "**Decided …**" or "**PENDING …**" next to the row. |
+| Report, section 5 rows and section 9 (OD-xx) | Add "**Decided …**" next to the row (or "**PENDING …**" while it is open). |
 | Report, section 13 new-keys list | Add any new key. |
 | Backend brief | New keys in section 2, questions in section 4 (`Q-nn`), and a line in the change log. |
 | Printer brief | If a printing decision is made, update section 2 (frozen) or section 3 (questions). |

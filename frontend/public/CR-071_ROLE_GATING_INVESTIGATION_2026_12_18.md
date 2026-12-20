@@ -495,14 +495,14 @@ No item was found where code is complete but the registry still says not started
 | Route guards | `App.js` | HIGH (can lock users out) |
 | Sidebar | `Sidebar.jsx` | MEDIUM |
 | Landing rule | `LoadingPage.jsx`, `PermissionRoute.jsx` | HIGH |
-| Order cards | `OrderCard.jsx`, `TableCard.jsx`, `ChannelColumn.jsx`, `DashboardPage.jsx` | HIGH (hotspots) |
+| Order cards | `OrderCard.jsx`, `TableCard.jsx`, `ChannelColumn.jsx`, `DashboardPage.jsx`, `ScanOrderPopOut.jsx` | HIGH (hotspots) |
 | Order entry | `OrderEntry.jsx`, `CartPanel.jsx`, `CollectPaymentPanel.jsx`, `Header.jsx` | CRITICAL (billing, discount) |
 | Reports | `OrderReportBetaPage.jsx`, `CollectBillPanelDrawer.jsx`, report routes | HIGH |
 | Role form | `permissionCatalog.js`, `RoleFormView.jsx`, `roleService.js` | HIGH |
 | API role parameter | 7 call sites | HIGH |
 | Other | `inventoryTransform.js`, `AggregatorOrderPopOut.jsx`, category panel | MEDIUM |
 
-**Added by the decisions of 2026-12-19** (the table above is the original estimate): the login block for `STATION`, `Delivery` and `Buffet` (`LoginPage.jsx` / `AuthContext.jsx`, MEDIUM); aggregator orders not loaded without `aggregator` (`LoadingPage.jsx`, `useRefreshAllData.js`, `useOrderPollingReconciliation.js`, `useSocketEvents.js`, `reportService.js`, HIGH); one key per All Settings tab and `/settings` tab filtering (`SettingsPanel.jsx`, MEDIUM); `category_ids` filter on the POS menu (HIGH, empty-list meaning still open); `gst_status` reading (`profileTransform.js`, LOW); cancel blocked after a payment link or for a child order (`OrderCard.jsx`, `TableCard.jsx`, `OrderEntry.jsx`, needs backend flags, MEDIUM); payment-link button on `whatsapp_icon` (`OrderCard.jsx`, `OrderReportBetaPage.jsx`, LOW); assign and delivery gate on `assign_online_order` (`OrderCard.jsx`, `TableCard.jsx`, HIGH). The day lock (N-01) waits for the backend and is not counted. Printer hold items (OD-07, OD-09) and OD-11 are not counted either.
+**Added by the decisions of 2026-12-19** (the table above is the original estimate): the login block for `STATION`, `Delivery` and `Buffet` (`LoginPage.jsx` / `AuthContext.jsx`, MEDIUM); aggregator orders not loaded without `aggregator` (`LoadingPage.jsx`, `useRefreshAllData.js`, `useOrderPollingReconciliation.js`, `useSocketEvents.js`, `reportService.js`, HIGH); one key per All Settings tab and `/settings` tab filtering (`SettingsPanel.jsx`, MEDIUM); `category_ids` filter on the POS menu (HIGH; an empty list shows every category, decided 2026-12-20); `gst_status` reading (`profileTransform.js`, LOW); cancel blocked after a payment link or for a child order (`OrderCard.jsx`, `TableCard.jsx`, `OrderEntry.jsx`, needs backend flags, MEDIUM); payment-link button on `whatsapp_icon` (`OrderCard.jsx`, `OrderReportBetaPage.jsx`, LOW); assign and delivery gate on `assign_online_order` (`OrderCard.jsx`, `TableCard.jsx`, HIGH). The day lock (N-01) waits for the backend and is not counted. **Added by the decisions of 2026-12-20:** the `confirm_order` gate on Accept / Reject for scan, QR and app orders (`ScanOrderPopOut.jsx`, `OrderCard.jsx`, `TableCard.jsx`, HIGH, plan together with C-04; not for Swiggy / Zomato). OD-07 and OD-09 need no React change.
 
 About 20 files. The largest release risk is that existing roles were built in the React role form with React's key choices (`pos`, `print_icon`). Switching to Flutter keys can remove access from working users on the day of release. Each restaurant's roles should be checked against the new gates before go-live, and OD-02 option c exists to soften this.
 
@@ -514,7 +514,7 @@ About 20 files. The largest release risk is that existing roles were built in th
 Root cause: React fully gates 9 of the 57 Flutter permission strings and partly gates 9 more; routes, sidebar children, TableCard and landing are largely ungated; 14 conflicts in existing gates.
 Classification: FE_BUG (missing consumer wiring) + OWNER_DECISION (22 items)
 Confidence: HIGH (code traced; not runtime-tested with a low-rights login)
-FE fix: yes, about 20 files (section 11 lists the additions of 2026-12-19). Backend ask: yes, brief Q-1 to Q-18 and the printer brief.
+FE fix: yes, about 20 files (section 11 lists the additions of 2026-12-19). Backend ask: yes, brief Q-1 to Q-19 (Q-2 merged, Q-5 dropped) and the printer brief.
 Planning skip eligible: NO (CRITICAL, hotspots, financial). Full gate cycle.
 Retroactive candidates: none. Registry drift: BUG-470, CR-396, BUG-721.
 Next: the owner freezes this document (the 4 items were answered 2026-12-20), then the registry is updated (BUG-470, CR-396, BUG-721), then INTAKE (re-scope CR-071) and PLANNING Gate 2.
