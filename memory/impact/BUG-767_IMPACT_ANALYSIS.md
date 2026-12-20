@@ -17,6 +17,14 @@
 | **R11 probe (updated 2026-12-20)** | **Partly done** with a working preprod login (outlet 69). **B-767-2 is answered by data:** the backend stores and returns `item_unit_price` with **6 decimals** (item `maka`, id 248339, Sold By gm: `item_unit_price "0.666667"`, price 0.666667, GST 5% Exclusive). So per-gram pricing at 0.666667 is possible without a backend change. **B-767-1 (3-decimal quantity) is NOT answered:** that outlet has no weighted order lines (316 running orders, 0 with a unit), so it needs a test order (a write); not done. Earlier text: **BLOCKED.** Preprod login returns 401 for the saved Cafe 103 account (same as for CR-421); the backend question B-767-1 cannot be answered from a real response yet. |
 | **Risk** | The intake says MEDIUM. **Recommend HIGH:** pricing, order quantity sent to the backend, order entry and Collect Payment are hotspot files. Owner to confirm. |
 
+## 0b. New evidence 2026-12-20 (real preprod orders, outlet 69)
+
+- **Order #000330** (item `maka` sold by **Kg at 670**): bill **704** (670 + 33.50 = 703.50, round-up). The wrong Kg rate (670 instead of 666.67) is the whole cause.
+- **Order #000331** (same item re-set to **gm at 0.666667**, saved with 6 decimals): quantity **1000 gm**, GST 33.33, **bill 700.00**. This is the owner's exact ₹700 example, now correct.
+- **Consequence for the plan:** pricing **per gram with the 6-decimal rate** works end to end and has **no 10 gm rounding problem** (quantity is a whole number of grams, so section 3 item 1 does not apply to gm-sold items; the B-767-1 3-decimal quantity question is not needed on this path). The Kg-pricing decision (666.67 per Kg) stays valid but still needs the section 3 fixes for odd weights. **The owner should choose per-gram (recommended now) or per-Kg**; open as OD-767-09.
+- **Cosmetic:** the order line stores the per-gram rate rounded to 2 decimals (`item_unit_price 0.67`, `unit_price "0.67"`) while the amounts are correct (666.67 / 33.33), so a printed "PRICE" column may show 0.67.
+- **Not seen:** the owner's latest 704 screenshot and order id did not arrive; the only 704 order on the outlet is #000330 above. If a newer order shows 704, the POS may still hold the old Kg rate until the menu is reloaded (not verified).
+
 ## 1. What the owner needs
 
 A weighted item priced per Kg must bill exactly what the cashier sees, for **any** weight in grams (125 gm, 255 gm, 1.5 kg), and the cashier must be able to see that tax is added before reaching Collect Bill.

@@ -39,6 +39,18 @@ Brief: `backend_briefs/BACKEND_BRIEF_CR-577_2026-12-20.md`.
 
 The backend **stores and returns per-gram rates with 6 decimals** (`item_unit_price "0.666667"` on item `maka`). So the product side already allows exact per-gram rates. B5 to B7 (fixed line amount) and B1 (3-decimal quantity) still need a **test order (a write)**; not done.
 
+## 4c. Evidence from two real preprod orders (outlet 69, read-only, 2026-12-20)
+
+Same product `maka` (id 248339, GST 5% Exclusive), two orders:
+
+| Order | Product setup | Line as stored | Result |
+|---|---|---|---|
+| **#000330** (12:51) | Sold By **Kg**, rate **670** | quantity 1, unit Kg, `item_unit_price` 670, `food_amount` 670, GST 33.50 | order_amount **704** (703.50 + 0.50 round-up). The wrong rate (670, not 666.67) is the cause. |
+| **#000331** (13:44) | Sold By **gm**, rate **0.666667** (6 decimals) | quantity **1000** gm, `food_amount` **666.67**, GST **33.33**, `item_unit_price` **0.67**, `unit_price "0.67"` | order_amount **700.00**, round-up 0.00 |
+
+**What #000331 shows (answers B5 for place-order, partly):** the backend **stored `food_amount` and the GST exactly as the POS sent them** (666.67 and 33.33). It did not recompute price × quantity: 0.67 × 1000 would be 670 and a 704 bill. The per-unit rate on the line was stored rounded to 2 decimals (0.67) but the line amounts were kept. So a **fixed line amount appears to be accepted** on place-order. Still to confirm: update-place-order, the bill / KOT print (B7), and reports.
+**Also:** with per-gram pricing the quantity is a **whole number of grams** (1000, 143), so the 3-decimal quantity question (B1) does not arise for gm-priced items.
+
 ## 5. Status of the older questions
 
 - Rate source: **answered** (per-unit `item_unit_price`; Kg pricing decided in BUG-767).
