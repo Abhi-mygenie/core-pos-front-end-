@@ -85,3 +85,11 @@ Yes, in three steps, none needing a rule change yet:
 - Current status of the OPEN backend items (all recorded in 2026, not re-tested).
 - Any value for discount, SC, tip, delivery, split or edit (the preprod sample has none).
 - Whether the backend validates the amount at payment (row 16).
+
+## 9. Owner decisions (2026-12-20, later in the session)
+
+1. **Rule: zero difference.** The backend total and the POS total must be identical after round-off (the same rupee when round-off is ON, the same paisa when it is OFF). **If they ever differ, the order must be blocked** (no payment). This is a requirement for the later CR; **it is not built**.
+2. **Test first, decide the CR afterwards.** The owner will run the HTML checklist (`Collect-Bill-Backend-Test-Checklist_2026-12-20.html`) and then decide on the CR.
+3. **More use cases added to the checklist** (6, now 24 items): 19 add-ons and variations, 20 many items (rounding accumulation), 21 discount + service charge + tip + delivery together, 22 QSR quick billing, 23 pay later / credit / TAB, 24 weighted item with tax, discount and service charge.
+4. **Current behaviour (code):** the app has **no** check that compares its total with the backend's and no block; only a console warning about GST parity (CR-013). The backend rejects mismatched **split** payments (BUG-665) but its behaviour for a single full payment is unknown (checklist item 16).
+5. **Suggested test on preprod:** pay order #000331 (backend ₹700, app asks ₹704) and record what the backend does.

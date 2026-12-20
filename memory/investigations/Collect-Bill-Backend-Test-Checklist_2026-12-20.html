@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Collect Bill: backend test checklist (18 items)</title>
+<title>Collect Bill: backend test checklist (24 items)</title>
 <style>
   :root { --ink:#1b2430; --mute:#5b6675; --line:#d9dee5; --bg:#f4f6f8; --card:#fff; --p0:#b42318; --p1:#b54708; --p2:#475467; --ok:#067647; --bad:#b42318; --blk:#7a5af8; }
   * { box-sizing:border-box; }
@@ -42,10 +42,14 @@
 </head>
 <body>
 <header>
-  <h1>Collect Bill: backend test checklist (18 items)</h1>
+  <h1>Collect Bill: backend test checklist (24 items)</h1>
   <p>Purpose: find where the backend's own figures are wrong or differ from the POS, before the front-end calculation is removed. Source: <code>INV_COLLECT_BILL_FE_CALC_BACKEND_DEPENDENCIES_2026_12_20.md</code> (2026-12-20). Test on <strong>preprod</strong>, not on a live outlet.</p>
 </header>
 <main>
+  <div class="box" style="border-left:5px solid var(--p0)">
+    <strong>The rule being tested (owner, 2026-12-20): zero difference.</strong>
+    The backend's total and the POS total must be <b>identical</b> after round-off. If they ever differ, the order must be <b>blocked</b>. Round-off ON: the two final amounts must be the same rupee. Round-off OFF: the same to the paisa. Any difference, even ₹0.01, is a <b>Fail</b>: write both numbers and the order number in Notes. Items 19 to 24 were added to cover add-ons, many items, combined charges, QSR, pay later and weighted items with tax and discount.
+  </div>
   <div class="box how">
     <strong>How to use this page</strong>
     <ol>
@@ -161,6 +165,36 @@ const ITEMS = [
  steps:["Open Collect Bill on each without changing anything.","Compare A, B, C, D with the amount the platform sent."],
  expect:["Collect Bill equals the backend amount; delivery charge is locked for prepaid."],
  why:"These orders already trust backend values; confirm nothing recalculates over them."}
+,{id:19,p:"P1",title:"Add-ons and variations",src:"Added 2026-12-20 (not covered by the first 18).",
+ setup:["An item with variations (size) and add-ons, with prices that include paise (for example 49.50)."],
+ steps:["Place an order with one item carrying a variation and two add-ons, quantity 2.","Compare A, B, C, D, and the line price on the bill with the rate on the menu.","Edit the order and change the add-ons; compare again."],
+ expect:["Line price = (item + variation + add-ons) × quantity, equal on all four numbers and the bill line.","Tax is on the full line price."],
+ why:"Line price with add-ons and variations is built in the POS; the backend must store and total it the same way."},
+{id:20,p:"P1",title:"Many items: rounding adds up",src:"Added 2026-12-20; BUG-665, BUG-666 family.",
+ setup:["8 to 10 small items with prices like 114.29, 33.33 and 17.50 at 5% GST; run once with round-off ON and once OFF."],
+ steps:["Place one order with all items and different quantities.","Compare A, B, C, D to the paisa, plus the CGST and SGST lines on the bill."],
+ expect:["Totals equal to the paisa when round-off is OFF and to the rupee when ON.","CGST + SGST equals the GST total."],
+ why:"Each item's tax is rounded; many items can drift by a paisa between the POS and the backend."},
+{id:21,p:"P0",title:"Everything together: discount + service charge + tip + delivery",src:"Added 2026-12-20; CR-013, BUG-006, BUG-013.",
+ setup:["A dine-in order and a delivery order, both with a discount, service charge ON, a tip and (delivery) a delivery charge."],
+ steps:["Place each order and collect payment with all charges applied.","Compare A, B, C, D and every line of the bill."],
+ expect:["Order of calculation is the same everywhere: discount, then service charge, then tax, then tip and delivery, then round-off.","All four numbers equal."],
+ why:"This is where most mismatches multiply; one wrong step shows here."},
+{id:22,p:"P1",title:"QSR quick billing (inline bill)",src:"Added 2026-12-20; BUG-099.",
+ setup:["Quick Service (QSR) mode ON."],
+ steps:["Take an order in QSR mode, use the inline bill, pay.","Repeat with a discount and with a split payment."],
+ expect:["The inline bill total equals the Collect Payment total and the order card."],
+ why:"The QSR inline bill has its own copy of the calculation."},
+{id:23,p:"P1",title:"Pay later, credit and TAB settlement",src:"Added 2026-12-20; PAY-007, BUG-475.",
+ setup:["A customer or room with credit / TAB enabled."],
+ steps:["Place an order and mark it pay later (credit); settle it later in cash.","Check the amount recorded at the time of credit and at settlement."],
+ expect:["Credit amount, settlement amount and order amount are the same.","No extra round-off at settlement."],
+ why:"The amount is settled on a different day and screen from where it was calculated."},
+{id:24,p:"P1",title:"Weighted item with tax, discount and service charge",src:"Added 2026-12-20; BUG-767 plus CR-577.",
+ setup:["A weighted item (rate per gram or per Kg, GST 5%) and service charge ON."],
+ steps:["Order 143 gm, 500 gm and 1.5 kg; apply a 10% discount to one order.","Compare A, B, C, D."],
+ expect:["All four numbers equal, line total = rate × weight, tax after discount."],
+ why:"Weighted lines combine the rate rounding problem with discount and service charge."}
 ];
 const KEY='collectbill_tests_v1';
 let S = JSON.parse(localStorage.getItem(KEY)||'{}');
