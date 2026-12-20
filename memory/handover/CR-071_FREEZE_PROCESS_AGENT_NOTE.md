@@ -2,7 +2,8 @@
 
 **Read this first.** Latest stop point: `memory/handover/SESSION_HANDOVER_2026-12-18_CR-071_FREEZE.md`. It is the working method the owner set on 2026-12-18. Follow it exactly.
 **Handover for the next agent:** `memory/handover/CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md`. All open questions OQ-1 to OQ-13 and conflicts C-01 to C-14 are frozen; the work now is report sections 5 to 9 (owner decisions OD-xx), see section 4 of that file.
-**Role:** INVESTIGATION (Role 6 in `control/AGENT_PROMPT_ALPHA.md`). No app code changes. No planning or intake until the owner freezes the whole document.
+**FROZEN 2026-12-20. The investigation is closed; the next role is INTAKE. Read `memory/handover/CR-071_INTAKE_HANDOVER_2026_12_20.md` first.** This note stays as the method record.
+**Role (until 2026-12-20):** INVESTIGATION (Role 6 in `control/AGENT_PROMPT_ALPHA.md`). No app code changes.
 
 ---
 

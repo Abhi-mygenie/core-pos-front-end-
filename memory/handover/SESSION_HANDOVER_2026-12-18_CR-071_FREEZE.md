@@ -1,5 +1,6 @@
 # Session handover — CR-071 role gating freeze (updated 2026-12-19, SESSION CLOSED)
 
+**2026-12-20: the investigation is FROZEN (owner approval) and handed over to INTAKE: `CR-071_INTAKE_HANDOVER_2026_12_20.md`. Registry updated (BUG-470, CR-396, BUG-721).**
 **2026-12-20 update: the four pending questions were answered (OD-08 part 2 b, OD-11 / G-14 a, OD-07 a, OD-09 b) and Q-P3 to Q-P6 confirmed; all four are in Phase 1, Phase 2 is empty. Next: audit, owner freezes, registry, INTAKE. See `CR-071_NEXT_AGENT_HANDOVER_2026_12_19.md` section 0.**
 **Session closed by the owner on 2026-12-19; the four questions were taken on 2026-12-20 (see the update above).**
 

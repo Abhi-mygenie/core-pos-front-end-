@@ -1,11 +1,13 @@
 # CR-071 role gating — current handover to the next agent (state at 2026-12-19)
 
+> **2026-12-20: the investigation is FROZEN. The entry point for the next agent is `CR-071_INTAKE_HANDOVER_2026_12_20.md` (role INTAKE).** This file stays as the record of the frozen decisions (section 2), new keys (section 5) and backend questions (section 6).
+
 **This file replaces** `CR-071_NEXT_AGENT_HANDOVER_C01_C08_2026_12_18.md` (kept only for history).
 **Role:** INVESTIGATION (Role 6 in `memory/control/AGENT_PROMPT_ALPHA.md`). Documentation only. **No app code changes. No planning, no intake.** Do not call the testing agent.
 **Branch:** `20261218_054317` on `Abhi-mygenie/core-pos-front-end-`. Work and push only on this branch (use the `GITHUB_PAT` secret; never print or store the token).
 **Read first:** `CR-071_FREEZE_PROCESS_AGENT_NOTE.md` (the method: one question per turn, explain in plain English, give lettered options with a recommendation, wait for the owner, then record everywhere).
 
-## 0. STATE AT 2026-12-20: the four questions are ANSWERED. Next: owner freezes the document
+## 0. STATE AT 2026-12-20: the four questions are ANSWERED and the document is FROZEN (owner approval 2026-12-20)
 
 ### Phase plan
 - **Phase 1 = everything, including the backend work.** The owner confirmed on 2026-12-20 that all non-key backend asks stay in Phase 1 (day-lock fields and server enforcement, Q-14 flags, Q-12, Q-10, Q-1 / Q-7 / Q-9 / Q-11 enforcement, Q-4 / Q-15 / Q-16 / Q-18 / Q-19 grants).
@@ -22,9 +24,9 @@
 
 ### What the next agent does
 1. Run the audit script described in section 7 (links, pages, Q and A numbering, no stale pending markers) and push.
-2. **Ask the owner to freeze the document.** Change the report status line from "FREEZE IN PROGRESS" to "FROZEN <date>"; no item is left waiting.
-3. Update the CR-071 registry entry (`memory/control/registry.json`): BUG-470 back to open (covered by G-11), CR-396 "backend done, frontend open", BUG-721 open with its widened scope (C-04, C-14). Do not edit anything else in the registry.
-4. Hand over to INTAKE (re-scope CR-071) and then PLANNING Gate 2. Risk is CRITICAL, so planning cannot be skipped. Planning note: the `confirm_order` gate (OD-11) touches the same order and table card code as C-04, so plan it with C-04.
+2. ~~Ask the owner to freeze the document.~~ **Done 2026-12-20:** the report status is "FROZEN 2026-12-20".
+3. ~~Update the registry.~~ **Done 2026-12-20** (`registry.json`, three entries only): BUG-470 reopened (G-11), CR-396 "backend done, frontend open", BUG-721 open with its widened scope (C-04, C-14).
+4. Hand over to INTAKE: **written, see `CR-071_INTAKE_HANDOVER_2026_12_20.md`**. Original text: (re-scope CR-071) and then PLANNING Gate 2. Risk is CRITICAL, so planning cannot be skipped. Planning note: the `confirm_order` gate (OD-11) touches the same order and table card code as C-04, so plan it with C-04.
 5. Remind the owner: the review pages in `frontend/public/CR-071_*` are public and must be removed before a production deploy.
 
 ## 1. Where the work stands (closed at 2026-12-19)
