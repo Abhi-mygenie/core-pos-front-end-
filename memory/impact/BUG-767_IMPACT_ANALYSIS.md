@@ -96,10 +96,23 @@ The weight window and the cart line show **"+ 5% GST ≈ ₹X, total ≈ ₹Y"**
 | **OD-767-03** | If the backend does not keep 3-decimal quantities (B-767-1), accept the fallback of 10 gm steps with a warning for odd weights? | Yes, as a fallback only |
 | **OD-767-04** | Which existing items will be re-priced per Kg, and by whom? (Data task, not code; reports will mix units for those items.) | Owner |
 | **OD-767-06** | Kg item default and small buttons | **DECIDED 2026-12-20:** opens at 50 gm; buttons 50, 100, 250, 500, 750 gm, 1 Kg, 2 Kg, 5 Kg. | |
-| **OD-767-07** | Same for Litre items (50 ml default, same buttons in ml and L)? | Yes, for consistency | |
-| **OD-767-08** | "Weight prompt OFF" default still adds 1 Kg / 1 L? | Leave as is | |
+| **OD-767-01** (decided 2026-12-20) | Risk level | **HIGH** (owner agreed). | |
+| **OD-767-03** (decided 2026-12-20) | Fallback if the backend cannot keep 3 decimals | **Yes**: 10 gm steps with a warning ("125 gm will be billed as 130 gm"). | |
+| **OD-767-04** (decided 2026-12-20) | Who re-prices items per Kg | **Support team.** Checklist in section 9b. | |
+| **OD-767-05** (decided 2026-12-20) | Send the 3-decimal question to the backend | **Brief written:** `backend_briefs/BACKEND_BRIEF_BUG-767_2026-12-20.md` (B1 now, B2 later, B3 Phase 2). | |
+| **OD-767-08** (decided 2026-12-20) | Weight prompt OFF default | **Keep a default of 100 gm** (not 1 Kg) for Kg items when the prompt is off; per-gram items already use 100 gm. Phase 2: configurable (brief B3). | |
+| **OD-767-07** (decided 2026-12-20) | Litre items follow the Kg rule | **Yes**: opens at 50 ml, same buttons in ml / L; prompt OFF adds 100 ml. | |
 | **OD-767-05** | Send B-767-1 and B-767-2 to the backend team now? | B-767-1 yes; B-767-2 later |
+
+## 9b. Checklist for the support team (re-pricing an item per Kg)
+
+1. Product edit: **Sold By = Kilogram (Kg)**.
+2. **Price (₹) = inclusive price per kg ÷ 1.05** (for 5% GST), to 2 decimals. Example: ₹700 → **666.67**.
+3. Keep Tax Type GST and Tax % 5. Do not touch the other fields.
+4. Read the digits back before saving (a saved 667.67 instead of 666.67 caused a ₹1 bill error on 2026-12-20).
+5. Items already priced per gram at a clean rate (for example ₹0.7/gm) are exact and do not need changes.
+6. Check once in Order Entry: 1 kg and 100 gm bill as expected. Reports will show this item in kilos from then on.
 
 ## 10. Handover
 
-Impact Analysis (Gate 2) written for BUG-767 alone. Code reality PARTIAL. Root cause verified; the owner's decision (price per Kg) is recorded. A small frontend change is needed (4 files, display and rounding, no tax math) to make Kg pricing correct for any weight and to explain the tax. **Added 2026-12-20:** Kg default 50 gm and the full small buttons (item 6); configurable tiles go to Phase 2 with a backend brief (B-767-3). **Open:** B-767-1 (backend must keep 3-decimal quantities; probe blocked by login 401), and OD-767-01 to 05. Next: owner answers section 9, then Gate 3 (Implementation Plan).
+Impact Analysis (Gate 2) written for BUG-767 alone. Code reality PARTIAL. Root cause verified; the owner's decision (price per Kg) is recorded. A small frontend change is needed (4 files, display and rounding, no tax math) to make Kg pricing correct for any weight and to explain the tax. **Decided 2026-12-20 (second round):** OD-767-01 HIGH; 03 fallback yes; 04 support team; 05 backend brief written; 07 Litre same; 08 prompt-OFF default 100 gm, configurable in Phase 2. **Still open:** OD-767-02 (tax hint; the owner's reply "no where" is read as "do not show" but is unconfirmed). **Added 2026-12-20:** Kg default 50 gm and the full small buttons (item 6); configurable tiles go to Phase 2 with a backend brief (B-767-3). **Open:** B-767-1 (backend must keep 3-decimal quantities; probe blocked by login 401), and OD-767-01 to 05. Next: owner answers section 9, then Gate 3 (Implementation Plan).
