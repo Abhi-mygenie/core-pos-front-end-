@@ -56,3 +56,7 @@
 - **Backend adds the menu value for old orders too (backfill).** To be confirmed with the backend: can it be worked out from each order's items for orders already stored?
 - **If a row still has no menu value, the Beta report shows it exactly as it does today** (nothing added, no "Unknown" label on the row).
 - Still open: how rows with no menu value behave when a menu is selected in the filter and in the per-menu totals.
+
+## Owner decision: filter and rows without a menu value (2026-12-20)
+- **Option B:** when a menu is selected in the filter, orders with **no menu value stay visible** in the list (no sale disappears).
+- Open: how the per-menu totals count those orders (separate "No menu value" line vs left out of menu totals).
