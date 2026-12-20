@@ -74,3 +74,6 @@
 - Revenue basis for per-menu totals (which amount field; how cancelled, unpaid and hold orders count).
 - Phase 2: which Insights reports are included in "all", and the backend input/breakdown shape.
 - Priority/risk/assignee (registered P0, HIGH, Gyan, backend-blocked).
+
+## Backend brief (2026-12-20)
+Phase 1 brief written: `backend_briefs/BACKEND_BRIEF_CR-576_PHASE1_2026-12-20.md`. Owner approved writing it. Not yet sent or answered.

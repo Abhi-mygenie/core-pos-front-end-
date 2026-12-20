@@ -31,10 +31,10 @@ Full investigation and decision log: `investigations/CR-576_REPORT_MENU_SPLIT_IN
 - Per-menu totals reuse the amount the page already shows for filtered rows (`getDisplayAmount`), so **no new revenue-basis decision** is expected; confirm in code.
 - Risks: Beta page is a hotspot with many filters; Excel export is backend, so the column in Excel depends on the backend; rows without a menu value must render as today.
 - Test plan: filter, column, totals add up to the report total including the "No menu value" line, rows without a value stay visible, Excel has the column, aggregator row.
-- Backend brief for Phase 1 (plain English): one order-level menu value on every row of the Beta list and the Beta Excel; backfill of old orders; confirm "Aggregator" on aggregator orders. Owner has not yet said whether to write it now or talk to the backend team first (question left open).
+- Backend brief for Phase 1 (plain English): one order-level menu value on every row of the Beta list and the Beta Excel; backfill of old orders; confirm "Aggregator" on aggregator orders. **Written 2026-12-20:** `backend_briefs/BACKEND_BRIEF_CR-576_PHASE1_2026-12-20.md` (M1-M5 and four questions). Not yet sent or answered.
 - Phase 2: list the Insights pages and the backend shape; keep as a later brief.
 
 ## Still open
-- Write the backend brief now, or the owner speaks to the backend team first.
+- Send the Phase 1 backend brief and wait for the backend's answers (field name, backfill, preprod date).
 - Phase 2 scope list; priority/risk/assignee confirmation (P0, HIGH, Gyan carried over).
 - Registry/tracker: `control/registry.json` notes updated; **`CR_REGISTRY.md` row for CR-576 not changed in this session.**
