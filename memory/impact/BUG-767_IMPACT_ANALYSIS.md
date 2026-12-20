@@ -39,6 +39,7 @@ A weighted item priced per Kg must bill exactly what the cashier sees, for **any
 | 2 | `CartPanel.jsx` ~L189-191 qty label; `CollectPaymentPanel.jsx` `formatQty` ~L202-207; `CancelFoodModal.jsx` ~L104-106 | For weights of 1 kg or more: `parseFloat(qty.toFixed(2))`, so 1.255 kg is **shown as 1.26 kg**. Below 1 kg it shows whole gm (correct) | Show up to 3 decimals |
 | 3 | `CartPanel.jsx` weight stepper (+/- buttons ~L1396-1410, and the keyboard handlers ~L1403-1407): `Math.round((qty ± 0.05) * 100) / 100` | Rounds the quantity to **2 decimals**, so a cart line of 0.125 kg becomes 0.18 kg after one "+" (0.175 → 0.18) | Round to 3 decimals |
 | 4 | `CancelFoodModal.jsx` `decreaseQty` / `increaseQty` (~L18-23): same `* 100) / 100` rounding | Cancel quantity for a weighted line is rounded to 2 decimals | Round to 3 decimals |
+| 6 | `WeightEntryModal.jsx` `UNIT_FAMILIES.Kg` (`defaultSmall: 1000`) and `PILLS.Kg` (100, 250, 500 gm, 1, 2, 5 Kg) | A Kg item opens at 1000 gm (1 Kg preselected) and has no small buttons below 100 gm. A per-gram item opens at 100 gm with 50, 100, 250, 500, 750, 1000 gm. **Owner decision 2026-12-20 (OD-767-06):** a Kg item opens at **50 gm** and shows all the small buttons: **50, 100, 250, 500, 750 gm, 1 Kg, 2 Kg, 5 Kg** | Change the Kg family default and pill list |
 | 5 | No tax visibility. `WeightEntryModal` shows `weight × rate = ₹X` pre-tax only; cart line `₹670.00` pre-tax; the footer jumps to `Collect Bill ₹704` | The reported symptom | Show a short tax hint (see section 5) |
 
 Unchanged on purpose: tax math in `CartPanel` `taxTotals` (L475-505) and `OrderEntry` `localTax` / `unplacedTax` (L1150-1180); `orderTransform.js` (`quantity: item.qty`, decimals already pass through); the product form and `menuManagementTransform` (`item_unit_price` is written from the Price field in the chosen unit, so a Kg item stores 666.67).
@@ -50,6 +51,7 @@ Unchanged on purpose: tax math in `CartPanel` `taxTotals` (L475-505) and `OrderE
 ## 4. Files
 
 - **WILL change (small, display and rounding only):** `WeightEntryModal.jsx`, `CartPanel.jsx` (display + stepper rounding + hint), `CollectPaymentPanel.jsx` (`formatQty` only), `CancelFoodModal.jsx` (display + rounding).
+- **Also in scope (item 6):** the Kg default and pill list live only in `WeightEntryModal.jsx` constants (`UNIT_FAMILIES`, `PILLS`); no other file. L (litre) items use the same family table: the plan should apply the same default (50 ml) and buttons to **L** for consistency unless the owner says otherwise (OD-767-07). The "weight prompt OFF" path in `OrderEntry.jsx` `addToCart` still adds 1 Kg / 1 L (`defaultWeight`); unchanged unless the owner asks (OD-767-08).
 - **WILL NOT change:** tax calculation in `CartPanel` and `OrderEntry`, `orderTransform.js`, product form, `productTransform.js`, backend.
 - **Tests:** extend `__tests__/components/WeightEntryModal.bug648.test.jsx` (not to break the BUG-648 select-on-focus behaviour); add cases for 125 gm / 255 gm / 1.5 kg and the cart stepper.
 - **Size:** 4 files edited, about 20 to 40 lines. `CartPanel.jsx` and `CollectPaymentPanel.jsx` are large shared files with recent edits (BUG-744, CR-527); keep edits minimal. Blast radius MEDIUM.
@@ -61,6 +63,7 @@ The weight window and the cart line show **"+ 5% GST ≈ ₹X, total ≈ ₹Y"**
 ## 6. Backend dependency (blocks part of the fix)
 
 **B-767-1:** Do the place-order and update-order APIs and the printed bill / KOT accept and keep a **quantity with 3 decimals** (0.125, 1.255)? Today the app only produces 2 decimals (steps of 0.05), so 3 decimals is new. If the backend rounds to 2 decimals, the fix in section 3 would show 125 gm in the app but the saved order, the invoice and reports would hold 0.13 kg (a wrong amount). If B-767-1 is "no", the fallback is to **keep 10 gm steps** and make the weight window refuse or round-and-warn odd weights, or have the owner price those items per gram with a precise rate (needs the backend to accept 4+ decimals on `item_unit_price`, which is a separate backend change).
+**B-767-3 (Phase 2, owner request 2026-12-20): backend brief needed for configurable quick-select tiles.** The owner wants the quick-weight buttons shown in the weight window to be configurable (per restaurant or per item). Phase 1 ships fixed buttons (item 6). Phase 2 needs the backend to store and return the tile list (for example a list of weights in the small unit per item, with a restaurant-wide default) and a menu-management screen to edit it. To be written as a separate backend brief when Phase 2 starts.
 **B-767-2 (later, optional):** store `item_unit_price` with 4+ decimals (and optionally Inclusive for weighted items) so per-gram pricing can be exact.
 
 ## 7. Conflicts and related items
@@ -81,7 +84,8 @@ The weight window and the cart line show **"+ 5% GST ≈ ₹X, total ≈ ₹Y"**
 4. Modal preview equals cart line equals Collect Bill equals the placed order total equals the backend echo; also after reload of the placed order.
 5. No change to non-weight items, weight items without tax, gm/ml items (whole numbers), Inclusive legacy items.
 6. Existing tests: BUG-648 weight modal, BUG-684 per-item tax rounding, BUG-647 / 683 tax toggles; checks with QSR / keyboard mode on (CR-482).
-7. Print: KOT and bill print the weight correctly (backend-rendered; owner smoke on a real printer).
+7. Weight window for a Kg item: opens at 50 gm, shows the eight buttons, active-button highlight follows the typed value (50 gm button active at start); per-gram items unchanged (still open at 100 gm); BUG-648 select-on-focus test still passes (it uses a Kg item).
+8. Print: KOT and bill print the weight correctly (backend-rendered; owner smoke on a real printer).
 
 ## 9. Owner questions
 
@@ -91,8 +95,11 @@ The weight window and the cart line show **"+ 5% GST ≈ ₹X, total ≈ ₹Y"**
 | **OD-767-02** | Tax hint on every taxed weighted item (weight window and cart line) or only in the weight window? | Both |
 | **OD-767-03** | If the backend does not keep 3-decimal quantities (B-767-1), accept the fallback of 10 gm steps with a warning for odd weights? | Yes, as a fallback only |
 | **OD-767-04** | Which existing items will be re-priced per Kg, and by whom? (Data task, not code; reports will mix units for those items.) | Owner |
+| **OD-767-06** | Kg item default and small buttons | **DECIDED 2026-12-20:** opens at 50 gm; buttons 50, 100, 250, 500, 750 gm, 1 Kg, 2 Kg, 5 Kg. | |
+| **OD-767-07** | Same for Litre items (50 ml default, same buttons in ml and L)? | Yes, for consistency | |
+| **OD-767-08** | "Weight prompt OFF" default still adds 1 Kg / 1 L? | Leave as is | |
 | **OD-767-05** | Send B-767-1 and B-767-2 to the backend team now? | B-767-1 yes; B-767-2 later |
 
 ## 10. Handover
 
-Impact Analysis (Gate 2) written for BUG-767 alone. Code reality PARTIAL. Root cause verified; the owner's decision (price per Kg) is recorded. A small frontend change is needed (4 files, display and rounding, no tax math) to make Kg pricing correct for any weight and to explain the tax. **Open:** B-767-1 (backend must keep 3-decimal quantities; probe blocked by login 401), and OD-767-01 to 05. Next: owner answers section 9, then Gate 3 (Implementation Plan).
+Impact Analysis (Gate 2) written for BUG-767 alone. Code reality PARTIAL. Root cause verified; the owner's decision (price per Kg) is recorded. A small frontend change is needed (4 files, display and rounding, no tax math) to make Kg pricing correct for any weight and to explain the tax. **Added 2026-12-20:** Kg default 50 gm and the full small buttons (item 6); configurable tiles go to Phase 2 with a backend brief (B-767-3). **Open:** B-767-1 (backend must keep 3-decimal quantities; probe blocked by login 401), and OD-767-01 to 05. Next: owner answers section 9, then Gate 3 (Implementation Plan).

@@ -43052,7 +43052,7 @@
       ],
       "investigation_ref": "",
       "intake_doc": "memory/change_requests/BUG-767_INTAKE_2026-12-18_WEIGHT_ITEM_APPROX_TOTAL.md",
-      "notes": "Reproducible purely in frontend cart pre-order. Line price ₹670 vs Collect Bill ₹704 with no visible tax explanation. Root arithmetic per CR-577 investigation: 2-decimal unit price + Exclusive tax. | 2026-12-20: scope = BUG-767 alone (owner). Impact: memory/impact/BUG-767_IMPACT_ANALYSIS.md. Fix needs 4 small frontend edits; backend must confirm 3-decimal quantity. | 2026-12-20 owner smoke: after correcting the Kg rate to 666.67 (was saved as 667.67), 100 gm bills 70. Per-Kg data change works for tested weights; precision fixes for odd weights still pending (4 files). Round-off rule CR-170 (under 10 paise down, otherwise up) documented in IA 3b."
+      "notes": "Reproducible purely in frontend cart pre-order. Line price ₹670 vs Collect Bill ₹704 with no visible tax explanation. Root arithmetic per CR-577 investigation: 2-decimal unit price + Exclusive tax. | 2026-12-20: scope = BUG-767 alone (owner). Impact: memory/impact/BUG-767_IMPACT_ANALYSIS.md. Fix needs 4 small frontend edits; backend must confirm 3-decimal quantity. | 2026-12-20 owner smoke: after correcting the Kg rate to 666.67 (was saved as 667.67), 100 gm bills 70. Per-Kg data change works for tested weights; precision fixes for odd weights still pending (4 files). Round-off rule CR-170 (under 10 paise down, otherwise up) documented in IA 3b. | 2026-12-20 owner: Kg weight window to open at 50 gm with buttons 50/100/250/500/750 gm + 1/2/5 Kg (item 6 in IA). Phase 2: configurable tiles need a backend brief (B-767-3)."
     }
   ],
   "meta": {
