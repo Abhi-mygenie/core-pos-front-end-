@@ -43022,6 +43022,37 @@
       "evidence": "evidence/BUG-766/add_role_static_permissions.png (Add Role form, 0/53 hardcoded permissions)",
       "intake_doc": "change_requests/DEC_SPRINT_BATCH_INTAKE_2_2026-12-18.md",
       "notes": "Confidence CONFIRMED. Static catalog means backend-added modules never surface in the UI. Risk HIGH (permissions). OPEN: confirm backend exposes a dynamic catalog to drive the form."
+    },
+    {
+      "id": "BUG-767",
+      "type": "BUG",
+      "title": "Order Entry (frontend, pre-order): weighted item entered as ₹700 incl. shows ₹0.67/gm → 1000gm line ₹670.00 but Collect Bill shows ₹704 — cart total diverges from intended inclusive price before any order is placed",
+      "status": "GATE_2_IA_DRAFT 2026-12-20 — Impact Analysis written (BUG-767 alone); owner decided to price weighted items per Kg; awaiting OD-767-01..05 and backend B-767-1 (3-decimal quantity); R11 probe blocked (login 401)",
+      "gate": "GATE_2",
+      "priority": "P1",
+      "severity": "P1",
+      "risk": "MEDIUM",
+      "area": "Order Entry / Weighted items / Tax",
+      "sprint_key": "dec_sprint",
+      "client": "ALL",
+      "assignee": "Abhishek",
+      "registered_date": "2026-12-18",
+      "code_reality": "PARTIAL — frontend computes it: weight modal (OrderEntry.jsx) 1000gm × ₹0.67 = ₹670.00; CartPanel.jsx taxTotals (L475-505) adds 5% when tax.isInclusive is false → ₹703.50 → rounded ₹704. Product 'test m' (id 233055) and 'test m 2' (id 233056) stored as item_unit_price 0.67, tax 5.00, tax_calc Exclusive. | 2026-12-20: root cause = per-gram rate stored at 2dp (0.67 vs 0.666667) x 1000 gm + 5% GST + round-off. Kg pricing fixes the rate error; 4 files lose gram precision for Kg items (WeightEntryModal toFixed(2), CartPanel/CollectPaymentPanel/CancelFoodModal display and stepper rounding).",
+      "duplicate_check": "RELATED - CR-577 (reverse gram / price precision; investigation report covers the arithmetic). Owner classifies this as a separate frontend bug.",
+      "related": [
+        "CR-577"
+      ],
+      "blocked_on": "Gate 2: decide expected behaviour — should frontend treat weighted-item price as inclusive, show tax line in cart, and/or keep 4-decimal per-gm precision so 1000gm = ₹700 incl.",
+      "blast_radius": "MEDIUM (OrderEntry.jsx weight modal + CartPanel.jsx tax/total)",
+      "source": "OWNER-REPORTED 2026-12-18 (pos-uat, before Place Order)",
+      "evidence": [
+        "memory/evidence/BUG-767/01_cart_670_collect_704.png",
+        "memory/evidence/BUG-767/02_weight_modal_670.png",
+        "memory/impact/BUG-767_IMPACT_ANALYSIS.md"
+      ],
+      "investigation_ref": "",
+      "intake_doc": "memory/change_requests/BUG-767_INTAKE_2026-12-18_WEIGHT_ITEM_APPROX_TOTAL.md",
+      "notes": "Reproducible purely in frontend cart pre-order. Line price ₹670 vs Collect Bill ₹704 with no visible tax explanation. Root arithmetic per CR-577 investigation: 2-decimal unit price + Exclusive tax. | 2026-12-20: scope = BUG-767 alone (owner). Impact: memory/impact/BUG-767_IMPACT_ANALYSIS.md. Fix needs 4 small frontend edits; backend must confirm 3-decimal quantity."
     }
   ],
   "meta": {

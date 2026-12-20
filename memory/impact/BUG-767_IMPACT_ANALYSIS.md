@@ -1,0 +1,93 @@
+# BUG-767 — Weighted item: cart line vs Collect Bill (₹670 vs ₹704): Impact Analysis (Gate 2)
+
+**Role:** PLANNING, stage = Impact Analysis only (no implementation plan, no code).
+**Date:** 2026-12-20 | **Repo HEAD at analysis:** `2a320511` (branch `20261218_054317`)
+**Item:** BUG-767 | P1 | Assignee Abhishek | Sprint `dec_sprint` | Client ALL | Intake: `change_requests/BUG-767_INTAKE_2026-12-18_WEIGHT_ITEM_APPROX_TOTAL.md` (imported from the owner's handoff pack) | Evidence: `evidence/BUG-767/`
+**Scope rule (owner, 2026-12-20):** this analysis is for BUG-767 alone. CR-577 (reverse gram / "enter ₹ amount" mode) is **not** part of it and is not planned here.
+
+## 0. Header results
+
+| Check | Result |
+|---|---|
+| **Root cause (verified by arithmetic and code)** | The price entered was ₹0.67 per **gram**. The exact ex-tax rate is ₹700 ÷ 1.05 ÷ 1000 = ₹0.666667/gm. Rounding to 2 decimals adds ₹0.0033/gm, which is **₹3.33 per kg**, ₹3.50 with 5% GST, plus ₹0.50 whole-rupee round-off = the ₹4. Tax math is correct. The app only supports tax *added on top* for products (the Inclusive option was removed from the product form in BUG-359 / CR-394, so no inclusive setting exists to choose). |
+| **Owner decision (2026-12-20)** | **Price weighted items per Kg** ("Sold By" = Kg, Price = inclusive price ÷ 1.05, for example 666.67). The rate error shrinks to about ₹0.003 per kg (1 kg: 666.67 + 33.33 = ₹700). Done by the owner as a data change; no code is needed for this part. |
+| **Code reality** | PARTIAL. Weight billing exists (CR-010). The Kg rate path already works. **Four places lose gram precision for Kg items** (section 3), so the Kg-pricing decision is only safe for weights in 10 gm steps until they are fixed. |
+| **Is a code change needed?** | **Yes, a small one** (display and rounding in 4 files, no tax math). Without it, Kg pricing is correct for 100 gm / 250 gm / 500 gm / 1 kg and any multiple of 10 gm, and **wrong for other weights** (125 gm is billed as 130 gm). |
+| **R11 probe** | **BLOCKED.** Preprod login returns 401 for the saved Cafe 103 account (same as for CR-421); the backend question B-767-1 cannot be answered from a real response yet. |
+| **Risk** | The intake says MEDIUM. **Recommend HIGH:** pricing, order quantity sent to the backend, order entry and Collect Payment are hotspot files. Owner to confirm. |
+
+## 1. What the owner needs
+
+A weighted item priced per Kg must bill exactly what the cashier sees, for **any** weight in grams (125 gm, 255 gm, 1.5 kg), and the cashier must be able to see that tax is added before reaching Collect Bill.
+
+## 2. Verified numbers (Kg rate 666.67, GST 5% exclusive)
+
+| Weight | Line | GST | Bill | Today (10 gm rounding) |
+|---|---|---|---|---|
+| 1 kg | 666.67 | 33.33 | 700 | correct |
+| 500 gm | 333.34 | 16.67 | 350 | correct |
+| 250 gm | 166.67 | 8.33 | 175 | correct |
+| 125 gm | 83.33 | 4.17 | 87.50 | **billed as 0.13 kg: 86.67 + 4.33 = 91** (₹3.50 over) |
+| 255 gm | 170.00 | 8.50 | 178.50 | **billed as 0.26 kg: ₹182** |
+
+## 3. Where precision or visibility is lost (code, read-only)
+
+| # | File and place | What it does today | Needed |
+|---|---|---|---|
+| 1 | `WeightEntryModal.jsx` `handleConfirm` (~L112) and `handleInputKeyDown` (Enter, ~L125): `parseFloat(weightBase.toFixed(2))` | Rounds the weight to 2 decimals of the base unit. For Kg/L that is **10 gm steps**. The live preview uses the unrounded weight, so the **modal shows ₹83.33 but the cart gets 0.13 kg** | 3 decimals for Kg and L (1 gm) |
+| 2 | `CartPanel.jsx` ~L189-191 qty label; `CollectPaymentPanel.jsx` `formatQty` ~L202-207; `CancelFoodModal.jsx` ~L104-106 | For weights of 1 kg or more: `parseFloat(qty.toFixed(2))`, so 1.255 kg is **shown as 1.26 kg**. Below 1 kg it shows whole gm (correct) | Show up to 3 decimals |
+| 3 | `CartPanel.jsx` weight stepper (+/- buttons ~L1396-1410, and the keyboard handlers ~L1403-1407): `Math.round((qty ± 0.05) * 100) / 100` | Rounds the quantity to **2 decimals**, so a cart line of 0.125 kg becomes 0.18 kg after one "+" (0.175 → 0.18) | Round to 3 decimals |
+| 4 | `CancelFoodModal.jsx` `decreaseQty` / `increaseQty` (~L18-23): same `* 100) / 100` rounding | Cancel quantity for a weighted line is rounded to 2 decimals | Round to 3 decimals |
+| 5 | No tax visibility. `WeightEntryModal` shows `weight × rate = ₹X` pre-tax only; cart line `₹670.00` pre-tax; the footer jumps to `Collect Bill ₹704` | The reported symptom | Show a short tax hint (see section 5) |
+
+Unchanged on purpose: tax math in `CartPanel` `taxTotals` (L475-505) and `OrderEntry` `localTax` / `unplacedTax` (L1150-1180); `orderTransform.js` (`quantity: item.qty`, decimals already pass through); the product form and `menuManagementTransform` (`item_unit_price` is written from the Price field in the chosen unit, so a Kg item stores 666.67).
+
+## 4. Files
+
+- **WILL change (small, display and rounding only):** `WeightEntryModal.jsx`, `CartPanel.jsx` (display + stepper rounding + hint), `CollectPaymentPanel.jsx` (`formatQty` only), `CancelFoodModal.jsx` (display + rounding).
+- **WILL NOT change:** tax calculation in `CartPanel` and `OrderEntry`, `orderTransform.js`, product form, `productTransform.js`, backend.
+- **Tests:** extend `__tests__/components/WeightEntryModal.bug648.test.jsx` (not to break the BUG-648 select-on-focus behaviour); add cases for 125 gm / 255 gm / 1.5 kg and the cart stepper.
+- **Size:** 4 files edited, about 20 to 40 lines. `CartPanel.jsx` and `CollectPaymentPanel.jsx` are large shared files with recent edits (BUG-744, CR-527); keep edits minimal. Blast radius MEDIUM.
+
+## 5. The tax hint (what is shown)
+
+The weight window and the cart line show **"+ 5% GST ≈ ₹X, total ≈ ₹Y"** under the pre-tax figure for items with tax, so ₹670 versus ₹704 is explained. It must follow the existing rules: hidden when the item has no tax, when the restaurant's GST / VAT toggle is off (BUG-647, BUG-683), and it must use the same per-item 2-decimal rounding as the cart (BUG-684) so the hint matches Collect Bill. Open design choice (owner): show the hint for every taxed weighted item (recommended) or only in the weight window.
+
+## 6. Backend dependency (blocks part of the fix)
+
+**B-767-1:** Do the place-order and update-order APIs and the printed bill / KOT accept and keep a **quantity with 3 decimals** (0.125, 1.255)? Today the app only produces 2 decimals (steps of 0.05), so 3 decimals is new. If the backend rounds to 2 decimals, the fix in section 3 would show 125 gm in the app but the saved order, the invoice and reports would hold 0.13 kg (a wrong amount). If B-767-1 is "no", the fallback is to **keep 10 gm steps** and make the weight window refuse or round-and-warn odd weights, or have the owner price those items per gram with a precise rate (needs the backend to accept 4+ decimals on `item_unit_price`, which is a separate backend change).
+**B-767-2 (later, optional):** store `item_unit_price` with 4+ decimals (and optionally Inclusive for weighted items) so per-gram pricing can be exact.
+
+## 7. Conflicts and related items
+
+| Item | Relation |
+|---|---|
+| **CR-577** | Related by topic only; **not in this scope** (owner instruction). It would touch the same weight window; if both proceed, sequence them. |
+| **CR-071** (frozen) | Changes the same shared files (`CartPanel`, `CollectPaymentPanel`) for permission gates. No logic overlap; plan edits so they merge. |
+| **CR-572** | Order-entry hotspot (`OrderEntry.jsx`); this bug does not edit that file. |
+| BUG-209 / BUG-374 / BUG-648 / BUG-684 / BUG-647 / BUG-683 / CR-010 / CR-482 | Past work in the same area; must be re-tested (section 8). |
+| **Reports** | Re-pricing an item from gm to Kg changes the unit its quantities are recorded in (item-wise sales will show kg after, gm before). Old orders keep their own unit and data. Owner should expect mixed units in reports for that item. |
+
+## 8. Verification the later plan must include
+
+1. Kg item at 666.67 (5% GST exclusive): 1 kg shows ₹700; 125 gm shows ₹87.50; 255 gm ₹178.50; 1 gm accepted; 1.255 kg label reads "1.255 Kg".
+2. Cart stepper: 0.125 kg then "+" gives 0.175 kg, not 0.18; "-" goes back to 0.125.
+3. Cancel one weighted line quantity (CancelFoodModal) with a 3-decimal weight.
+4. Modal preview equals cart line equals Collect Bill equals the placed order total equals the backend echo; also after reload of the placed order.
+5. No change to non-weight items, weight items without tax, gm/ml items (whole numbers), Inclusive legacy items.
+6. Existing tests: BUG-648 weight modal, BUG-684 per-item tax rounding, BUG-647 / 683 tax toggles; checks with QSR / keyboard mode on (CR-482).
+7. Print: KOT and bill print the weight correctly (backend-rendered; owner smoke on a real printer).
+
+## 9. Owner questions
+
+| # | Question | Recommendation |
+|---|---|---|
+| **OD-767-01** | Risk level: keep MEDIUM or raise to HIGH? | HIGH |
+| **OD-767-02** | Tax hint on every taxed weighted item (weight window and cart line) or only in the weight window? | Both |
+| **OD-767-03** | If the backend does not keep 3-decimal quantities (B-767-1), accept the fallback of 10 gm steps with a warning for odd weights? | Yes, as a fallback only |
+| **OD-767-04** | Which existing items will be re-priced per Kg, and by whom? (Data task, not code; reports will mix units for those items.) | Owner |
+| **OD-767-05** | Send B-767-1 and B-767-2 to the backend team now? | B-767-1 yes; B-767-2 later |
+
+## 10. Handover
+
+Impact Analysis (Gate 2) written for BUG-767 alone. Code reality PARTIAL. Root cause verified; the owner's decision (price per Kg) is recorded. A small frontend change is needed (4 files, display and rounding, no tax math) to make Kg pricing correct for any weight and to explain the tax. **Open:** B-767-1 (backend must keep 3-decimal quantities; probe blocked by login 401), and OD-767-01 to 05. Next: owner answers section 9, then Gate 3 (Implementation Plan).
