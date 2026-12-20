@@ -37,7 +37,10 @@ The POS produces **2-decimal quantities only** (steps of 0.05 Kg; the weight win
   4. Are there other places (inventory deduction, KDS, reports, aggregator sync, Flutter apps) that assume 2 decimals?
 - **If NO (cannot support 3 decimals):** the POS will fall back to 10 gm steps with a warning to the cashier. Please tell us so we choose this path.
 
-### B2 — Higher precision for `item_unit_price` (optional, later)
+### B2 — Higher precision for `item_unit_price` (ANSWERED by data, 2026-12-20)
+
+- **Probe:** on preprod outlet 69 the product `maka` (id 248339, Sold By gm) already returns `item_unit_price: "0.666667"`. Six decimals are stored and returned, so no change is needed for precision. The remaining part of this question (Inclusive tax for weighted items) is still optional.
+- Original question below:
 
 - **Today:** the product API returns `item_unit_price` as a 2-decimal string ("0.67", "100.00"). A per-gram price derived from a per-Kg inclusive price cannot be stored exactly (700 ÷ 1.05 ÷ 1000 = 0.666667).
 - **Question:** can `item_unit_price` (and the product `price` for weighted items) be stored with at least 4 decimals, and returned as is?

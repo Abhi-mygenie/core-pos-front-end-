@@ -35,6 +35,10 @@ Brief: `backend_briefs/BACKEND_BRIEF_CR-577_2026-12-20.md`.
 - Depends on **B1 (BUG-767): quantity with 3 decimals** (143 gm = 0.143 Kg).
 - If the backend recomputes and cannot accept a fixed amount: the exact price cannot be guaranteed. Then the owner must choose between (i) the effective unit price per line (amount ÷ quantity, shown on the bill as that rate), (ii) accepting ±₹1, or (iii) a backend change.
 
+## 4b. Probe result (2026-12-20, preprod outlet 69)
+
+The backend **stores and returns per-gram rates with 6 decimals** (`item_unit_price "0.666667"` on item `maka`). So the product side already allows exact per-gram rates. B5 to B7 (fixed line amount) and B1 (3-decimal quantity) still need a **test order (a write)**; not done.
+
 ## 5. Status of the older questions
 
 - Rate source: **answered** (per-unit `item_unit_price`; Kg pricing decided in BUG-767).
