@@ -35,3 +35,8 @@
 - Filter only, or also a Menu column, or totals per menu?
 - Is Aggregator menu the same as Swiggy/Zomato orders?
 - What should show for old orders placed before the field existed?
+
+## Owner decision: phasing (2026-12-20)
+- **Phase 1: Order Report Beta** (filter on the report, backend adds an order-level menu value to the Beta list and Beta Excel).
+- **Phase 2: all Insights reports** (backend menu input or breakdown for Insights Sales, Daily Sales and the other Insights pages; scope of "all" to be listed at Gate 2).
+- Still open: filter only vs also a Menu column / totals per menu; Aggregator menu vs Swiggy/Zomato orders; display for orders from before the field existed.
