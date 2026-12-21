@@ -5,7 +5,7 @@ export const menuKey = (v) => String(v ?? '').trim().toLowerCase();
 
 const capFirst = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
-// key -> display label. Prefer a non-all-lowercase spelling seen in data; all-lowercase gets a capital first letter.
+// key -> display label. Prefer a non-all-lowercase spelling seen in data; only the 4 standard names get a capital first letter when lowercase (custom names stay exactly as created).
 export const buildMenuLabels = (rows) => {
   const labels = new Map();
   (rows || []).forEach((r) => {
@@ -15,7 +15,7 @@ export const buildMenuLabels = (rows) => {
     const cur = labels.get(key);
     if (!cur || (cur === cur.toLowerCase() && raw !== raw.toLowerCase())) labels.set(key, raw);
   });
-  labels.forEach((v, k) => { if (v === v.toLowerCase()) labels.set(k, capFirst(v)); });
+  labels.forEach((v, k) => { if (KNOWN.includes(k) && v === v.toLowerCase()) labels.set(k, capFirst(v)); });
   return labels;
 };
 

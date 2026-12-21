@@ -27,6 +27,12 @@ describe('CR-576 foodMenu', () => {
     expect(buildMenuLabels([{ food_for: 'normal' }]).get('normal')).toBe('Normal');
   });
 
+  test('F1 custom lowercase name stays exactly as created; standard names get capitalised', () => {
+    expect(buildMenuLabels([{ food_for: 'kop' }]).get('kop')).toBe('kop');
+    expect(listMenus([{ food_for: 'kop' }, { food_for: 'premium' }])).toEqual(['Premium', 'kop']);
+    expect(buildMenuTotals([{ food_for: 'kop', a: 1 }], amt).lines[0].label).toBe('kop');
+  });
+
   test('V3 listMenus order: known first, then custom A-Z, nothing hardcoded', () => {
     expect(listMenus(rows)).toEqual(['Normal', 'Premium', 'Aggregator', 'Kids Menu']);
     expect(listMenus([{ food_for: 'Zed' }, { food_for: 'Alpha' }])).toEqual(['Alpha', 'Zed']);

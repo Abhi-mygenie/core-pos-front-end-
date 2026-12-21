@@ -2,7 +2,8 @@
 | File | Change | Owner |
 |------|--------|-------|
 | `src/pages/reports-module/OrderReportBetaPage.jsx` | **CR-576** import foodMenu helpers (L26); `applyFilters` +Menu filter (blank-menu rows stay visible); `extractFilterOptions` +`menus`; `filters.menu`; `menuLabels` + `menuTotals` memos (tab + all filters EXCEPT Menu; amount = `getDisplayAmount`); `FilterSelect` Menu (`filter-menu`); per-menu totals strip (`per-menu-totals-strip`, `menu-chip-*`); Menu `<th>` + `<td>` after Type. PDF, Excel, KPI strip, Grand Total untouched. **Shared hotspot** (16 prior owners; CONFLICT-ADJACENT CR-569). | CR-576 IMPL 2026-12-21 |
-| `src/utils/foodMenu.js` | **NEW** pure helpers: `menuKey`, `buildMenuLabels`, `listMenus`, `matchesMenuFilter`, `buildMenuTotals`, `menuBadgeCls` | CR-576 IMPL 2026-12-21 |
+| `src/pages/reports-module/OrderReportBetaPage.jsx` (QA fix) | **CR-576 F2**: +`useEffect` clears Menu filter when absent from freshly loaded range | CR-576 BUGFIX 2026-12-21 |
+| `src/utils/foodMenu.js` | **NEW** pure helpers (F1: only the 4 standard names are capitalised): `menuKey`, `buildMenuLabels`, `listMenus`, `matchesMenuFilter`, `buildMenuTotals`, `menuBadgeCls` | CR-576 IMPL 2026-12-21 |
 | `src/__tests__/utils/foodMenu.cr576.test.js` | **NEW** 8 unit tests (V1-V7, V14) | CR-576 IMPL 2026-12-21 |
 | `public/cr576-food-menu-split-mockup.html` -> `memory/mockups/` ; `design_guidelines.json` -> `memory/design/CR-576_design_guidelines.json` | moved out of the build path (docs only) | CR-576 IMPL 2026-12-21 |
 

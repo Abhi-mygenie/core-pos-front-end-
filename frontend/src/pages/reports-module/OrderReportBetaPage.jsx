@@ -552,6 +552,12 @@ export default function OrderReportBetaPage() {
   const grandTotal = data?.grand_total || {};
   const filterOptions = useMemo(() => extractFilterOptions(dailyReports), [dailyReports]);
 
+  // CR-576 (F2): clear a selected menu that no longer exists in the freshly loaded range
+  useEffect(() => {
+    if (isLoading || !data || !filters.menu) return;
+    if (!filterOptions.menus.some(m => menuKey(m) === menuKey(filters.menu))) setFilters(p => ({ ...p, menu: '' }));
+  }, [filterOptions.menus, isLoading, data, filters.menu]);
+
   // CR-117: Filter + tab
   const filteredDays = useMemo(() => {
     return dailyReports.map(day => {
