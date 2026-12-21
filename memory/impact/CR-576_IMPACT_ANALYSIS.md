@@ -103,7 +103,7 @@ All in `OrderReportBetaPage.jsx` unless stated. Line numbers are as of today and
 | `summary-orders` / `summary-amount` | Already follow all filters; will follow the Menu filter automatically |
 | Payment filter, `getDisplayAmount` (BUG-645) | Under a Payment filter, partial-payment rows show only the matching leg. Per-menu amounts reuse the same function so they stay equal to `summary-amount` |
 | Chunked fetch >31 days (BUG-353) | Rows are merged whole, so menu works. **Pre-existing:** the merged response has no `order_stats` / `grand_total`, so the KPI strip and Grand Total show 0 / hide for long ranges. Not part of this CR |
-| PDF export `handlePdfExport` L484-534 | **Observation:** it maps `day.orders`, but the page reads rows from `day.report`. It looks like the PDF may export no rows today. Not verified, not part of this CR (OD-576-04) |
+| PDF export `handlePdfExport` L484-534 | **CONFIRMED BROKEN** (reads `day.orders`, which the API does not return; see PDF finding). Owner chose to add a Menu column, so the PDF row mapping must be fixed first (scope decision pending) |
 | Reprint / Change method / Unpaid / Collect / Refund actions | Not touched; row `food_for` is an extra field and is not sent anywhere |
 
 ## Risks
@@ -122,22 +122,37 @@ All in `OrderReportBetaPage.jsx` unless stated. Line numbers are as of today and
 
 Financial check (R6): no tax, service charge, discount or settlement logic is changed. Totals are additive display only; existing totals untouched. Per the owner approval matrix, new report totals still need explicit owner approval at Gate 4.
 
-## Owner decisions (R3: not guessed)
+## Owner decisions (R3) - answered 2026-12-20/21
 
-Defaults are proposals only; none is final until the owner answers.
-
-| ID | Question | Proposed default |
+| ID | Decision | Status |
 |---|---|---|
-| **OD-576-01** | The backend never sends "no menu" (old orders come as Normal), so the planned "No menu value" line is normally empty. Keep it as a hidden-when-zero safety line, or drop it? | Keep, hidden when zero |
-| **OD-576-02** | Per-menu totals: (a) amount = the amount the page already shows per order (same as the top "summary" figure, cancelled/hold/credit rows included as they are today); (b) the lines follow the tab and the other filters but **not** the Menu filter itself, so selecting a menu does not blank the other lines; (c) KPI strip and Grand Total stay as they are (not menu-aware). Confirm all three? | Yes to (a), (b), (c) |
-| **OD-576-03** | Where should the Menu column sit? | After "Type" (my call, cosmetic; tell me if you want it elsewhere) |
-| **OD-576-04** | Should the PDF export get a Menu column too? (The PDF code may already be exporting no rows; I would verify that separately.) | No, Phase 1 = screen + Excel only |
-| **OD-576-05** | Excel always exports the whole date range and ignores on-screen filters (as today). OK that the Menu filter does the same? | Yes |
-| **OD-576-06** | Priority P0 / risk HIGH / assignee: backend part is done. Who takes the frontend? | Owner to confirm |
+| Chip click | Clicking a menu chip in the totals strip sets the Menu filter | **DECIDED: yes** |
+| OD-576-01 | "No menu value" chip kept, shown only when at least one row has a blank value | **DECIDED** |
+| OD-576-02 | Per-menu amount = the amount the page already shows (`getDisplayAmount`, same as `summary-amount`); lines follow tab and other filters but not the Menu filter; KPI strip and Grand Total unchanged | **DECIDED** |
+| OD-576-03 | Menu column right after "Type" | **DECIDED** |
+| OD-576-04 | PDF export: first answer was "add Menu column"; after the PDF finding below the owner chose **leave PDF alone for now** (final, 2026-12-21) | **DECIDED: no PDF change in Phase 1** |
+| OD-576-05 | Excel keeps exporting the whole date range, ignoring on-screen filters | **DECIDED** |
+| OD-576-06 | Who takes the frontend work | OPEN |
+
+### PDF finding (owner asked: "does the PDF actually work today?") - CONFIRMED BROKEN
+
+Checked in code (`OrderReportBetaPage.jsx` `handlePdfExport` L484-534) against the live response (probe 2026-12-21):
+
+| What the PDF code reads | What the API actually returns | Effect |
+|---|---|---|
+| `data.daily_reports[].orders` | key does not exist; rows are in `daily_reports[].report` | PDF row list is **empty** |
+| `o.time`, `o.platform`, `o.total_items`, `o.total_amount`, `o.service_charge`, `o.payment_type` (as payment), `o.status` | rows use `order_date` (time), `order_plateform`, `quantity`, `order_amount_raw`, `service_tax`, `payment_method`, `payment_type` (= Paid/Unpaid label) | even with the right list, most columns would be blank or 0 |
+| `stats.*` (KPI strip in the PDF) | `order_stats` exists for ranges up to 31 days | KPI numbers work; for ranges over 31 days they are 0 (pre-existing chunk gap) |
+
+So today the PDF prints the title, the three KPI numbers and an **empty "All Orders" table (0 orders)**. The code comes from CR-423 (`877695a`) and looks written against an older response shape. I could not open a rendered PDF in this session (it opens in a print window), so this is confirmed from the code and the real response, not from a screenshot. Owner should open the PDF once on preprod to see it with their own eyes.
+
+**Consequence for OD-576-04:** a Menu column cannot be added to a table that has no rows. The PDF row mapping has to be fixed first (read `day.report`, map the real field names, apply the same filters the screen shows or the whole range: owner decision). This is a **bug fix plus scope expansion** (reports = HIGH risk, amounts printed on a report), so it needs explicit owner approval (OWNER APPROVAL MATRIX: scope expansion; report totals).
+
+**Owner choice (2026-12-21): option C, leave the PDF alone.** The empty-PDF problem is not registered as a bug yet; recommend INTAKE registers it separately when the owner wants it. Options were: (A) fix the PDF inside CR-576 and add the Menu column; (B) register a separate BUG for the empty PDF, fix it first, then CR-576 adds the Menu column; (C) leave the PDF alone in Phase 1 (screen + Excel only). Recommendation: **B** (keeps CR-576 small and gives the PDF fix its own QA), or A if the owner wants one release.
 
 ## Out of scope for Phase 1
 
-Insights pages, KPI/Grand Total by menu, mixed-menu handling, PDF, menu filter on any other report, any Excel change (backend did it), the pre-existing chunked-range KPI gap, the PDF `day.orders` question.
+Insights pages, KPI/Grand Total by menu, mixed-menu handling, PDF, menu filter on any other report, any Excel change (backend did it), the pre-existing chunked-range KPI gap. PDF: owner chose to leave it alone (Menu column and the PDF row-mapping fix both excluded).
 
 ## Verification ideas to seed Gate 3 (not the Verification Matrix)
 
@@ -156,7 +171,7 @@ Code reality: NONE
 Risk: HIGH
 Files WILL change: frontend/src/pages/reports-module/OrderReportBetaPage.jsx (+ optional small util/test)
 Files WILL NOT touch: reportService.js, constants.js, App.js, Sidebar.jsx, orderTransform.js and all R5 hotspots, any Insights file
-Owner decisions: OD-576-01 .. OD-576-06
+Owner decisions: OD-576-01..05 DECIDED (04 = no PDF change); OD-576-06 (frontend assignee) OPEN
 Docs: impact/CR-576_IMPACT_ANALYSIS.md, backend_replies/CR-576_PHASE1_BACKEND_REPLY_2026_12_20.md
-Next: owner answers OD-576-01..06, then Gate 3 (Implementation Plan). R11 probe: DONE (PASS)
+Next: owner confirms OD-576-06, then Gate 3 (Implementation Plan). R11 probe: DONE (PASS)
 ```
