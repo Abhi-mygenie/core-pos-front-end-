@@ -43106,7 +43106,7 @@
       "type": "CR",
       "title": "Block merge / transfer of items between orders when the orders have items from different food menus (frontend + backend)",
       "status": "GATE_1_INTAKE_COMPLETE — P1, HIGH risk, client ALL, assignee Abhishek; frontend gate proceeds without waiting for backend (backend brief parallel, not yet sent); ready for Gate 2 Planning",
-      "gate": "GATE_1_INTAKE_COMPLETE",
+      "gate": "GATE_1_INTAKE",
       "priority": "P1",
       "severity": "P1",
       "risk": "HIGH",
@@ -43114,13 +43114,21 @@
       "sprint_key": "dec_sprint",
       "client": "ALL",
       "assignee": "Abhishek",
-      "registered_date": null,
+      "registered_date": "2026-12-21",
       "code_reality": "NONE",
-      "duplicate_check": null,
-      "related": null,
-      "blocked_on": null,
-      "blast_radius": null,
-      "source": null,
+      "duplicate_check": "RELATED - CR-576 (source report CR), BUG-372 (merge/shift entry points from dashboard), BUG-066 and BUG-271 (existing exclusion rules in the same modals), CR-163 (room to table food move), BUG-656 (edit lock gates food transfer in OrderEntry.jsx: CONFLICT-ADJACENT), BUG-470 (permission checks merge_table/food_transfer in OrderEntry.jsx)",
+      "related": [
+        "CR-576",
+        "BUG-372",
+        "BUG-066",
+        "BUG-271",
+        "CR-163",
+        "BUG-656",
+        "BUG-470"
+      ],
+      "blocked_on": "NONE for the frontend gate (owner: not waiting for backend). Backend rule requested in parallel: backend_briefs/BACKEND_BRIEF_CR-583_MIXED_MENU_BLOCK_2026-12-21.md (v2, not yet sent)",
+      "blast_radius": "LARGE: ~24 refs in 10 non-test files; hotspots OrderEntry.jsx + orderTransform.js (R5); no existing tests for the merge/transfer/shift modals",
+      "source": "OWNER-REPORTED (order #000340), agent-verified on preprod; confidence CONFIRMED",
       "evidence": "evidence/CR-583/order_000340_mixed_menu_evidence.json",
       "intake_doc": "change_requests/CR-583_BLOCK_MIXED_MENU_MERGE_TRANSFER.md",
       "notes": "2026-12-21 INTAKE from CR-576 investigation of order #000340 (merge produced a mixed order: kop item + Normal item; report labels it Normal). Owner decisions: (1) report side: KEEP AS IS (no Mixed label, no split); (2) PREVENT mixed orders: restrict transfer-food-item and merge/transfer-order when menus differ, in the FRONTEND (disable / explain) AND the BACKEND (reject with clear error). Open questions: does shift table (order-table-room-switch) ever merge into an occupied table; adding an item from another menu into a running order (a third source) is NOT in this CR unless owner adds it; existing mixed orders are left as they are. Needs backend brief answered before planning. Investigation: investigations/CR-576_ORDER_340_MIXED_MENU_INVESTIGATION_2026_12_21.md. Backend brief: backend_briefs/BACKEND_BRIEF_CR-583_MIXED_MENU_BLOCK_2026-12-21.md. Related: CR-576. | 2026-12-21 Backend brief finalised as copy-ready message (owner must forward; agent has no channel to backend). Frontend facts mapped: shift table offers FREE tables only; merge/transfer modals have no menu check; orderTransform.js does not keep food_for per item. Handover for the intake agent written. | 2026-12-21 INTAKE COMPLETE: P1, risk HIGH, client ALL, assignee Abhishek for everything (owner override), frontend gate not blocked on backend. Scope IN: merge, item transfer, room moves (room to table, split room items; whole order to room to be decided in planning). OUT: adding items from another menu (owner: one assigned menu per user; verified in code BUT two employees with different menus editing one order is an open question), cleaning existing mixed orders, report change. Duplicate check DISTINCT (related CR-576, BUG-372, BUG-066, BUG-271, CR-163). Blast radius LARGE: ~24 refs / 10 files, hotspots OrderEntry.jsx + orderTransform.js. Intake doc: change_requests/CR-583_BLOCK_MIXED_MENU_MERGE_TRANSFER.md. | 2026-12-21 Backend brief updated to v2 (room moves split-room-order / order-shifted-room / room to table, add-item question for two employees, error format, P1, not blocking). Still NOT sent.",
@@ -43139,13 +43147,14 @@
         "api/services/roomService.js (maybe)"
       ],
       "category": "order flow",
-      "completeness": "0%",
+      "completeness": "1/7",
       "artifact_refs": null,
       "closed_at": null,
       "subsumed_by": null,
       "qa_gate_status": null,
       "intake_handover": "handover/INTAKE_HANDOVER_CR-583_MIXED_MENU_BLOCK_2026_12_21.md",
-      "owner_decisions": "control/OWNER_DECISIONS_CR576_CR583_2026_12_21.md"
+      "owner_decisions": "control/OWNER_DECISIONS_CR576_CR583_2026_12_21.md",
+      "validation": "change_requests/CR-583_INTAKE_VALIDATION_2026_12_21.md"
     }
   ],
   "meta": {
