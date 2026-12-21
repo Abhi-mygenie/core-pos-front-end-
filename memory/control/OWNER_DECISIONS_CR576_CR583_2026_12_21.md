@@ -24,4 +24,6 @@
 | 4 | Existing mixed orders | Leave as they are (no clean-up) |
 | 5 | Adding an item from another menu to a running order | NOT asked by the owner; open question for intake |
 | 6 | Shift table | Frontend lists only FREE tables (`ShiftTableModal`), so it should not create mixed orders; backend to confirm |
-| 7 | Priority / client / assignee | NOT decided: intake agent must ask (stub registered as CR-583) |
+| 7 | Priority / client / assignee / risk | **P1 / ALL clients / Abhishek for everything / HIGH risk, full gates** (decided at intake 2026-12-21) |
+| 8 | Backend dependency | **Frontend gate does not wait for backend**; backend rule still requested in parallel |
+| 9 | Scope | Merge + item transfer + room moves (room to table, split room items). Adding items from another menu: OUT (owner: one assigned menu per user) |

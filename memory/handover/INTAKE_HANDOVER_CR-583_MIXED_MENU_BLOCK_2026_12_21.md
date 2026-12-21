@@ -48,3 +48,12 @@ See `control/OWNER_DECISIONS_CR576_CR583_2026_12_21.md`: root cause confirmed; b
 
 ## Related finished work (context only)
 CR-576 Phase 1 is `GATE_5B_QA_PASS` (see `test_reports/QA_REPORT_CR-576_2026-12-21.md`). Open follow-ups outside CR-583: empty PDF export bug (not registered), backend end-date quirk question, one real sample each of lowercase `normal` and custom menu names, Gate 6 owner smoke.
+
+---
+## UPDATE — INTAKE COMPLETE (2026-12-21, intake agent)
+Intake doc: `change_requests/CR-583_BLOCK_MIXED_MENU_MERGE_TRANSFER.md`. Registry + CR_REGISTRY updated (status `GATE_1_INTAKE_COMPLETE`).
+- Priority **P1**, risk **HIGH** (full gates), client **ALL**, assignee **Abhishek for everything** (owner override), frontend gate **not blocked on backend** (backend brief parallel, still not sent).
+- Scope IN: merge, item transfer, room moves (room to table, split room items; decide "whole order to room" in planning). OUT: adding items (one menu per user: verified), cleaning old mixed orders, report change.
+- Blast radius LARGE (~24 refs / 10 files; hotspots `OrderEntry.jsx`, `orderTransform.js`). Duplicate check DISTINCT (related CR-576, BUG-372, BUG-066, BUG-271, CR-163).
+- **Next agent = PLANNING (Role 2): Gate 2 Impact Analysis.** First checks: (1) does the running orders list that feeds the Merge/Transfer modals carry `food_details.food_for` per line, and does `orderTransform.js` need to keep it; (2) the "two employees with different menus edit one order" question; (3) room move code paths (`SplitRoomItemsModal`, room → table, `order-shifted-room`); (4) behaviour when the menu is unknown; (5) no existing tests for these modals.
+- Evidence and the preprod probe tooling are in `evidence/CR-583/` and `evidence/CR-576/probe_food_for.py` (credentials only from environment; owner gives test logins in chat).
