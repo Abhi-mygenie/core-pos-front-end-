@@ -1,3 +1,11 @@
+## 2026-12-21 — CR-576 Phase 1 IMPL (Order Report Beta: Menu filter, column, per-menu totals) — marker `// CR-576`
+| File | Change | Owner |
+|------|--------|-------|
+| `src/pages/reports-module/OrderReportBetaPage.jsx` | **CR-576** import foodMenu helpers (L26); `applyFilters` +Menu filter (blank-menu rows stay visible); `extractFilterOptions` +`menus`; `filters.menu`; `menuLabels` + `menuTotals` memos (tab + all filters EXCEPT Menu; amount = `getDisplayAmount`); `FilterSelect` Menu (`filter-menu`); per-menu totals strip (`per-menu-totals-strip`, `menu-chip-*`); Menu `<th>` + `<td>` after Type. PDF, Excel, KPI strip, Grand Total untouched. **Shared hotspot** (16 prior owners; CONFLICT-ADJACENT CR-569). | CR-576 IMPL 2026-12-21 |
+| `src/utils/foodMenu.js` | **NEW** pure helpers: `menuKey`, `buildMenuLabels`, `listMenus`, `matchesMenuFilter`, `buildMenuTotals`, `menuBadgeCls` | CR-576 IMPL 2026-12-21 |
+| `src/__tests__/utils/foodMenu.cr576.test.js` | **NEW** 8 unit tests (V1-V7, V14) | CR-576 IMPL 2026-12-21 |
+| `public/cr576-food-menu-split-mockup.html` -> `memory/mockups/` ; `design_guidelines.json` -> `memory/design/CR-576_design_guidelines.json` | moved out of the build path (docs only) | CR-576 IMPL 2026-12-21 |
+
 ## 2026-11-24 — AUTHORITATIVE SYNC from notification-fix@254d9b6 (FE FCM/YTC/sound pack)
 Replaced verbatim from branch tip (supersedes earlier hand-ported Phase-3 edits):
 `utils/ytcFcmPending.js`, `components/notifications/YtcFcmHydrator.jsx`, `api/services/deviceTokenService.js`, `api/services/__tests__/deviceTokenService.bug749.test.js` (NEW), `api/constants.js`, `contexts/NotificationContext.jsx`, `contexts/AppProviders.jsx`, `components/notifications/SoundUnlockBanner.jsx`, `components/layout/Sidebar.jsx`, `pages/LoadingPage.jsx`, `pages/DashboardPage.jsx`, `utils/soundManager.js` (minus the duplicate `setBlockedHandler`), `components/dashboard/ScanOrderPopOut.jsx`, `components/order-entry/OrderEntry.jsx`.

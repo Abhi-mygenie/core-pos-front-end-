@@ -23,6 +23,7 @@ import WhatsAppPaymentModal from '../../components/cards/WhatsAppPaymentModal'; 
 import CollectBillPanelDrawer from '../../components/reports/CollectBillPanelDrawer'; // CR-503
 import { fmtISO, DATE_PRESETS, computePresetRange } from '../../utils/datePresets'; // BUG-640 + CR-481
 import DatePicker from '../../components/reports/DatePicker'; // BUG-733
+import { menuKey, buildMenuLabels, listMenus, matchesMenuFilter, buildMenuTotals, menuBadgeCls } from '../../utils/foodMenu'; // CR-576
 
 // CR-117: Platform badge
 const getPlatformBadge = (p) => {
@@ -203,6 +204,8 @@ const applyFilters = (rows, filters) => {
   // PG filter — razorpay_order_id present = PG, absent = Non-PG
   if (filters.pg === 'PG')    result = result.filter(r => r.razorpay_order_id != null);
   if (filters.pg === 'Non-PG') result = result.filter(r => r.razorpay_order_id == null);
+  // CR-576: Menu filter — rows with a blank menu stay visible
+  if (filters.menu) result = result.filter(r => matchesMenuFilter(r, filters.menu));
   return result;
 };
 
@@ -233,6 +236,7 @@ const extractFilterOptions = (dailyReports) => {
     collectedBy: unique('collected_by'),
     statuses,
     pgOptions,
+    menus: listMenus(all), // CR-576
   };
 };
 
@@ -307,7 +311,7 @@ export default function OrderReportBetaPage() {
   // CR-117: UI state
   const [activeTab, setActiveTab] = useState('all');
   const [expandedDays, setExpandedDays] = useState(new Set());
-  const [filters, setFilters] = useState({ payType: '', channel: '', platform: '', payment: '', punchedBy: '', collectedBy: '', status: '', pg: '' });
+  const [filters, setFilters] = useState({ payType: '', channel: '', platform: '', payment: '', punchedBy: '', collectedBy: '', status: '', pg: '', menu: '' }); // CR-576: +menu
 
   // CR-117: Fetch data (declared first to avoid TDZ in downstream useCallback deps)
   // BUG-353: passes onProgress so chunked fetches show "month X of N" in spinner
@@ -557,6 +561,13 @@ export default function OrderReportBetaPage() {
     }).filter(day => day.filteredReport.length > 0);
   }, [dailyReports, activeTab, filters]);
 
+  // CR-576: per-menu totals — follow tab + all filters EXCEPT Menu; same amount basis as summary-amount
+  const menuLabels = useMemo(() => buildMenuLabels(dailyReports.flatMap(d => d.report || [])), [dailyReports]);
+  const menuTotals = useMemo(() => {
+    const rows = dailyReports.flatMap(day => applyFilters(filterByTab(day.report || [], activeTab), { ...filters, menu: '' }));
+    return buildMenuTotals(rows, (r) => getDisplayAmount(r, filters.payment).amount);
+  }, [dailyReports, activeTab, filters]);
+
   const totalFilteredOrders = filteredDays.reduce((s, d) => s + d.filteredReport.length, 0);
   const totalFilteredAmount = filteredDays.reduce((s, d) => s + d.filteredReport.reduce((ss, r) => ss + getDisplayAmount(r, filters.payment).amount, 0), 0); // BUG-645
 
@@ -647,12 +658,58 @@ export default function OrderReportBetaPage() {
               onChange={(v) => setFilters(p => ({ ...p, status: v }))} testId="filter-status" />
             <FilterSelect label="PG" value={filters.pg} options={filterOptions.pgOptions}
               onChange={(v) => setFilters(p => ({ ...p, pg: v }))} testId="filter-pg" />
+            <FilterSelect label="Menu" value={filters.menu} options={filterOptions.menus}
+              onChange={(v) => setFilters(p => ({ ...p, menu: v }))} testId="filter-menu" />{/* CR-576 */}
 
             <div className="ml-auto text-xs text-zinc-500 flex items-center gap-3">
               <span data-testid="summary-orders">{data ? `${totalFilteredOrders} orders` : '—'}</span>{/* BUG-724 */}
               <span className="font-semibold text-zinc-700" data-testid="summary-amount">{data ? fmtINR(totalFilteredAmount) : '—'}</span>
             </div>
           </div>
+
+          {/* CR-576: Per-menu totals strip */}
+          {data && !isLoading && (menuTotals.lines.length > 0 || menuTotals.blank.orders > 0) && (
+            <div className="space-y-1.5" data-testid="per-menu-totals-strip">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500" data-testid="per-menu-totals-title">
+                  Food menu breakdown <span className="ml-1 font-medium normal-case text-zinc-400">{menuTotals.lines.length} {menuTotals.lines.length === 1 ? 'menu' : 'menus'}</span>
+                </span>
+                <span className="text-[11px] text-zinc-400 italic" data-testid="per-menu-totals-hint">
+                  KPIs and Grand Total cover the whole report and ignore the Menu filter. Click a menu to filter.
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
+                {menuTotals.lines.map(line => {
+                  const active = menuKey(filters.menu) === line.key;
+                  return (
+                    <button
+                      key={line.key}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setFilters(p => ({ ...p, menu: menuKey(p.menu) === line.key ? '' : line.label }))}
+                      className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs flex-shrink-0 cursor-pointer transition-colors ${
+                        active
+                          ? 'border-emerald-500 bg-emerald-50/70 font-semibold text-emerald-900 ring-2 ring-emerald-500/40'
+                          : 'border-zinc-200 bg-white hover:bg-zinc-50 font-medium text-zinc-700'
+                      }`}
+                      data-testid={`menu-chip-${line.key.replace(/[^a-z0-9]+/g, '-')}`}
+                    >
+                      <Pill label={line.label} cls={menuBadgeCls(line.label)} />
+                      <span className="text-zinc-500">{line.orders} {line.orders === 1 ? 'order' : 'orders'}</span>
+                      <span className="font-semibold text-zinc-800">{fmtINR(line.amount)}</span>
+                    </button>
+                  );
+                })}
+                {menuTotals.blank.orders > 0 && (
+                  <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-dashed border-zinc-300 bg-zinc-50 text-xs text-zinc-500 flex-shrink-0" data-testid="menu-chip-no-menu-value">
+                    <span className="font-medium">No menu value</span>
+                    <span>{menuTotals.blank.orders} {menuTotals.blank.orders === 1 ? 'order' : 'orders'}</span>
+                    <span className="font-semibold">{fmtINR(menuTotals.blank.amount)}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           {/* Loading / Error / Empty */}
           {isLoading && (
@@ -716,6 +773,7 @@ export default function OrderReportBetaPage() {
                           <th className="px-3 py-2 text-left">Time</th>
                           <th className="px-3 py-2 text-left">Platform</th>
                           <th className="px-3 py-2 text-left">Type</th>
+                          <th className="px-3 py-2 text-left" data-testid="menu-col-header">Menu</th>{/* CR-576 */}
                           <th className="px-3 py-2 text-left">Waiter</th>
                           <th className="px-3 py-2 text-right">Items</th>
                           <th className="px-3 py-2 text-right">Amount</th>
@@ -754,6 +812,9 @@ export default function OrderReportBetaPage() {
                               <td className="px-3 py-2 text-zinc-500">{row.order_date}</td>
                               <td className="px-3 py-2"><Pill label={plat.label} cls={plat.cls} /></td>
                               <td className="px-3 py-2 text-zinc-600 capitalize">{row.order_type}</td>
+                              <td className="px-3 py-2" data-testid={`menu-cell-${row.order_id}`}>{/* CR-576: blank menu = empty cell */}
+                                {menuLabels.get(menuKey(row.food_for)) && <Pill label={menuLabels.get(menuKey(row.food_for))} cls={menuBadgeCls(row.food_for)} />}
+                              </td>
                               <td className="px-3 py-2 text-zinc-600">{row.waiter || '—'}</td>
                               <td className="px-3 py-2 text-right text-zinc-600">{row.quantity}</td>
                               <td className="px-3 py-2 text-right font-medium text-zinc-800">{/* BUG-645 */}

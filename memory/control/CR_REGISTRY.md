@@ -1433,7 +1433,7 @@ Duplicate check: RELATED (not duplicate) to the FCM Phase 1-3 pack items above. 
 | **CR-573** | WhatsApp on check-in and other ops through CRM (related CR-367, CR-427) | **P0** | HIGH | GATE_1_INTAKE - BACKEND-BLOCKED | Parth |
 | **CR-574** | Tab account with multiple diners: choose whose orders a payment clears (FIFO only today) | **P0** | CRITICAL | GATE_1_INTAKE - BACKEND-BLOCKED | Gyan |
 | **CR-575** | Clear credit with discount | **P0** | CRITICAL | GATE_1_INTAKE - BACKEND-BLOCKED | Gyan |
-| **CR-576** | Multi-menu report: split by food menu (Phase 1 Order Report Beta: backend `food_for` delivered 2026-12-20; IA at `impact/CR-576_IMPACT_ANALYSIS.md`) | **P0** | HIGH | GATE_3_PLAN_DRAFT - plan at `plans/CR-576_IMPLEMENTATION_PLAN.md`, awaiting Gate 4 GO (assignee OD-576-06 open) | Gyan (frontend owner TBC) |
+| **CR-576** | Multi-menu report: split by food menu (Phase 1 Order Report Beta: backend `food_for` delivered 2026-12-20; IA at `impact/CR-576_IMPACT_ANALYSIS.md`) | **P0** | HIGH | GATE_5A_IMPLEMENTED (Phase 1) - awaiting QA; QA handover `handover/QA_HANDOVER_CR-576_2026-12-21.md` | Abhishek |
 
 BUG-765 (hard-coded Cash/Card/UPI in credit payment + Change Payment Method) is in `BUG_TRACKER.md`. Next: Planning Gate 2, frontend-ready items first (BUG-765, CR-569, CR-571, CR-421). CR-572 is no longer frontend-ready: it waits on the printer team (owner correction 2026-12-20).
 
