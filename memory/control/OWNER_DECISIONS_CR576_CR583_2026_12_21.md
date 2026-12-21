@@ -27,3 +27,12 @@
 | 7 | Priority / client / assignee / risk | **P1 / ALL clients / Abhishek for everything / HIGH risk, full gates** (decided at intake 2026-12-21) |
 | 8 | Backend dependency | **Frontend gate does not wait for backend**; backend rule still requested in parallel |
 | 9 | Scope | Merge + item transfer + room moves (room to table, split room items). Adding items from another menu: OUT (owner: one assigned menu per user) |
+
+## CR-583 Gate 2 decisions (2026-12-21)
+| ID | Decision |
+|---|---|
+| OD-583-01 | Menu cannot be determined: allow (fail-open) |
+| OD-583-02 | Adding items of another menu: separate follow-up |
+| OD-583-03 | Transfer to room: separate CR |
+| OD-583-04 | Blocked targets: hidden (existing list filters already hide non-eligible orders) |
+| OD-583-05 | Already-mixed order: block new items into it |
