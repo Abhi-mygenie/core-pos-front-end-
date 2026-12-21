@@ -1,0 +1,159 @@
+{
+  "cr_number": "CR-576 Phase 1",
+  "title": "Order Report (Beta) — Report Split by Food Menu",
+  "component_path": "frontend/src/pages/reports-module/OrderReportBetaPage.jsx",
+  "mockup_path": "frontend/public/cr576-food-menu-split-mockup.html",
+  "route": "/order-report-beta",
+  "app_type": "dashboard / data-dense POS admin report",
+  "framework": "React 19, Tailwind CSS, Radix UI / shadcn (JavaScript .jsx/.js)",
+  "instructions_to_main_agent": [
+    "DO NOT change OrderReportBetaPage.jsx during design review. The standalone reviewable mockup is placed at frontend/public/cr576-food-menu-split-mockup.html.",
+    "When Gate 4 approval is given by the owner, implement changes in frontend/src/pages/reports-module/OrderReportBetaPage.jsx following these exact specifications.",
+    "Data structure: Each order row from the backend contains a string field `food_for` (e.g. 'Normal', 'Party', 'Premium', 'Aggregator', 'Kids Menu', 'Bar & Drinks', or legacy lowercase 'normal', or null/undefined/empty string).",
+    "Normalization: Normalize legacy lowercase 'normal' to 'Normal' using row.food_for ? (row.food_for.toLowerCase() === 'normal' ? 'Normal' : row.food_for) : ''.",
+    "Filter bar change: Add a 'Menu' FilterSelect dropdown (data-testid='filter-menu') to the existing filter bar next to Pay Type, Payment, Channel, Platform, Punched By, Collected By, Status, PG.",
+    "Filter options derivation: Build dynamically from unique food_for values present in the current dailyReports rows (excluding null/blank). Options: All, Normal, Party, Premium, Aggregator, etc.",
+    "Order Table column change: Insert a new 'Menu' column immediately after the 'Type' column (before 'Waiter'). Header label: 'Menu'. Cell content: small Pill badge showing menu name; blank or missing food_for renders as an empty cell (or subtle '—').",
+    "Per-Menu Totals Strip: Sits between the Filter Bar and the day sections. Renders one chip/card per food menu containing: menu name pill, order count, and total INR amount.",
+    "Strip cohort behavior: The per-menu totals strip follows the active tab (All, Settled, Cancelled, etc.) and all filters EXCEPT the Menu filter itself, so operators always see the proportional revenue breakdown across all menus.",
+    "Strip click interaction: Clicking a menu chip MUST set filters.menu to that menu. Clicking an already active chip toggles it back to '' (All Menus).",
+    "Blank menu value handling: If any row has a blank/null food_for, render a 'No menu value' chip with a dashed border. Crucial rule: rows with no menu value MUST stay visible under any selected menu filter.",
+    "KPI Strip & Grand Total hint: The top KPI strip and bottom Grand Total remain non-menu-aware; display an unobtrusive text hint on the Per-Menu Strip header: 'Note: KPIs & Grand Total reflect all menus in selected tab; table and per-menu totals reflect active filters.'",
+    "All interactive and key informational elements MUST include explicit data-testid attributes."
+  ],
+  "visual_enhancers": {
+    "filter_bar_placement": {
+      "container_class": "bg-white rounded-xl border border-zinc-200 px-4 py-3 flex items-end gap-3 flex-wrap",
+      "field_wrapper": "flex flex-col gap-1",
+      "label_class": "text-[10px] font-semibold text-zinc-400 uppercase tracking-wider",
+      "select_class": "h-8 px-2 rounded-lg border text-xs font-medium bg-white text-zinc-700 border-zinc-300 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none",
+      "test_id": "filter-menu",
+      "label": "Menu"
+    },
+    "per_menu_totals_strip": {
+      "placement": "Sits between Filter Bar and Per-Day Collapsible Sections",
+      "container_wrapper": "space-y-1.5 mb-1",
+      "header_row": "flex items-center justify-between px-1",
+      "title_label": "text-[11px] font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5",
+      "caption_hint": "text-[11px] text-zinc-400 italic",
+      "caption_text": "KPIs & Grand Total reflect all tab orders · Click chip to filter",
+      "strip_scroll_bar": "flex items-center gap-2.5 overflow-x-auto pb-1 custom-scrollbar",
+      "chip_card_default": "flex items-center gap-2 px-3 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-medium text-zinc-700 shadow-2xs transition-all flex-shrink-0 cursor-pointer",
+      "chip_card_active": "flex items-center gap-2 px-3 py-2 rounded-xl border-emerald-500 bg-emerald-50/70 text-xs font-semibold text-emerald-900 shadow-xs ring-2 ring-emerald-500/40 transition-all flex-shrink-0 cursor-pointer",
+      "test_id": "per-menu-totals-strip",
+      "chip_test_id_prefix": "menu-chip-"
+    },
+    "table_menu_column": {
+      "position": "Index 4 in 0-indexed table (Order #, Time, Platform, Type, Menu, Waiter, Items, Amount, [Received], [Recon], GST/VAT, Service, Payment, Status, Actions)",
+      "th_class": "px-3 py-2 text-left font-semibold text-zinc-500 uppercase tracking-wider",
+      "td_class": "px-3 py-2 text-left",
+      "cell_test_id_prefix": "menu-badge-"
+    }
+  },
+  "colors": {
+    "theme": "Light mode dashboard (matching existing MyGenie POS white cards, zinc-200 borders, zinc-800 text, emerald-600 primary CTA)",
+    "menu_badge_palette": {
+      "Normal": {
+        "bg": "bg-zinc-100",
+        "text": "text-zinc-800",
+        "border": "border-zinc-200",
+        "description": "Foundational neutral gray. Applies to 'Normal' and legacy 'normal'."
+      },
+      "Party": {
+        "bg": "bg-purple-100",
+        "text": "text-purple-800",
+        "border": "border-purple-200",
+        "description": "Festive royal purple for bulk/party orders. Contrasts cleanly with platform & payment badges."
+      },
+      "Premium": {
+        "bg": "bg-amber-100",
+        "text": "text-amber-900",
+        "border": "border-amber-300",
+        "description": "Warm amber/gold indicating high-tier dining."
+      },
+      "Aggregator": {
+        "bg": "bg-orange-100",
+        "text": "text-orange-800",
+        "border": "border-orange-200",
+        "description": "Matches delivery aggregator conventions (Swiggy/Zomato)."
+      },
+      "Custom_Outlet_Menus": {
+        "bg": "bg-sky-100",
+        "text": "text-sky-800",
+        "border": "border-sky-200",
+        "description": "Clean sky/teal tones for custom outlet menus like 'Bar & Drinks', 'Kids Menu', 'Catering'."
+      },
+      "Blank_No_Menu": {
+        "table_cell": "Empty cell (or subtle em-dash '—' in text-zinc-300)",
+        "totals_chip": "bg-zinc-50 text-zinc-500 border border-dashed border-zinc-300"
+      }
+    },
+    "forbidden_colors": [
+      "#7351B7",
+      "#1B93A4",
+      "full-screen gradients"
+    ]
+  },
+  "typography": {
+    "font_family": "Inter, system-ui, -apple-system, sans-serif",
+    "mono_font": "JetBrains Mono or font-mono for Order IDs (#restaurant_order_id)",
+    "scale": {
+      "page_title": "text-lg font-bold text-zinc-800",
+      "kpi_label": "text-xs font-medium text-zinc-500",
+      "kpi_value": "text-xl font-bold",
+      "filter_label": "text-[10px] font-semibold text-zinc-400 uppercase tracking-wider",
+      "table_header": "text-xs uppercase font-semibold text-zinc-500 tracking-wider",
+      "table_body": "text-xs text-zinc-600",
+      "pill_badge": "text-[11px] font-semibold leading-tight",
+      "strip_summary": "text-xs font-bold text-zinc-800"
+    }
+  },
+  "interaction_recommendations": {
+    "click_chip_to_filter": "YES. Clicking a chip sets filters.menu = menuName. Clicking the currently active chip clears the filter back to ''. Highly intuitive for busy restaurant managers.",
+    "strip_filters_independence": "The per-menu totals strip recalculates when Date Range, Tab, or any filter OTHER than Menu changes. When Menu filter changes, the strip stays unfiltered so the user retains complete visibility of all menu shares.",
+    "blank_rows_retention": "Per owner requirement, orders with no menu value remain visible in the table regardless of which menu is selected.",
+    "kpi_and_grand_total_hint": "A subtle, high-clarity caption 'KPIs & Grand Total reflect all tab orders' is rendered on the Per-Menu Strip header and as a small 'All Menus' tag on the Total Orders KPI card to prevent confusion."
+  },
+  "edge_cases_and_states": {
+    "single_menu_outlet": "When only one menu exists (e.g. 'Normal'), render a single chip without extra clutter; dropdown displays 'All' and 'Normal'.",
+    "many_custom_menus": "When 5+ menus exist, the strip uses `overflow-x-auto` with a clean 6px rounded scrollbar (`custom-scrollbar`), ensuring day tables are not pushed down.",
+    "blank_menu_value_present": "If any order has an empty/null food_for, render a 'No menu value' chip at the end of the strip with dashed border. If no orders are blank, do not render this chip.",
+    "empty_state": "When filters match 0 orders, display the centered empty state: 'No orders found for the selected date range and filters.'",
+    "loading_state": "Display existing centered Loader2 with fetchProgress message during chunked API fetches."
+  },
+  "responsive_strategy": {
+    "desktop": "15-column table renders with horizontal scroll inside `.overflow-x-auto border-t border-zinc-100`. The container stretches with fluid width.",
+    "narrow_screens": "Filter bar wraps gracefully with `flex-wrap gap-3`. Per-menu strip scrolls horizontally with `overflow-x-auto`. Table scrolls with smooth horizontal scroll.",
+    "minimum_column_widths": "Order # (80px), Time (60px), Platform (70px), Type (70px), Menu (85px), Waiter (80px), Items (50px), Amount (80px)."
+  },
+  "subsequent_phases_roadmap": {
+    "phase_2_recommendations": [
+      {
+        "page": "Item Consumption Report (/item-consumption)",
+        "status": "Already has food_for at item level (CR-475)",
+        "enhancement": "Align pill badge colors and add per-menu revenue loss totals chip."
+      },
+      {
+        "page": "Daily Sales / Sales by Item Hybrid Report",
+        "enhancement": "Add Food Menu column and Menu filter to break down top-selling items by menu tier."
+      },
+      {
+        "page": "Channel Pivot Report",
+        "enhancement": "Cross-tabulate channel revenue (Dine-in vs Swiggy vs Zomato) against Food Menu (Normal vs Premium vs Party)."
+      },
+      {
+        "page": "Dashboard Insights",
+        "enhancement": "Introduce a 'Sales by Food Menu' donut or bar widget."
+      }
+    ]
+  },
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "files": "This repository uses JavaScript (.jsx / .js) and Tailwind CSS. Do NOT use TypeScript (.tsx) or add unnecessary dependencies.",
+    "transparency_rule": "NEVER use complete transparent backgrounds on headers, dropdowns, popovers, or floating bars. Always use bg-white or solid tinted backgrounds with explicit borders.",
+    "accessibility": "Contrast must meet APCA / WCAG AA (minimum 4.5:1 for body text, 3:1 for large/badge text). Hover states must explicitly define text color (e.g. hover:bg-zinc-100 hover:text-zinc-900).",
+    "testing_attributes": "All interactive and key informational elements MUST include kebab-case data-testid attributes: `data-testid='filter-menu'`, `data-testid='per-menu-totals-strip'`, `data-testid='menu-chip-<name>'`, `data-testid='menu-badge-<orderId>'`.",
+    "toasts": "Use existing sonner or use-toast hooks already present in OrderReportBetaPage.jsx. Do not replace toast mechanisms.",
+    "code_isolation": "CR-576 Phase 1 is isolated strictly to frontend/src/pages/reports-module/OrderReportBetaPage.jsx. Do not modify backend, order transforms, or other reports during this phase."
+  },
+  "image_urls": []
+}
