@@ -1,0 +1,27 @@
+# Owner decisions — CR-576 (report by food menu) and CR-583 (block mixed-menu merge/transfer) — 2026-12-20/21
+
+## CR-576 Phase 1 (Order Report Beta) — all answered by the owner
+| # | Decision | Answer |
+|---|---|---|
+| 1 | Each order has one menu; mixed-menu orders out of scope in the report | Confirmed; **re-confirmed 2026-12-21 after order #000340: "Keep as is"** (no Mixed label, no split) |
+| 2 | Phase 1 scope | Order Report Beta only; Phase 2 (Insights) later, needs backend |
+| 3 | Display | Menu filter + Menu column + per-menu totals strip; chip click sets/clears the Menu filter |
+| 4 | "No menu value" chip | Keep, shown only when a row has a blank menu; not clickable |
+| 5 | Totals basis | Same amount the page already shows (`getDisplayAmount`); lines follow tab + other filters, not the Menu filter; KPI strip and Grand Total unchanged |
+| 6 | Menu column position | Right after "Type" |
+| 7 | PDF | First "add", then after learning it is empty today: **leave PDF alone** |
+| 8 | Excel | Whole date range, ignores on-screen filters (backend adds "Food Menu" last column) |
+| 9 | Frontend owner | Abhishek |
+| 10 | Strip hint wording | "KPIs and Grand Total cover the whole report and ignore the Menu filter. Click a menu to filter." |
+| 11 | QA findings F1/F2 | Both "fix": custom menu names shown exactly as created; Menu filter resets when its menu is absent from the new range |
+
+## CR-583 (new, 2026-12-21) — prevent mixed-menu orders
+| # | Decision | Answer |
+|---|---|---|
+| 1 | Root cause of mixed orders like #000340 | Merge / transfer of items between orders of different menus (confirmed on real data, see `evidence/CR-583/`) |
+| 2 | Direction | **Restrict transfer and merge when the items are from different menus, in the frontend AND the backend** |
+| 3 | Report handling of existing mixed orders | Keep as is |
+| 4 | Existing mixed orders | Leave as they are (no clean-up) |
+| 5 | Adding an item from another menu to a running order | NOT asked by the owner; open question for intake |
+| 6 | Shift table | Frontend lists only FREE tables (`ShiftTableModal`), so it should not create mixed orders; backend to confirm |
+| 7 | Priority / client / assignee | NOT decided: intake agent must ask (stub registered as CR-583) |

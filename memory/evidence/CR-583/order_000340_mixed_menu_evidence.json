@@ -1,0 +1,68 @@
+{
+  "captured": "2026-12-21",
+  "env": "preprod (restaurant_id 69, The Goan Kitchen)",
+  "note": "personal data removed; item-level menu from get-single-order-new (food_details.food_for) and Beta report row",
+  "orders": [
+    {
+      "restaurant_order_id": "000334",
+      "id": 1579550,
+      "created": "2026-12-21 10:26:00",
+      "status": "queue/unpaid",
+      "items": [
+        {
+          "name": "nol",
+          "food_for": "Normal",
+          "price": 100
+        }
+      ],
+      "report_food_for": "Normal"
+    },
+    {
+      "restaurant_order_id": "000338",
+      "id": 1579558,
+      "created": "2026-12-21 11:42:08",
+      "status": "queue/unpaid",
+      "items": [
+        {
+          "name": "korean gimchi",
+          "food_for": "kop",
+          "price": 100
+        }
+      ],
+      "report_food_for": "kop"
+    },
+    {
+      "restaurant_order_id": "000339",
+      "id": 1579559,
+      "created": "2026-12-21 11:42:19",
+      "status": "cancelled",
+      "amount": 0,
+      "items": [],
+      "report_food_for": "Normal"
+    },
+    {
+      "restaurant_order_id": "000340",
+      "id": 1579560,
+      "created": "2026-12-21 11:43:16",
+      "status": "queue/unpaid",
+      "amount": 200,
+      "items": [
+        {
+          "name": "korean gimchi",
+          "food_for": "kop",
+          "price": 100,
+          "line_created": "2026-12-21 11:42:19"
+        },
+        {
+          "name": "nol",
+          "food_for": "Normal",
+          "price": 100,
+          "line_created": "2026-12-21 11:43:16"
+        }
+      ],
+      "report_food_for": "Normal",
+      "mixed": true
+    }
+  ],
+  "reading": "The korean gimchi line in #340 has #339's creation time and #339 is cancelled with no items, so the item was moved (merge/transfer) into #340; nol was added afterwards. #340 is a mixed-menu order (kop + Normal), reported as Normal for the full 200."
+}

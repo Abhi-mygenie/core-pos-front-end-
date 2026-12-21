@@ -43105,7 +43105,7 @@
       "id": "CR-583",
       "type": "CR",
       "title": "Block merge / transfer of items between orders when the orders have items from different food menus (frontend + backend)",
-      "status": "GATE_1_INTAKE — frontend scope mapped, BACKEND-BLOCKED (backend rule needed)",
+      "status": "GATE_1_INTAKE — STUB pre-registered; formal intake pending (client/assignee/priority); BACKEND-BLOCKED, brief ready but NOT yet sent",
       "gate": null,
       "priority": "TBD (owner)",
       "severity": null,
@@ -43121,9 +43121,9 @@
       "blocked_on": null,
       "blast_radius": null,
       "source": null,
-      "evidence": null,
+      "evidence": "evidence/CR-583/order_000340_mixed_menu_evidence.json",
       "intake_doc": null,
-      "notes": "2026-12-21 INTAKE from CR-576 investigation of order #000340 (merge produced a mixed order: kop item + Normal item; report labels it Normal). Owner decisions: (1) report side: KEEP AS IS (no Mixed label, no split); (2) PREVENT mixed orders: restrict transfer-food-item and merge/transfer-order when menus differ, in the FRONTEND (disable / explain) AND the BACKEND (reject with clear error). Open questions: does shift table (order-table-room-switch) ever merge into an occupied table; adding an item from another menu into a running order (a third source) is NOT in this CR unless owner adds it; existing mixed orders are left as they are. Needs backend brief answered before planning. Investigation: investigations/CR-576_ORDER_340_MIXED_MENU_INVESTIGATION_2026_12_21.md. Backend brief: backend_briefs/BACKEND_BRIEF_CR-583_MIXED_MENU_BLOCK_2026-12-21.md. Related: CR-576.",
+      "notes": "2026-12-21 INTAKE from CR-576 investigation of order #000340 (merge produced a mixed order: kop item + Normal item; report labels it Normal). Owner decisions: (1) report side: KEEP AS IS (no Mixed label, no split); (2) PREVENT mixed orders: restrict transfer-food-item and merge/transfer-order when menus differ, in the FRONTEND (disable / explain) AND the BACKEND (reject with clear error). Open questions: does shift table (order-table-room-switch) ever merge into an occupied table; adding an item from another menu into a running order (a third source) is NOT in this CR unless owner adds it; existing mixed orders are left as they are. Needs backend brief answered before planning. Investigation: investigations/CR-576_ORDER_340_MIXED_MENU_INVESTIGATION_2026_12_21.md. Backend brief: backend_briefs/BACKEND_BRIEF_CR-583_MIXED_MENU_BLOCK_2026-12-21.md. Related: CR-576. | 2026-12-21 Backend brief finalised as copy-ready message (owner must forward; agent has no channel to backend). Frontend facts mapped: shift table offers FREE tables only; merge/transfer modals have no menu check; orderTransform.js does not keep food_for per item. Handover for the intake agent written.",
       "impact_doc": null,
       "backend_reply": null,
       "plan_doc": null,
@@ -43141,7 +43141,9 @@
       "artifact_refs": null,
       "closed_at": null,
       "subsumed_by": null,
-      "qa_gate_status": null
+      "qa_gate_status": null,
+      "intake_handover": "handover/INTAKE_HANDOVER_CR-583_MIXED_MENU_BLOCK_2026_12_21.md",
+      "owner_decisions": "control/OWNER_DECISIONS_CR576_CR583_2026_12_21.md"
     }
   ],
   "meta": {
