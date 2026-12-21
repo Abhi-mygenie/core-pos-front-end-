@@ -15,7 +15,7 @@
 
 **NONE.** `grep -rn "CR-576\|food_for\|foodFor"` in `frontend/src` finds only menu-management and inventory code (item level). Nothing in `OrderReportBetaPage.jsx` or `reportService.js` reads a menu value.
 
-## Backend contract (from the backend reply, NOT yet curl-probed, see R11 note)
+## Backend contract (from the backend reply, now curl-probed on preprod 2026-12-21, see R11 result)
 
 | Item | Contract |
 |---|---|
@@ -29,7 +29,21 @@
 | Excel `daily-order-report-excel-export-combined` | New LAST column "Food Menu", same value as `food_for` |
 | Everything else | Unchanged. Menu filter, Menu column and per-menu totals are built on the frontend |
 
-**R11 note (curl-probe):** not done in this session. No login was available and credentials must not be taken from documents. Implementation Step 0 must run one read-only probe (owner supplies a login) to confirm: `food_for` present on every row type (cancelled, hold, credit, merged, running, aggregator), a custom-named menu, lowercase `normal`, and the Excel header. If any statement above is wrong, stop and return to Planning.
+**R11 result (read-only probe, preprod, 2026-12-21).** Two owner-supplied logins were used (an Owner whose `assign_food_menu` is `Premium`, and a second employee on the Normal menu); passwords are not recorded anywhere. Script: `evidence/CR-576/probe_food_for.py` (reads credentials from environment); summary: `evidence/CR-576/probe_summary_2026-12-21.json`.
+
+| Check | Result |
+|---|---|
+| `food_for` on every row (223 rows in 01-20 Dec; 327 rows over 7 x 31-day chunks) | **PASS**: present, never null or blank |
+| Values seen | `Normal`, `Aggregator`, **`Premium`** (order #000335, "premium food", cash, settled, amount 100.00). No lowercase `normal`, no custom-named menu exist in this outlet's data, so those two cases are **still untested on real data** |
+| Aggregator | **PASS**: all 6 rows with `source: "aggregator_orders"` are `Aggregator` (4 Swiggy, 2 Zomato; payment_method `aggregator` or `payment_gateway`). All 217 `source: "orders"` rows in that range are `Normal` |
+| Row types | Cancelled (40), pending (162), cash, COD, TAB (credit) rows all carry `food_for` = `Normal`. Hold, merged and running rows were not present in the sample, so they remain unconfirmed |
+| Report is restaurant-wide | **PASS**: the Premium-menu Owner and the Normal-menu employee get identical rows (same 223 / 327 rows, Premium order visible to both). The report is NOT filtered by the logged-in employee's menu, which is what the Menu filter needs |
+| Excel | **PASS**: export returns JSON `{message, download_url, export_engine}`; the downloaded .xlsx has 64 header columns, "Food Menu" is the last (column BL) and holds `Normal` / `Premium` per row. Matches the list values |
+| Per-menu sample (20-21 Dec, 9 orders) | Normal 8 orders / 4026.00, Premium 1 order / 100.00, sum 4126.00 |
+
+Backend contract confirmed, with two gaps: lowercase `normal` and custom menu names could not be seen in this data (the frontend rule handles them but QA should ask backend for one sample of each).
+
+**Probe finding outside this CR (date window).** For the same data, `from=to=2026-12-20` returned no rows, `2026-12-19..2026-12-20` returned none, but `2026-12-20..2026-12-21` returned 6 rows dated 20 Dec and 3 rows dated 21 Dec; `2026-12-21..2026-12-21` returned the 3 rows of 21 Dec. So the end date behaves as if it needed to be one day later for some orders (probably a time-zone / business-day cut-off on the backend). This is a likely explanation of the earlier "320 rows vs 7 rows" oddity and means QA of this CR must compare totals within one fixed request, not across different ranges. Needs a separate backend question; not changed here.
 
 ## Changes to earlier owner decisions caused by the backend reply
 
@@ -101,8 +115,8 @@ All in `OrderReportBetaPage.jsx` unless stated. Line numbers are as of today and
 | R-3 | Case mismatch (`normal` vs `Normal`) splits one menu into two lines | LOW | Normalise before grouping (backend asked for this) |
 | R-4 | Mixed-menu orders counted fully under one menu | LOW (accepted) | Owner decision #1; document in QA notes |
 | R-5 | KPI / Grand Total not menu-aware may look like a bug when a menu is selected | LOW-MEDIUM | State it in the plan and QA notes; optional label is an owner choice |
-| R-6 | Contract not yet probed | MEDIUM | Mandatory probe at Implementation Step 0 |
-| R-7 | Backend unexplained: 30-day call returned 320 rows, later 60-day call returned 7 | UNKNOWN | Test with ranges of 31 days or less first; recheck the chunked path once. Re-probe |
+| R-6 | Contract probed 2026-12-21 (PASS); lowercase `normal`, custom menu names, hold/merged/running rows not seen in data | LOW | Re-run the probe script at Implementation Step 0 and ask backend for one sample of each unseen case |
+| R-7 | End-date window quirk found by the probe (a day's orders only appear when `to` is one day later); likely cause of the earlier 320-vs-7 rows | MEDIUM (testing, not this feature) | QA compares totals inside one fixed request; raise a separate backend question |
 | R-8 | CR-569 lands in the same area | LOW-MEDIUM | See Conflict Pre-Check |
 | R-9 | Menu list could be long (many custom menus) in totals strip | LOW | Strip wraps; no scroll logic needed in Phase 1 |
 
@@ -144,5 +158,5 @@ Files WILL change: frontend/src/pages/reports-module/OrderReportBetaPage.jsx (+ 
 Files WILL NOT touch: reportService.js, constants.js, App.js, Sidebar.jsx, orderTransform.js and all R5 hotspots, any Insights file
 Owner decisions: OD-576-01 .. OD-576-06
 Docs: impact/CR-576_IMPACT_ANALYSIS.md, backend_replies/CR-576_PHASE1_BACKEND_REPLY_2026_12_20.md
-Next: owner answers OD-576-01..06, one login for the R11 probe, then Gate 3 (Implementation Plan)
+Next: owner answers OD-576-01..06, then Gate 3 (Implementation Plan). R11 probe: DONE (PASS)
 ```

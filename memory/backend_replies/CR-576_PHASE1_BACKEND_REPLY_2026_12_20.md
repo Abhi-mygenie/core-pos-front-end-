@@ -1,6 +1,6 @@
 # CR-576 Phase 1: backend reply (received 2026-12-20, as pasted by owner)
 
-Status: **received, not yet curl-probed by the frontend** (see `impact/CR-576_IMPACT_ANALYSIS.md`, R11 note).
+Status: **received and curl-probed on preprod 2026-12-21: PASS** (see `impact/CR-576_IMPACT_ANALYSIS.md`, R11 result). Unseen in data: lowercase `normal`, custom menu names, hold/merged/running rows.
 
 ## 1. List API: `daily-order-report-details-combined` (ORDER_REPORT_BETA_COMBINED)
 Every row in `daily_reports[].report[]` has a new field, `food_for` (string, never null).
@@ -40,4 +40,4 @@ All existing fields, totals and filters are the same. The Menu filter, the Menu 
 | Q1 field name and spelling | `food_for`; four standard names plus custom outlet menu names; case may vary on very old orders |
 | Q2 stored or computed, slowdown | Not stated in the reply (open) |
 | Q3 all order types | Stated as "every row" (cancelled, hold etc. to be confirmed by probe) |
-| Q4 preprod date | Not stated in the reply (open, ask whether it is already on preprod) |
+| Q4 preprod date | Confirmed live on preprod 2026-12-21 (probe) |
