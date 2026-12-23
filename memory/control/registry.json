@@ -42852,7 +42852,8 @@
       "backend_reply": "backend_replies/CR-576_PHASE1_BACKEND_REPLY_2026_12_20.md",
       "plan_doc": "plans/CR-576_IMPLEMENTATION_PLAN.md",
       "qa_handover": "handover/QA_HANDOVER_CR-576_2026-12-21.md",
-      "qa_report": "test_reports/QA_REPORT_CR-576_2026-12-21.md"
+      "qa_report": "test_reports/QA_REPORT_CR-576_2026-12-21.md",
+      "session_handover": "handover/SESSION_HANDOVER_2026_12_21_FULL.md"
     },
     {
       "id": "BUG-765",
@@ -43067,7 +43068,7 @@
       ],
       "investigation_ref": "",
       "intake_doc": "memory/change_requests/BUG-767_INTAKE_2026-12-18_WEIGHT_ITEM_APPROX_TOTAL.md",
-      "notes": "Reproducible purely in frontend cart pre-order. Line price ₹670 vs Collect Bill ₹704 with no visible tax explanation. Root arithmetic per CR-577 investigation: 2-decimal unit price + Exclusive tax. | 2026-12-20: scope = BUG-767 alone (owner). Impact: memory/impact/BUG-767_IMPACT_ANALYSIS.md. Fix needs 4 small frontend edits; backend must confirm 3-decimal quantity. | 2026-12-20 owner smoke: after correcting the Kg rate to 666.67 (was saved as 667.67), 100 gm bills 70. Per-Kg data change works for tested weights; precision fixes for odd weights still pending (4 files). Round-off rule CR-170 (under 10 paise down, otherwise up) documented in IA 3b. | 2026-12-20 owner: Kg weight window to open at 50 gm with buttons 50/100/250/500/750 gm + 1/2/5 Kg (item 6 in IA). Phase 2: configurable tiles need a backend brief (B-767-3). | 2026-12-20: decisions OD-767-01/03/04/05/07/08 recorded; backend brief written (memory/backend_briefs/BACKEND_BRIEF_BUG-767_2026-12-20.md). Open: OD-767-02 tax hint (unconfirmed), B-767-1 answer, R11 probe. | 2026-12-20: print unit/quantity on KOT and bill moved to CR-582 (not part of BUG-767 code). | 2026-12-20 evidence: order #000331 backend 700.00 but POS shows 670 / 700 / 704: placed weighted lines are rebuilt from unit_price (0.67, rounded by backend) instead of the stored food_amount (666.67)."
+      "notes": "Reproducible purely in frontend cart pre-order. Line price ₹670 vs Collect Bill ₹704 with no visible tax explanation. Root arithmetic per CR-577 investigation: 2-decimal unit price + Exclusive tax. | 2026-12-20: scope = BUG-767 alone (owner). Impact: memory/impact/BUG-767_IMPACT_ANALYSIS.md. Fix needs 4 small frontend edits; backend must confirm 3-decimal quantity. | 2026-12-20 owner smoke: after correcting the Kg rate to 666.67 (was saved as 667.67), 100 gm bills 70. Per-Kg data change works for tested weights; precision fixes for odd weights still pending (4 files). Round-off rule CR-170 (under 10 paise down, otherwise up) documented in IA 3b. | 2026-12-20 owner: Kg weight window to open at 50 gm with buttons 50/100/250/500/750 gm + 1/2/5 Kg (item 6 in IA). Phase 2: configurable tiles need a backend brief (B-767-3). | 2026-12-20: decisions OD-767-01/03/04/05/07/08 recorded; backend brief written (memory/backend_briefs/BACKEND_BRIEF_BUG-767_2026-12-20.md). Open: OD-767-02 tax hint (unconfirmed), B-767-1 answer, R11 probe. | 2026-12-20: print unit/quantity on KOT and bill moved to CR-582 (not part of BUG-767 code). | 2026-12-20 evidence: order #000331 backend 700.00 but POS shows 670 / 700 / 704: placed weighted lines are rebuilt from unit_price (0.67, rounded by backend) instead of the stored food_amount (666.67). | 2026-12-21 OWNER QUESTION \"is a frontend fix needed or only backend?\" ANSWERED: BOTH, split as follows. (a) The 670/704 mismatch = backend stores order-line rate with 2 decimals + POS recomputes from that rate; with items re-priced PER KG at 666.67 (support team data change, works on preprod for 100/250/500/1000 gm) no code is needed for that part. (b) Odd weights (125 gm billed as 130, 255 as 260) are a FRONTEND-only precision bug in 4 files (WeightEntryModal, CartPanel stepper, CollectPaymentPanel formatQty, CancelFoodModal), but safe only if backend keeps a 3-decimal quantity (B1, no reply on file; fallback = 10 gm steps with warning, owner-approved). Status unchanged: GATE_2_IA_DRAFT; next = Gate 3 plan after B1 answer (or with fallback). See handover/SESSION_HANDOVER_2026_12_21_FULL.md."
     },
     {
       "id": "CR-582",
@@ -43098,7 +43099,7 @@
         "memory/evidence/BUG-767/04_kot_print_0.1Kg.png"
       ],
       "intake_doc": "memory/change_requests/CR-582_INTAKE_2026-12-20_WEIGHT_UNIT_ON_KOT_BILL.md",
-      "notes": "Owner decisions 2026-12-20 OD-582-01..06: Sold By unit = pricing only; print/screen rule by quantity (>=1 Kg/L big unit, under 1 small unit in whole gm/ml); gm/ml items follow the same rule; Litre same; no restaurant setting (Phase 2, not this CR); new CR, BUG-209 receipt half superseded. Open: B4 answer, severity/assignee confirmation.",
+      "notes": "Owner decisions 2026-12-20 OD-582-01..06: Sold By unit = pricing only; print/screen rule by quantity (>=1 Kg/L big unit, under 1 small unit in whole gm/ml); gm/ml items follow the same rule; Litre same; no restaurant setting (Phase 2, not this CR); new CR, BUG-209 receipt half superseded. Open: B4 answer, severity/assignee confirmation. | 2026-12-21 STATUS CHECK (no change): still GATE_1_INTAKE, blocked on backend B4 (who draws KOT/bill text: backend template or print agent) in backend_briefs/BACKEND_BRIEF_BUG-767_2026-12-20.md; no reply on file; the brief has not been confirmed as sent. See handover/SESSION_HANDOVER_2026_12_21_FULL.md.",
       "investigation_ref": "memory/investigations/BUG-767_PRINT_UNIT_INVESTIGATION_2026_12_20.md"
     },
     {
@@ -43152,7 +43153,8 @@
       "qa_gate_status": null,
       "intake_handover": "handover/INTAKE_HANDOVER_CR-583_MIXED_MENU_BLOCK_2026_12_21.md",
       "owner_decisions": "control/OWNER_DECISIONS_CR576_CR583_2026_12_21.md",
-      "validation": "change_requests/CR-583_INTAKE_VALIDATION_2026_12_21.md"
+      "validation": "change_requests/CR-583_INTAKE_VALIDATION_2026_12_21.md",
+      "session_handover": "handover/SESSION_HANDOVER_2026_12_21_FULL.md"
     }
   ],
   "meta": {

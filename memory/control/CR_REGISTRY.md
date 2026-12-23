@@ -1453,3 +1453,11 @@ BUG-765 (hard-coded Cash/Card/UPI in credit payment + Change Payment Method) is 
 | **CR-582** | Weighted item quantity and unit on KOT, bill and screens: one rule (1 Kg/1 L or more = big unit, under 1 = gm/ml); Sold By = pricing only (related BUG-209, BUG-767) | P2 | HIGH | GATE_1_INTAKE — BACKEND-BLOCKED (B4) | Abhishek |
 
 BUG-766 (Add Role permissions not dynamic — frozen static catalog) is in `BUG_TRACKER.md`. Next: owner severity confirmation + Gate 2, frontend-ready first (BUG-766, CR-577, CR-578).
+
+---
+## Session log 2026-12-21 (latest)
+Full handover: `memory/handover/SESSION_HANDOVER_2026_12_21_FULL.md` (attachments in `memory/handover/SESSION_2026_12_21_ATTACHMENTS/`).
+- CR-576: GATE_5B_QA_PASS (Phase 1), awaiting owner smoke (Gate 6).
+- CR-583: GATE_3_PLAN_DRAFT, awaiting owner Gate 4 GO.
+- CR-582: GATE_1_INTAKE, backend-blocked on B4 (no reply on file).
+- BUG-767: GATE_2_IA_DRAFT. Owner question answered: both backend and frontend (per-Kg pricing data change needs no code; odd-weight rounding is frontend in 4 files, needs backend B1 answer on 3-decimal quantity).
