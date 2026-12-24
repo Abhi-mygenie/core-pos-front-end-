@@ -1,0 +1,41 @@
+# Payments report: Daily Payment Breakdown shows "—" for Cash / UPI — Investigation Report
+
+**Role:** INVESTIGATION (read-only, no code) | **Date:** 2026-12-24 | **Page:** `/reports-module/payments` (`PaymentsMockup.jsx`)
+**Evidence:** `evidence/BUG-PAYMENTS-DAILY/` (login via owner-supplied preprod account, password not recorded)
+
+## 1. Summary
+- **Root cause (HIGH confidence): FRONTEND + BACKEND CONTRACT GAP.** The daily table has Cash / UPI columns, but nothing ever fills them.
+  - `PaymentsMockup.jsx` L261-265 builds each daily row as `{date, total, orders}` only.
+  - L537-541 then renders `d[m]` for each method. `d['Cash']` is always undefined, so every cell shows "—".
+  - The TOTAL row reads `analytics.activeMethods[].revenue` from the separate `payments[]` summary, which is why it shows ₹100 / ₹100.
+- **The backend does not send a per-day, per-method split.** `insights-sales` returns `daily[]` with only `date, revenue, orders, tax, discount, tab_settlement`. The contract doc lists only those fields. Payment methods exist only as one range-wide `payments[]` list.
+- Classification: FE_BUG (columns drawn with no data) + BACKEND contract gap (no per-day method field).
+- Steps used: 5/10.
+
+## 2. Evidence (24 Dec 2026, outlet of the test login)
+| Check | Result |
+|---|---|
+| `insights-sales` 24..24 | `daily` = 1 row `{2026-12-24, revenue 200, orders 2}`; `payments` = Cash 100 (1 order), UPI 100 (1 order) |
+| Per-day method field in `daily[]` | **Absent** (key set: date, revenue, orders, tax, discount, tab_settlement) |
+| Screenshot | Daily row Total ₹200, Cash "—", UPI "—"; footer Cash ₹100, UPI ₹100. Matches the API exactly |
+| Alternative source `order-logs-report` | HTTP **403** for this login (no permission), so a client-side per-day rebuild could not be checked here. The old FE aggregation used this endpoint and is kept as a comment at L19 |
+
+## 3. Fix options (for Planning; owner decides)
+1. **Backend (cleanest):** add `daily[].payments = [{method, revenue, orders}]` to `insights-sales`. The frontend then maps it into each row. Frontend change is about 5 lines in `PaymentsMockup.jsx` (fill `d[method]`), plus the Excel/PDF export, which uses the same rows.
+2. **Frontend only:** rebuild per-day splits from per-order data. This needs another endpoint (not available to this login) and goes against CR-049, which moved aggregation to the backend. Not recommended.
+- Footer totals and the donut already match the API; no change is needed there.
+- Risk: MEDIUM (report display, not money logic) if only the display changes. Files: `PaymentsMockup.jsx`; the Excel/PDF export reads the same `analytics.daily`.
+
+## 4. Separate anomaly seen during the probe (NOT the cause of this bug)
+`insights-sales` with different start dates returned inconsistent totals for the same data:
+- 12-17..12-24, 12-21..12-24, 12-22..12-24, 12-01..12-24 and 12-24..12-24 all return ₹200 / 2 orders.
+- **12-18..12-24 and 12-20..12-24 return ₹0 / 0 orders**, repeated twice. 12-23..12-23 also returns 0.
+- This resembles the known backend date-window quirk (CR-576 QA note N3). It means the 7D preset can show an empty report while a one-day range shows data. It needs a backend question and is not explained yet.
+
+## 5. Other points from the owner's message (recorded only, no code)
+1. **CR-583 parked.** Multi-menu operations are no longer blocked. An order with more than one menu already shows as **Multiple** in Orders (Beta) (screenshot: #000347, #000349, #000350). Registry should move CR-583 to PARKED, and CR-576 should record that "Multiple" is now a shown value. The CR-576 owner decision "mixed order keeps one menu" is superseded. Whether the "Multiple" label comes from the backend or was added in the POS is **not verified** here: I have not confirmed it in code or in the API.
+2. **Item sales report: add a Menu filter** next to Station, Category and Type. The screenshot is the Item Ledger page (`ItemSalesLedgerMockup.jsx`). It needs its own Gate 2: whether `insights-items` returns a menu per item is not known. Not probed yet.
+3. This investigation is item 3 of the message.
+
+## 6. Recommendation
+Hand to PLANNING with a backend brief for `daily[].payments`. Owner decision needed: backend field (option 1) or no per-day split.

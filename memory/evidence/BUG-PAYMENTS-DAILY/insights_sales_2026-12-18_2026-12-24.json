@@ -1,0 +1,83 @@
+{
+  "success": true,
+  "data": {
+    "summary": {
+      "total_revenue": 0,
+      "total_orders": 0,
+      "total_tax": 0,
+      "total_gst": 0,
+      "total_vat": 0,
+      "tab_tax_total": 0,
+      "total_discount": 0,
+      "avg_order_value": 0,
+      "tab_settlement_total": 0,
+      "best_day": null,
+      "worst_day": null,
+      "peak_hour": null,
+      "active_days": 0
+    },
+    "daily": [
+      {
+        "date": "2026-12-18",
+        "revenue": 0,
+        "orders": 0,
+        "tax": 0,
+        "discount": 0,
+        "tab_settlement": 0
+      },
+      {
+        "date": "2026-12-19",
+        "revenue": 0,
+        "orders": 0,
+        "tax": 0,
+        "discount": 0,
+        "tab_settlement": 0
+      },
+      {
+        "date": "2026-12-20",
+        "revenue": 0,
+        "orders": 0,
+        "tax": 0,
+        "discount": 0,
+        "tab_settlement": 0
+      },
+      {
+        "date": "2026-12-21",
+        "revenue": 0,
+        "orders": 0,
+        "tax": 0,
+        "discount": 0,
+        "tab_settlement": 0
+      },
+      {
+        "date": "2026-12-22",
+        "revenue": 0,
+        "orders": 0,
+        "tax": 0,
+        "discount": 0,
+        "tab_settlement": 0
+      },
+      {
+        "date": "2026-12-23",
+        "revenue": 0,
+        "orders": 0,
+        "tax": 0,
+        "discount": 0,
+        "tab_settlement": 0
+      },
+      {
+        "date": "2026-12-24",
+        "revenue": 0,
+        "orders": 0,
+        "tax": 0,
+        "discount": 0,
+        "tab_settlement": 0
+      }
+    ],
+    "channels": [],
+    "channel_mix_note": "TAB settlements are included in total_revenue and hourly totals, but excluded from channels.",
+    "payments": [],
+    "hourly": [],
+    "tab_settlements": []
+  }
+}
