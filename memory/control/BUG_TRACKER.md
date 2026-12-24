@@ -2477,7 +2477,7 @@ Fix: `OrderCard.jsx` L17-25 (`formatElapsed`) — add days branch (+4 lines). Aw
 
 Evidence: `evidence/BUG-766/add_role_static_permissions.png` · Intake: `change_requests/DEC_SPRINT_BATCH_INTAKE_2_2026-12-18.md` · Related: CR-069, CR-071. Next: Gate 2 (confirm backend exposes a dynamic permission catalog).
 
-| **BUG-768** | Payments report: Daily Payment Breakdown shows "—" for Cash/UPI per day (totals show them). Code: `PaymentsMockup.jsx` L261-265 / L537-541. Backend `daily[].payments` delivered 2026-12-24. **IN RELEASE** | **P1** | HIGH | GATE_1_INTAKE 2026-12-24 | Abhishek |
+| **BUG-768** | Payments report: Daily Payment Breakdown shows "—" for Cash/UPI per day (totals show them). Code: `PaymentsMockup.jsx` L261-265 / L537-541. Backend `daily[].payments` delivered 2026-12-24. **IN RELEASE** | **P1** | HIGH | GATE_2_IA_COMPLETE 2026-12-25 (`impact/BUG-768_IMPACT_ANALYSIS.md`; owner decisions recorded 2026-12-25) | Abhishek |
 | **BUG-769** | Orders (Beta): PDF export prints an empty table (`handlePdfExport` reads `day.orders`, API rows are in `day.report`). Not in this release | **P2** | HIGH | GATE_1_INTAKE 2026-12-24 | Abhishek |
 | **BUG-770** | Orders (Beta): KPI strip shows 0 on ranges over 31 days (merged chunks drop `order_stats`, `reportService.js` L853-855). Not in this release | **P2** | HIGH | GATE_1_INTAKE 2026-12-24 | Abhishek |
 

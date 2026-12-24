@@ -43180,8 +43180,11 @@
       "evidence": "evidence/BUG-768/payments_daily_dash_owner_2026-12-24.png",
       "blocked_on": "NONE (backend delivered)",
       "notes": "IN RELEASE (dec_sprint release set with CR-576, CR-582, BUG-767, CR-584). Investigation: investigations/PAYMENTS_DAILY_BREAKDOWN_INVESTIGATION_2026_12_24.md. Backend reply: backend_replies/REPORTS_BRIEF_REPLY_2026-12-24.md",
-      "status": "GATE_1_INTAKE",
-      "gate": "GATE_1_INTAKE"
+      "status": "GATE_2_IA_COMPLETE",
+      "gate": "GATE_2_IA_COMPLETE",
+      "impact_analysis": "impact/BUG-768_IMPACT_ANALYSIS.md",
+      "gate2_date": "2026-12-25",
+      "owner_decisions_pending": "NONE (recorded 2026-12-25)"
     },
     {
       "sprint_key": "dec_sprint",
@@ -43197,7 +43200,7 @@
       "title": "Item Ledger: Menu filter + Menu column (table and downloads) + two-menu row identity fix (food_id + food_for)",
       "priority": "P1",
       "severity": "P1",
-      "code_reality": "NONE for filter/column. Row identity problem CONFIRMED in code: transformItemRows drops food_for; row id = food_id only (ItemSalesHybridMockup.jsx L236/L263, keys L1851, selected L1855, drift L305, sets L318/L334). Backend food_for delivered (one row per product+menu) and verified 2026-12-24",
+      "code_reality": "NONE for filter/column. Row identity problem CONFIRMED in code: transformItemRows drops food_for; row id = food_id only (ItemSalesHybridMockup.jsx L236/L263, keys L1851, selected L1855, drift L305, sets L318/L334). Backend food_for delivered (one row per product+menu) and verified 2026-12-24 | 2026-12-25 probe: same dish in two menus has different food_id (a1: 248367 kop, 248368 Premium; order #000353) -> no duplicate food_id; composite id kept as safeguard",
       "duplicate_check": "RELATED - CR-136, CR-576, BUG-704, BUG-630",
       "related": [
         "CR-136",
@@ -43209,8 +43212,12 @@
       "evidence": "evidence/CR-584/item_ledger_owner_2026-12-24.png",
       "blocked_on": "NONE (backend delivered). Test gap: no product sold under two menus on preprod",
       "notes": "IN RELEASE. Owner: filter AND column; two-menu row fix is inside this CR. Open points for Planning in the intake doc (audit tab, column position, persistence).",
-      "status": "GATE_1_INTAKE",
-      "gate": "GATE_1_INTAKE"
+      "status": "GATE_2_IA_COMPLETE",
+      "gate": "GATE_2_IA_COMPLETE",
+      "impact_analysis": "impact/CR-584_IMPACT_ANALYSIS.md",
+      "gate2_date": "2026-12-25",
+      "owner_decisions_pending": "NONE (recorded 2026-12-25)",
+      "conflict": "Future conflict with CR-578 on ItemSalesHybridMockup.jsx: CR-584 first"
     },
     {
       "sprint_key": "dec_sprint",
