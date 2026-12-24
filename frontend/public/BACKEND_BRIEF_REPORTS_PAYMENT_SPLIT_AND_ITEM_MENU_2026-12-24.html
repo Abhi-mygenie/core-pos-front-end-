@@ -1,0 +1,178 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Backend brief 2026-12-24</title><style>body{font-family:system-ui;max-width:900px;margin:24px auto;padding:0 16px;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px}pre,code{background:#f4f4f4}pre{padding:8px;overflow:auto}blockquote{border-left:4px solid #0a7;margin-left:0;padding-left:12px;background:#f0faf6}</style><h1>BACKEND_BRIEF — Reports: daily payment split + food menu per item — 2026-12-24</h1>
+<p><strong>Status:</strong> ready to send (agents have no channel to the backend team; the owner forwards it)
+<strong>From:</strong> POS frontend | <strong>Items:</strong> CR-576 (menu split in reports), Payments report bug (see investigation <code>investigations/PAYMENTS_DAILY_BREAKDOWN_INVESTIGATION_2026_12_24.md</code>)
+<strong>Environment tested:</strong> preprod <code>https://preprod.mygenie.online</code>, one outlet, 24 Dec 2026</p>
+<h2>Message to send (copy-ready)</h2>
+<blockquote>
+<p>Hi team, two small additions are needed in the Insights report APIs, plus one question.
+1. <code>POST /api/v2/vendoremployee/report/insights-sales</code>: please add a per-day payment split inside each <code>daily[]</code> row.
+2. <code>POST /api/v2/vendoremployee/report/insights-items</code>: please add the food menu (<code>food_for</code>) to each item row.
+3. Question: <code>insights-sales</code> returns ₹0 for some start dates and real data for others (details below). Is that known?
+4. Question: for 24 Dec, <code>insights-sales</code> says ₹200 but <code>order-logs-report</code> (sort_by <code>collect_bill</code>) says ₹480. Which one is right?
+Samples and exact shapes are below. Thank you.</p>
+</blockquote>
+<hr />
+<h2>Ask 1 — Payments report: per-day, per-method split</h2>
+<ul>
+<li><strong>Endpoint:</strong> <code>POST /api/v2/vendoremployee/report/insights-sales</code>, body <code>{ "from_date": "YYYY-MM-DD", "to_date": "YYYY-MM-DD" }</code></li>
+<li><strong>Used by:</strong> Reports &gt; Payments, table "Daily Payment Breakdown" (also its Excel / PDF export).</li>
+<li><strong>Problem:</strong> the table has one column per payment method (Cash, UPI, ...), but the API gives the method split only for the whole range (<code>payments[]</code>). <code>daily[]</code> has no method data, so every cell shows "—".</li>
+<li><strong>Actual response, 24 Dec 2026 (24..24):</strong></li>
+</ul>
+<pre><code class="language-json">&quot;daily&quot;:    [{ &quot;date&quot;: &quot;2026-12-24&quot;, &quot;revenue&quot;: 200, &quot;orders&quot;: 2, &quot;tax&quot;: 0, &quot;discount&quot;: 0, &quot;tab_settlement&quot;: 0 }],
+&quot;payments&quot;: [{ &quot;method&quot;: &quot;Cash&quot;, &quot;orders&quot;: 1, &quot;revenue&quot;: 100 }, { &quot;method&quot;: &quot;UPI&quot;, &quot;orders&quot;: 1, &quot;revenue&quot;: 100 }]
+</code></pre>
+<ul>
+<li><strong>Expected:</strong> each <code>daily[]</code> row also carries <code>payments</code>, using the same method names as the top-level <code>payments[]</code>:</li>
+</ul>
+<pre><code class="language-json">&quot;daily&quot;: [{
+  &quot;date&quot;: &quot;2026-12-24&quot;, &quot;revenue&quot;: 200, &quot;orders&quot;: 2, &quot;tax&quot;: 0, &quot;discount&quot;: 0, &quot;tab_settlement&quot;: 0,
+  &quot;payments&quot;: [ { &quot;method&quot;: &quot;Cash&quot;, &quot;orders&quot;: 1, &quot;revenue&quot;: 100 }, { &quot;method&quot;: &quot;UPI&quot;, &quot;orders&quot;: 1, &quot;revenue&quot;: 100 } ]
+}]
+</code></pre>
+<ul>
+<li><strong>Rules we rely on:</strong></li>
+<li>Same basis as the top-level <code>payments[]</code> (collection date, credit counted on settlement, room food included).</li>
+<li>For every day, the sum of <code>payments[].revenue</code> equals that day's <code>revenue</code>; summed over all days it equals the top-level <code>payments[]</code>.</li>
+<li>Days with no sales keep <code>payments: []</code>.</li>
+<li>Method labels exactly as in the top-level list (including "Other" and any custom labels).</li>
+<li><strong>Frontend impact if not delivered:</strong> the daily table keeps showing "—" for all methods. Frontend work after delivery is about 5 lines plus export mapping.</li>
+<li><strong>Evidence:</strong> <code>memory/evidence/BUG-PAYMENTS-DAILY/insights_sales_2026-12-24_2026-12-24.json</code></li>
+</ul>
+<h2>Ask 2 — Item Ledger: food menu on each item row</h2>
+<ul>
+<li><strong>Endpoint:</strong> <code>POST /api/v2/vendoremployee/report/insights-items</code>, body <code>{ "from_date", "to_date" }</code></li>
+<li><strong>Used by:</strong> Reports &gt; Item Ledger (<code>/reports-module/items</code>). The owner wants a <strong>Menu</strong> filter next to Station, Category and Type.</li>
+<li><strong>Problem:</strong> item rows have no menu field. Actual keys of one row: <code>addons, avg_price_sold, cancel_reasons, cancelled, category_id, category_name, complementary, credit, food_id, menu_price, name, order_charges_distributed, pending, sold, station, tax_calc, tax_rate, tax_type, variations</code>. (<code>menu_price</code> is a price, not a menu.)</li>
+<li><strong>Expected:</strong> a field per item row with the menu the item was sold under, same values as <code>food_for</code> in the Order Report: <code>Normal</code>, <code>Party</code>, <code>Premium</code>, <code>Aggregator</code>, or the custom name exactly as the outlet created it.</li>
+<li><strong>Question for backend (needs a decision):</strong> the same product can be sold under more than one menu in a range. Please choose:</li>
+<li>(a) one row per product <strong>and menu</strong> (each row has one <code>food_for</code>), or</li>
+<li>(b) one row per product with a list of menus.
+  We prefer <strong>(a)</strong>: totals per row stay correct and a menu filter is a simple match. Also tell us what value comes for old orders with no menu (Order Report defaults to <code>Normal</code>).</li>
+<li><strong>Basis:</strong> the menu of the order line (item), not of the whole order, because one order can now hold several menus (the order report returns <code>food_for: "Multiple"</code> for those).</li>
+<li><strong>Frontend impact if not delivered:</strong> no Menu filter in the Item Ledger.</li>
+<li><strong>Evidence:</strong> <code>memory/evidence/BUG-PAYMENTS-DAILY/insights_items_2026-12-17_2026-12-24.json</code> (15 items, no menu field)</li>
+</ul>
+<h2>Question 3 — <code>insights-sales</code> returns ₹0 for some start dates</h2>
+<p>Same outlet, same data, <code>to_date = 2026-12-24</code>:</p>
+<table>
+<thead>
+<tr>
+<th>from_date</th>
+<th style="text-align: right;">total_revenue</th>
+<th style="text-align: right;">total_orders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-17</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>2026-12-18</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>2026-12-20</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>2026-12-24</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>Also <code>23..23</code> returns 0 while <code>23..24</code> returns the 24 Dec data. The two ₹0 cases were repeated twice with the same result. The Payments "7D" preset (<code>18 Dec..24 Dec</code>) therefore shows an empty report. This looks like the date-window problem already seen on the Order Report (a range <code>D..D</code> can miss orders of day D). Please confirm the intended date window (is <code>to_date</code> inclusive? which timestamp is used?) and fix if it is a bug.</p>
+<h2>Question 4 — <code>insights-sales</code> and <code>order-logs-report</code> disagree for the same day (and the 403 we first saw)</h2>
+<p><strong>First, a correction on our side:</strong> our first call to <code>POST /api/v2/vendoremployee/report/order-logs-report</code> returned HTTP <strong>403</strong> with body <code>{"success":false,"errors":{"sort_by":["sort_by is required. Use collect_bill or created_at."]}}</code>. That was our missing parameter, not a permission problem; we had assumed permission. Please consider returning <strong>422</strong> (not 403) for a missing parameter. With <code>sort_by</code> sent, the same login gets <strong>200</strong>.</p>
+<p><strong>The disagreement, 24 Dec 2026, body <code>{from_date, to_date}</code> both = <code>2026-12-24</code>, same login, same outlet:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th style="text-align: right;">Orders</th>
+<th style="text-align: right;">Paid amount</th>
+<th style="text-align: right;">Cash</th>
+<th style="text-align: right;">UPI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>insights-sales</code> (Payments page; subtitle says "revenue by collection date")</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">₹200</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td><code>order-logs-report</code>, <code>sort_by=created_at</code></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">₹200</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td><code>order-logs-report</code>, <code>sort_by=collect_bill</code></td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;"><strong>₹480</strong></td>
+<td style="text-align: right;"><strong>380</strong></td>
+<td style="text-align: right;">100</td>
+</tr>
+</tbody>
+</table>
+<p>The extra order is <strong>#000323</strong>: ₹280, cash, <code>payment_status: paid</code>, <strong>created 2026-12-17 06:42</strong>, <code>updated_at</code> 2026-12-24 05:36 UTC (about 11:06 IST), so it was collected on 24 Dec. The Orders (Beta) report also lists it under 24 Dec (₹280).</p>
+<p><strong>Question:</strong> <code>insights-sales</code> appears to count by created date, not by collection date, although the Payments page says "collection date". Which basis is intended? If collection date, then <code>insights-sales</code> misses ₹280 of cash collected on 24 Dec. We have not verified which number is correct for the outlet; we only see that the two endpoints differ. Please confirm and say whether the new <code>daily[].payments</code> (Ask 1) will follow the collection-date basis.</p>
+<p>Evidence: <code>memory/evidence/BUG-PAYMENTS-DAILY/order-logs-report_2026-12-24_collect_bill.json</code>, <code>..._created_at.json</code>, <code>insights_sales_2026-12-24_2026-12-24.json</code></p>
+<hr />
+<h2>Summary table</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What</th>
+<th>Endpoint</th>
+<th>Blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>daily[].payments</code> (method, revenue, orders)</td>
+<td><code>insights-sales</code></td>
+<td>Payments daily breakdown</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>food_for</code> per item row (+ decision a/b)</td>
+<td><code>insights-items</code></td>
+<td>Item Ledger Menu filter</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Question: ₹0 for some start dates</td>
+<td><code>insights-sales</code></td>
+<td>Payments 7D preset shows empty</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Question: ₹200 vs ₹480 for 24 Dec (collection vs created date); also 403 vs 422 for a missing <code>sort_by</code></td>
+<td><code>insights-sales</code>, <code>order-logs-report</code></td>
+<td>Correctness of Payments totals</td>
+</tr>
+</tbody>
+</table>
+<p>Reply to be saved in <code>memory/backend_replies/</code>.</p>
