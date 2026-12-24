@@ -1458,6 +1458,6 @@ BUG-766 (Add Role permissions not dynamic — frozen static catalog) is in `BUG_
 ## Session log 2026-12-21 (latest)
 Full handover: `memory/handover/SESSION_HANDOVER_2026_12_21_FULL.md` (attachments in `memory/handover/SESSION_2026_12_21_ATTACHMENTS/`).
 - CR-576: GATE_5B_QA_PASS (Phase 1), awaiting owner smoke (Gate 6).
-- CR-583: GATE_3_PLAN_DRAFT, awaiting owner Gate 4 GO.
+- CR-583: PARKED 2026-12-24 (owner: multi-menu operations no longer blocked; orders with several menus show as "Multiple"). Plan kept, no code.
 - CR-582: GATE_1_INTAKE, backend-blocked on B4 (no reply on file).
 - BUG-767: GATE_2_IA_DRAFT. Owner question answered: both backend and frontend (per-Kg pricing data change needs no code; odd-weight rounding is frontend in 4 files, needs backend B1 answer on 3-decimal quantity).

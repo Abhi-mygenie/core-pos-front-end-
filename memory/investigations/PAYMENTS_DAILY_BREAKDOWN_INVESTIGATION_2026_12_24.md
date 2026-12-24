@@ -39,3 +39,9 @@
 
 ## 6. Recommendation
 Hand to PLANNING with a backend brief for `daily[].payments`. Owner decision needed: backend field (option 1) or no per-day split.
+
+## 7. Follow-up 2026-12-24 (owner answers: 1 backend split, 2 verify, 3 yes)
+- **Decision:** the per-day payment split comes from the backend (`insights-sales` `daily[].payments`). Brief: `backend_briefs/BACKEND_BRIEF_PAYMENTS_DAILY_AND_ITEM_MENU_2026-12-24.md`.
+- **Item Ledger Menu filter (verified):** the Item Ledger page (`/reports-module/items`, `ItemSalesHybridMockup.jsx`) reads `insights-items`. Its item rows (checked 17..24 Dec, 15 items) have **no menu field** (only `menu_price`, which is a price). So a Menu filter cannot be built in the frontend today; the backend must add a menu per item row. Also: an item sold in several menus would need one row per menu or a menu list: backend to decide.
+- **"Multiple" (verified):** `daily-order-report-details-combined` (body keys `from`/`to`) returns `food_for: "Multiple"` for #000347, #000349, #000350; Normal for #334/#348/#323; Premium for #351/#352. The frontend does not create this value; it shows the backend value as is.
+- **Registry:** CR-583 set to PARKED; CR-576 note updated.
