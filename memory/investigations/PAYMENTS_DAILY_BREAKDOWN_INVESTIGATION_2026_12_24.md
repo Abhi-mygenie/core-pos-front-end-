@@ -48,3 +48,6 @@ Hand to PLANNING with a backend brief for `daily[].payments`. Owner decision nee
 
 ## 8. New finding 2026-12-24 (after the 403 correction)
 For 24 Dec, `insights-sales` = 2 orders / ₹200 (Cash 100, UPI 100), but `order-logs-report` with `sort_by=collect_bill` = 3 orders / ₹480 (Cash 380, UPI 100). The extra order #000323 (₹280 cash) was created 17 Dec and collected 24 Dec. With `sort_by=created_at` it matches `insights-sales`. So the Payments page ("collection date") may be using created date and miss ₹280. NOT yet confirmed which is intended: sent to backend as Question 4 in `backend_briefs/BACKEND_BRIEF_REPORTS_PAYMENT_SPLIT_AND_ITEM_MENU_2026-12-24.md`. Evidence in `evidence/BUG-PAYMENTS-DAILY/`.
+
+## 9. Backend reply verified (2026-12-24)
+Backend delivered all four points; the first three are live on preprod and verified, point 4 is consistent with the data. Full table: `backend_replies/REPORTS_BRIEF_REPLY_2026-12-24.md`. Root cause section 1 is now FRONTEND ONLY: the data is available and the Payments page still shows "—" until the mapping is added.

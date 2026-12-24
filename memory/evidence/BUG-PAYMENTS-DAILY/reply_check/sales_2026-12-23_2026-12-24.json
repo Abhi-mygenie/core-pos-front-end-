@@ -1,0 +1,118 @@
+{
+ "summary": {
+  "total_revenue": 200,
+  "total_orders": 2,
+  "total_tax": 0,
+  "total_gst": 0,
+  "total_vat": 0,
+  "tab_tax_total": 0,
+  "total_discount": 0,
+  "avg_order_value": 100,
+  "tab_settlement_total": 0,
+  "best_day": {
+   "date": "2026-12-24",
+   "revenue": 200,
+   "orders": 2,
+   "tax": 0,
+   "discount": 0,
+   "tab_settlement": 0,
+   "payments": [
+    {
+     "method": "Cash",
+     "orders": 1,
+     "revenue": 100
+    },
+    {
+     "method": "UPI",
+     "orders": 1,
+     "revenue": 100
+    }
+   ]
+  },
+  "worst_day": {
+   "date": "2026-12-24",
+   "revenue": 200,
+   "orders": 2,
+   "tax": 0,
+   "discount": 0,
+   "tab_settlement": 0,
+   "payments": [
+    {
+     "method": "Cash",
+     "orders": 1,
+     "revenue": 100
+    },
+    {
+     "method": "UPI",
+     "orders": 1,
+     "revenue": 100
+    }
+   ]
+  },
+  "peak_hour": {
+   "hour": 16,
+   "revenue": 200,
+   "orders": 2
+  },
+  "active_days": 1
+ },
+ "daily": [
+  {
+   "date": "2026-12-23",
+   "revenue": 0,
+   "orders": 0,
+   "tax": 0,
+   "discount": 0,
+   "tab_settlement": 0,
+   "payments": []
+  },
+  {
+   "date": "2026-12-24",
+   "revenue": 200,
+   "orders": 2,
+   "tax": 0,
+   "discount": 0,
+   "tab_settlement": 0,
+   "payments": [
+    {
+     "method": "Cash",
+     "orders": 1,
+     "revenue": 100
+    },
+    {
+     "method": "UPI",
+     "orders": 1,
+     "revenue": 100
+    }
+   ]
+  }
+ ],
+ "channels": [
+  {
+   "channel": "Dine-In",
+   "orders": 2,
+   "revenue": 200
+  }
+ ],
+ "channel_mix_note": "TAB settlements are included in total_revenue and hourly totals, but excluded from channels.",
+ "payments": [
+  {
+   "method": "Cash",
+   "orders": 1,
+   "revenue": 100
+  },
+  {
+   "method": "UPI",
+   "orders": 1,
+   "revenue": 100
+  }
+ ],
+ "hourly": [
+  {
+   "hour": 16,
+   "revenue": 200,
+   "orders": 2
+  }
+ ],
+ "tab_settlements": []
+}
