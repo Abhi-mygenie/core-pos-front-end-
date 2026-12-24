@@ -18,7 +18,7 @@
 | `insights-sales` 24..24 | `daily` = 1 row `{2026-12-24, revenue 200, orders 2}`; `payments` = Cash 100 (1 order), UPI 100 (1 order) |
 | Per-day method field in `daily[]` | **Absent** (key set: date, revenue, orders, tax, discount, tab_settlement) |
 | Screenshot | Daily row Total ₹200, Cash "—", UPI "—"; footer Cash ₹100, UPI ₹100. Matches the API exactly |
-| Alternative source `order-logs-report` | HTTP **403** for this login (no permission), so a client-side per-day rebuild could not be checked here. The old FE aggregation used this endpoint and is kept as a comment at L19 |
+| Alternative source `order-logs-report` | **CORRECTED 2026-12-24:** the 403 was NOT a permission block. My first call omitted `sort_by`; the body said "sort_by is required". With `sort_by` it returns 200. It lists per-order payment method, so a per-day split could be rebuilt from it |
 
 ## 3. Fix options (for Planning; owner decides)
 1. **Backend (cleanest):** add `daily[].payments = [{method, revenue, orders}]` to `insights-sales`. The frontend then maps it into each row. Frontend change is about 5 lines in `PaymentsMockup.jsx` (fill `d[method]`), plus the Excel/PDF export, which uses the same rows.
@@ -45,3 +45,6 @@ Hand to PLANNING with a backend brief for `daily[].payments`. Owner decision nee
 - **Item Ledger Menu filter (verified):** the Item Ledger page (`/reports-module/items`, `ItemSalesHybridMockup.jsx`) reads `insights-items`. Its item rows (checked 17..24 Dec, 15 items) have **no menu field** (only `menu_price`, which is a price). So a Menu filter cannot be built in the frontend today; the backend must add a menu per item row. Also: an item sold in several menus would need one row per menu or a menu list: backend to decide.
 - **"Multiple" (verified):** `daily-order-report-details-combined` (body keys `from`/`to`) returns `food_for: "Multiple"` for #000347, #000349, #000350; Normal for #334/#348/#323; Premium for #351/#352. The frontend does not create this value; it shows the backend value as is.
 - **Registry:** CR-583 set to PARKED; CR-576 note updated.
+
+## 8. New finding 2026-12-24 (after the 403 correction)
+For 24 Dec, `insights-sales` = 2 orders / ₹200 (Cash 100, UPI 100), but `order-logs-report` with `sort_by=collect_bill` = 3 orders / ₹480 (Cash 380, UPI 100). The extra order #000323 (₹280 cash) was created 17 Dec and collected 24 Dec. With `sort_by=created_at` it matches `insights-sales`. So the Payments page ("collection date") may be using created date and miss ₹280. NOT yet confirmed which is intended: sent to backend as Question 4 in `backend_briefs/BACKEND_BRIEF_REPORTS_PAYMENT_SPLIT_AND_ITEM_MENU_2026-12-24.md`. Evidence in `evidence/BUG-PAYMENTS-DAILY/`.

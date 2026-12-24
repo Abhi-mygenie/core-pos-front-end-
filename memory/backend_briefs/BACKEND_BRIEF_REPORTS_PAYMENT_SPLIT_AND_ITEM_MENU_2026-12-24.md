@@ -10,6 +10,7 @@
 > 1. `POST /api/v2/vendoremployee/report/insights-sales`: please add a per-day payment split inside each `daily[]` row.
 > 2. `POST /api/v2/vendoremployee/report/insights-items`: please add the food menu (`food_for`) to each item row.
 > 3. Question: `insights-sales` returns ₹0 for some start dates and real data for others (details below). Is that known?
+> 4. Question: for 24 Dec, `insights-sales` says ₹200 but `order-logs-report` (sort_by `collect_bill`) says ₹480. Which one is right?
 > Samples and exact shapes are below. Thank you.
 
 ---
@@ -68,6 +69,24 @@ Same outlet, same data, `to_date = 2026-12-24`:
 
 Also `23..23` returns 0 while `23..24` returns the 24 Dec data. The two ₹0 cases were repeated twice with the same result. The Payments "7D" preset (`18 Dec..24 Dec`) therefore shows an empty report. This looks like the date-window problem already seen on the Order Report (a range `D..D` can miss orders of day D). Please confirm the intended date window (is `to_date` inclusive? which timestamp is used?) and fix if it is a bug.
 
+## Question 4 — `insights-sales` and `order-logs-report` disagree for the same day (and the 403 we first saw)
+
+**First, a correction on our side:** our first call to `POST /api/v2/vendoremployee/report/order-logs-report` returned HTTP **403** with body `{"success":false,"errors":{"sort_by":["sort_by is required. Use collect_bill or created_at."]}}`. That was our missing parameter, not a permission problem; we had assumed permission. Please consider returning **422** (not 403) for a missing parameter. With `sort_by` sent, the same login gets **200**.
+
+**The disagreement, 24 Dec 2026, body `{from_date, to_date}` both = `2026-12-24`, same login, same outlet:**
+
+| Source | Orders | Paid amount | Cash | UPI |
+|---|---:|---:|---:|---:|
+| `insights-sales` (Payments page; subtitle says "revenue by collection date") | 2 | ₹200 | 100 | 100 |
+| `order-logs-report`, `sort_by=created_at` | 2 | ₹200 | 100 | 100 |
+| `order-logs-report`, `sort_by=collect_bill` | **3** | **₹480** | **380** | 100 |
+
+The extra order is **#000323**: ₹280, cash, `payment_status: paid`, **created 2026-12-17 06:42**, `updated_at` 2026-12-24 05:36 UTC (about 11:06 IST), so it was collected on 24 Dec. The Orders (Beta) report also lists it under 24 Dec (₹280).
+
+**Question:** `insights-sales` appears to count by created date, not by collection date, although the Payments page says "collection date". Which basis is intended? If collection date, then `insights-sales` misses ₹280 of cash collected on 24 Dec. We have not verified which number is correct for the outlet; we only see that the two endpoints differ. Please confirm and say whether the new `daily[].payments` (Ask 1) will follow the collection-date basis.
+
+Evidence: `memory/evidence/BUG-PAYMENTS-DAILY/order-logs-report_2026-12-24_collect_bill.json`, `..._created_at.json`, `insights_sales_2026-12-24_2026-12-24.json`
+
 ---
 
 ## Summary table
@@ -77,5 +96,6 @@ Also `23..23` returns 0 while `23..24` returns the 24 Dec data. The two ₹0 cas
 | 1 | `daily[].payments` (method, revenue, orders) | `insights-sales` | Payments daily breakdown |
 | 2 | `food_for` per item row (+ decision a/b) | `insights-items` | Item Ledger Menu filter |
 | 3 | Question: ₹0 for some start dates | `insights-sales` | Payments 7D preset shows empty |
+| 4 | Question: ₹200 vs ₹480 for 24 Dec (collection vs created date); also 403 vs 422 for a missing `sort_by` | `insights-sales`, `order-logs-report` | Correctness of Payments totals |
 
 Reply to be saved in `memory/backend_replies/`.
