@@ -36,3 +36,14 @@
 | OD-583-03 | Transfer to room: separate CR |
 | OD-583-04 | Blocked targets: hidden (existing list filters already hide non-eligible orders) |
 | OD-583-05 | Already-mixed order: block new items into it |
+
+## 2026-12-24 — reports intake and release set (owner)
+| # | Decision | Answer |
+|---|---|---|
+| 1 | CR-583 | **PARKED.** Merge/transfer between menus is allowed; an order with several menus comes from the backend as `food_for: "Multiple"` and is shown as "Multiple" in Orders (Beta). Supersedes CR-576 decision 1 ("one menu per order") |
+| 2 | Release set | CR-576, CR-582, BUG-767 **+ BUG-768 (Payments daily split) + CR-584 (Item Ledger Menu)** |
+| 3 | Gaps registered | BUG-768, CR-584, BUG-769 (Orders (Beta) PDF empty), BUG-770 (KPI zero over 31 days). BUG-769/770 are not in the release |
+| 4 | Two-menu row fix | Inside CR-584 (not a separate item) |
+| 5 | CR-584 scope | Menu filter **and** Menu column (table and downloads) |
+| 6 | Client / assignee | All clients, Abhishek |
+| 7 | Order #000323 | Manual test order cancelled in the database; test-data exception, no action |

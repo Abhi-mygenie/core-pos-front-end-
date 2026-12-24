@@ -2476,3 +2476,10 @@ Fix: `OrderCard.jsx` L17-25 (`formatElapsed`) — add days branch (+4 lines). Aw
 | **BUG-766** | Add Role form: permission modules not dynamic — rendered from a frozen static catalog (`src/constants/permissionCatalog.js`, 52/53 keys), so modules the backend adds never appear. `RoleFormView.jsx` imports the static list; `roleService` fetches only roleTypes/master list. CONFIRMED in code + owner screenshot. | **P1** | **HIGH** | GATE_1_INTAKE 2026-12-18 | Abhishek |
 
 Evidence: `evidence/BUG-766/add_role_static_permissions.png` · Intake: `change_requests/DEC_SPRINT_BATCH_INTAKE_2_2026-12-18.md` · Related: CR-069, CR-071. Next: Gate 2 (confirm backend exposes a dynamic permission catalog).
+
+| **BUG-768** | Payments report: Daily Payment Breakdown shows "—" for Cash/UPI per day (totals show them). Code: `PaymentsMockup.jsx` L261-265 / L537-541. Backend `daily[].payments` delivered 2026-12-24. **IN RELEASE** | **P1** | HIGH | GATE_1_INTAKE 2026-12-24 | Abhishek |
+| **BUG-769** | Orders (Beta): PDF export prints an empty table (`handlePdfExport` reads `day.orders`, API rows are in `day.report`). Not in this release | **P2** | HIGH | GATE_1_INTAKE 2026-12-24 | Abhishek |
+| **BUG-770** | Orders (Beta): KPI strip shows 0 on ranges over 31 days (merged chunks drop `order_stats`, `reportService.js` L853-855). Not in this release | **P2** | HIGH | GATE_1_INTAKE 2026-12-24 | Abhishek |
+
+Intake: `change_requests/DEC_SPRINT_REPORTS_INTAKE_2026-12-24.md` · Evidence: `evidence/BUG-768/`, `evidence/BUG-PAYMENTS-DAILY/`. Next: Planning Gate 2 (BUG-768 first).
+
