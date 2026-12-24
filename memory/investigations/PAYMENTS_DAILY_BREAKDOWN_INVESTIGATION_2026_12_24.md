@@ -51,3 +51,5 @@ For 24 Dec, `insights-sales` = 2 orders / ₹200 (Cash 100, UPI 100), but `order
 
 ## 9. Backend reply verified (2026-12-24)
 Backend delivered all four points; the first three are live on preprod and verified, point 4 is consistent with the data. Full table: `backend_replies/REPORTS_BRIEF_REPLY_2026-12-24.md`. Root cause section 1 is now FRONTEND ONLY: the data is available and the Payments page still shows "—" until the mapping is added.
+
+**Owner note 2026-12-24:** order #000323 was a manual test order cancelled directly in the database. Treated as an exception; the ₹200 vs ₹480 difference (section 8) is closed and needs no action.
