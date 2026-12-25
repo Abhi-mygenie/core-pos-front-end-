@@ -235,3 +235,20 @@ Still decided and unchanged: OD-767-01 HIGH; 04 support team re-prices items; 06
 ## H. Handover (v2)
 
 "Impact Analysis v2 complete for BUG-767. Code reality: PARTIAL (backend fixed and verified; all frontend defects still present). Backend B1 answered YES. Scope: 5 files, ~40-60 lines, 2 R5 hotspots (OrderEntry, CollectPaymentPanel), risk HIGH. Open owner questions: OD-767-02 (tax hint, recommend no), OD-767-09 (whole gm only, recommend yes), OD-767-10 (label decimals). Next: owner answers, then Gate 3 (Implementation Plan). Stay in Gate 2."
+
+---
+
+## I. OWNER SCOPE DECISION (2026-12-25, after v2) — scope cut to TWO changes
+
+Owner (verbatim intent): *"my only wanted task is: 125 transforms into 130: stop that; and when the suggestion box comes it should be the same as the /gm items; nothing other than these two."*
+
+| # | In scope (owner-approved) | Where | Size |
+|---|---|---|---|
+| **1** | **125 gm must stay 125 gm** (stop 0.125 Kg becoming 0.13 Kg when added to cart) | `WeightEntryModal.jsx` L115 (Add button) and L129 (Enter key): `toFixed(2)` → 3 decimals | 2 lines |
+| **2** | **Kg (and L) items show the same quick-select list as gm (ml) items** and open at 50 | `WeightEntryModal.jsx` `PILLS.Kg` / `PILLS.L` (L19-43) and `UNIT_FAMILIES.Kg/L.defaultSmall` (L12, L14): 50, 100, 250, 500, 750 gm, 1 Kg, 2 Kg, 5 Kg (L: same in ml / L) | ~15 lines |
+
+**Out of scope by owner instruction (do NOT plan or build):** tax hint (**OD-767-02 = no**), prompt-OFF default of 100 gm in `OrderEntry.jsx` (item 8), `CollectPaymentPanel.jsx` label, `CancelFoodModal.jsx`, CartPanel label/stepper rounding (items 3-7, 10), whole-gm-only input (OD-767-09), label decimals (OD-767-10). **Files now touched: 1 (`WeightEntryModal.jsx`) + its test.** No R5 hotspot file. Risk stays HIGH (it sets the billed quantity) but the blast radius drops to SMALL.
+
+**Known consequence of the cut (owner informed, her/his call):** with only changes 1 and 2, the cart line is exact the moment 125 gm is added (label "125gm", ₹83.33, placed as 0.125). But the cart's own **+ / − stepper still rounds to 2 decimals** (125 gm "+" → 180 gm instead of 175 gm; "−" → 80 gm instead of 75 gm; `CartPanel.jsx` L368-379 and L1403-1408), and a quantity of 1 Kg or more still shows 2 decimals in labels (1.255 Kg shows 1.26 Kg; display only, billing uses the real quantity). These are **not fixed** unless the owner later adds them. Registered as follow-up candidates, not as new IDs.
+
+OD-767-02 → **no**. OD-767-09 / OD-767-10 → **not built** (out of scope). Gate 2 stays COMPLETE. Next: Gate 3 plan limited to the 2 changes, only when the owner asks. No code changed.

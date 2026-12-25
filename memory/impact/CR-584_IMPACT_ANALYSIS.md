@@ -220,3 +220,15 @@ Decisions D-584-A..G (section 10) **stand unchanged**; D-584-A is now delivered.
 ## H. Handover (v3)
 
 "Impact Analysis v3 complete for CR-584 on `/reports-module/item-sales`. Code reality: NONE. Backend delivered and verified on preprod: `food_for` + `food_id` on every row; two-menu case proven (outlet 69, 24 Dec: 4 rows, a1 kop ₹100 and a1 Premium ₹20 separate, total ₹520). **Blocker lifted.** Scope unchanged: 2 files + tests, ~50-70 lines, risk HIGH, not a hotspot. New: row grouping is food+menu+complimentary+station (row identity and Unique Items stay row-based); `foodMenu.js` helper needs `food_for` alias; export `Qty Sold` is integer-formatted (OD-584-H); confirm production backend deploy (OD-584-J). Next: owner answers OD-584-H/I/J, then Gate 3 (Implementation Plan). Stay in Gate 2."
+
+---
+
+## I. Owner decisions recorded (2026-12-25, after v3)
+
+| ID | Decision |
+|---|---|
+| **OD-584-H** | **YES.** Excel/PDF export keeps decimals (up to 3) in `Qty Sold`. Small scope addition in `ItemSalesLedgerMockup.jsx` (export format at L303). |
+| **OD-584-I** | **YES.** Leave mixed gm/Kg `Qty Sold` totals as they are (unit-aware totals = separate CR). |
+| **OD-584-J** | **YES.** Backend change must be confirmed live on production before the frontend release (release dependency, owner/backend to confirm). |
+
+All open CR-584 questions are closed. Gate 2 stays COMPLETE. Next: Gate 3 (Implementation Plan), only when the owner asks. No code changed.
