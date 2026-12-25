@@ -1462,3 +1462,8 @@ Full handover: `memory/handover/SESSION_HANDOVER_2026_12_21_FULL.md` (attachment
 - CR-583: PARKED 2026-12-24 (owner: multi-menu operations no longer blocked; orders with several menus show as "Multiple"). Plan kept, no code.
 - CR-582: GATE_1_INTAKE, backend-blocked on B4 (no reply on file).
 - BUG-767: GATE_2_IA_DRAFT. Owner question answered: both backend and frontend (per-Kg pricing data change needs no code; odd-weight rounding is frontend in 4 files, needs backend B1 answer on 3-decimal quantity).
+
+### 2026-12-25 Session close — "xmas-26th release" (handover `handover/SESSION_HANDOVER_XMAS_26TH_RELEASE_2026_12_25.md`)
+- No application code changed. Release set: CR-576 (Gate 6 owner smoke pending), CR-582 (backend B4), BUG-767 (backend B1 + owner), BUG-768 (Gate 2 complete → **next: Gate 3**), CR-584 (Gate 2 complete, **backend blocked**, brief READY TO SEND). CR-583 PARKED. BUG-769/770 Gate 1, not in release.
+- CR-584 target corrected by owner: `/reports-module/item-sales` (`ItemSalesLedgerMockup.jsx`); `/reports-module/items` NOT changed.
+- Branch pushed: `xmas-26th-release`.
