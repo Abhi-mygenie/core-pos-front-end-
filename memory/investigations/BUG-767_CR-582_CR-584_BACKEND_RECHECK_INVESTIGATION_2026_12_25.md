@@ -23,7 +23,8 @@
 ### 2.2 Still open in the frontend (code read, not browser-proven)
 - `WeightEntryModal.jsx` L115 and L129 round the entered weight to 2 decimals of the base unit. For a Kg item that means 10 gm steps: 125 gm becomes 0.13 Kg. No order in the data has a 3-decimal quantity (all are 0.1, 0.25, 0.5, 1, 1.25), which matches this.
 - Quantity labels and the cart "+/-" stepper round to 2 decimals too (`CartPanel.jsx`, `CollectPaymentPanel.jsx formatQty`, `CancelFoodModal.jsx`), per IA section 3.
-- **B1 (does the backend accept a 3-decimal quantity like 0.125) is unanswered.** Proving it needs a test order (a write). I did not place one.
+- **B1 ANSWERED by backend (owner relayed, 2026-12-25): YES.** `order_details.quantity` is decimal(10,3), so 0.125 is stored exactly (only a 4th decimal is rounded). Place order and update order use the cart quantity as sent (`OrderController.php` ~L1055, ~L3568). Line amount = round(item_unit_price x quantity, 2) = 666.67 x 0.125 = 83.33. KOT/bill print keeps 3 decimals (0.125 Kg prints "125 gm"; bill rate 0.66667/gm). No test order needed: **the frontend fix alone is enough.** (Backend claim, relayed; not independently probed.)
+- **Frontend rounding PROVEN by owner screenshots (2026-12-25):** weight modal for `test m` (Rs 666.67/Kg), 125 gm typed: preview Rs 83.33 (correct). After "Add to Cart", the cart line shows **130 gm, Rs 86.67** (0.13 Kg). So the POS rounds before placing the order, exactly at `WeightEntryModal.jsx` L115/L129 (`toFixed(2)`). The Rs 3.34 overcharge is created in the POS, not by the backend. The modal also still shows the Kg pill list without 50/750 gm (OD-767-06).
 
 ### 2.3 Quick-pick buttons (the owner's "small change")
 Screenshots confirm the owner's observation:
