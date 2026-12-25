@@ -116,3 +116,48 @@ Estimated size: ~5-15 lines in 1 file.
 | D-768-4 | Same method list for header, body and footer; ₹0 methods hidden (recommended) |
 
 **Revised scope for Gate 3:** `PaymentsMockup.jsx` daily mapping (L261-265) and the header/footer method list alignment only. ~5-10 lines, 1 file + 1 unit test.
+
+---
+
+## 9. Live-data Impact Analysis (2026-12-25, preprod, outlet "TH", owner account; password not recorded)
+
+Evidence: `evidence/IA_LIVE_2026-12-25/` (6 `insights-sales` ranges, Orders (Beta) 1-25 Dec, UI screenshot `ui/payments_7d_daily_dash.png`).
+
+### 9.1 Bug reproduced in the live UI (Payments, 7D = 19-25 Dec)
+```
+DATE        ORDERS  TOTAL     CASH  UPI
+2026-12-19  0       ₹0.00     —     —
+...
+2026-12-24  3       ₹520.00   —     —      ← should be ₹420.00 / ₹100.00
+2026-12-25  0       ₹0.00     —     —
+TOTAL       3       ₹520.00   ₹420.00 ₹100.00   ← footer correct (top-level payments)
+```
+KPI strip: ₹520 settled, Cash ₹420, Digital ₹100, "3 orders · 7 days" (zero days counted → D-768-2 confirmed as today's behaviour).
+
+### 9.2 API check, every range (HTTP 200 all)
+| Range | days in `daily[]` | days with sales | top-level payments | sum of `daily[].payments` | match | day revenue = day payments |
+|---|---|---|---|---|---|---|
+| 25 Dec | 1 | 0 | {} | {} | yes | yes |
+| 24 Dec | 1 | 1 | Cash 420, UPI 100 | Cash 420, UPI 100 | yes | yes |
+| 18-25 Dec | 8 | 1 | same | same | yes | yes |
+| 1-25 Dec | 25 | 1 | same | same | yes | yes |
+| 1 Nov-25 Dec | 55 | 1 | same | same | yes | yes |
+| 27 Oct-25 Dec (60 d) | 60 | 1 | same | same | yes | yes |
+
+- No day has the same method twice (risk R2 not seen live; keep the "sum by method" guard).
+- Day with two methods exists (24 Dec Cash + UPI) → the main case is testable live.
+- No Card / Credit / partial-payment day in this outlet → still mocked-only (R3 unchanged).
+- Long ranges return all days incl. zero days (60 rows for 60 days) → no backend cap; table length as today.
+
+### 9.3 Cross-check with Orders (Beta) (same outlet)
+24 Dec in Orders (Beta): `order_revenue` Cash ₹420.00, UPI ₹100.00, `paid_revenue` ₹520.00, orders #000351 (cash 100), #000352 (UPI 100), #000353 (cash 320). **Matches** the expected per-day split exactly. (#000323 ₹280 cash is the known DB-cancelled test order, excluded by both — closed exception.)
+Older "delivered/paid" rows (3, 8, 11, 12, 20, 21, 23 Dec) all carry `f_order_status = 3` and are **not** counted by Orders (Beta) day totals either → Payments showing only 24 Dec is consistent with the backend for this outlet's test data, not part of this bug.
+
+### 9.4 Live expected result after the fix (QA baseline)
+- 7D: 24 Dec row Cash ₹420.00, UPI ₹100.00; all other days "—"; footer unchanged.
+- Excel "Daily Payment Breakdown": 24 Dec Cash 420, UPI 100; TOTAL row Cash 420, UPI 100.
+
+### 9.5 Side observation (not in scope, not registered)
+- On first open the Payments page showed dates 25-25 Dec while the **7D** button was highlighted; after tapping 7D the dates became 19-25 Dec. Preset highlight and dates do not agree on first load. Owner may register separately.
+
+**Impact Analysis result with live data: unchanged scope (1 file, ~5-10 lines). Bug confirmed live. Ready for Gate 3.**

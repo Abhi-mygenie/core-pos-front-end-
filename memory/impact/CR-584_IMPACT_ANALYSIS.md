@@ -150,3 +150,51 @@ When a product is sold under two menus the backend now returns **two rows with t
 | D-584-8 | Filter not remembered, like the other filters (recommended) |
 
 **Revised scope for Gate 3:** `insightsService.js` (`transformItemRows` + `foodFor`), `ItemSalesHybridMockup.jsx` (filter state/options/select/chip, Menu column in table, Menu column in export item sheets, composite id safeguard), 1 unit test. Estimated ~30-50 lines.
+
+---
+
+## 11. Live-data Impact Analysis (2026-12-25, preprod, outlet "TH", owner account; password not recorded)
+
+Evidence: `evidence/IA_LIVE_2026-12-25/` (6 `insights-items` ranges + Orders (Beta) 1-25 Dec), UI screenshot `ui/item_ledger_7d_two_a1_rows.png`.
+
+### 11.1 Live UI today (Item Ledger, 7D = 19-25 Dec)
+Filters shown: **All Stations / All Categories / All Types** (no Menu). Table columns: Item, Category, Station, Qty, … (no Menu).
+```
+SOLD · 4 ITEMS
+premium food   po  KDS  3  ₹300.00
+korean gimchi  po  KDS  1  ₹100.00
+a1             po  KDS  1  ₹100.00   ← kop menu   (food_id 248367)
+a1             po  KDS  1  ₹20.00    ← Premium menu (food_id 248368)
+PENDING BILLING · 11 ITEMS ...
+```
+**The two "a1" rows cannot be told apart on screen** — this is the user-visible problem CR-584 solves. Different food_ids → no duplicate React keys, separate highlight (section 10 confirmed in the UI).
+
+### 11.2 API check (HTTP 200 all ranges)
+| Range | rows | `product_count` | `food_for` values | missing `food_for` | duplicate `food_id` | same name in >1 menu |
+|---|---|---|---|---|---|---|
+| 25 Dec | 0 | 0 | — | 0 | none | none |
+| 24 Dec | 4 | 4 | Premium 2, kop 2 | 0 | none | a1 (kop, Premium) |
+| 18-25 Dec | 13 | 13 | Normal, Premium, kop | 0 | none | a1 |
+| 27 Oct-25 Dec | 27 | 27 | Normal 23, Premium 2, kop 2 | 0 | none | a1 |
+
+- `rows == product_count` on every range → one row per food_id; counts stay meaningful (D-584-5 confirmed).
+- Menu values seen: `Normal`, `Premium`, custom `kop` (lower-case as created). Expected dropdown order with `listMenus`: Normal, Premium, then kop.
+- Per-menu buckets are present on Normal rows (pending/cancelled/credit only) → filter must work across all buckets (sold, pending, credit, cancelled, comp), not only sold.
+
+### 11.3 Live expected result after the fix (QA baseline)
+| Menu filter | Range | Expected Sold rows |
+|---|---|---|
+| All Menus | 24 Dec | 4 rows, ₹520.00 (unchanged) |
+| Premium | 24 Dec | premium food 3 / ₹300, a1 1 / ₹20 → ₹320.00 |
+| kop | 24 Dec | korean gimchi 1 / ₹100, a1 1 / ₹100 → ₹200.00 |
+| Normal | 27 Oct-25 Dec | 0 sold; pending/cancelled/credit rows only |
+Sum over menus = ₹520.00 = Payments total for 24 Dec.
+
+### 11.4 Cross-report note for owner (no action, expected behaviour)
+Orders (Beta) 24 Dec by menu: Premium ₹200 (#000351, #000352) + **Multiple ₹320** (#000353). Item Ledger by menu: Premium ₹320 + kop ₹200. Both total ₹520, but **per-menu numbers differ** because Orders (Beta) puts a mixed order under "Multiple" while Item Ledger splits it per line. This is correct by design; Definitions text may mention it (Gate 3 to decide wording only if owner wants).
+
+### 11.5 Side findings from live data (not in scope, not registered)
+1. **Item Ledger shows ₹0 for pending, credit, cancelled and complimentary money.** `apiRows` (L271-280) hard-codes those revenues to 0 ("per-bucket breakdowns not available yet", CR-049), but the backend now sends them: 7D `total_pending_revenue` ₹10,020.62 (UI shows "PENDING ₹0.00 · 4029 qty"); 60 days `total_cancelled_revenue` ₹8,922 (UI "₹0.00 loss"), `total_credit_revenue` ₹3,508. Also makes "AVG ₹0.13" wrong. Same page as CR-584 → if registered, plan **after** CR-584 or merge by owner decision.
+2. **Veg Only filter** returns 0 rows live (confirmed; `isVeg: false` L268).
+
+**Impact Analysis result with live data: scope unchanged (2 files + 1 test, ~30-50 lines). Need confirmed live. Ready for Gate 3.**

@@ -43184,7 +43184,8 @@
       "gate": "GATE_2_IA_COMPLETE",
       "impact_analysis": "impact/BUG-768_IMPACT_ANALYSIS.md",
       "gate2_date": "2026-12-25",
-      "owner_decisions_pending": "NONE (recorded 2026-12-25)"
+      "owner_decisions_pending": "NONE (recorded 2026-12-25)",
+      "live_ia": "2026-12-25 evidence/IA_LIVE_2026-12-25/ - confirmed live, scope unchanged, ready for Gate 3"
     },
     {
       "sprint_key": "dec_sprint",
@@ -43217,7 +43218,8 @@
       "impact_analysis": "impact/CR-584_IMPACT_ANALYSIS.md",
       "gate2_date": "2026-12-25",
       "owner_decisions_pending": "NONE (recorded 2026-12-25)",
-      "conflict": "Future conflict with CR-578 on ItemSalesHybridMockup.jsx: CR-584 first"
+      "conflict": "Future conflict with CR-578 on ItemSalesHybridMockup.jsx: CR-584 first",
+      "live_ia": "2026-12-25 evidence/IA_LIVE_2026-12-25/ - confirmed live, scope unchanged, ready for Gate 3"
     },
     {
       "sprint_key": "dec_sprint",
