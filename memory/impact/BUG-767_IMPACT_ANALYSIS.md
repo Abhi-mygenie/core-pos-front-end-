@@ -134,3 +134,104 @@ The weight window and the cart line show **"+ 5% GST ≈ ₹X, total ≈ ₹Y"**
 ## 10. Handover
 
 Impact Analysis (Gate 2) written for BUG-767 alone. Code reality PARTIAL. Root cause verified; the owner's decision (price per Kg) is recorded. A small frontend change is needed (4 files, display and rounding, no tax math) to make Kg pricing correct for any weight and to explain the tax. **Decided 2026-12-20 (second round):** OD-767-01 HIGH; 03 fallback yes; 04 support team; 05 backend brief written; 07 Litre same; 08 prompt-OFF default 100 gm, configurable in Phase 2. **Still open:** OD-767-02 (tax hint; the owner's reply "no where" is read as "do not show" but is unconfirmed). **Added 2026-12-20:** Kg default 50 gm and the full small buttons (item 6); configurable tiles go to Phase 2 with a backend brief (B-767-3). **Open:** B-767-1 (backend must keep 3-decimal quantities; probe blocked by login 401), and OD-767-01 to 05. Next: owner answers section 9, then Gate 3 (Implementation Plan).
+
+---
+
+# v2 REDO (2026-12-25) — Backend fixed; frontend-only scope. **Supersedes sections 0b, 3b, 6 and 9 above where they conflict.**
+
+**Role:** PLANNING, stage = Impact Analysis (Gate 2) only. No plan, no code. Repo `xmas-26th-release` @ `92464e99`. Risk **HIGH** (OD-767-01). Evidence: `investigations/BUG-767_CR-582_CR-584_BACKEND_RECHECK_INVESTIGATION_2026_12_25.md`, `evidence/XMAS_26TH_PROBE_2026_12_25/`.
+
+## A. Header results (v2)
+
+| Check | Result |
+|---|---|
+| **Code Reality** | **PARTIAL.** Weight billing exists (CR-010). Backend part is DONE; **no BUG-767 frontend code exists** (grep `BUG-767` in `src/` = 0 hits). Every frontend defect in section 3 is still present at HEAD (re-verified, anchors in section C). |
+| **Original symptom (₹670 cart vs ₹704 Collect Bill)** | **Closed by backend, verified 2026-12-25 on preprod.** Order lines now store the rate with 6 decimals (`unit_price "666.670000"`, `"0.666667"`). Order #001505: cart ₹666.67 → Collect Bill ₹700 → Collect Payment grand total ₹700 → backend `order_amount` 700. Fix option 2 (backend) of section 0b was chosen and delivered. **Option 1 (use backend `food_amount` in `orderTransform.js`) is NOT needed.** |
+| **B-767-1 (3-decimal quantity)** | **ANSWERED by backend (owner relayed 2026-12-25): YES.** `order_details.quantity` is decimal(10,3); place/update order keep the cart quantity as sent; amount = round(rate × qty, 2); KOT/bill print keep 3 decimals ("125 gm"). Only a 4th decimal is rounded (0.1255 → 0.126). **No test order needed; frontend fix alone is enough.** (Backend statement, not probed by us.) OD-767-03 fallback (10 gm steps) is **no longer needed**. |
+| **Frontend rounding PROVEN (owner screenshots 2026-12-25)** | Modal for `test m` ₹666.67/Kg, 125 gm typed → preview ₹83.33 (right). After "Add to Cart" the cart shows **130 gm, ₹86.67** (0.13 Kg). The POS rounds before the order is placed: overcharge ₹3.34 on a 125 gm line. |
+| **Conflict pre-check** | Files in scope were last touched by BUG-744 / CR-527 / CR-482 / CR-493 (merged). Open items on the same files: **CR-071** (frozen, permission gates in CartPanel/CollectPaymentPanel, different lines), **CR-577** (reverse-gram mode, same weight window, **not planned**), **CR-582** (display rule on the same quantity labels; backend part done, POS display already follows it). No open edit conflict. Sequence: BUG-767 before CR-577; CR-582 reuses the label helper. |
+| **Hotspot files in scope (R5 traps)** | `OrderEntry.jsx` (1 edit, prompt-OFF default) and `CollectPaymentPanel.jsx` (1 edit, `formatQty`). 2 hotspots → regression checklist + 2 cross-flow tests. Not 3+, so no extra owner approval beyond Gate 4. |
+| **Risk** | **HIGH.** Quantity and price of a billed line; order entry; Collect Payment. |
+
+## B. What is wrong now (frontend, all code-confirmed at HEAD)
+
+| # | Where | Today | Effect | Needed |
+|---|---|---|---|---|
+| 1 | `WeightEntryModal.jsx` **L115** `handleConfirm` and **L129** Enter key: `parseFloat(weightBase.toFixed(2))` | Kg/L weight (gm/ml ÷ 1000) rounded to **2 decimals** | 125 gm → 0.13 Kg; 255 gm → 0.26 Kg; steps of 10 gm only. Preview shows the right price, the cart does not | 3 decimals (`toFixed(3)`) |
+| 2 | `WeightEntryModal.jsx` **L83-84** `updateWeight`, **L95** `handleInputChange`, **L128**: `Math.round(x*100)/100` on the **small unit** | Allows 2 decimals of gm (e.g. 125.55 gm) | In Kg/L families that becomes 0.12555 Kg → backend rounds the 4th decimal (0.126) while POS shows another amount | **Whole gm / ml only** for Kg and L items (OD-767-09). gm/ml items: whole numbers |
+| 3 | `WeightEntryModal.jsx` **L62** `formatWeightDisplay`: `toFixed(2)` | "1.255 Kg" shows as 1.26 Kg | wrong label in the modal | 3 decimals, trailing zeros trimmed |
+| 4 | `CartPanel.jsx` **L191, L375** (≥1 Kg label) `toFixed(2)`; **L190, L374** sub-1 Kg label `Math.round(qty*1000)` (exact, keep) | 1.255 Kg shows as 1.26 Kg | label | 3 decimals |
+| 5 | `CartPanel.jsx` stepper **L368-379** (NewItemRow) and **L1403-1408** (second stepper): step 0.05, `Math.round((qty ± step)*100)/100` | 0.125 + 0.05 = 0.175 → **0.18**; 0.125 − 0.05 = 0.075 → **0.08** | quantity jumps off the typed value after one tap | round to 3 decimals (`*1000)/1000`). Also keep the existing min guard (`qty > step`) |
+| 6 | `CollectPaymentPanel.jsx` **L205-206** `formatQty`: `toFixed(2)` | label for ≥1 Kg | label | 3 decimals |
+| 7 | `CancelFoodModal.jsx` **L12** step; **L24, L27** `Math.round(x*100)/100`; **L106, L132** `toFixed(2)` | cancel quantity of a 3-decimal line is rounded to 2 | cancelling 0.125 Kg can send 0.13 and the backend rejects or mis-cancels | 3 decimals |
+| 8 | `OrderEntry.jsx` **L833** prompt-OFF default `defaultWeight = (gm/ml) ? 100 : 1` | Kg/L items add **1 Kg / 1 L** | contradicts OD-767-08 (decided 2026-12-20: Kg item adds **100 gm**, L item **100 ml**) | Kg/L default `0.1` |
+| 9 | `WeightEntryModal.jsx` **L12, L14** `UNIT_FAMILIES.Kg/L.defaultSmall: 1000`; **L19-43** `PILLS.Kg / PILLS.L` (6 buttons, no 50 / 750) | Kg item opens at 1 Kg (screenshot) with 100, 250, 500 gm, 1, 2, 5 Kg | OD-767-06 / OD-767-07 not built | open at **50**; Kg: 50, 100, 250, 500, 750 gm, 1 Kg, 2 Kg, 5 Kg; L: same in ml / L |
+| 10 | Quantity sent to backend: `orderTransform.js` **L771** `quantity: item.qty` | Sends the float as is | After 3-decimal stepper maths a value like 0.17500000000000002 could be sent | Normalize to 3 decimals at the point of change (items 1, 5, 7) so the sent value is clean |
+
+**Line total maths (unchanged on purpose):** cart line = `itemUnitPrice × qty` (`CartPanel.jsx` L393-396, `OrderEntry.jsx` L940, L1050), shown with 2 decimals. Backend: `round(rate × qty, 2)`. Worked example (Kg rate 666.67, GST 5% exclusive): 0.125 Kg → 83.33375 → **₹83.33**, GST 4.17 (per-item rounding, BUG-684), bill **₹87.50**. Plan must check the POS value equals the backend value for a spread of weights (section E).
+
+## C. Files
+
+| File | Lines | Change | Hotspot? |
+|---|---|---|---|
+| `components/order-entry/WeightEntryModal.jsx` | L12, L14, L19-43, L62, L83-84, L95, L115, L128-129 | defaults, pill lists, whole-number input, 3-decimal output and label | no |
+| `components/order-entry/CartPanel.jsx` | L191, L375, L368-379, L1403-1408 | labels, stepper rounding | large shared file (BUG-744, CR-527, CR-071) |
+| `components/order-entry/CollectPaymentPanel.jsx` | L205-206 | `formatQty` label only | **R5 trap file** |
+| `components/order-entry/CancelFoodModal.jsx` | L24, L27, L106, L132 | rounding + labels | no |
+| `components/order-entry/OrderEntry.jsx` | L833 | prompt-OFF default 0.1 for Kg/L | **R5 trap file** |
+| `__tests__/components/WeightEntryModal.bug648.test.jsx` | existing | keep BUG-648 select-on-focus; add cases (section E) | — |
+
+**WILL NOT touch:** tax maths (`CartPanel` taxTotals, `OrderEntry` localTax), `orderTransform.js`, `roundOffUtils.js`, product form, backend, `SplitRoomItemsModal.jsx` (reads weighted items only for totals; re-test only), CR-577 reverse-gram mode.
+Estimated size: ~40-60 lines in 5 files + tests. Blast radius MEDIUM-HIGH (shared billing screens).
+
+## D. Downstream consumers
+
+| Consumer | Effect |
+|---|---|
+| Place order / update order | Receives 3-decimal quantity (backend stores exactly). Amounts equal POS if rounding rule matches (section E). |
+| Collect Payment / bill summary | Label and line from the same qty; tax per item (BUG-684) unchanged. |
+| Placed-order reload (`orderTransform.fromAPI` L127) | `qty: detail.quantity` already numeric; 0.125 comes back as 0.125. No change. |
+| KOT / bill print | Backend prints 3 decimals ("125 gm"); verified by backend, **owner printer smoke needed**. |
+| Reports (Item Sales, Orders Beta) | Quantities for Kg items become 3-decimal (0.125). **Finding:** Item Sales (`ItemSalesLedgerMockup.jsx` L358) prints the parsed number as is (0.125 shows 0.125), but its **Excel/PDF export formats `Qty Sold` as `integer`** (L303), so a Kg item sold at 0.125 would export as 0 / 1. Not caused or fixed by BUG-767; flagged for CR-584 Gate 3 (owner to decide) and QA. Orders Beta row quantity `row.quantity` (L825) prints the raw value. |
+| Other flows with weighted lines (transfer, merge, split room items) | Only display/total reads; regression only. |
+| Existing cart rows from before the fix | Re-typed weights only; old carts reload from backend. |
+
+## E. Verification the plan must include
+
+1. Kg item 666.67 / 5% GST exclusive, cart → Collect Bill → backend `order_amount`: **125 gm = 87.50** (line 83.33, GST 4.17), 255 gm = 178.50, 1.255 Kg label reads "1.255 Kg" and bills 836.67+GST, 1 gm accepted, 100 gm 70, 250 gm 175, 500 gm 350, 1 Kg 700. Compare POS against backend echo for each.
+2. Type 125 gm → "Add to Cart" → cart shows **125 gm** (not 130 gm). Place order → reload → still 125 gm.
+3. Stepper: 125 gm "+" → 175 gm; "−" → 75 gm; further "−" blocked at the minimum. No jump to 180 / 80 gm.
+4. Cancel a weighted line by quantity (0.125 and 1.255 Kg): cancel quantity and label correct; backend accepts.
+5. Input box: typing 125.5 gm on a Kg item is refused or rounded to whole gm (OD-767-09); no 4-decimal quantity is ever sent.
+6. Pills: Kg item opens at 50 gm with the 8 buttons, active button follows the typed value; L item same in ml / L; gm / ml items unchanged (open at 100, 6 buttons). BUG-648 select-on-focus test passes.
+7. Prompt-OFF setting: Kg item adds 100 gm; L item 100 ml; gm/ml items 100 (unchanged).
+8. Non-weight items, weight items without tax, gm/ml items, Inclusive legacy items: no change. BUG-684 per-item tax rounding, BUG-647/683 GST/VAT toggles, CR-482 keyboard mode.
+9. Cross-flow (2 hotspots): place weighted order → add second item → Collect Bill → settle → open in report.
+10. Print (owner, real printer): 125 gm KOT and bill.
+11. Reports: quantity for a 0.125 Kg line is not shown as 0.13 on the Item Sales / Orders Beta screens.
+
+## F. Risks
+
+| # | Risk | Mitigation |
+|---|---|---|
+| R1 | POS float line total (83.33375) vs backend round(…,2) differ by a paisa at .005 boundaries | Plan: round the line total once with the same rule (half-up on 2 decimals) where the POS builds it; test a weight spread against backend |
+| R2 | A 4-decimal quantity reaches the backend (typed 125.5 gm on a Kg item) | OD-767-09 whole gm/ml; normalize to 3 decimals before sending |
+| R3 | Shared big files (`CartPanel`, `CollectPaymentPanel`, `OrderEntry`) | edits limited to the lines above; re-run existing tests; hotspot regression |
+| R4 | Round-off rule amplifies a paisa (section 3b, CR-170) | not changed; test spread |
+| R5 | Old orders with 2-decimal rates (#001487, #001488) | unchanged; display only |
+
+## G. Owner questions (v2)
+
+| ID | Question | Recommendation |
+|---|---|---|
+| **OD-767-02** (still open) | Tax hint ("+5% GST ≈ ₹X") in the weight window and cart line? Your 2026-12-20 reply "no where" is read as **do not show**, unconfirmed. With the backend fix the cart ₹666.67 vs Collect Bill ₹700 gap is just tax, as for any item | **Do not build** (keep scope small), unless you say otherwise |
+| **OD-767-09** (new) | Kg / L items accept whole gm / ml only (no 125.5 gm)? | **Yes** (3 decimals of Kg = whole grams exactly) |
+| **OD-767-10** (new) | Fix the quantity label so 1.255 Kg is shown in full in the cart, Collect Payment and cancel window (3 decimals, trailing zeros trimmed: "1.25 Kg", "1.255 Kg")? | Yes |
+| OD-767-03 | 10 gm fallback | **Withdrawn** (backend keeps 3 decimals) |
+| OD-767-05 / B-767-1 | Backend question | **Closed** (answered YES) |
+
+Still decided and unchanged: OD-767-01 HIGH; 04 support team re-prices items; 06 Kg opens at 50 gm with 8 buttons; 07 Litre same in ml/L; 08 prompt-OFF default 100 gm/ml. B-767-2 (more than 6 decimals) not needed; B-767-3 (configurable quick-select tiles, Phase 2) stays a later backend brief.
+
+## H. Handover (v2)
+
+"Impact Analysis v2 complete for BUG-767. Code reality: PARTIAL (backend fixed and verified; all frontend defects still present). Backend B1 answered YES. Scope: 5 files, ~40-60 lines, 2 R5 hotspots (OrderEntry, CollectPaymentPanel), risk HIGH. Open owner questions: OD-767-02 (tax hint, recommend no), OD-767-09 (whole gm only, recommend yes), OD-767-10 (label decimals). Next: owner answers, then Gate 3 (Implementation Plan). Stay in Gate 2."
