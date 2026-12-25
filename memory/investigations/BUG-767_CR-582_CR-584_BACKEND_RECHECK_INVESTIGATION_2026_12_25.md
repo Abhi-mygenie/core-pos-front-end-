@@ -46,7 +46,8 @@ Code: `PILLS.Kg` and `UNIT_FAMILIES.Kg.defaultSmall: 1000` in `WeightEntryModal.
 ## 4. CR-584
 
 - **Confirmed:** every row has `food_for` (string) and `food_id` (number); no blanks. Row keys: `addon_price, category_name, complementary_price, complementary_status, discount, food_for, food_id, food_item, gst, item_price, net_sales, service_charge, station_name, total_quantity, total_sales, variation_price, vat`.
-- **Not testable here:** this outlet only has the Normal menu (284/284 rows Normal), so "same dish in two menus stays two rows" is **not proven**. Re-run on the earlier test outlet (TH, 24 Dec: a1 kop ₹100 + a1 Premium ₹20; expect 4 rows) with its login, which I do not have.
+- **Two-menu case PROVEN (second probe, outlet 69 "The Goan Kitchen", owner-supplied login, read-only, evidence `evidence/CR-584_PROBE2_2026_12_25/`):** 24 Dec returns exactly the 4 expected rows: `premium food` Premium 3 / ₹300 (id 248359), `a1` kop 1 / ₹100 (id 248367), `korean gimchi` kop 1 / ₹100 (id 248360), `a1` Premium 1 / ₹20 (id 248368). Root `total_sales` 520.00 = sum of rows. Same result for 1 Dec-25 Dec and 1 Jan-25 Dec ranges. The two `a1` rows have **different `food_id`** (one product per menu), so they are not merged. Custom menu name `kop` arrives lowercase (CR-576 F1 rule: show as created).
+- On the first outlet (Mantri) all 284 rows were Normal, so the two-menu check was only possible on outlet 69.
 - **New for the refreshed IA (important):** the same `food_id` appears in several rows. 31 ids repeat. The grouping key is food + menu + complementary flag + station (examples: id 138161 one row paid ₹23,270 + one complimentary row ₹0; id 138153 one KDS row + one BAR row). So:
   - "Unique Items" (decision D-584: counts 2 for a dish in two menus) must count distinct `food_id` + menu, **not rows**.
   - Complimentary rows (25 of 284) show ₹0 and would be a separate Menu row too.
