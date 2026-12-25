@@ -43198,7 +43198,7 @@
       "source": "OWNER-REPORTED 2026-12-24",
       "id": "CR-584",
       "type": "CR",
-      "title": "Item Ledger: Menu filter + Menu column (table and downloads) + two-menu row identity fix (food_id + food_for)",
+      "title": "Item Sales report (/reports-module/item-sales): add Menu (column + by-menu view/filter, downloads). Item Ledger (/reports-module/items) NOT changed (owner 2026-12-25)",
       "priority": "P1",
       "severity": "P1",
       "code_reality": "NONE for filter/column. Row identity problem CONFIRMED in code: transformItemRows drops food_for; row id = food_id only (ItemSalesHybridMockup.jsx L236/L263, keys L1851, selected L1855, drift L305, sets L318/L334). Backend food_for delivered (one row per product+menu) and verified 2026-12-24 | 2026-12-25 probe: same dish in two menus has different food_id (a1: 248367 kop, 248368 Premium; order #000353) -> no duplicate food_id; composite id kept as safeguard",
@@ -43213,13 +43213,18 @@
       "evidence": "evidence/CR-584/item_ledger_owner_2026-12-24.png",
       "blocked_on": "NONE (backend delivered). Test gap: no product sold under two menus on preprod",
       "notes": "IN RELEASE. Owner: filter AND column; two-menu row fix is inside this CR. Open points for Planning in the intake doc (audit tab, column position, persistence).",
-      "status": "GATE_2_IA_COMPLETE",
-      "gate": "GATE_2_IA_COMPLETE",
-      "impact_analysis": "impact/CR-584_IMPACT_ANALYSIS.md",
+      "status": "GATE_2_IA_COMPLETE_BACKEND_BLOCKED",
+      "gate": "GATE_2_IA_COMPLETE_BACKEND_BLOCKED",
+      "impact_analysis": "impact/CR-584_IMPACT_ANALYSIS.md (v2, 2026-12-25; v1 on ItemSalesHybridMockup superseded)",
       "gate2_date": "2026-12-25",
-      "owner_decisions_pending": "NONE (recorded 2026-12-25)",
-      "conflict": "Future conflict with CR-578 on ItemSalesHybridMockup.jsx: CR-584 first",
-      "live_ia": "2026-12-25 evidence/IA_LIVE_2026-12-25/ - confirmed live, scope unchanged, ready for Gate 3"
+      "owner_decisions_pending": "NONE (recorded 2026-12-25: A backend, By Menu tab + column, column shown for all once, Unique Items counts per menu)",
+      "conflict": "Sequential with CR-136 (Gate 6 pending), BUG-704, CR-138, CR-578 on ItemSalesLedgerMockup.jsx/topFoodSalesService.js: CR-584 first",
+      "live_ia": "2026-12-25 evidence/CR-584/item_sales_probe_2026-12-25/: top-food sales-report has no food_for/food_id, merges a1 kop+Premium into one row",
+      "target_files": [
+        "frontend/src/pages/reports-module/ItemSalesLedgerMockup.jsx",
+        "frontend/src/api/services/topFoodSalesService.js"
+      ],
+      "backend_brief": "backend_briefs/BACKEND_BRIEF_CR-584_TOP_FOOD_SALES_MENU_2026-12-25.md (READY TO SEND)"
     },
     {
       "sprint_key": "dec_sprint",
