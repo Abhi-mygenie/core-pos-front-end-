@@ -1,3 +1,6 @@
+**Last Updated:** 2026-12-26 — **SESSION CLOSE (no code changed): Gate 3 batch handover written.** `handover/SESSION_HANDOVER_2026_12_26_GATE3_BATCH.md` + attachment pack `handover/SESSION_2026_12_26_ATTACHMENTS/` (backend-reply digest, every investigation report, all Gate 2/3 docs, read-only probe evidence). Gate 4 queue: **CR-584, CR-585 (rev 2), CR-586** — plans ready, awaiting owner GO (CR-584 also needs PD-584-1 + OD-584-J). Next unblocked planning work: **BUG-768 Gate 3**, then **BUG-767 Gate 3** (owner-narrowed scope). Pushed to `xmas-26th-release` and snapshot branch `20261226-153027`.
+
+
 **Last Updated:** 2026-12-26 — **PLANNING Gate 3 (no code): CR-584 plan READY, awaiting Gate 4 GO.** Item Sales gets a Menu column (after Station), a By Menu tab, menu badges inside By Category/By Station, a By Menu export sheet and a one-time Menu-column add that does not reset saved columns. 15 edits in 3 source files + 2 test files; 19 checks (11 automated, 8 manual, all read-only on outlets 69 and Mantri). Open asks: **PD-584-1** (5 additive lines in shared `reportExporter.js` for 3-decimal Qty, OD-584-H) and **OD-584-J** (production backend live before release). Doc: `plans/CR-584_IMPLEMENTATION_PLAN.md`. Gate 4 queue now: CR-584, CR-585, CR-586.
 
 

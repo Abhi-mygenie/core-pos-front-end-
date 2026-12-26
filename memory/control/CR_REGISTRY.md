@@ -1480,3 +1480,12 @@ Full handover: `memory/handover/SESSION_HANDOVER_2026_12_21_FULL.md` (attachment
 | 2026-12-26 PLANNING Gate 3 | **CR-584** GATE_3 plan ready (`plans/CR-584_IMPLEMENTATION_PLAN.md`): Menu column (after Station, 14 cols) + By Menu tab + menu badges in Category/Station groups + By Menu export sheet + one-time column add via new flag key `cr584.menuColAdded.v1`. 15 edits in 3 source files (~70-90 lines) + 2 test files, 19 checks (11 auto, 8 manual read-only). New ask **PD-584-1**: 5 additive lines in shared `reportExporter.js` for a 3-decimal `qty3` Qty format (OD-584-H). Release dependency OD-584-J (production backend). Awaiting Gate 4 GO. No code changed. | | | |
 
 
+### 2026-12-26 Session close — Gate 3 batch (handover `handover/SESSION_HANDOVER_2026_12_26_GATE3_BATCH.md`, attachments `handover/SESSION_2026_12_26_ATTACHMENTS/`)
+- **No application code changed.** Only `memory/**`. Roles used: INTAKE → PLANNING Gate 2 → PLANNING Gate 3.
+- Gate status now: **CR-584 GATE_3_PLAN_READY** · **CR-585 GATE_3_PLAN_READY (rev 2)** · **CR-586 GATE_3_PLAN_READY** — all three awaiting owner Gate 4 GO. BUG-768 GATE_2_IA_COMPLETE (next: Gate 3, not blocked). BUG-767 GATE_2_IA_COMPLETE, owner-narrowed scope (stop 125→130 gm + Kg/L quick-pick parity only). CR-582 GATE_1_INTAKE (backend F-582-1/F-582-2). CR-576 awaiting Gate 6 owner smoke. CR-583 PARKED. BUG-769/770 Gate 1, not in release.
+- Open owner asks: **PD-584-1** (5 additive lines in shared `reportExporter.js` for 3-decimal `qty3` Qty export) · **OD-584-J** (confirm backend live on production) · Gate 4 GO for CR-584/585/586. Backend QA questions B-585-3..6 open.
+- Backend replies for every item consolidated in `handover/SESSION_2026_12_26_ATTACHMENTS/BACKEND_REPLIES_DIGEST_2026_12_26.md`; all investigation reports, impact analyses, plans, intakes and read-only probe evidence copied into the same folder.
+- Branches pushed: `xmas-26th-release` (this handover) and snapshot `20261226-153027`.
+- Carried-forward hygiene: `frontend/public/BACKEND_BRIEF_*` is public and ships with builds → remove before production release.
+
+
