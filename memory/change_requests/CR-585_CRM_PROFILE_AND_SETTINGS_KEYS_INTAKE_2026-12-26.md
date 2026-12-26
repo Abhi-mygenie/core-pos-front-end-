@@ -94,3 +94,15 @@ Intake complete: CR-585 · Classification: CR, Severity P2 (proposed), Risk HIGH
 **Effect on risk and scope:** no R5 hotspot, no change to existing screens' behaviour; blast radius MEDIUM (new panel + service + transform, one new Settings tile, 3 toggles + `restaurantSettingsTransform.js` mapping). Risk stays HIGH only because of owner-only permissions, legal/tax identity data and the shared settings payload (see B-585-1). Part B is cleanly separable.
 
 **Still open (owner):** (3) owner-only tile gating for non-owner roles (recommend: hidden); (4) in the xmas release or follow-up; (5) one CR or split Part B; (6) review defaults SQL, CRM disabled for `invalid` / `sql_only` (recommend yes). **Backend:** B-585-1 (omitted keys on `update-settings`), B-585-2 (auto_hk default). Status: GATE_1_INTAKE (no gate advanced). No code changed.
+
+## 9. OWNER DECISIONS ROUND 2 (2026-12-26) — scope split
+
+| # | Question | Owner answer | Effect |
+|---|---|---|---|
+| 3 | CRM tile for non-owners | **Visible to everyone for now** | Tile shows for all roles. Backend returns 403 "Restaurant owner access is required." for non-owners, so the page must show a clear "Owner access required" message instead of an error. To be tightened later |
+| 5 | Split the 3 toggles | **Yes, own CR (cleaner)** | Part B moved to **CR-586** (`change_requests/CR-586_SETTINGS_KEYS_TOGGLES_INTAKE_2026-12-26.md`). **CR-585 = Part A only (CRM profile page).** |
+| B-585-2 | Why `auto_hk_on_rm_checkout` is `false` on both outlets although the default is `true` | **Changed manually** | Closed: not a backend defect |
+| B-585-1 | Do omitted settings stay unchanged on `update-settings`? | **Backend: YES** (brief v2: "POST update-settings is a partial update; omitted keys, or an omitted whole `basic` / `advanced` object, stay unchanged; sending `false`/`"No"`/`0` saves") | Closed: existing POS saves that do not send the 3 keys do NOT wipe them. Also confirmed: PUT crm-profile omitted fields unchanged; apply decisions not listed keep SQL |
+| 4 | Release timing / 6 review defaults | answered in chat (explanation); owner decision pending | see CR_REGISTRY / chat; Gate 1 stays |
+
+CR-585 remains GATE_1_INTAKE. No code changed.

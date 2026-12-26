@@ -1,3 +1,5 @@
+**Last Updated:** 2026-12-26 — **CR-585 split:** CR-585 = CRM profile page only; **CR-586 registered** = 3 settings toggles (own CR, owner). Tile visible to everyone for now. Backend answers: update-settings is a partial update (omitted keys unchanged); auto_hk false = changed manually. Both Gate 1; owner to decide release timing and review-screen defaults. No code changed.
+
 **Last Updated:** 2026-12-26 — **CR-585 owner decisions:** CRM profile = separate page (existing Restaurant Info/Tax&GST unchanged); scope is ADDITIVE ONLY (3 keys are plain settings toggles, no existing flow changes; goal = centralized settings). Still Gate 1; open: owner gating, release, split, backend B-585-1/2. No code changed.
 
 **Last Updated:** 2026-12-26 — **INTAKE: CR-585 registered (GATE_1_INTAKE)** — owner CRM profile page (SQL master, import review) + 3 new settings keys. Backend ready on preprod (read-only probes OK, outlets 69/675). Needs owner decisions + backend B-585-1 (does update-settings keep omitted keys). No code changed. Intake: `change_requests/CR-585_CRM_PROFILE_AND_SETTINGS_KEYS_INTAKE_2026-12-26.md`; evidence `evidence/CR-585/`.
