@@ -38,7 +38,7 @@ export default function CrmProfileView() {
   const [busy, setBusy] = useState(false);
   const fetchedOnce = useRef(false);
   const alive = useRef(true);
-  useEffect(() => () => { alive.current = false; }, []);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const set = (v) => alive.current && setView(v);
 
   const load = useCallback(async () => {
@@ -54,7 +54,7 @@ export default function CrmProfileView() {
     try {
       const draftRes = await getImportDraft();
       if (draftRes === null) {
-        if (fetchedOnce.current) { set({ phase: "idle" }); return; }
+        if (fetchedOnce.current || !alive.current) { set({ phase: "idle" }); return; }
         fetchedOnce.current = true;
         await handleFetchResult(await fetchImportDraft(false));
         return;
@@ -66,8 +66,8 @@ export default function CrmProfileView() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleFetchResult = async (fr) => {
-    if (fr?.result === "auto_applied") { await load(); return; }
-    set({ phase: "review", draft: fr?.draft });
+    if (fr?.draft?.status === "pending_review") { set({ phase: "review", draft: fr.draft }); return; }
+    await load();
   };
 
   useEffect(() => { load(); }, [load]);

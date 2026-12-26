@@ -54,6 +54,21 @@ describe('CR-585 CrmProfileView', () => {
     expect(screen.getByTestId('crm-separate-screens-note')).toHaveTextContent('Restaurant Info and Tax & GST screens are separate');
   });
 
+  test('T12b StrictMode double mount still reaches editor (R-BUG-001)', async () => {
+    svc.getCrmProfile.mockResolvedValue(managed);
+    render(<React.StrictMode><CrmProfileView /></React.StrictMode>);
+    expect(await screen.findByTestId('crm-editor')).toBeInTheDocument();
+  });
+
+  test('T14d fetch result without a pending draft reloads instead of an empty review (R-BUG-018)', async () => {
+    svc.getCrmProfile.mockResolvedValue(unmanaged);
+    svc.getImportDraft.mockResolvedValue(null);
+    svc.fetchImportDraft.mockResolvedValue({ result: 'nothing_to_import' });
+    render(<CrmProfileView />);
+    expect(await screen.findByTestId('crm-idle')).toBeInTheDocument();
+    expect(svc.fetchImportDraft).toHaveBeenCalledTimes(1);
+  });
+
   test('T13 pos_managed false + pending draft -> review with 5 rows', async () => {
     svc.getCrmProfile.mockResolvedValue(unmanaged);
     svc.getImportDraft.mockResolvedValue(pending);

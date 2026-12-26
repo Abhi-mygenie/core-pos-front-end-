@@ -2712,3 +2712,4 @@ NOT touched: `orderService.js`/`confirmOrder` · `toAPI.updateOrderStatus` · `p
 | `frontend/src/utils/reportExporter.js` | additive `qty3` format only | IMPLEMENTATION | CR-584 | 2026-12-26 |
 | `frontend/src/__tests__/api/services/topFoodSalesService.test.js` | +2 tests | IMPLEMENTATION | CR-584 | 2026-12-26 |
 | `frontend/src/__tests__/pages/itemSalesMenu.cr584.test.js` | NEW | IMPLEMENTATION | CR-584 | 2026-12-26 |
+- CR-585 (2026-12-26): `api/constants.js` (CRM_PROFILE line), NEW `api/services/crmProfileService.js`, NEW `api/transforms/crmProfileTransform.js`, NEW `components/panels/settings/CrmProfileView.jsx`, `CrmImportReview.jsx`, `CrmProfileEditor.jsx`, `components/panels/SettingsPanel.jsx` (import, tile, view map), 3 test files `*.cr585.test.*`.

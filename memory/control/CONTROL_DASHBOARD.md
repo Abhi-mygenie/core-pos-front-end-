@@ -1,3 +1,5 @@
+**Last Updated:** 2026-12-26 — **CR-585 IMPLEMENTED (GATE_5A)**: CRM Profile tile + review/editor/sync, 26/26 jest, testing-agent fixes R-BUG-001/018/025. Pending preprod M1, M3-M9 on 69 + Mantri 675, backend B-585-3..6.
+
 **Last Updated:** 2026-12-26 — **IMPLEMENTATION: CR-584 done (GATE_5A).** Item Sales has Menu column, By Menu tab, menu badges, By Menu export sheet. Verified with mocked data; live preprod checks + OD-584-J pending. `handover/QA_HANDOVER_2026_12_26_CR584.md`.
 
 **Last Updated:** 2026-12-26 — **IMPLEMENTATION: BUG-767 code done (GATE_5A).** 125 gm stays 125 gm; Kg/L quick picks match gm/ml. Jest 23/23; browser checks M1-M5 pending (owner login). `handover/QA_HANDOVER_2026_12_26_BUG767.md`.

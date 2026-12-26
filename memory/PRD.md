@@ -77,3 +77,8 @@ Payments Daily Payment Breakdown shows per-method amounts (`paymentsDaily.js`, `
 
 ## 2026-12-26: CR-584 IMPLEMENTED (Gate 5A)
 Item Sales: Menu column, By Menu tab, menu badges, By Menu export sheet, 3-decimal Qty (`qty3`). Jest pass; browser verified with MOCKED data (`test_reports/iteration_2.json`). Pending: live preprod checks, OD-584-J (backend on production).
+
+## 2026-12-26 — CR-585 IMPLEMENTED (GATE_5A)
+- CRM Profile tile in Settings: decides editor vs import review from `pos_managed`; review defaults to POS, CRM picks per field, "Use CRM for all blank fields", confirm dialog with counts; editor saves only changed fields, shows sync status + Retry.
+- 26/26 jest. Pending: preprod manual checks M1, M3-M9 (outlets 69 + Mantri 675 only), backend B-585-3..6, production backend live.
+- Open review findings for owner: unsaved-changes warning, Apply with no differences, kept-POS count in dialog, tile not kept on reload.

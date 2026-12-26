@@ -43044,7 +43044,10 @@
       "title": "Order Entry (frontend, pre-order): weighted item entered as ₹700 incl. shows ₹0.67/gm → 1000gm line ₹670.00 but Collect Bill shows ₹704 — cart total diverges from intended inclusive price before any order is placed",
       "status": "IMPLEMENTED 2026-12-26 — jest 23/23 (component level, test_reports/iteration_1.json); browser checks M1-M5 pending (preprod login needed)",
       "gate": "GATE_5A_IMPLEMENTED",
-      "files_changed": ["frontend/src/components/order-entry/WeightEntryModal.jsx", "frontend/src/__tests__/components/WeightEntryModal.bug767.test.jsx"],
+      "files_changed": [
+        "frontend/src/components/order-entry/WeightEntryModal.jsx",
+        "frontend/src/__tests__/components/WeightEntryModal.bug767.test.jsx"
+      ],
       "implemented_date": "2026-12-26",
       "priority": "P1",
       "severity": "P1",
@@ -43186,7 +43189,11 @@
       "notes": "IN RELEASE (dec_sprint release set with CR-576, CR-582, BUG-767, CR-584). Investigation: investigations/PAYMENTS_DAILY_BREAKDOWN_INVESTIGATION_2026_12_24.md. Backend reply: backend_replies/REPORTS_BRIEF_REPLY_2026-12-24.md | 2026-12-26 PLANNING Gate 3: plans/BUG-768_IMPLEMENTATION_PLAN.md. Implements D-768-1..4 (amount only, keep zero days, trend sheet untouched, one method list for header/body/export/footer with Rs.0 methods hidden). Files: PaymentsMockup.jsx (import + daily mapping + methodColumns + 4 allMethodNames->methodColumns swaps), NEW pages/reports-module/paymentsDaily.js (pure helper, testable), NEW __tests__/pages/reports-module/paymentsDaily.bug768.test.js. No code written. Awaiting Gate 4 GO.",
       "status": "IMPLEMENTED 2026-12-26 — unit tests 8/8, webpack compiles; browser checks M1-M6 pending (preprod login needed)",
       "gate": "GATE_5A_IMPLEMENTED",
-      "files_changed": ["frontend/src/pages/reports-module/PaymentsMockup.jsx", "frontend/src/pages/reports-module/paymentsDaily.js", "frontend/src/__tests__/pages/reports-module/paymentsDaily.bug768.test.js"],
+      "files_changed": [
+        "frontend/src/pages/reports-module/PaymentsMockup.jsx",
+        "frontend/src/pages/reports-module/paymentsDaily.js",
+        "frontend/src/__tests__/pages/reports-module/paymentsDaily.bug768.test.js"
+      ],
       "implemented_date": "2026-12-26",
       "impact_analysis": "impact/BUG-768_IMPACT_ANALYSIS.md",
       "gate2_date": "2026-12-25",
@@ -43223,7 +43230,13 @@
       "notes": "IN RELEASE. Owner: filter AND column; two-menu row fix is inside this CR. Open points for Planning in the intake doc (audit tab, column position, persistence). | 2026-12-25 PLANNING Gate 2 v3: impact/CR-584_IMPACT_ANALYSIS.md section \"v3 REFRESH\". Verified read-only: outlet 69 24 Dec = 4 rows (a1 kop 100 / a1 Premium 20 separate, ids 248367/248368), total 520.00; outlet 675 284 rows all Normal. Grouping is food+menu+complimentary+station; foodMenu.js needs food_for alias (parsed rows are camelCase); export Qty Sold is integer-formatted (OD-584-H). Scope unchanged: topFoodSalesService.js + ItemSalesLedgerMockup.jsx + tests. No code changed. | 2026-12-25 OWNER: OD-584-H (export decimals) YES, OD-584-I (leave mixed units) YES, OD-584-J (confirm production backend) YES. Scope adds export Qty Sold decimals (L303).",
       "status": "IMPLEMENTED 2026-12-26 — jest pass; browser verified with mocked data (test_reports/iteration_2.json); live preprod checks and OD-584-J pending",
       "gate": "GATE_5A_IMPLEMENTED",
-      "files_changed": ["frontend/src/api/services/topFoodSalesService.js", "frontend/src/pages/reports-module/ItemSalesLedgerMockup.jsx", "frontend/src/utils/reportExporter.js", "frontend/src/__tests__/api/services/topFoodSalesService.test.js", "frontend/src/__tests__/pages/itemSalesMenu.cr584.test.js"],
+      "files_changed": [
+        "frontend/src/api/services/topFoodSalesService.js",
+        "frontend/src/pages/reports-module/ItemSalesLedgerMockup.jsx",
+        "frontend/src/utils/reportExporter.js",
+        "frontend/src/__tests__/api/services/topFoodSalesService.test.js",
+        "frontend/src/__tests__/pages/itemSalesMenu.cr584.test.js"
+      ],
       "implemented_date": "2026-12-26",
       "impact_analysis": "impact/CR-584_IMPACT_ANALYSIS.md (v2, 2026-12-25; v1 on ItemSalesHybridMockup superseded)",
       "gate2_date": "2026-12-25",
@@ -43302,7 +43315,7 @@
       "title": "CRM profile (owner only): import review / edit page with SQL as master (Part A only; the 3 settings toggles moved to CR-586)",
       "priority": "P2",
       "severity": "P2",
-      "status": "GATE_3_PLAN_READY 2026-12-26 — awaiting Gate 4 GO. 7 edits: constants 1 line, SettingsPanel 3 small, 5 new source files + 3 test files (~600-750 lines); 29 checks (20 auto, 9 manual); backend questions B-585-3..6 raised",
+      "status": "GATE_5A_IMPLEMENTED 2026-12-26 — CRM Profile tile + page (review/editor/sync). 26/26 jest. Pending: preprod manual M1, M3-M9 (writes on 69 + Mantri 675 only, log every write), backend B-585-3..6, production backend live (R11).",
       "gate": "GATE_3",
       "code_reality": "NONE for CRM profile (0 hits); PARTIAL for keys (auto_hk_on_rm_checkout read from room status, CR-385; the other two 0 hits)",
       "duplicate_check": "RELATED to CR-483, CR-489, CR-493 (settings keys), CR-385 (auto_hk), CR-527a (CRM calls); not a duplicate",
@@ -43319,9 +43332,21 @@
       "intake_doc": "change_requests/CR-585_CRM_PROFILE_AND_SETTINGS_KEYS_INTAKE_2026-12-26.md",
       "evidence": "evidence/CR-585/ (6 read-only GET probes, preprod, outlets 69 and 675, 2026-12-26)",
       "source": "OWNER-REPORTED 2026-12-26 (backend brief pasted by owner)",
-      "notes": "Part A: owner-only crm-profile GET/PUT/sync/import-draft (get, apply, fetch, delete). Part B: 3 settings keys in settings-list/update-settings data.basic. Backend ready on preprod (probes 200 on both outlets). Keys present on both outlets; auto_hk_on_rm_checkout returns false (brief says default true). Open owner decisions: two places edit GSTIN/FSSAI/address (CRM profile vs Restaurant Info/Tax&GST); what the 2 behaviour keys do in POS; owner-role gating; release inclusion; split Part B. No code changed. | 2026-12-26 OWNER DECISIONS: (1) CRM profile is a SEPARATE page, existing Restaurant Info / Tax&GST untouched. (2) ADDITIVE ONLY: no change to any existing flow; the 3 keys are settings toggles that \"just sit\"; purpose = centralized settings (CRM). Still open: owner-role gating, release inclusion, split Part B, review defaults; backend B-585-1/B-585-2. | 2026-12-26 ROUND 2: tile visible to everyone for now (403 for non-owner must show a friendly message); Part B split to CR-586; B-585-1 closed (update-settings is a partial update, omitted keys unchanged); B-585-2 closed (auto_hk changed manually). Still GATE_1_INTAKE. | 2026-12-26 Gate 2: code reality NONE; endpoints are POS backend (not customer CRM client); defaults A (SQL), tile for everyone, separate page; live findings: 17 CRM-only fields on outlet 69, invalid GSTIN on 675, PUT cannot clear fields. | 2026-12-26 OD-585-7 answered: write tests on Mantri (675), testing outlet only. | 2026-12-26 OWNER: OD-585-2 yes (confirm dialog), -3 yes (blank = unchanged hint), -4 yes (button only sets crm on crm_only), -5 yes (separate-screens note), -6 NOW (xmas release), -7 both 69 and Mantri 675.",
+      "notes": "Part A: owner-only crm-profile GET/PUT/sync/import-draft (get, apply, fetch, delete). Part B: 3 settings keys in settings-list/update-settings data.basic. Backend ready on preprod (probes 200 on both outlets). Keys present on both outlets; auto_hk_on_rm_checkout returns false (brief says default true). Open owner decisions: two places edit GSTIN/FSSAI/address (CRM profile vs Restaurant Info/Tax&GST); what the 2 behaviour keys do in POS; owner-role gating; release inclusion; split Part B. No code changed. | 2026-12-26 OWNER DECISIONS: (1) CRM profile is a SEPARATE page, existing Restaurant Info / Tax&GST untouched. (2) ADDITIVE ONLY: no change to any existing flow; the 3 keys are settings toggles that \"just sit\"; purpose = centralized settings (CRM). Still open: owner-role gating, release inclusion, split Part B, review defaults; backend B-585-1/B-585-2. | 2026-12-26 ROUND 2: tile visible to everyone for now (403 for non-owner must show a friendly message); Part B split to CR-586; B-585-1 closed (update-settings is a partial update, omitted keys unchanged); B-585-2 closed (auto_hk changed manually). Still GATE_1_INTAKE. | 2026-12-26 Gate 2: code reality NONE; endpoints are POS backend (not customer CRM client); defaults A (SQL), tile for everyone, separate page; live findings: 17 CRM-only fields on outlet 69, invalid GSTIN on 675, PUT cannot clear fields. | 2026-12-26 OD-585-7 answered: write tests on Mantri (675), testing outlet only. | 2026-12-26 OWNER: OD-585-2 yes (confirm dialog), -3 yes (blank = unchanged hint), -4 yes (button only sets crm on crm_only), -5 yes (separate-screens note), -6 NOW (xmas release), -7 both 69 and Mantri 675. | 2026-12-26 GATE 4 GO + IMPLEMENTED. Deviations: pickCrmForBlanks (not useCrmForBlanks, hook-name lint), native select for date format, Discard also confirmed. Plan count fix: outlet 69 review = 21 rows (not 19). Testing agent: fixed R-BUG-001 (StrictMode spinner), R-BUG-018 (non-pending fetch result -> reload), R-BUG-025 (no auto fetch after unmount). Open CR-585 findings left for owner: R-BUG-002 (no unsaved-changes warning), R-BUG-003 (tile not in URL), R-BUG-004 (Apply enabled with 0 rows), R-BUG-005 (dialog does not show kept-POS count).",
       "impact_doc": "impact/CR-585_IMPACT_ANALYSIS.md",
-      "plan_doc": "plans/CR-585_IMPLEMENTATION_PLAN.md"
+      "plan_doc": "plans/CR-585_IMPLEMENTATION_PLAN.md",
+      "files": [
+        "frontend/src/api/constants.js",
+        "frontend/src/api/services/crmProfileService.js",
+        "frontend/src/api/transforms/crmProfileTransform.js",
+        "frontend/src/components/panels/settings/CrmProfileView.jsx",
+        "frontend/src/components/panels/settings/CrmImportReview.jsx",
+        "frontend/src/components/panels/settings/CrmProfileEditor.jsx",
+        "frontend/src/components/panels/SettingsPanel.jsx",
+        "frontend/src/__tests__/api/transforms/crmProfileTransform.cr585.test.js",
+        "frontend/src/__tests__/api/services/crmProfileService.cr585.test.js",
+        "frontend/src/__tests__/components/CrmProfileView.cr585.test.jsx"
+      ]
     },
     {
       "sprint_key": "dec_sprint",
@@ -43337,7 +43362,13 @@
       "severity": "P3",
       "status": "IMPLEMENTED 2026-12-26 — unit tests 13/13, webpack compiles; browser checks M1-M6 pending (preprod login needed)",
       "gate": "GATE_5A_IMPLEMENTED",
-      "files_changed": ["frontend/src/api/services/restaurantSettingsService.js", "frontend/src/components/panels/settings/GeneralApiToggles.jsx", "frontend/src/components/panels/settings/ViewEditViews.jsx", "frontend/src/__tests__/api/services/restaurantSettingsToggles.cr586.test.js", "frontend/src/__tests__/components/GeneralApiToggles.cr586.test.jsx"],
+      "files_changed": [
+        "frontend/src/api/services/restaurantSettingsService.js",
+        "frontend/src/components/panels/settings/GeneralApiToggles.jsx",
+        "frontend/src/components/panels/settings/ViewEditViews.jsx",
+        "frontend/src/__tests__/api/services/restaurantSettingsToggles.cr586.test.js",
+        "frontend/src/__tests__/components/GeneralApiToggles.cr586.test.jsx"
+      ],
       "implemented_date": "2026-12-26",
       "code_reality": "PARTIAL (auto_hk_on_rm_checkout read from room status, CR-385; other two 0 hits)",
       "duplicate_check": "RELATED to CR-483, CR-489, CR-493, CR-385; not a duplicate",
