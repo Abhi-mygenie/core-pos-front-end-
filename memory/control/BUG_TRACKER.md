@@ -2484,3 +2484,7 @@ Evidence: `evidence/BUG-766/add_role_static_permissions.png` · Intake: `change_
 Intake: `change_requests/DEC_SPRINT_REPORTS_INTAKE_2026-12-24.md` · Evidence: `evidence/BUG-768/`, `evidence/BUG-PAYMENTS-DAILY/`, `evidence/IA_LIVE_2026-12-25/`. Next: BUG-768 Gate 4 GO → IMPLEMENTATION (plan: 4 edits in `PaymentsMockup.jsx` + new `paymentsDaily.js` helper + 1 unit test; 14 checks).
 
 2026-12-26: BUG-768 IMPLEMENTED per plan. Next: preprod checks M1-M6.
+
+| **BUG-767** | Weighted item: 125 gm became 130 gm; Kg/L quick picks (owner-cut scope) | P1 | HIGH | **IMPLEMENTED 2026-12-26** (GATE_5A; jest 23/23; browser checks pending) | Abhishek |
+
+- 2026-12-26: finish lint gate fix — added missing `API_NAME_TO_METHOD_ID` import in `CollectPaymentPanel.jsx` (pre-existing; prepaid-order payment layout path, BUG-672). One line, not covered by testing_agent; owner smoke: open Collect Bill on a prepaid order.

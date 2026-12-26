@@ -1,3 +1,5 @@
+**Last Updated:** 2026-12-26 — **IMPLEMENTATION: BUG-767 code done (GATE_5A).** 125 gm stays 125 gm; Kg/L quick picks match gm/ml. Jest 23/23; browser checks M1-M5 pending (owner login). `handover/QA_HANDOVER_2026_12_26_BUG767.md`.
+
 **Last Updated:** 2026-12-26 — **IMPLEMENTATION: BUG-768 code done (GATE_5A).** Payments daily breakdown shows per-method amounts; jest 8/8, compile OK. Preprod checks M1-M6 pending (owner login). `handover/QA_HANDOVER_2026_12_26_BUG768.md`.
 
 **Last Updated:** 2026-12-26 — **IMPLEMENTATION: CR-586 code done (GATE_5A).** 4 server toggles in General Settings; jest 13/13, compile OK. Preprod browser checks M1-M6 pending (owner credentials). `handover/QA_HANDOVER_2026_12_26_CR586.md`.

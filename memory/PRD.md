@@ -69,3 +69,8 @@ General Settings has 4 server-saved toggles (`GeneralApiToggles.jsx`, service pa
 
 ## 2026-12-26: BUG-768 IMPLEMENTED (Gate 5A)
 Payments Daily Payment Breakdown shows per-method amounts (`paymentsDaily.js`, `PaymentsMockup.jsx`). Jest 8/8, compile OK. Pending: preprod checks M1-M6 (owner login) — see `handover/QA_HANDOVER_2026_12_26_BUG768.md`.
+
+## 2026-12-26: BUG-767 IMPLEMENTED (Gate 5A)
+`WeightEntryModal.jsx`: 125 gm stays 125 gm; Kg/L quick picks match gm/ml and open at 50. Jest 23/23 (component level). Pending: preprod checks M1-M5 (owner login, printer) — see `handover/QA_HANDOVER_2026_12_26_BUG767.md`.
+
+- 2026-12-26: finish lint gate fix — added missing `API_NAME_TO_METHOD_ID` import in `CollectPaymentPanel.jsx` (pre-existing; prepaid-order payment layout path, BUG-672). One line, not covered by testing_agent; owner smoke: open Collect Bill on a prepaid order.
