@@ -32,6 +32,7 @@ import {
   AreaChart, Area, Line,
 } from 'recharts';
 import { fmtISO, DATE_PRESETS, computePresetRange } from '../../utils/datePresets'; // BUG-640 + CR-481
+import { buildDailyRows } from './paymentsDaily'; // BUG-768
 
 /* ── Helpers ── */
 // BUG-640: fmtISO moved to shared utility
@@ -258,11 +259,8 @@ const PaymentsMockup = () => {
     const tabRevenue = settlementTotal;
 
     // F-6: Daily charts removed but keep daily array for the breakdown table + export
-    const daily = (salesData.data?.daily || salesData.daily || []).map(d => ({ // BUG-194
-      date: d.date || '',
-      total: d.revenue || 0,
-      orders: d.orders || 0,
-    }));
+    // BUG-768: rows now carry per-method amounts from daily[].payments (BUG-194 data access kept)
+    const daily = buildDailyRows(salesData.data?.daily || salesData.daily || []);
 
     const activeMethods = methods.filter(m => m.revenue > 0);
     const stackMethods = allMethodNames.filter(m => methods.find(mt => mt.method === m && mt.revenue > 0));
@@ -273,6 +271,7 @@ const PaymentsMockup = () => {
       totalRevenue, totalOrders,
       cashRevenue, digitalRevenue, tabRevenue,
       methods, activeMethods, stackMethods, methodColorMap, allMethodNames,
+      methodColumns: activeMethods.map(m => m.method), // BUG-768: header/body/export/footer use the same list
       daily, trend: [],
       topCashDay: null, topDigitalDay: null,
       uniqueDays: daily.length,
@@ -310,10 +309,10 @@ const PaymentsMockup = () => {
             { key: 'date', label: 'Date', format: 'text', align: 'left', width: 100 },
             { key: 'orders', label: 'Orders', format: 'integer', align: 'right', width: 70 },
             { key: 'total', label: 'Total Revenue', format: 'inr', align: 'right', width: 120 },
-            ...analytics.allMethodNames.map((m) => ({ key: m, label: m, format: 'inr', align: 'right', width: 100 })),
+            ...analytics.methodColumns.map((m) => ({ key: m, label: m, format: 'inr', align: 'right', width: 100 })),
           ],
           rows: analytics.daily,
-          totals: sumAll(analytics.daily, ['orders', 'total', ...analytics.allMethodNames]),
+          totals: sumAll(analytics.daily, ['orders', 'total', ...analytics.methodColumns]),
         },
         {
           name: 'By Payment Method',
@@ -528,7 +527,7 @@ const PaymentsMockup = () => {
                             <th className="px-5 py-3 text-left text-xs font-semibold text-zinc-500 uppercase">Date</th>
                             <th className="px-5 py-3 text-right text-xs font-semibold text-zinc-500 uppercase">Orders</th>
                             <th className="px-5 py-3 text-right text-xs font-semibold text-zinc-500 uppercase">Total</th>
-                            {analytics.allMethodNames.map((m) => (
+                            {analytics.methodColumns.map((m) => (
                               <th key={m} className="px-5 py-3 text-right text-xs font-semibold uppercase" style={{ color: analytics.methodColorMap[m] || '#71717a' }}>{m}</th>
                             ))}
                           </tr>
@@ -539,7 +538,7 @@ const PaymentsMockup = () => {
                               <td className="px-5 py-3 text-sm font-medium text-zinc-800">{d.date}</td>
                               <td className="px-5 py-3 text-sm text-right text-zinc-700">{d.orders}</td>
                               <td className="px-5 py-3 text-sm text-right font-semibold text-zinc-900">{fmtINR2(d.total)}</td>
-                              {analytics.allMethodNames.map((m) => (
+                              {analytics.methodColumns.map((m) => (
                                 <td key={m} className="px-5 py-3 text-sm text-right text-zinc-700">{(d[m] || 0) > 0 ? fmtINR2(d[m]) : '—'}</td>
                               ))}
                             </tr>

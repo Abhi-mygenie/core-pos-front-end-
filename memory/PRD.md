@@ -66,3 +66,6 @@ Plan: `plans/BUG-767_IMPLEMENTATION_PLAN.md` — owner scope cut only: (1) `Weig
 
 ## 2026-12-26: CR-586 IMPLEMENTED (Gate 5A)
 General Settings has 4 server-saved toggles (`GeneralApiToggles.jsx`, service pair in `restaurantSettingsService.js`). Jest 13/13, compile OK. Pending: preprod browser checks M1-M6 (owner login needed) — see `handover/QA_HANDOVER_2026_12_26_CR586.md`.
+
+## 2026-12-26: BUG-768 IMPLEMENTED (Gate 5A)
+Payments Daily Payment Breakdown shows per-method amounts (`paymentsDaily.js`, `PaymentsMockup.jsx`). Jest 8/8, compile OK. Pending: preprod checks M1-M6 (owner login) — see `handover/QA_HANDOVER_2026_12_26_BUG768.md`.

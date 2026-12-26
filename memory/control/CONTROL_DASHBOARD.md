@@ -1,3 +1,5 @@
+**Last Updated:** 2026-12-26 — **IMPLEMENTATION: BUG-768 code done (GATE_5A).** Payments daily breakdown shows per-method amounts; jest 8/8, compile OK. Preprod checks M1-M6 pending (owner login). `handover/QA_HANDOVER_2026_12_26_BUG768.md`.
+
 **Last Updated:** 2026-12-26 — **IMPLEMENTATION: CR-586 code done (GATE_5A).** 4 server toggles in General Settings; jest 13/13, compile OK. Preprod browser checks M1-M6 pending (owner credentials). `handover/QA_HANDOVER_2026_12_26_CR586.md`.
 
 **Last Updated:** 2026-12-26 — **SESSION CLOSE (no code changed): Gate 3 batch handover written.** `handover/SESSION_HANDOVER_2026_12_26_GATE3_BATCH.md` + attachment pack `handover/SESSION_2026_12_26_ATTACHMENTS/` (backend-reply digest, every investigation report, all Gate 2/3 docs, read-only probe evidence). Gate 4 queue: **CR-584, CR-585 (rev 2), CR-586** — plans ready, awaiting owner GO (CR-584 also needs PD-584-1 + OD-584-J). Next unblocked planning work: **BUG-768 Gate 3**, then **BUG-767 Gate 3** (owner-narrowed scope). Pushed to `xmas-26th-release` and snapshot branch `20261226-153027`.

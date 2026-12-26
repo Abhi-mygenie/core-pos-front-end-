@@ -2701,3 +2701,6 @@ NOT touched: `orderService.js`/`confirmOrder` · `toAPI.updateOrderStatus` · `p
 | `frontend/src/components/panels/settings/ViewEditViews.jsx` | import + mount in `GeneralSettingsView` | IMPLEMENTATION | CR-586 | 2026-12-26 |
 | `frontend/src/__tests__/api/services/restaurantSettingsToggles.cr586.test.js` | NEW - 6 tests | IMPLEMENTATION | CR-586 | 2026-12-26 |
 | `frontend/src/__tests__/components/GeneralApiToggles.cr586.test.jsx` | NEW - 7 tests | IMPLEMENTATION | CR-586 | 2026-12-26 |
+| `frontend/src/pages/reports-module/PaymentsMockup.jsx` | daily rows carry per-method amounts; `methodColumns` for header/body/export | IMPLEMENTATION | BUG-768 | 2026-12-26 |
+| `frontend/src/pages/reports-module/paymentsDaily.js` | NEW - daily row helper | IMPLEMENTATION | BUG-768 | 2026-12-26 |
+| `frontend/src/__tests__/pages/reports-module/paymentsDaily.bug768.test.js` | NEW - 8 tests | IMPLEMENTATION | BUG-768 | 2026-12-26 |
