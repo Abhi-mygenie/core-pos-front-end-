@@ -94,3 +94,6 @@ Preprod, two owners (outlet 69: many CRM-only fields + conflicts; outlet 675: in
 
 ## I. Handover
 "Impact Analysis complete for CR-585. Code reality: NONE (new service, transform, 3 views, 1 tile). Backend ready on preprod (read-only verified). Scope ~7 files, ~450-650 lines, MEDIUM blast radius, HIGH risk, no R5 hotspot, additive. Defaults per owner: A (SQL), tile for everyone, separate page. Open: OD-585-2..7. Next: owner answers, then Gate 3 (Implementation Plan). Gate 2 only; no code."
+
+## J. Owner answer recorded (2026-12-26)
+- **OD-585-7: write-testing outlet = Mantri (outlet 675, `owner@mantri.com`). Mantri is for testing only** (owner). Outlet 69 is not used for writes. Mantri's draft covers: `invalid` GSTIN, case-only `conflict`, `crm_only` (email, vat_number), `sql_only` (footer_message); it has no bill-settings `crm_only` rows, so the large-review case (17 CRM-only fields) needs outlet 69 for read-only checking, or CRM data added on Mantri before QA.
