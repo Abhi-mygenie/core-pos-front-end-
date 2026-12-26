@@ -1,3 +1,6 @@
+**Last Updated:** 2026-12-26 — **PLANNING Gate 3 (no code): CR-584 plan READY, awaiting Gate 4 GO.** Item Sales gets a Menu column (after Station), a By Menu tab, menu badges inside By Category/By Station, a By Menu export sheet and a one-time Menu-column add that does not reset saved columns. 15 edits in 3 source files + 2 test files; 19 checks (11 automated, 8 manual, all read-only on outlets 69 and Mantri). Open asks: **PD-584-1** (5 additive lines in shared `reportExporter.js` for 3-decimal Qty, OD-584-H) and **OD-584-J** (production backend live before release). Doc: `plans/CR-584_IMPLEMENTATION_PLAN.md`. Gate 4 queue now: CR-584, CR-585, CR-586.
+
+
 **Last Updated:** 2026-12-26 — **PLANNING Gate 3 revision 2 (no code): owner dropped the "Owner access required" message.** CR-585 plan and Impact Analysis revised: no role gating, no owner-access panel, no non-owner QA login; any load failure (403 included) shows one generic error + Retry. Verification matrix 28 checks (20 automated, 8 manual). CR-586 plan re-verified, unchanged (19 checks). Both READY, awaiting Gate 4 GO. Docs: `plans/CR-585_IMPLEMENTATION_PLAN.md`, `impact/CR-585_IMPACT_ANALYSIS.md`, `plans/CR-586_IMPLEMENTATION_PLAN.md`.
 
 
