@@ -63,3 +63,6 @@ Plan: `plans/BUG-768_IMPLEMENTATION_PLAN.md` — Payments report Daily Payment B
 
 ## ACTIVE WORK (2026-12-26, second pass): BUG-767 Gate 3 plan written (planning role, no code)
 Plan: `plans/BUG-767_IMPLEMENTATION_PLAN.md` — owner scope cut only: (1) `WeightEntryModal.jsx` L115/L129 `toFixed(2)`→`toFixed(3)` so 125 gm stays 125 gm, (2) `UNIT_FAMILIES.Kg/L.defaultSmall` 1000→50 and `PILLS.Kg`/`PILLS.L` → 8 buttons (50/100/250/500/750 gm + 1/2/5 Kg; L in ml/L). One source file + NEW `__tests__/components/WeightEntryModal.bug767.test.jsx`; BUG-648 test untouched; no R5 hotspot edited. 16 checks (11 auto, 5 manual). Known consequences carried to QA: cart +/− stepper still rounds to 2 decimals, ≥1 Kg labels still 2 decimals. Registry + CR_REGISTRY set to GATE_3_PLAN_READY. **Awaiting Gate 4 GO.** CR-584/585/586 + BUG-767/768 are now all Gate 3 plan ready.
+
+## 2026-12-26: CR-586 IMPLEMENTED (Gate 5A)
+General Settings has 4 server-saved toggles (`GeneralApiToggles.jsx`, service pair in `restaurantSettingsService.js`). Jest 13/13, compile OK. Pending: preprod browser checks M1-M6 (owner login needed) — see `handover/QA_HANDOVER_2026_12_26_CR586.md`.

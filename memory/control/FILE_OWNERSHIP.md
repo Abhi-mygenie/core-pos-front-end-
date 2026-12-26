@@ -2693,3 +2693,11 @@ NOT touched: `orderService.js`/`confirmOrder` · `toAPI.updateOrderStatus` · `p
 | `frontend/src/contexts/NotificationContext.jsx` | `item_added` socket-owned sound, banner copy, dual-write banner kind | IMPLEMENTATION | CR-568 | 2026-12-16 |
 | `frontend/src/__tests__/components/SoundUnlockBanner.cr568.test.jsx` | NEW - 5 tests | IMPLEMENTATION | CR-568 | 2026-12-16 |
 | BACKEND `app/Http/Controllers/Api/V2/Vendoremployee/OrderController.php` | order edit: socket `item_added` + FCM to all staff | IMPLEMENTATION | CR-568 | 2026-12-16 |
+
+| File | Change | Role | ID | Date |
+|---|---|---|---|---|
+| `frontend/src/api/services/restaurantSettingsService.js` | appended `getGeneralApiToggles`, `updateGeneralApiToggles` | IMPLEMENTATION | CR-586 | 2026-12-26 |
+| `frontend/src/components/panels/settings/GeneralApiToggles.jsx` | NEW - 4 server toggles | IMPLEMENTATION | CR-586 | 2026-12-26 |
+| `frontend/src/components/panels/settings/ViewEditViews.jsx` | import + mount in `GeneralSettingsView` | IMPLEMENTATION | CR-586 | 2026-12-26 |
+| `frontend/src/__tests__/api/services/restaurantSettingsToggles.cr586.test.js` | NEW - 6 tests | IMPLEMENTATION | CR-586 | 2026-12-26 |
+| `frontend/src/__tests__/components/GeneralApiToggles.cr586.test.jsx` | NEW - 7 tests | IMPLEMENTATION | CR-586 | 2026-12-26 |

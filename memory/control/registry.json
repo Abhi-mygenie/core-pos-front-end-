@@ -43329,8 +43329,10 @@
       "title": "General Settings: 4 toggles (edit_order_confirm_web, show_out_of_stock_items, auto_hk_on_rm_checkout, e_invoice) on existing settings-list / update-settings (split from CR-585)",
       "priority": "P3",
       "severity": "P3",
-      "status": "GATE_3_PLAN_READY 2026-12-26 — awaiting Gate 4 GO. 3 edits (service pair, new GeneralApiToggles.jsx, 2-line mount in ViewEditViews) + 2 test files; 19 checks (13 auto, 6 manual)",
-      "gate": "GATE_3",
+      "status": "IMPLEMENTED 2026-12-26 — unit tests 13/13, webpack compiles; browser checks M1-M6 pending (preprod login needed)",
+      "gate": "GATE_5A_IMPLEMENTED",
+      "files_changed": ["frontend/src/api/services/restaurantSettingsService.js", "frontend/src/components/panels/settings/GeneralApiToggles.jsx", "frontend/src/components/panels/settings/ViewEditViews.jsx", "frontend/src/__tests__/api/services/restaurantSettingsToggles.cr586.test.js", "frontend/src/__tests__/components/GeneralApiToggles.cr586.test.jsx"],
+      "implemented_date": "2026-12-26",
       "code_reality": "PARTIAL (auto_hk_on_rm_checkout read from room status, CR-385; other two 0 hits)",
       "duplicate_check": "RELATED to CR-483, CR-489, CR-493, CR-385; not a duplicate",
       "related": [
