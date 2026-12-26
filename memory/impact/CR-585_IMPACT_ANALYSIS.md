@@ -113,3 +113,33 @@ Preprod, two owners (outlet 69: many CRM-only fields + conflicts; outlet 675: in
 | **OD-585-7** | Write tests on **both outlet 69 and Mantri (675)** — Mantri is for testing only | 69 covers the large review (17 CRM-only fields + 2 conflicts); 675 covers invalid GSTIN + case-only conflict |
 
 **Release impact (OD-585-6 = now):** CR-585 is the largest item (~450-650 lines, 7 files, HIGH risk, 6 build/QA steps, with preprod **writes**). Xmas release set becomes: CR-576 (done), BUG-768, BUG-767, CR-584, **CR-586 (4 toggles), CR-585**. Dependencies for release: backend CRM profile endpoints must be live on **production** (not only preprod) before shipping, plus the CR-584 backend. QA of CR-585 needs write access to 69 and 675 (data will be changed: apply sets `pos_managed:true`, which cannot be undone from the UI; tell the owner which outlet each write case uses). Gate 2 stays complete; Gate 3 plan next, only when the owner asks. No code changed.
+
+---
+
+## L. BACKEND CLARIFICATIONS (owner relayed, 2026-12-26) — corrects the chat summary of 2026-12-26
+
+**Review screen**
+- The API returns every field with a SQL or CRM value, **including `same`**. The screen **lists only the differences** (`crm_only`, `conflict`, `sql_only`, `invalid`); `same` is hidden.
+- SQL is the default. A field not sent in `decisions` keeps SQL.
+- CRM can be chosen only when CRM has a **valid** value: `invalid` and `sql_only` cannot take CRM (UI disables; backend would 422).
+- **Apply writes only the chosen CRM values into SQL.** Then `pos_managed` becomes `true` and the page switches to the editor.
+- **"Use CRM for all blank fields" = `crm_only` only** (SQL empty, CRM has a value). Never `conflict`, `invalid`, `sql_only`.
+
+**What Apply pushes to CRM (correction)**
+- Chosen CRM values are saved to SQL and staged for CRM. Conflicts where the owner **kept SQL** are staged too, so **CRM's different value is replaced by the SQL value**. Push runs after the response; `sync.status` becomes `pending`, then `synced` if CRM accepts it.
+- **Not pushed / not cleared:** keeping SQL on a `crm_only` field does **not** clear CRM (SQL stays empty, CRM keeps its value; **CRM never clears a field**). `sql_only` fields are **not** pushed on Apply (CRM stays empty there until a later SQL edit).
+- So a kept SQL value replaces a CRM value **only when both sides had a value and they conflicted**.
+
+**One-way rule (UI)**
+- After Apply, `GET crm-profile` returns `pos_managed:true` → show the editor. A second apply returns **409**. Discard works only while the draft is `pending_review`.
+- **`GET import-draft` can still return the old draft after Apply. The frontend must NOT reopen the review once `pos_managed` is true.** Always decide from `GET crm-profile.pos_managed` first (this matches the page flow in section B; add as an explicit test).
+
+### Effect on this analysis
+| Area | Change |
+|---|---|
+| Review UI | list differences only; hide `same`; no change to file list or size |
+| Confirm dialog text (OD-585-2) | must say: "Where you keep SQL and CRM has a different value, CRM will be overwritten with the SQL value. Fields empty in SQL stay empty; CRM is never cleared." |
+| QA | add cases: kept-SQL conflict → CRM value replaced after sync (check CRM or `sync.status` pending → synced); `crm_only` kept SQL → CRM unchanged and SQL still empty; `sql_only` → nothing pushed; second Apply → 409 shown as a friendly message; reopening the tile after Apply shows the editor, not the old draft |
+| Risk | R1/R2 wording updated; overwrite-of-CRM-on-conflict is now an explicit, visible consequence in the dialog |
+
+Gate 2 stays COMPLETE. No code changed.
