@@ -83,3 +83,14 @@ Backend is therefore **ready on preprod** (no backend blocker for the CRM profil
 ## 7. Handover
 
 Intake complete: CR-585 · Classification: CR, Severity P2 (proposed), Risk HIGH · Duplicate check: RELATED (settings keys CR-483/489/493, CR-385; no duplicate) · Evidence: captured (6 probes + brief) · Blast radius: MEDIUM-LARGE (no R5 hotspot) · Docs: this file, `registry.json`, `CR_REGISTRY.md`, `CONTROL_DASHBOARD.md`, `evidence/CR-585/` · Next: owner answers section 4 (esp. 1, 2, 4), backend answers B-585-1/2, then **Planning Gate 2**.
+
+## 8. OWNER DECISIONS RECORDED (2026-12-26)
+
+| # | Question (section 4) | Owner answer | Meaning for scope |
+|---|---|---|---|
+| 1 | CRM profile vs existing Restaurant Info / Tax & GST fields | **"Yes, separate"** | CRM Profile is its **own separate page/tile**. Existing Restaurant Info and Tax & GST screens stay exactly as they are (no read-only, no redirect). Two sources can show different GSTIN etc.: accepted by the owner; backend keeps CRM in sync from SQL after saves |
+| 2 | What the 2 behaviour keys do in POS | **"Additive: it doesn't change anything in any existing flow, it just sits; it changes the CRM settings. Main motive: centralized settings"** | CR-585 is **additive only**: a settings surface that reads/writes the new CRM profile and the 3 keys. **No change** to Order Entry, order edit, menu/out-of-stock display, room checkout or any existing flow. The 3 keys are shown/saved as toggles only (General Settings); the POS does not enforce them in this CR |
+
+**Effect on risk and scope:** no R5 hotspot, no change to existing screens' behaviour; blast radius MEDIUM (new panel + service + transform, one new Settings tile, 3 toggles + `restaurantSettingsTransform.js` mapping). Risk stays HIGH only because of owner-only permissions, legal/tax identity data and the shared settings payload (see B-585-1). Part B is cleanly separable.
+
+**Still open (owner):** (3) owner-only tile gating for non-owner roles (recommend: hidden); (4) in the xmas release or follow-up; (5) one CR or split Part B; (6) review defaults SQL, CRM disabled for `invalid` / `sql_only` (recommend yes). **Backend:** B-585-1 (omitted keys on `update-settings`), B-585-2 (auto_hk default). Status: GATE_1_INTAKE (no gate advanced). No code changed.

@@ -43303,12 +43303,12 @@
         "CR-385",
         "CR-527a"
       ],
-      "blast_radius": "MEDIUM-LARGE (~6-9 files, no R5 hotspot)",
+      "blast_radius": "MEDIUM (new panel + service + transform, 1 Settings tile, 3 toggles; additive, no existing flow changed, no R5 hotspot)",
       "blocked_on": "Owner decisions (overlap with Restaurant Info/Tax&GST, behaviour of 2 keys, release) + backend B-585-1 (does update-settings keep omitted keys?), B-585-2",
       "intake_doc": "change_requests/CR-585_CRM_PROFILE_AND_SETTINGS_KEYS_INTAKE_2026-12-26.md",
       "evidence": "evidence/CR-585/ (6 read-only GET probes, preprod, outlets 69 and 675, 2026-12-26)",
       "source": "OWNER-REPORTED 2026-12-26 (backend brief pasted by owner)",
-      "notes": "Part A: owner-only crm-profile GET/PUT/sync/import-draft (get, apply, fetch, delete). Part B: 3 settings keys in settings-list/update-settings data.basic. Backend ready on preprod (probes 200 on both outlets). Keys present on both outlets; auto_hk_on_rm_checkout returns false (brief says default true). Open owner decisions: two places edit GSTIN/FSSAI/address (CRM profile vs Restaurant Info/Tax&GST); what the 2 behaviour keys do in POS; owner-role gating; release inclusion; split Part B. No code changed."
+      "notes": "Part A: owner-only crm-profile GET/PUT/sync/import-draft (get, apply, fetch, delete). Part B: 3 settings keys in settings-list/update-settings data.basic. Backend ready on preprod (probes 200 on both outlets). Keys present on both outlets; auto_hk_on_rm_checkout returns false (brief says default true). Open owner decisions: two places edit GSTIN/FSSAI/address (CRM profile vs Restaurant Info/Tax&GST); what the 2 behaviour keys do in POS; owner-role gating; release inclusion; split Part B. No code changed. | 2026-12-26 OWNER DECISIONS: (1) CRM profile is a SEPARATE page, existing Restaurant Info / Tax&GST untouched. (2) ADDITIVE ONLY: no change to any existing flow; the 3 keys are settings toggles that \"just sit\"; purpose = centralized settings (CRM). Still open: owner-role gating, release inclusion, split Part B, review defaults; backend B-585-1/B-585-2."
     }
   ],
   "meta": {
