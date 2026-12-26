@@ -43279,6 +43279,36 @@
       "notes": "NOT in this release (owner). Open: grand_total also missing on merged ranges? check at Planning.",
       "status": "GATE_1_INTAKE",
       "gate": "GATE_1_INTAKE"
+    },
+    {
+      "sprint_key": "dec_sprint",
+      "client": "ALL",
+      "assignee": "Abhishek",
+      "registered_date": "2026-12-26",
+      "area": "Settings / CRM",
+      "risk": "HIGH",
+      "id": "CR-585",
+      "type": "CR",
+      "title": "CRM profile (owner only): import review / edit page with SQL as master + 3 new restaurant-settings keys (edit_order_confirm_web, show_out_of_stock_items, auto_hk_on_rm_checkout)",
+      "priority": "P2",
+      "severity": "P2",
+      "status": "GATE_1_INTAKE",
+      "gate": "GATE_1_INTAKE",
+      "code_reality": "NONE for CRM profile (0 hits); PARTIAL for keys (auto_hk_on_rm_checkout read from room status, CR-385; the other two 0 hits)",
+      "duplicate_check": "RELATED to CR-483, CR-489, CR-493 (settings keys), CR-385 (auto_hk), CR-527a (CRM calls); not a duplicate",
+      "related": [
+        "CR-483",
+        "CR-489",
+        "CR-493",
+        "CR-385",
+        "CR-527a"
+      ],
+      "blast_radius": "MEDIUM-LARGE (~6-9 files, no R5 hotspot)",
+      "blocked_on": "Owner decisions (overlap with Restaurant Info/Tax&GST, behaviour of 2 keys, release) + backend B-585-1 (does update-settings keep omitted keys?), B-585-2",
+      "intake_doc": "change_requests/CR-585_CRM_PROFILE_AND_SETTINGS_KEYS_INTAKE_2026-12-26.md",
+      "evidence": "evidence/CR-585/ (6 read-only GET probes, preprod, outlets 69 and 675, 2026-12-26)",
+      "source": "OWNER-REPORTED 2026-12-26 (backend brief pasted by owner)",
+      "notes": "Part A: owner-only crm-profile GET/PUT/sync/import-draft (get, apply, fetch, delete). Part B: 3 settings keys in settings-list/update-settings data.basic. Backend ready on preprod (probes 200 on both outlets). Keys present on both outlets; auto_hk_on_rm_checkout returns false (brief says default true). Open owner decisions: two places edit GSTIN/FSSAI/address (CRM profile vs Restaurant Info/Tax&GST); what the 2 behaviour keys do in POS; owner-role gating; release inclusion; split Part B. No code changed."
     }
   ],
   "meta": {

@@ -1,0 +1,18 @@
+{
+ "profile": {
+  "pos_id": "0001",
+  "restaurant_id": "69",
+  "restaurant_name": "The Goan Kitchen",
+  "phone": "7391826054",
+  "address_line1": "226F+QW6, Palolem Down St",
+  "pos_name": "MyGenie",
+  "bill_settings": {}
+ },
+ "sync": {
+  "status": "not_synced",
+  "last_error": null,
+  "synced_at": null
+ },
+ "pos_managed": false,
+ "pos_managed_at": null
+}
