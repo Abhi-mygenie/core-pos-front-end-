@@ -1475,3 +1475,4 @@ Full handover: `memory/handover/SESSION_HANDOVER_2026_12_21_FULL.md` (attachment
 | CR-585 update 2026-12-26 | Now Part A only (CRM profile page). Tile visible to everyone for now. B-585-1 and B-585-2 closed. Still GATE_1_INTAKE. | | | |
 | 2026-12-26 PLANNING Gate 2 | **CR-586** GATE_2_IA_COMPLETE (`impact/CR-586_IMPACT_ANALYSIS.md`) · **CR-585** GATE_2_IA_COMPLETE (`impact/CR-585_IMPACT_ANALYSIS.md`). Open owner questions: OD-586-1/2/3, OD-585-2..7. No code changed. | | | |
 | 2026-12-26 OWNER | **CR-586** scope = 4 toggles (+ E invoice, existing key read at login, CR-431). **CR-585** in the xmas release; write tests on 69 + Mantri 675. Both Gate 2 COMPLETE. | | | |
+| 2026-12-26 PLANNING Gate 3 | **CR-586** GATE_3 plan ready (`plans/CR-586_IMPLEMENTATION_PLAN.md`) · **CR-585** GATE_3 plan ready (`plans/CR-585_IMPLEMENTATION_PLAN.md`). Awaiting Gate 4 GO. No code changed. | | | |
