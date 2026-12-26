@@ -1,0 +1,96 @@
+# CR-585 — Owner CRM profile page (SQL master, import review): IMPACT ANALYSIS (Gate 2)
+
+**Role:** PLANNING · **Date:** 2026-12-26 · **Repo:** `xmas-26th-release` @ `92464e99` · **Stage:** Gate 2 only (no plan, no code). Intake: `change_requests/CR-585_CRM_PROFILE_AND_SETTINGS_KEYS_INTAKE_2026-12-26.md` (Part A only; the 3 toggles are CR-586). Evidence: `evidence/CR-585/`.
+
+## A. Header
+
+| Check | Result |
+|---|---|
+| **Code Reality** | **NONE.** `crm-profile`, `import-draft`, `pos_managed`, `crmProfile` = 0 hits in `src/`. No service, constants entry, transform, component or route. The nearest existing code is the **customer** CRM client (`CRM_BASE_URL`, CRM token, CR-527a customer lookup) which is a different system and is **not** used here: these endpoints are on the POS backend (`REACT_APP_API_BASE_URL`, normal Bearer token). |
+| **Backend** | **READY on preprod (read-only verified 2026-12-26, owner logins of outlets 69 and 675):** `GET crm-profile` 200 `{profile, sync, pos_managed, pos_managed_at}`; `GET import-draft` 200 `pending_review` with `fields{…state…}`. Not exercised (writes): PUT, apply, fetch, DELETE, sync. Production deploy of the backend to be confirmed before release. |
+| **Conflict pre-check** | Files in scope: `SettingsPanel.jsx` (last touched 877695a5, CR-568 Order Alerts tile, merged), `api/constants.js` (open items touch other lines: CR-117, CR-138, CR-361, CR-367, BUG-712, BUG-749 — different endpoints, 1 line each; append-only edits do not collide). CR-134 (HOLD, tile parity) shares `SettingsPanel`. CR-586 touches `ViewEditViews`/`restaurantSettingsService`, different lines. **No blocking conflict.** |
+| **Risk** | **HIGH** (agreed at intake): owner-only data, legal/tax identity (GSTIN, PAN, FSSAI, bill settings), two-way sync with CRM, first-run import that writes SQL. No money path, no print path. Not CRITICAL. |
+| **Blast radius** | MEDIUM: ~7 files (4 new + 3 small edits), ~450-650 lines incl. tests. No R5 hotspot. Additive: no existing flow changes (owner decision). |
+
+## B. What gets built (from the backend brief, verified against live responses)
+
+**Entry:** a new **"CRM Profile"** tile in `/settings` (`SettingsPanel.jsx` TILES L21-33 + `DETAIL_VIEWS` L36-50), visible to **everyone for now** (owner 2026-12-26). The backend answers **403 "Restaurant owner access is required."** for non-owners, so the page shows a friendly "Owner access required" state, not a raw error.
+
+**States (page flow):**
+1. `GET crm-profile` → `pos_managed === true` → **Profile editor**.
+2. `pos_managed === false` → `GET import-draft`:
+   - 200 `pending_review` → **Import review** (SQL vs CRM).
+   - 404 (no draft; new restaurant) → `POST import-draft/fetch` automatically once → follow response (`auto_applied` → editor; `draft_created` → review). 502 → "CRM unavailable, try again" (keep `pos_managed:false`).
+3. Review: per field `same` (hidden or "already matching"), `crm_only`, `sql_only`, `conflict`, `invalid` (+`reason`). **Default Option A: SQL pre-selected for every field** (owner default, backend brief). CRM choice **disabled** for `invalid` and `sql_only`. Buttons: **Apply** (`POST apply {decisions}` only for fields where the owner picked CRM, others keep SQL), **Discard** (`DELETE import-draft`, does not set `pos_managed`), **Refresh from CRM** (`POST fetch {refresh:true}`).
+4. Editor: `GET`/`PUT` partial (only changed fields), validation errors 422 shown per field, `ignored_fields` ignored silently, 415/503 shown as messages. `sync.status` badge; for `pending` / `blocked` / `unknown` show a small warning with **Retry** (`POST /sync`; 503 shown). No `/sync` after every save.
+
+**Fields (editor):** `restaurant_name`, `email`, `phone`, `legal_name`, `gstin`, `pan`, `vat_number`, `fssai_license`, `address_line1/2`, `city`, `state`, `pincode`, `pos_name`, `einvoice_link`, `instagram_link`, `google_review_link`, `feedback_link`; read-only `pos_id`, `restaurant_id`. `bill_settings`: text (`invoice_prefix`, `currency_symbol`, `date_format` select of 4, `header_color`, `accent_color` `#RRGGBB`, `tagline`, `footer_message`, `footer_contact`, `terms_and_conditions`, `sac_code`, `social_instagram`, `social_google_review`) and 7 booleans (`show_gstin`, `show_fssai`, `show_sac_code`, `show_loyalty_section`, `show_veg_dots`, `show_amount_in_words`, `show_customer_gstin`). **No bill logo** (stays on the existing logo upload). SSO emails `@mygenie.online` are omitted by the backend.
+
+## C. Live-data findings that shape the build
+
+| # | Observation (read-only) | Consequence for design |
+|---|---|---|
+| 1 | Outlet 69: 20 draft fields: 17 `crm_only`, 2 `conflict`, 1 `sql_only` (phone), 1 `same`. Default A leaves all 17 CRM-only fields empty unless the owner ticks each | UX note, not a defect: a "Use CRM for all blanks" shortcut would help (OD-585-4); owner chose default A |
+| 2 | Outlet 675: `restaurant_name` conflict is only **case** (`Mantri` vs `mantri`); `gstin` `invalid` (CRM `abdc`, SQL `ABDC`, reason "Invalid value for gstin."); `vat_number` crm_only; `bill_settings.footer_message` sql_only | `invalid` rows must show the reason and no CRM choice; case-only conflicts look like noise: show both values clearly |
+| 3 | Profile keys returned are **sparse** (outlet 69 only 7 keys; 675 8 keys); `bill_settings` can be `{}` | Editor must treat every key as optional; empty ≠ error |
+| 4 | `sync.status` was `not_synced` (69) and `pending` (675) while `pos_managed:false` | Show sync badge only when `pos_managed` is true; otherwise it is noise |
+| 5 | Draft `fields` keys are dotted (`bill_settings.footer_message`) | Review/apply decisions use the dotted key as is; the editor maps dotted ↔ nested `bill_settings` |
+| 6 | `PUT`: empty/null are **ignored and do not clear** a saved value | The UI cannot clear a field by emptying it. Must tell the owner (hint "leave blank = unchanged") or hide the clear affordance (OD-585-3) |
+| 7 | Two screens now carry the same data (Restaurant Info / Tax & GST tiles vs CRM profile) | Owner: "yes, separate". Add a one-line note on the CRM page: "Bills and settings elsewhere in the app are not changed from here" (OD-585-5) |
+
+## D. Files (proposed)
+
+| File | Change | Size |
+|---|---|---|
+| `api/constants.js` | + `CRM_PROFILE`, `CRM_PROFILE_SYNC`, `CRM_PROFILE_DRAFT`, `…_APPLY`, `…_FETCH` (one block, append) | ~6 lines |
+| New `api/services/crmProfileService.js` | get / put / sync / getDraft / applyDraft / fetchDraft / discardDraft; JSON `Content-Type`; maps 403 / 404 / 409 / 422 / 502 / 503 to typed results | ~90 |
+| New `api/transforms/crmProfileTransform.js` | dotted ↔ nested `bill_settings`, field list/validators for UI hints, draft rows grouping, `decisions` builder | ~110 |
+| New `components/panels/settings/CrmProfileView.jsx` (+ `CrmImportReview.jsx`, `CrmProfileEditor.jsx`) | the three states, owner-only message, sync badge/retry | ~300 |
+| `components/panels/SettingsPanel.jsx` | + icon import, 1 TILES entry, 1 DETAIL_VIEWS entry | ~4 lines |
+| tests (`__tests__/api/services/crmProfileService.test.js`, transform test, view test) | flow states, decisions, errors | ~200 |
+
+**WILL NOT touch:** `RestaurantInfoView` / `TaxGstView`, the wizard `RestaurantSettingsPage.jsx`, `restaurantSettingsService.js` (CR-586's), bill/print settings, bill logo upload, customer CRM client (`crm*` customer APIs), Order Entry, reports. Backend endpoint `POST /pos/crm-profiles/import-drafts` and `GET /pos/restaurants/{id}/export` are **never called** by the app (brief).
+
+## E. Downstream
+
+| Consumer | Effect |
+|---|---|
+| Backend SQL + CRM | owner saves go to SQL, then pushed to CRM after the response; `apply` sets `pos_managed:true` (one-way: no UI to undo) |
+| Printing / bills | **Not affected by this CR**: `bill_settings` here is stored for CRM/bill templates by the backend; the POS print code is not changed. (If the backend later uses these on printed bills that is a backend/print CR.) |
+| Existing Restaurant Info / Tax & GST | unchanged (separate page); values may differ until the owner aligns them |
+| Auth | normal Bearer; 401 → existing auto-logout interceptor; 403 handled in the view |
+| Other roles | can open the tile, see the owner-only message |
+
+## F. Risks
+
+| # | Risk | L | Mitigation |
+|---|---|---|---|
+| R1 | Owner applies CRM values by mistake | Med | default SQL (A), clear per-field choice, a confirm step before Apply, no auto-apply from the UI |
+| R2 | `pos_managed` flip is irreversible from the UI | Med | confirm dialog text: "SQL becomes the master" |
+| R3 | Fetch auto-call on 404 repeats on every visit | Low | call once, then rely on the response; guard with state; handle 409 (draft exists) by showing the draft |
+| R4 | Duplicate phone 422 on apply | Med | show the field error returned by the backend next to phone |
+| R5 | Cannot clear fields (finding 6) | Med | UI hint; owner decision |
+| R6 | CRM down (502) | Med | retry state; no `pos_managed` change |
+| R7 | Two screens, two truths for GSTIN/FSSAI/address | Med | note on the page; owner accepted |
+| R8 | Non-owner staff open the tile | Certain (owner chose "everyone") | friendly 403 state; revisit gating later |
+| R9 | Backend not on production at release | Med | owner confirms (same dependency as CR-584) |
+| R10 | Wide form on tablet / sync badge noise | Low | responsive sections; badge only when `pos_managed` |
+
+## G. QA outline (later gates)
+
+Preprod, two owners (outlet 69: many CRM-only fields + conflicts; outlet 675: invalid GSTIN + case conflict) plus one non-owner login and a brand-new restaurant (404 → fetch). Cases: review rendering per state, default SQL, CRM disabled for invalid/sql_only, apply with mixed decisions, duplicate-phone 422, discard keeps `pos_managed:false`, refresh with pending draft, editor partial save with validation errors (GSTIN/PAN/FSSAI/pincode/colour/date format), sync badge + retry, 403 message, 502 message, unchanged existing tiles. **Writes (apply/PUT/fetch/discard) change real preprod data: use a designated test outlet and tell the owner before QA.**
+
+## H. Owner questions (Gate 2 → Gate 3)
+
+| ID | Question | Recommendation |
+|---|---|---|
+| **OD-585-1** | Review defaults | **A (SQL for all), as decided**; keep an optional "use CRM for all blank fields" button (OD-585-4) |
+| **OD-585-2** | Confirm dialog before Apply ("SQL becomes the master; this cannot be undone from here") | yes |
+| **OD-585-3** | Fields cannot be cleared (blank = unchanged). Accept and show a hint? | yes |
+| **OD-585-4** | Add a "Use CRM for all blank fields" shortcut on the review screen? | yes (small; keeps default A) |
+| **OD-585-5** | Note on the page that Restaurant Info / Tax & GST screens are separate? | yes |
+| **OD-585-6** | Release: follow-up release (recommended) or the xmas release | follow-up |
+| **OD-585-7** | Write-testing on a test outlet (69 or 675) at QA: which outlet? | outlet 69 (Goan Kitchen) |
+
+## I. Handover
+"Impact Analysis complete for CR-585. Code reality: NONE (new service, transform, 3 views, 1 tile). Backend ready on preprod (read-only verified). Scope ~7 files, ~450-650 lines, MEDIUM blast radius, HIGH risk, no R5 hotspot, additive. Defaults per owner: A (SQL), tile for everyone, separate page. Open: OD-585-2..7. Next: owner answers, then Gate 3 (Implementation Plan). Gate 2 only; no code."

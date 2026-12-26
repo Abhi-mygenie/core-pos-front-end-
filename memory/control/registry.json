@@ -43292,8 +43292,8 @@
       "title": "CRM profile (owner only): import review / edit page with SQL as master (Part A only; the 3 settings toggles moved to CR-586)",
       "priority": "P2",
       "severity": "P2",
-      "status": "GATE_1_INTAKE",
-      "gate": "GATE_1_INTAKE",
+      "status": "GATE_2_IA_COMPLETE 2026-12-26 — new service + transform + 3 views + 1 tile, ~7 files / 450-650 lines, HIGH risk, additive; awaiting OD-585-2..7, then Gate 3",
+      "gate": "GATE_2_IA_COMPLETE",
       "code_reality": "NONE for CRM profile (0 hits); PARTIAL for keys (auto_hk_on_rm_checkout read from room status, CR-385; the other two 0 hits)",
       "duplicate_check": "RELATED to CR-483, CR-489, CR-493 (settings keys), CR-385 (auto_hk), CR-527a (CRM calls); not a duplicate",
       "related": [
@@ -43309,7 +43309,8 @@
       "intake_doc": "change_requests/CR-585_CRM_PROFILE_AND_SETTINGS_KEYS_INTAKE_2026-12-26.md",
       "evidence": "evidence/CR-585/ (6 read-only GET probes, preprod, outlets 69 and 675, 2026-12-26)",
       "source": "OWNER-REPORTED 2026-12-26 (backend brief pasted by owner)",
-      "notes": "Part A: owner-only crm-profile GET/PUT/sync/import-draft (get, apply, fetch, delete). Part B: 3 settings keys in settings-list/update-settings data.basic. Backend ready on preprod (probes 200 on both outlets). Keys present on both outlets; auto_hk_on_rm_checkout returns false (brief says default true). Open owner decisions: two places edit GSTIN/FSSAI/address (CRM profile vs Restaurant Info/Tax&GST); what the 2 behaviour keys do in POS; owner-role gating; release inclusion; split Part B. No code changed. | 2026-12-26 OWNER DECISIONS: (1) CRM profile is a SEPARATE page, existing Restaurant Info / Tax&GST untouched. (2) ADDITIVE ONLY: no change to any existing flow; the 3 keys are settings toggles that \"just sit\"; purpose = centralized settings (CRM). Still open: owner-role gating, release inclusion, split Part B, review defaults; backend B-585-1/B-585-2. | 2026-12-26 ROUND 2: tile visible to everyone for now (403 for non-owner must show a friendly message); Part B split to CR-586; B-585-1 closed (update-settings is a partial update, omitted keys unchanged); B-585-2 closed (auto_hk changed manually). Still GATE_1_INTAKE."
+      "notes": "Part A: owner-only crm-profile GET/PUT/sync/import-draft (get, apply, fetch, delete). Part B: 3 settings keys in settings-list/update-settings data.basic. Backend ready on preprod (probes 200 on both outlets). Keys present on both outlets; auto_hk_on_rm_checkout returns false (brief says default true). Open owner decisions: two places edit GSTIN/FSSAI/address (CRM profile vs Restaurant Info/Tax&GST); what the 2 behaviour keys do in POS; owner-role gating; release inclusion; split Part B. No code changed. | 2026-12-26 OWNER DECISIONS: (1) CRM profile is a SEPARATE page, existing Restaurant Info / Tax&GST untouched. (2) ADDITIVE ONLY: no change to any existing flow; the 3 keys are settings toggles that \"just sit\"; purpose = centralized settings (CRM). Still open: owner-role gating, release inclusion, split Part B, review defaults; backend B-585-1/B-585-2. | 2026-12-26 ROUND 2: tile visible to everyone for now (403 for non-owner must show a friendly message); Part B split to CR-586; B-585-1 closed (update-settings is a partial update, omitted keys unchanged); B-585-2 closed (auto_hk changed manually). Still GATE_1_INTAKE. | 2026-12-26 Gate 2: code reality NONE; endpoints are POS backend (not customer CRM client); defaults A (SQL), tile for everyone, separate page; live findings: 17 CRM-only fields on outlet 69, invalid GSTIN on 675, PUT cannot clear fields.",
+      "impact_doc": "impact/CR-585_IMPACT_ANALYSIS.md"
     },
     {
       "sprint_key": "dec_sprint",
@@ -43323,8 +43324,8 @@
       "title": "General Settings: 3 new toggles (edit_order_confirm_web, show_out_of_stock_items, auto_hk_on_rm_checkout) on existing settings-list / update-settings (split from CR-585)",
       "priority": "P3",
       "severity": "P3",
-      "status": "GATE_1_INTAKE",
-      "gate": "GATE_1_INTAKE",
+      "status": "GATE_2_IA_COMPLETE 2026-12-26 — scope: service pair + small toggles section (mirror CR-385 M7 partial write) ~70-110 lines; awaiting OD-586-1/2/3, then Gate 3",
+      "gate": "GATE_2_IA_COMPLETE",
       "code_reality": "PARTIAL (auto_hk_on_rm_checkout read from room status, CR-385; other two 0 hits)",
       "duplicate_check": "RELATED to CR-483, CR-489, CR-493, CR-385; not a duplicate",
       "related": [
@@ -43339,7 +43340,8 @@
       "intake_doc": "change_requests/CR-586_SETTINGS_KEYS_TOGGLES_INTAKE_2026-12-26.md",
       "evidence": "evidence/CR-585/*_settings_list.json",
       "source": "OWNER-REPORTED 2026-12-26 (backend brief); split from CR-585 by owner",
-      "notes": "Additive only: toggles shown/saved in General Settings, no enforcement in any existing flow (owner). Backend: update-settings is a partial update, omitted keys unchanged. auto_hk false on both outlets = changed manually."
+      "notes": "Additive only: toggles shown/saved in General Settings, no enforcement in any existing flow (owner). Backend: update-settings is a partial update, omitted keys unchanged. auto_hk false on both outlets = changed manually. | 2026-12-26 Gate 2: code reality PARTIAL; reuse CR-385 M7 pattern (partial multipart write, explicit multipart header); finding S1: /settings tile Edit/Save (Restaurant Info, Tax&GST, Service Charge, Delivery, General) does NOT call the API (onSave only setIsEditing(false)).",
+      "impact_doc": "impact/CR-586_IMPACT_ANALYSIS.md"
     }
   ],
   "meta": {
