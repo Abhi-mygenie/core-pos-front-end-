@@ -2707,3 +2707,8 @@ NOT touched: `orderService.js`/`confirmOrder` · `toAPI.updateOrderStatus` · `p
 | `frontend/src/components/order-entry/WeightEntryModal.jsx` | 3-decimal weight on Add/Enter; Kg/L quick picks open at 50 | IMPLEMENTATION | BUG-767 | 2026-12-26 |
 | `frontend/src/__tests__/components/WeightEntryModal.bug767.test.jsx` | NEW - 20 tests | IMPLEMENTATION | BUG-767 | 2026-12-26 |
 | `frontend/src/components/order-entry/CollectPaymentPanel.jsx` | missing import `API_NAME_TO_METHOD_ID` | IMPLEMENTATION | BUG-672 follow-up | 2026-12-26 |
+| `frontend/src/api/services/topFoodSalesService.js` | row carries `foodFor`, `food_for`, `foodId` | IMPLEMENTATION | CR-584 | 2026-12-26 |
+| `frontend/src/pages/reports-module/ItemSalesLedgerMockup.jsx` | Menu column, By Menu tab, badges, export sheet | IMPLEMENTATION | CR-584 | 2026-12-26 |
+| `frontend/src/utils/reportExporter.js` | additive `qty3` format only | IMPLEMENTATION | CR-584 | 2026-12-26 |
+| `frontend/src/__tests__/api/services/topFoodSalesService.test.js` | +2 tests | IMPLEMENTATION | CR-584 | 2026-12-26 |
+| `frontend/src/__tests__/pages/itemSalesMenu.cr584.test.js` | NEW | IMPLEMENTATION | CR-584 | 2026-12-26 |

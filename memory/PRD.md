@@ -74,3 +74,6 @@ Payments Daily Payment Breakdown shows per-method amounts (`paymentsDaily.js`, `
 `WeightEntryModal.jsx`: 125 gm stays 125 gm; Kg/L quick picks match gm/ml and open at 50. Jest 23/23 (component level). Pending: preprod checks M1-M5 (owner login, printer) — see `handover/QA_HANDOVER_2026_12_26_BUG767.md`.
 
 - 2026-12-26: finish lint gate fix — added missing `API_NAME_TO_METHOD_ID` import in `CollectPaymentPanel.jsx` (pre-existing; prepaid-order payment layout path, BUG-672). One line, not covered by testing_agent; owner smoke: open Collect Bill on a prepaid order.
+
+## 2026-12-26: CR-584 IMPLEMENTED (Gate 5A)
+Item Sales: Menu column, By Menu tab, menu badges, By Menu export sheet, 3-decimal Qty (`qty3`). Jest pass; browser verified with MOCKED data (`test_reports/iteration_2.json`). Pending: live preprod checks, OD-584-J (backend on production).

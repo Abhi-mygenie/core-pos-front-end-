@@ -1496,3 +1496,4 @@ Full handover: `memory/handover/SESSION_HANDOVER_2026_12_21_FULL.md` (attachment
 
 - 2026-12-26 IMPLEMENTATION: **CR-586 IMPLEMENTED** (4 toggles in General Settings; jest 13/13, compile OK). Pending: preprod browser checks M1-M6. CR-584/585, BUG-767/768 unchanged.
 - 2026-12-26 IMPLEMENTATION: **BUG-767** and **BUG-768 IMPLEMENTED** (GATE_5A). Preprod browser checks pending. CR-584/585 still GATE_3_PLAN_READY.
+- 2026-12-26 IMPLEMENTATION: **CR-584 IMPLEMENTED** (GATE_5A; PD-584-1 `qty3` taken as approved with the Gate 4 GO). Mocked-data browser checks pass. Pending: live preprod M1/M6, OD-584-J. CR-136 / CR-138 / CR-578 to re-baseline on top of CR-584. CR-585 still GATE_3_PLAN_READY.
