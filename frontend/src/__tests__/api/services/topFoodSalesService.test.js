@@ -57,3 +57,16 @@ describe('BUG-630 Phase B — topFoodSalesService.parseTopFoodSalesRow', () => {
     expect(row.netSales).toBe(0);
   });
 });
+
+describe('CR-584 — menu fields', () => {
+  test('T1 keeps the menu name, alias and product id', () => {
+    const row = parseTopFoodSalesRow({ ...gulabJamun, food_for: 'kop', food_id: 248367 }, 0);
+    expect([row.foodFor, row.food_for, row.foodId]).toEqual(['kop', 'kop', 248367]);
+  });
+
+  test('T2 missing or blank menu becomes Normal', () => {
+    [undefined, '', '   ', null].forEach((food_for) => {
+      expect(parseTopFoodSalesRow({ ...gulabJamun, food_for }, 0).foodFor).toBe('Normal');
+    });
+  });
+});

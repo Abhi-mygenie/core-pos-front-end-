@@ -38,6 +38,9 @@ export const parseTopFoodSalesRow = (r, index) => {
     foodItem:        r.food_item        || '',
     stationName:     r.station_name     || '',
     categoryName:    r.category_name    || '',
+    foodFor:         (r.food_for || '').trim() || 'Normal',   // CR-584 D-584-F: blank → Normal
+    food_for:        (r.food_for || '').trim() || 'Normal',   // CR-584: raw-key alias so utils/foodMenu.js helpers work on parsed rows
+    foodId:          r.food_id ?? null,                       // CR-584: product id (differs per menu)
     isComplementary: (r.complementary_status || '') === 'Yes', // field absent on some restaurant backends → defaults to false
     totalQuantity,
     basePrice,

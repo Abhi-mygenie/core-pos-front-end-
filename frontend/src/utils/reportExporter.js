@@ -92,7 +92,7 @@ const STATEMENT_CSS = `
 // ─────────────────────────────────────────────────────────────────────────────
 // Cell formatters — drive both PDF rendering and Excel value typing.
 // Each sheet column declares `format`:
-//   'text' | 'inr' | 'integer' | 'decimal' | 'date' | 'percent'
+//   'text' | 'inr' | 'integer' | 'decimal' | 'qty3' | 'date' | 'percent'
 // ─────────────────────────────────────────────────────────────────────────────
 const formatForPDF = (value, format) => {
   if (value === null || value === undefined || value === '') return '&mdash;';
@@ -100,6 +100,7 @@ const formatForPDF = (value, format) => {
     case 'inr':     return fmtINR(value);
     case 'integer': return Number(value).toLocaleString('en-IN');
     case 'decimal': return Number(value).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    case 'qty3':    return Number(value).toLocaleString('en-IN', { maximumFractionDigits: 3 }); // CR-584
     case 'date':    return fmtDate(value);
     case 'percent': return `${Number(value).toFixed(1)}%`;
     case 'text':
@@ -230,6 +231,7 @@ const cellTypeFor = (format, value) => {
     case 'integer':
     case 'decimal':
     case 'percent':
+    case 'qty3': // CR-584
       return 'Number';
     case 'date':
       return 'DateTime';
@@ -247,6 +249,8 @@ const cellValueFor = (format, value) => {
       return Number(value).toFixed(2);
     case 'integer':
       return String(Math.round(Number(value)));
+    case 'qty3': // CR-584
+      return String(Number(value));
     case 'percent':
       return Number(value).toFixed(2);
     case 'date': {
@@ -267,6 +271,7 @@ const styleIdFor = (format, isHeader) => {
     case 'integer': return 'sInt';
     case 'decimal': return 'sDec';
     case 'percent': return 'sPct';
+    case 'qty3':    return 'sQty3'; // CR-584
     case 'date':    return 'sDate';
     case 'text':
     default:        return 'sText';
@@ -386,6 +391,7 @@ function buildExcelXML(params) {
     <Style ss:ID="sINR"><NumberFormat ss:Format="&quot;\u20B9&quot;#,##0.00"/><Font ss:FontName="Consolas" ss:Size="10" ss:Color="#333333"/><Alignment ss:Horizontal="Right"/></Style>
     <Style ss:ID="sInt"><NumberFormat ss:Format="#,##0"/><Font ss:FontName="Consolas" ss:Size="10" ss:Color="#333333"/><Alignment ss:Horizontal="Right"/></Style>
     <Style ss:ID="sDec"><NumberFormat ss:Format="#,##0.00"/><Font ss:FontName="Consolas" ss:Size="10" ss:Color="#333333"/><Alignment ss:Horizontal="Right"/></Style>
+    <Style ss:ID="sQty3"><NumberFormat ss:Format="#,##0.###"/><Font ss:FontName="Consolas" ss:Size="10" ss:Color="#333333"/><Alignment ss:Horizontal="Right"/></Style>
     <Style ss:ID="sPct"><NumberFormat ss:Format="0.0%"/><Font ss:FontName="Consolas" ss:Size="10" ss:Color="#333333"/><Alignment ss:Horizontal="Right"/></Style>
     <Style ss:ID="sDate"><NumberFormat ss:Format="dd/mm/yyyy"/><Font ss:FontName="Segoe UI" ss:Size="10" ss:Color="#333333"/></Style>
     <Style ss:ID="sTotalsRow"><Font ss:FontName="Segoe UI" ss:Size="10" ss:Bold="1" ss:Color="#7C2D12"/><Interior ss:Color="#FFF7ED" ss:Pattern="Solid"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#333333"/></Borders></Style>
