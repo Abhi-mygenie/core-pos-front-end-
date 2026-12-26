@@ -9,18 +9,20 @@ import { useKeyboardShortcuts } from "../../hooks/useKeyboardShortcuts";
 
 // Unit family mapping
 const UNIT_FAMILIES = {
-  Kg: { small: 'gm', base: 'Kg', factor: 1000, step: 50, defaultSmall: 1000 },
+  Kg: { small: 'gm', base: 'Kg', factor: 1000, step: 50, defaultSmall: 50 }, // BUG-767: was 1000
   gm: { small: 'gm', base: 'gm', factor: 1, step: 50, defaultSmall: 100 },
-  L:  { small: 'ml', base: 'L',  factor: 1000, step: 50, defaultSmall: 1000 },
+  L:  { small: 'ml', base: 'L',  factor: 1000, step: 50, defaultSmall: 50 }, // BUG-767: was 1000
   ml: { small: 'ml', base: 'ml', factor: 1, step: 50, defaultSmall: 100 },
 };
 
 // Quick-pick pills per unit family
 const PILLS = {
-  Kg: [
+  Kg: [ // BUG-767: same quick-select list as gm items + 1/2/5 Kg
+    { label: '50 gm',  value: 50 },
     { label: '100 gm', value: 100 },
     { label: '250 gm', value: 250 },
     { label: '500 gm', value: 500 },
+    { label: '750 gm', value: 750 },
     { label: '1 Kg',   value: 1000 },
     { label: '2 Kg',   value: 2000 },
     { label: '5 Kg',   value: 5000 },
@@ -33,10 +35,12 @@ const PILLS = {
     { label: '750 gm', value: 750 },
     { label: '1000 gm', value: 1000 },
   ],
-  L: [
+  L: [ // BUG-767: same quick-select list as ml items + 1/2/5 L
+    { label: '50 ml',  value: 50 },
     { label: '100 ml', value: 100 },
     { label: '250 ml', value: 250 },
     { label: '500 ml', value: 500 },
+    { label: '750 ml', value: 750 },
     { label: '1 L',    value: 1000 },
     { label: '2 L',    value: 2000 },
     { label: '5 L',    value: 5000 },
@@ -112,7 +116,7 @@ const WeightEntryModal = ({ item, onConfirm, onClose, kbdEnabled = false }) => {
       setError('Weight must be greater than 0');
       return;
     }
-    onConfirm(parseFloat(weightBase.toFixed(2)));
+    onConfirm(parseFloat(weightBase.toFixed(3))); // BUG-767: was toFixed(2) — 125 gm became 0.13 Kg
   };
 
   // CR-482 P6: Enter in weight box = blur validation + Add button; Esc closes
@@ -126,7 +130,7 @@ const WeightEntryModal = ({ item, onConfirm, onClose, kbdEnabled = false }) => {
       return;
     }
     const clamped = Math.round(Math.max(family.step, parsed) * 100) / 100;
-    onConfirm(parseFloat((clamped / family.factor).toFixed(2)));
+    onConfirm(parseFloat((clamped / family.factor).toFixed(3))); // BUG-767: was toFixed(2)
   };
 
   useKeyboardShortcuts((e) => {
