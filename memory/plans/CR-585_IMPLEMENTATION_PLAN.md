@@ -1,7 +1,7 @@
 # Implementation Plan — CR-585
 ## Owner CRM Profile page (SQL master): import review, editor, sync
 
-**Date:** 2026-12-26 · **Planning agent:** ALPHA v0.7 Role 2, stage = Gate 3 (Implementation Plan). **No code written.**
+**Date:** 2026-12-26 (**revision 2** — owner: drop the "Owner access required" message and all role gating) · **Planning agent:** ALPHA v0.7 Role 2, stage = Gate 3 (Implementation Plan). **No code written.**
 **Status:** PLAN READY, **awaiting Gate 4 GO** · **Risk:** HIGH (owner-only legal/tax data, two-way CRM sync, preprod writes) · **Priority:** P2 · **Sprint:** `dec_sprint`, **in the xmas release** (owner 2026-12-26) · **Client:** ALL · **Assignee:** Abhishek
 **Inputs:** `impact/CR-585_IMPACT_ANALYSIS.md` (Gate 2 complete; sections K, L, M), intake `change_requests/CR-585_CRM_PROFILE_AND_SETTINGS_KEYS_INTAKE_2026-12-26.md`, evidence `evidence/CR-585/`, the backend brief (owner paste, intake section 1).
 
@@ -14,7 +14,7 @@ Re-verified 2026-12-26: 0 hits in `src/` for `crm-profile`, `import-draft`, `pos
 
 | Decision | Implementation rule |
 |---|---|
-| New tile "CRM Profile", **visible to everyone**; separate page | tile always rendered; a 403 shows an "Owner access required" panel (no raw error) |
+| New tile "CRM Profile", **visible to everyone**; separate page | tile always rendered. **No role gating and no "Owner access required" screen** (owner 2026-12-26: not needed). Any load failure, including a backend 403, shows the one generic state: "Couldn't load CRM Profile. Try again." + Retry |
 | Page flow (backend brief) | **always decide from `GET crm-profile.pos_managed` first.** `true` → editor, **never** call `import-draft` / never reopen review (backend may still return the old draft). `false` → `GET import-draft` |
 | 404 on draft (new restaurant) | auto `POST import-draft/fetch` **once per visit** (ref guard) |
 | `auto_applied` result | reload `GET crm-profile` → editor |
@@ -27,7 +27,7 @@ Re-verified 2026-12-26: 0 hits in `src/` for `crm-profile`, `import-draft`, `pos
 | OD-585-5 | note on page: "Restaurant Info and Tax & GST screens are separate. Changes here do not change them." |
 | After Apply | switch to editor from the apply response (`profile`, `sync`, `pos_managed:true`); second Apply → 409 shown as friendly message and reload |
 | Sync | badge only when `pos_managed`; `pending` / `blocked` / `unknown` show a warning + **Retry** (`POST /sync`); no `/sync` after every save |
-| Auth | normal Bearer via `api/axios`; 401 → existing interceptor logout; 403 handled in view |
+| Auth | normal Bearer via `api/axios`; 401 → existing interceptor logout; **403 is not special-cased** — generic error state |
 | Not called | `POST /pos/crm-profiles/import-drafts`, `GET /pos/restaurants/{id}/export`; bill logo import |
 
 ## 2. Scope lock
@@ -75,16 +75,16 @@ All calls use the shared `api` (JSON default header is correct here; no multipar
 - `defaultChoices(rows)` → every key `'sql'`; `useCrmForBlanks(choices, rows)` → sets `'crm'` **only** where `state==='crm_only' && canChooseCrm`.
 - `buildDecisions(choices)` → `{ key:'crm' }` entries only.
 - `summarizeApply(rows, choices)` → `{ crmCount, overwriteCount }` where `overwriteCount` = rows with `state==='conflict'` and choice `'sql'` (these overwrite CRM, backend note L).
-- `classifyError(err)` → `{ kind: 'forbidden'(403) | 'validation'(422, fieldErrors) | 'conflict'(409) | 'unsupported'(415) | 'unavailable'(502/503) | 'unauthorized'(401) | 'unknown', message, fieldErrors }`; `fieldErrors` keys normalized to the dotted form.
+- `classifyError(err)` → `{ kind: 'validation'(422, fieldErrors) | 'conflict'(409) | 'unsupported'(415) | 'unavailable'(502/503) | 'unauthorized'(401) | 'unknown', message, fieldErrors }`; `fieldErrors` keys normalized to the dotted form. **403 is not a separate kind** — it falls into `unknown` and renders the generic error message (owner 2026-12-26).
 
-### E4 — NEW `CrmProfileView.jsx` (container; state machine `loading | forbidden | error | review | editor | idle(no pending draft)`)
+### E4 — NEW `CrmProfileView.jsx` (container; state machine `loading | error | review | editor | idle(no pending draft)`)
 Load sequence in one `useEffect` with a `cancelled` flag:
-1. `getCrmProfile()`. `forbidden` → "Owner access required" panel (`data-testid="crm-forbidden"`). Other error → message + Retry.
+1. `getCrmProfile()`. Any error → single generic error panel (`data-testid="crm-profile-error"`): "Couldn't load CRM Profile. Try again." + Retry button (`crm-profile-retry`). **No role check, no owner-access panel.**
 2. `pos_managed === true` → state `editor` with `{profile, sync}`. **Stop. Do not call import-draft.**
 3. else `getImportDraft()`: `null` (404) → `fetchedOnce` ref guard → `fetchImportDraft(false)`; `result.result==='auto_applied'` → reload step 1 → editor; `draft_created|draft_refreshed` → review with `response.draft`; 502 → "CRM is unavailable. Try again" + Retry (stays `pos_managed:false`).
    - 200 with `draft.status==='pending_review'` → review.
    - 200 with any other status (not pending) → state `idle`: text "No import waiting for review." + button **"Fetch from CRM"** (explicit click → `fetchImportDraft(false)`; never auto, avoids loops). (Plan decision; see risk R6 / backend question B-585-5.)
-- Page header note (OD-585-5) and a small "Owner only" label. Handlers: `onApply(choices)` → confirm dialog (E9) → `applyImportDraft(buildDecisions(choices))` → success: `toast.success('Profile imported. SQL is now the master.')` and switch to `editor` using the response (`profile`, `sync`, `pos_managed:true`); `validation` → show the field error (duplicate phone: "This phone number is already used by another restaurant.") and stay in review; `conflict` (409) → toast "This import was already applied" + reload step 1. `onDiscard()` → confirm → `discardImportDraft()` → state `idle`; `409` → reload. `onRefresh()` → `fetchImportDraft(true)` → new draft. `onRetrySync()` → `syncCrmProfile()` → update `sync`; 503 → toast "Sync not ready".
+- Page header note (OD-585-5) only — **no "Owner only" label**. Handlers: `onApply(choices)` → confirm dialog (E9) → `applyImportDraft(buildDecisions(choices))` → success: `toast.success('Profile imported. SQL is now the master.')` and switch to `editor` using the response (`profile`, `sync`, `pos_managed:true`); `validation` → show the field error (duplicate phone: "This phone number is already used by another restaurant.") and stay in review; `conflict` (409) → toast "This import was already applied" + reload step 1. `onDiscard()` → confirm → `discardImportDraft()` → state `idle`; `409` → reload. `onRefresh()` → `fetchImportDraft(true)` → new draft. `onRetrySync()` → `syncCrmProfile()` → update `sync`; 503 → toast "Sync not ready".
 
 ### E5 — NEW `CrmImportReview.jsx` (props: `draft`, `onApply`, `onDiscard`, `onRefresh`, `busy`)
 `rows = buildReviewRows(draft.fields)`; `choices` state from `defaultChoices(rows)`. Layout: summary line ("N differences: x only in CRM, y conflicts, z invalid, w only in POS"), table with columns Field · POS (SQL) · CRM · Use (radio SQL / CRM); CRM radio `disabled` when `!canChooseCrm(row)`; `invalid` rows show `reason` in red; `sql_only` rows show "CRM is empty. POS value stays." Buttons: **Use CRM for all blank fields** (count of crm_only; disabled when 0), **Reset to SQL**, **Apply**, **Discard**, **Refresh from CRM**. Empty differences (rows=[]) → "Nothing to choose" + Apply keeps SQL (valid: backend would have auto-applied, but handle anyway). `data-testid`s: `crm-review`, `review-row-<key>`, `choice-<key>-sql`, `choice-<key>-crm`, `crm-use-crm-for-blanks`, `crm-review-reset`, `crm-review-apply`, `crm-review-discard`, `crm-review-refresh`.
@@ -107,7 +107,7 @@ Text: "Apply your choices? **{crmCount}** field(s) will be copied from CRM into 
 2. E1 constants, E2 service, E3 transform → write transform + service tests → run (`CI=true yarn test crmProfile --watchAll=false`).
 3. E4-E6 components + E7 tile/map; write view tests with the service mocked.
 4. Compile check (`yarn start` already running; webpack no new errors / lint).
-5. **Manual QA prerequisites:** non-owner test login (Manager) from owner; confirm backend answers B-585-3/4/5 (below). Browser self-check read-only first (both outlets), then writes in the order of section 5 M-cases.
+5. **Manual QA prerequisites:** confirm backend answers B-585-3/4/5 (below). **No non-owner login needed** (role gating dropped). Browser self-check read-only first (both outlets), then writes in the order of section 5 M-cases.
 6. Registry checklist (section 6), handover.
 
 ## 5. Verification Matrix
@@ -122,9 +122,9 @@ Text: "Apply your choices? **{crmCount}** field(s) will be copied from CRM into 
 | T6 | E3 | `buildDecisions` returns only crm picks; default = `{}` | jest | YES |
 | T7 | E3 | `summarizeApply` counts crm picks and kept-SQL conflicts | jest | YES |
 | T8 | E3 | validators GSTIN / PAN / FSSAI / pincode / colour (valid + invalid samples incl. `abdc`) | jest | YES |
-| T9 | E3 | `classifyError` maps 401/403/409/415/422(field errors)/502/503 | jest | YES |
+| T9 | E3 | `classifyError` maps 401/409/415/422(field errors)/502/503; 403 → `unknown` (generic message, no special panel) | jest | YES |
 | T10 | E2 | each service fn hits the right URL + method; `getImportDraft` returns `null` on 404, rethrows 500 | jest (mock `api`) | YES |
-| T11 | E4 | 403 on `GET crm-profile` → forbidden panel, no draft call | RTL | YES |
+| T11 | E4 | any error on `GET crm-profile` (403 or 500) → generic error panel + Retry, **no draft call**; Retry re-runs the load | RTL | YES |
 | T12 | E4 | `pos_managed:true` → editor, **`getImportDraft` NOT called** (even if it would return a draft) | RTL | YES |
 | T13 | E4 | `pos_managed:false` + pending draft → review | RTL | YES |
 | T14 | E4 | `pos_managed:false` + 404 → fetch **once** → `auto_applied` → reload → editor; `draft_created` → review; 502 → retry state | RTL | YES |
@@ -135,7 +135,7 @@ Text: "Apply your choices? **{crmCount}** field(s) will be copied from CRM into 
 | T19 | E6 | edit one field → `putCrmProfile` called with only that key; blank not sent; 422 per-field errors; sync badge + retry (only when `pos_managed`) | RTL | YES |
 | T20 | E7 | Settings grid shows 14 tiles incl. "CRM Profile"; opening it renders the view | RTL | YES |
 | M1 | all | **Read-only both outlets (69, Mantri 675):** review rendering matches `evidence/CR-585/*_import_draft.json` (69: 19 rows after hiding `same`; 675: 5 rows: 1 conflict (name, case only), 1 invalid (gstin), 2 crm_only (email, vat_number), 1 sql_only (footer_message)) | browser | NO |
-| M2 | all | Owner-only: non-owner login → tile visible, page shows owner-only message (no crash) | browser | NO |
+| M2 | all | *(removed — role gating dropped by owner 2026-12-26; covered by T11)* | — | — |
 | M3 | write | **Mantri 675 first (test outlet):** Discard → idle → Fetch → review again → Apply with mixed picks (invalid GSTIN cannot take CRM) → editor; `GET crm-profile` shows chosen CRM values in SQL, `pos_managed:true` | browser + curl read | NO |
 | M4 | write | **Outlet 69:** "Use CRM for all blank fields" → Apply; check `crm_only` fields filled, conflicts kept SQL; `sync` goes `pending` → `synced`; kept-SQL conflict replaces CRM value (owner checks CRM side) | browser | NO |
 | M5 | write | After Apply: reopen tile → editor (not review); second Apply attempt (replay) → 409 message | browser/curl | NO |
@@ -144,7 +144,7 @@ Text: "Apply your choices? **{crmCount}** field(s) will be copied from CRM into 
 | M8 | regression | Other 13 Settings tiles open and behave as before; Restaurant Info / Tax & GST values unchanged by CRM page | browser smoke | NO |
 | M9 | new restaurant | 404 → auto fetch path (needs a new restaurant from backend/admin; if none available, covered by T14 only; owner told) | browser | NO |
 
-Counts: **20 automated, 9 manual.** QA-order note: Apply is one-way, so each outlet's review can be exercised only once per draft; run the review cases above in the given order (Mantri discard/fetch loop first), and ask the backend for a draft reset (B-585-4) if a re-run is needed.
+Counts: **20 automated, 8 manual** (M2 removed). QA-order note: Apply is one-way, so each outlet's review can be exercised only once per draft; run the review cases above in the given order (Mantri discard/fetch loop first), and ask the backend for a draft reset (B-585-4) if a re-run is needed.
 
 ## 6. Post-code Registry Checklist
 ```
@@ -167,7 +167,7 @@ Counts: **20 automated, 9 manual.** QA-order note: Apply is one-way, so each out
 | R6 | Behaviour of `GET import-draft` after Discard unknown (404 vs status discarded) | Med | handled both (404 → auto fetch; non-pending status → idle). Confirm with backend B-585-5 |
 | R7 | PUT cannot clear fields; can a boolean be set to `false`? (`false` may count as empty) | Med | hint; M6 tests ON/OFF; backend B-585-3; if `false` is ignored, hide the switch-off or raise a backend fix |
 | R8 | Duplicate phone 422 on Apply | Med | field error shown, stays in review |
-| R9 | Non-owners can open the tile | Certain | forbidden panel (owner decision); revisit |
+| R9 | Non-owner staff open the tile and the page fails to load | Certain for non-owners | generic "Couldn't load CRM Profile. Try again." state; no role gating by owner decision; revisit if staff report confusion |
 | R10 | QA writes change real preprod data, irreversible from UI | High | only outlets 69 and Mantri (owner-approved test outlets); log every write; no other outlet |
 | R11 | Backend not on production at release | Med | owner confirms (same as CR-584) |
 | R12 | Client validators stricter than server | Low | server is authority; if client rejects a value the server accepts, relax the regex (QA M6) |
@@ -180,7 +180,7 @@ Counts: **20 automated, 9 manual.** QA-order note: Apply is one-way, so each out
 - **B-585-6:** a new restaurant (404 path) for M9, or confirmation it is covered by unit tests only.
 
 ## 9. Owner decisions still needed
-None for the plan. Needed for QA: a **non-owner test login** (M2), and confirmation that writes on **both** outlets 69 and Mantri are allowed (already given), plus a new restaurant for M9 (optional).
+None for the plan. Needed for QA: confirmation that writes on **both** outlets 69 and Mantri are allowed (already given), plus a new restaurant for M9 (optional). No non-owner login needed.
 
 ## 10. Handover
-"Plan ready at `plans/CR-585_IMPLEMENTATION_PLAN.md`. 7 edits across 2 existing files (`constants.js` 1 line, `SettingsPanel.jsx` 3 small edits) + 5 new source files + 3 new test files (≈600-750 lines). Code reality: NONE. Scope: WILL change constants, SettingsPanel and the new CRM files; will NOT touch Restaurant Info / Tax & GST views, the wizard, `restaurantSettings*`, `profileTransform`, customer CRM client, Order Entry, reports, backend. Verification matrix: 29 checks (20 automated, 9 manual). Owner decisions needed: none for the plan (QA needs a non-owner login). Backend questions B-585-3..6 raised. Awaiting Gate 4 GO."
+"Plan ready (revision 2, 2026-12-26) at `plans/CR-585_IMPLEMENTATION_PLAN.md`. 7 edits across 2 existing files (`constants.js` 1 line, `SettingsPanel.jsx` 3 small edits) + 5 new source files + 3 new test files (≈600-750 lines). Code reality: NONE. Revision 2: the "Owner access required" screen and all role gating are **removed** — one generic error state covers every load failure including 403. Scope: WILL change constants, SettingsPanel and the new CRM files; will NOT touch Restaurant Info / Tax & GST views, the wizard, `restaurantSettings*`, `profileTransform`, customer CRM client, Order Entry, reports, backend. Verification matrix: 28 checks (20 automated, 8 manual). Owner decisions needed: none. Backend questions B-585-3..6 raised. Awaiting Gate 4 GO."

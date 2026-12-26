@@ -14,7 +14,7 @@
 
 ## B. What gets built (from the backend brief, verified against live responses)
 
-**Entry:** a new **"CRM Profile"** tile in `/settings` (`SettingsPanel.jsx` TILES L21-33 + `DETAIL_VIEWS` L36-50), visible to **everyone for now** (owner 2026-12-26). The backend answers **403 "Restaurant owner access is required."** for non-owners, so the page shows a friendly "Owner access required" state, not a raw error.
+**Entry:** a new **"CRM Profile"** tile in `/settings` (`SettingsPanel.jsx` TILES L21-33 + `DETAIL_VIEWS` L36-50), visible to **everyone** (owner 2026-12-26). **No role gating and no "Owner access required" screen** (owner, revision 2026-12-26: not needed). The backend may answer 403 for non-owners; that is handled by the page's single generic error state ("Couldn't load CRM Profile. Try again." + Retry), like any other load failure.
 
 **States (page flow):**
 1. `GET crm-profile` → `pos_managed === true` → **Profile editor**.
@@ -45,7 +45,7 @@
 | `api/constants.js` | + `CRM_PROFILE`, `CRM_PROFILE_SYNC`, `CRM_PROFILE_DRAFT`, `…_APPLY`, `…_FETCH` (one block, append) | ~6 lines |
 | New `api/services/crmProfileService.js` | get / put / sync / getDraft / applyDraft / fetchDraft / discardDraft; JSON `Content-Type`; maps 403 / 404 / 409 / 422 / 502 / 503 to typed results | ~90 |
 | New `api/transforms/crmProfileTransform.js` | dotted ↔ nested `bill_settings`, field list/validators for UI hints, draft rows grouping, `decisions` builder | ~110 |
-| New `components/panels/settings/CrmProfileView.jsx` (+ `CrmImportReview.jsx`, `CrmProfileEditor.jsx`) | the three states, owner-only message, sync badge/retry | ~300 |
+| New `components/panels/settings/CrmProfileView.jsx` (+ `CrmImportReview.jsx`, `CrmProfileEditor.jsx`) | the three states, one generic error state, sync badge/retry | ~300 |
 | `components/panels/SettingsPanel.jsx` | + icon import, 1 TILES entry, 1 DETAIL_VIEWS entry | ~4 lines |
 | tests (`__tests__/api/services/crmProfileService.test.js`, transform test, view test) | flow states, decisions, errors | ~200 |
 
@@ -58,8 +58,8 @@
 | Backend SQL + CRM | owner saves go to SQL, then pushed to CRM after the response; `apply` sets `pos_managed:true` (one-way: no UI to undo) |
 | Printing / bills | **Not affected by this CR**: `bill_settings` here is stored for CRM/bill templates by the backend; the POS print code is not changed. (If the backend later uses these on printed bills that is a backend/print CR.) |
 | Existing Restaurant Info / Tax & GST | unchanged (separate page); values may differ until the owner aligns them |
-| Auth | normal Bearer; 401 → existing auto-logout interceptor; 403 handled in the view |
-| Other roles | can open the tile, see the owner-only message |
+| Auth | normal Bearer; 401 → existing auto-logout interceptor; 403 is not special-cased (generic error state) |
+| Other roles | can open the tile; if the backend refuses, they see the same generic "Couldn't load CRM Profile" state |
 
 ## F. Risks
 
@@ -72,13 +72,13 @@
 | R5 | Cannot clear fields (finding 6) | Med | UI hint; owner decision |
 | R6 | CRM down (502) | Med | retry state; no `pos_managed` change |
 | R7 | Two screens, two truths for GSTIN/FSSAI/address | Med | note on the page; owner accepted |
-| R8 | Non-owner staff open the tile | Certain (owner chose "everyone") | friendly 403 state; revisit gating later |
+| R8 | Non-owner staff open the tile | Certain (owner chose "everyone", no gating) | generic error state; no owner-access message by owner decision (2026-12-26); revisit only if staff report confusion |
 | R9 | Backend not on production at release | Med | owner confirms (same dependency as CR-584) |
 | R10 | Wide form on tablet / sync badge noise | Low | responsive sections; badge only when `pos_managed` |
 
 ## G. QA outline (later gates)
 
-Preprod, two owners (outlet 69: many CRM-only fields + conflicts; outlet 675: invalid GSTIN + case conflict) plus one non-owner login and a brand-new restaurant (404 → fetch). Cases: review rendering per state, default SQL, CRM disabled for invalid/sql_only, apply with mixed decisions, duplicate-phone 422, discard keeps `pos_managed:false`, refresh with pending draft, editor partial save with validation errors (GSTIN/PAN/FSSAI/pincode/colour/date format), sync badge + retry, 403 message, 502 message, unchanged existing tiles. **Writes (apply/PUT/fetch/discard) change real preprod data: use a designated test outlet and tell the owner before QA.**
+Preprod, two owners (outlet 69: many CRM-only fields + conflicts; outlet 675: invalid GSTIN + case conflict) and a brand-new restaurant (404 → fetch). **No non-owner login case** (role gating dropped by owner 2026-12-26; 403 is covered by the generic error unit test). Cases: review rendering per state, default SQL, CRM disabled for invalid/sql_only, apply with mixed decisions, duplicate-phone 422, discard keeps `pos_managed:false`, refresh with pending draft, editor partial save with validation errors (GSTIN/PAN/FSSAI/pincode/colour/date format), sync badge + retry, generic error message, 502 message, unchanged existing tiles. **Writes (apply/PUT/fetch/discard) change real preprod data: use a designated test outlet and tell the owner before QA.**
 
 ## H. Owner questions (Gate 2 → Gate 3)
 
