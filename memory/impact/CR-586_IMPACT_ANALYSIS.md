@@ -105,3 +105,16 @@
 OD-586-2 wording note: the labels end "(web)" for the two order-related keys exactly as the owner wrote; "Show out-of-stock items (web)".
 
 ### K. OD-586-4 answered (2026-12-26): **E invoice takes effect after the next login.** Show a one-line toast ("applies after next login"); no profile refresh code. All CR-586 owner questions closed. Gate 2 stays COMPLETE.
+
+---
+
+## M. RE-VERIFICATION (2026-12-26, after all owner decisions) — result: **Gate 2 stands, no re-write needed**
+
+| Check | Result |
+|---|---|
+| Code reality at HEAD (`ee88d23d`, memory-only commits since the analysis) | **Unchanged.** `crm-profile` / `import-draft` / `pos_managed` / `edit_order_confirm_web` / `show_out_of_stock_items`: 0 hits in `src/`; `auto_hk_on_rm_checkout` only in `roomStatusTransform.js` L38; `SettingsPanel.jsx` tile list unchanged (13 tiles). Frontend tree clean (only the untracked `.env`). |
+| Backend (read-only GET, outlets 69 and 675) | `crm-profile`, `import-draft`, `settings-list` all **200**. Draft fields **identical** to the 2026-12-26 first probe on both outlets (`pending_review`, `pos_managed:false`; 69 `not_synced`, 675 `pending`). The 4 keys unchanged: 69 `Yes / No / false / No`, 675 `No / No / false / No` (edit_order_confirm_web, show_out_of_stock_items, auto_hk_on_rm_checkout, e_invoice). |
+| Owner decisions folded in | Sections J-L (CR-585: K, L; CR-586: J, K). The decision tables there supersede earlier recommendations. |
+| New conflicts | None. |
+
+**Gate 2 status: COMPLETE for CR-585 and CR-586. Next: Gate 3 (Implementation Plan), only when the owner asks.** No code changed.
