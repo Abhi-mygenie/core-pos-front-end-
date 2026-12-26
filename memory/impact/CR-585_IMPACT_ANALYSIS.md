@@ -97,3 +97,19 @@ Preprod, two owners (outlet 69: many CRM-only fields + conflicts; outlet 675: in
 
 ## J. Owner answer recorded (2026-12-26)
 - **OD-585-7: write-testing outlet = Mantri (outlet 675, `owner@mantri.com`). Mantri is for testing only** (owner). Outlet 69 is not used for writes. Mantri's draft covers: `invalid` GSTIN, case-only `conflict`, `crm_only` (email, vat_number), `sql_only` (footer_message); it has no bill-settings `crm_only` rows, so the large-review case (17 CRM-only fields) needs outlet 69 for read-only checking, or CRM data added on Mantri before QA.
+
+---
+
+## K. OWNER DECISIONS (2026-12-26) — all OD-585 questions answered; Gate 2 COMPLETE
+
+| ID | Decision | Effect |
+|---|---|---|
+| OD-585-1 | Review default **A: SQL for every field** | unchanged |
+| **OD-585-2** | **YES** confirm dialog before Apply ("SQL becomes the master…") | |
+| **OD-585-3** | **YES** — blank = unchanged; show hint. (`PUT` ignores omitted / empty / null; never clears a saved value) | |
+| **OD-585-4** | **YES** — "Use CRM for all blank fields" button. Default stays SQL. The button sets `crm` **only on `crm_only` fields**; never on `invalid`, `sql_only`, `conflict` or `same`. Backend treats omitted decisions as SQL | |
+| **OD-585-5** | **YES** — note that Restaurant Info / Tax & GST screens are separate | |
+| **OD-585-6** | **NOW — CR-585 is in the xmas release** (was recommended as follow-up) | release set grows, see below |
+| **OD-585-7** | Write tests on **both outlet 69 and Mantri (675)** — Mantri is for testing only | 69 covers the large review (17 CRM-only fields + 2 conflicts); 675 covers invalid GSTIN + case-only conflict |
+
+**Release impact (OD-585-6 = now):** CR-585 is the largest item (~450-650 lines, 7 files, HIGH risk, 6 build/QA steps, with preprod **writes**). Xmas release set becomes: CR-576 (done), BUG-768, BUG-767, CR-584, **CR-586 (4 toggles), CR-585**. Dependencies for release: backend CRM profile endpoints must be live on **production** (not only preprod) before shipping, plus the CR-584 backend. QA of CR-585 needs write access to 69 and 675 (data will be changed: apply sets `pos_managed:true`, which cannot be undone from the UI; tell the owner which outlet each write case uses). Gate 2 stays complete; Gate 3 plan next, only when the owner asks. No code changed.

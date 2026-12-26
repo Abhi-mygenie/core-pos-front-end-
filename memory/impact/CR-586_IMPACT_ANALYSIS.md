@@ -76,3 +76,30 @@
 
 ## I. Handover
 "Impact Analysis complete for CR-586. Code reality: PARTIAL (`auto_hk` read from room status; other keys none). Backend ready; partial update confirmed. Scope: 1 service pair + 1 small component + 1 mount line + tests (~70-110 lines), SMALL blast radius, MEDIUM risk, no hotspot. Reuse CR-385 M7 pattern. Open: OD-586-1/2/3. Next: owner answers, then Gate 3."
+
+---
+
+## J. OWNER DECISIONS (2026-12-26) — Gate 2 stays COMPLETE, scope updated to **4 toggles**
+
+| ID | Decision |
+|---|---|
+| **OD-586-1** | **(a)** New section inside the **General Settings** tile with its own Save |
+| **OD-586-2** | Labels: **"Confirm before saving an order edit (web)"** (`edit_order_confirm_web`), **"Show out-of-stock items (web)"** (`show_out_of_stock_items`), **"Auto housekeeping on room checkout"** (`auto_hk_on_rm_checkout`), plus a **4th toggle "E invoice"** (`e_invoice`, owner add) |
+| **OD-586-3** | **Not needed** — no hint under the housekeeping toggle |
+
+### Impact of adding `e_invoice` (new, found at code read)
+- `e_invoice` **already exists** in settings-list `data.basic` (`"No"` on outlets 69 and 675) and is **already read by the POS at login**: `api/transforms/profileTransform.js` L455 → `restaurant.settings.eInvoice` (CR-431). It gates the **e-invoice download link in Orders (Beta)** (`OrderReportBetaPage.jsx` L804-805: `restaurant?.settings?.eInvoice && row.invoice_details?.pdf_url`).
+- So this toggle is **not** inert like the other three: switching it ON/OFF changes whether that link shows. The code is unchanged by CR-586; the owner's setting drives it. (Consistent with the owner's "additive" decision: no code change in the existing flow.)
+- **The POS keeps the value from login.** After saving E invoice in the new section, `restaurant.settings.eInvoice` does not update until the profile is reloaded (re-login / page reload that refetches the profile). Plan decision: tell the owner with a one-line toast ("applies after next login") **or** refresh the profile after save. Question for Gate 3: OD-586-4 below.
+- The wizard (`RestaurantSettingsPage` / `restaurantSettingsTransform.toAPI`) does **not** send `e_invoice` today; unaffected. Partial write of `e_invoice` alone is safe (backend: omitted keys unchanged).
+- `e_invoice` read format: backend may return `"Yes"/"No"` or boolean (profileTransform accepts both). Write `"Yes"/"No"`.
+
+### Updated scope
+4 toggles in one new section; service pair reads/writes 4 keys; payload contains **only changed keys**. Size unchanged (~80-120 lines). Risk MEDIUM (was MEDIUM; e_invoice adds an indirect effect on one existing link). Test plan add: with E invoice ON, Orders (Beta) shows the download link for orders that have `invoice_details.pdf_url` (after profile reload), OFF hides it; other 3 toggles unchanged.
+
+### New question
+| ID | Question | Recommendation |
+|---|---|---|
+| **OD-586-4** | After saving, should the POS refresh the profile so E invoice applies at once, or show "applies after next login"? | Toast "applies after next login" (smaller change, no profile refresh code) |
+
+OD-586-2 wording note: the labels end "(web)" for the two order-related keys exactly as the owner wrote; "Show out-of-stock items (web)".
