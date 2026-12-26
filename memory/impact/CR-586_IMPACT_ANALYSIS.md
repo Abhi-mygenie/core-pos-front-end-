@@ -103,3 +103,5 @@
 | **OD-586-4** | After saving, should the POS refresh the profile so E invoice applies at once, or show "applies after next login"? | Toast "applies after next login" (smaller change, no profile refresh code) |
 
 OD-586-2 wording note: the labels end "(web)" for the two order-related keys exactly as the owner wrote; "Show out-of-stock items (web)".
+
+### K. OD-586-4 answered (2026-12-26): **E invoice takes effect after the next login.** Show a one-line toast ("applies after next login"); no profile refresh code. All CR-586 owner questions closed. Gate 2 stays COMPLETE.

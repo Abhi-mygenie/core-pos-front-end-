@@ -43324,7 +43324,7 @@
       "title": "General Settings: 4 toggles (edit_order_confirm_web, show_out_of_stock_items, auto_hk_on_rm_checkout, e_invoice) on existing settings-list / update-settings (split from CR-585)",
       "priority": "P3",
       "severity": "P3",
-      "status": "GATE_2_IA_COMPLETE 2026-12-26 — owner decisions OD-586-1/2/3 answered; scope now 4 toggles (e_invoice added); open OD-586-4 (refresh vs \"applies after next login\"); then Gate 3",
+      "status": "GATE_2_IA_COMPLETE 2026-12-26 — all owner questions closed (OD-586-1..4); next Gate 3 when owner asks",
       "gate": "GATE_2_IA_COMPLETE",
       "code_reality": "PARTIAL (auto_hk_on_rm_checkout read from room status, CR-385; other two 0 hits)",
       "duplicate_check": "RELATED to CR-483, CR-489, CR-493, CR-385; not a duplicate",
@@ -43340,7 +43340,7 @@
       "intake_doc": "change_requests/CR-586_SETTINGS_KEYS_TOGGLES_INTAKE_2026-12-26.md",
       "evidence": "evidence/CR-585/*_settings_list.json",
       "source": "OWNER-REPORTED 2026-12-26 (backend brief); split from CR-585 by owner",
-      "notes": "Additive only: toggles shown/saved in General Settings, no enforcement in any existing flow (owner). Backend: update-settings is a partial update, omitted keys unchanged. auto_hk false on both outlets = changed manually. | 2026-12-26 Gate 2: code reality PARTIAL; reuse CR-385 M7 pattern (partial multipart write, explicit multipart header); finding S1: /settings tile Edit/Save (Restaurant Info, Tax&GST, Service Charge, Delivery, General) does NOT call the API (onSave only setIsEditing(false)). | 2026-12-26 OWNER: section inside General Settings (a); labels \"Confirm before saving an order edit (web)\", \"Show out-of-stock items (web)\", \"Auto housekeeping on room checkout\", + \"E invoice\" (e_invoice); no hint. e_invoice is already read at login (profileTransform L455, CR-431) and gates the e-invoice link in Orders (Beta) L804-805, so that toggle has an effect on an existing link; POS value updates after next login.",
+      "notes": "Additive only: toggles shown/saved in General Settings, no enforcement in any existing flow (owner). Backend: update-settings is a partial update, omitted keys unchanged. auto_hk false on both outlets = changed manually. | 2026-12-26 Gate 2: code reality PARTIAL; reuse CR-385 M7 pattern (partial multipart write, explicit multipart header); finding S1: /settings tile Edit/Save (Restaurant Info, Tax&GST, Service Charge, Delivery, General) does NOT call the API (onSave only setIsEditing(false)). | 2026-12-26 OWNER: section inside General Settings (a); labels \"Confirm before saving an order edit (web)\", \"Show out-of-stock items (web)\", \"Auto housekeeping on room checkout\", + \"E invoice\" (e_invoice); no hint. e_invoice is already read at login (profileTransform L455, CR-431) and gates the e-invoice link in Orders (Beta) L804-805, so that toggle has an effect on an existing link; POS value updates after next login. | OD-586-4: E invoice applies after next login (toast only).",
       "impact_doc": "impact/CR-586_IMPACT_ANALYSIS.md"
     }
   ],
