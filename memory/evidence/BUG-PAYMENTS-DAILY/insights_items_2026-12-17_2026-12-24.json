@@ -1,0 +1,645 @@
+{
+  "success": true,
+  "data": {
+    "meta": {
+      "total_sold_qty": 2,
+      "total_sold_revenue": 200,
+      "total_cancelled_qty": 4,
+      "total_cancelled_revenue": 231,
+      "total_comp_qty": 0,
+      "total_comp_revenue": 0,
+      "total_pending_qty": 4049,
+      "total_pending_revenue": 11120.62,
+      "total_credit_qty": 0,
+      "total_credit_revenue": 0,
+      "product_count": 15,
+      "category_count": 2
+    },
+    "items": [
+      {
+        "food_id": 248359,
+        "name": "premium food ",
+        "tax_rate": 0,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11187,
+        "category_name": "po",
+        "station": "KDS",
+        "sold": {
+          "qty": 2,
+          "revenue": 200,
+          "item_total": 200,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 4,
+          "revenue": 400
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 100,
+        "avg_price_sold": 100,
+        "variations": [
+          {
+            "label": "[]",
+            "qty": 2,
+            "revenue": 200
+          }
+        ],
+        "addons": [],
+        "cancel_reasons": []
+      },
+      {
+        "food_id": 248235,
+        "name": "moo duudh",
+        "tax_rate": 0,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11187,
+        "category_name": "po",
+        "station": "KDS",
+        "sold": {
+          "qty": 0,
+          "revenue": 0,
+          "item_total": 0,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 1,
+          "revenue": 100
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 10,
+          "revenue": 1000
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 100,
+        "avg_price_sold": 0,
+        "variations": [],
+        "addons": [],
+        "cancel_reasons": [
+          {
+            "reason": "No reason provided",
+            "scope": "item",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "food_id": 248332,
+        "name": "open78",
+        "tax_rate": 0,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11187,
+        "category_name": "po",
+        "station": "KDS",
+        "sold": {
+          "qty": 0,
+          "revenue": 0,
+          "item_total": 0,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 3,
+          "revenue": 33
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 11,
+        "avg_price_sold": 0,
+        "variations": [],
+        "addons": [],
+        "cancel_reasons": []
+      },
+      {
+        "food_id": 248335,
+        "name": "nol",
+        "tax_rate": 0,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11200,
+        "category_name": "raom",
+        "station": "KDS",
+        "sold": {
+          "qty": 0,
+          "revenue": 0,
+          "item_total": 0,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 6,
+          "revenue": 244
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 11,
+        "avg_price_sold": 0,
+        "variations": [],
+        "addons": [],
+        "cancel_reasons": []
+      },
+      {
+        "food_id": 248327,
+        "name": "op",
+        "tax_rate": 0,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11187,
+        "category_name": "po",
+        "station": "KDS",
+        "sold": {
+          "qty": 0,
+          "revenue": 0,
+          "item_total": 0,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 3,
+          "revenue": 33
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 11,
+        "avg_price_sold": 0,
+        "variations": [],
+        "addons": [],
+        "cancel_reasons": []
+      },
+      {
+        "food_id": 248234,
+        "name": "check in",
+        "tax_rate": 0,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11187,
+        "category_name": "po",
+        "station": "OTHER",
+        "sold": {
+          "qty": 0,
+          "revenue": 0,
+          "item_total": 0,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 3,
+          "revenue": 4100
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 1,
+        "avg_price_sold": 0,
+        "variations": [],
+        "addons": [],
+        "cancel_reasons": []
+      },
+      {
+        "food_id": 248333,
+        "name": "open mahi",
+        "tax_rate": 0,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11187,
+        "category_name": "po",
+        "station": "KDS",
+        "sold": {
+          "qty": 0,
+          "revenue": 0,
+          "item_total": 0,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 2,
+          "revenue": 22
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 1,
+          "revenue": 11
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 11,
+        "avg_price_sold": 0,
+        "variations": [],
+        "addons": [],
+        "cancel_reasons": [
+          {
+            "reason": "No reason provided",
+            "scope": "item",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "food_id": 248331,
+        "name": "open77",
+        "tax_rate": 0,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11187,
+        "category_name": "po",
+        "station": "KDS",
+        "sold": {
+          "qty": 0,
+          "revenue": 0,
+          "item_total": 0,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 1,
+          "revenue": 109
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 109,
+        "avg_price_sold": 0,
+        "variations": [],
+        "addons": [],
+        "cancel_reasons": [
+          {
+            "reason": "No reason provided",
+            "scope": "item",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "food_id": 248334,
+        "name": "njo",
+        "tax_rate": 0,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11200,
+        "category_name": "raom",
+        "station": "KDS",
+        "sold": {
+          "qty": 0,
+          "revenue": 0,
+          "item_total": 0,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 1,
+          "revenue": 90
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 90,
+        "avg_price_sold": 0,
+        "variations": [],
+        "addons": [],
+        "cancel_reasons": []
+      },
+      {
+        "food_id": 248322,
+        "name": "bhiii",
+        "tax_rate": 0,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11187,
+        "category_name": "po",
+        "station": "KDS",
+        "sold": {
+          "qty": 0,
+          "revenue": 0,
+          "item_total": 0,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 2,
+          "revenue": 180
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 90,
+        "avg_price_sold": 0,
+        "variations": [],
+        "addons": [],
+        "cancel_reasons": []
+      },
+      {
+        "food_id": 248253,
+        "name": "open item",
+        "tax_rate": 0,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11187,
+        "category_name": "po",
+        "station": "KDS",
+        "sold": {
+          "qty": 0,
+          "revenue": 0,
+          "item_total": 0,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 1,
+          "revenue": 100
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 100,
+        "avg_price_sold": 0,
+        "variations": [],
+        "addons": [],
+        "cancel_reasons": []
+      },
+      {
+        "food_id": 248339,
+        "name": "maka",
+        "tax_rate": 5,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11187,
+        "category_name": "po",
+        "station": "KDS",
+        "sold": {
+          "qty": 0,
+          "revenue": 0,
+          "item_total": 0,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 4001,
+          "revenue": 3513.66
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 670,
+        "avg_price_sold": 0,
+        "variations": [],
+        "addons": [],
+        "cancel_reasons": []
+      },
+      {
+        "food_id": 248341,
+        "name": "moki",
+        "tax_rate": 5,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11187,
+        "category_name": "po",
+        "station": "KDS",
+        "sold": {
+          "qty": 0,
+          "revenue": 0,
+          "item_total": 0,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 1,
+          "revenue": 117.96
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 112.34,
+        "avg_price_sold": 0,
+        "variations": [],
+        "addons": [],
+        "cancel_reasons": []
+      },
+      {
+        "food_id": 248360,
+        "name": "korean gimchi",
+        "tax_rate": 0,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11187,
+        "category_name": "po",
+        "station": "KDS",
+        "sold": {
+          "qty": 0,
+          "revenue": 0,
+          "item_total": 0,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 12,
+          "revenue": 1200
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 100,
+        "avg_price_sold": 0,
+        "variations": [],
+        "addons": [],
+        "cancel_reasons": []
+      },
+      {
+        "food_id": 248321,
+        "name": "poill",
+        "tax_rate": 0,
+        "tax_type": "GST",
+        "tax_calc": "exclusive",
+        "category_id": 11187,
+        "category_name": "po",
+        "station": "KDS",
+        "sold": {
+          "qty": 0,
+          "revenue": 0,
+          "item_total": 0,
+          "discount": 0,
+          "service_charge": 0,
+          "tax": 0
+        },
+        "cancelled": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "complementary": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "pending": {
+          "qty": 1,
+          "revenue": 98
+        },
+        "credit": {
+          "qty": 0,
+          "revenue": 0
+        },
+        "order_charges_distributed": 0,
+        "menu_price": 98,
+        "avg_price_sold": 0,
+        "variations": [],
+        "addons": [],
+        "cancel_reasons": []
+      }
+    ]
+  }
+}

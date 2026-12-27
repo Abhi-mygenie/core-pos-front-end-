@@ -1,0 +1,53 @@
+{
+ "draft": {
+  "status": "pending_review",
+  "fetched_at": "2026-12-26 16:52:34",
+  "applied_at": null,
+  "decisions": null,
+  "fields": {
+   "restaurant_name": {
+    "sql": "Mantri",
+    "crm": "mantri",
+    "state": "conflict"
+   },
+   "email": {
+    "sql": null,
+    "crm": "ichigo@soulking.com",
+    "state": "crm_only"
+   },
+   "phone": {
+    "sql": "9845314730",
+    "crm": "9845314730",
+    "state": "same"
+   },
+   "gstin": {
+    "sql": "ABDC",
+    "crm": "abdc",
+    "state": "invalid",
+    "reason": "Invalid value for gstin."
+   },
+   "vat_number": {
+    "sql": null,
+    "crm": "12345",
+    "state": "crm_only"
+   },
+   "address_line1": {
+    "sql": "Bangalore",
+    "crm": "Bangalore",
+    "state": "same"
+   },
+   "pos_name": {
+    "sql": "MyGenie",
+    "crm": "MyGenie",
+    "state": "same"
+   },
+   "bill_settings.footer_message": {
+    "sql": "Thank you, And Have A Great Day",
+    "crm": null,
+    "state": "sql_only"
+   }
+  },
+  "pos_managed": false,
+  "pos_managed_at": null
+ }
+}

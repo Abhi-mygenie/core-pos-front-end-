@@ -27,6 +27,7 @@ import {
   Check, X, CalendarIcon, FileSpreadsheet, FileDown, Columns3,
   ShoppingBag, IndianRupee, Tag, Percent, Receipt,
 } from 'lucide-react';
+import { menuKey, buildMenuLabels, menuBadgeCls } from '../../utils/foodMenu'; // CR-584
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 const fmtCur = (v) => {
@@ -65,6 +66,7 @@ const COLUMNS = [
   { key: 'foodItem',      label: 'Food Item',  align: 'left',   sortable: true,  numericExport: false },
   { key: 'categoryName',  label: 'Category',   align: 'left',   sortable: true,  numericExport: false },
   { key: 'stationName',   label: 'Station',    align: 'left',   sortable: true,  numericExport: false },
+  { key: 'foodFor',       label: 'Menu',       align: 'left',   sortable: true,  numericExport: false }, // CR-584
   { key: 'totalQuantity', label: 'Qty Sold',   align: 'right',  sortable: true,  numericExport: false },
   { key: 'basePrice',     label: 'Base Price', align: 'right',  sortable: true,  numericExport: true  },
   { key: 'variationPrice',label: 'Variation',  align: 'right',  sortable: true,  numericExport: true  },
@@ -77,17 +79,43 @@ const COLUMNS = [
 ];
 
 const DEFAULT_VISIBLE = new Set([
-  'rank', 'foodItem', 'categoryName', 'stationName', 'totalQuantity',
+  'rank', 'foodItem', 'categoryName', 'stationName', 'foodFor', 'totalQuantity', // CR-584: foodFor
   'variationPrice', 'addonPrice',
   'netSales',
   'totalSales',  // BUG-630 OD-630-06
 ]);
 const COL_STORAGE_KEY = 'cr136.columnVisibility.v1';
+const MENU_COL_FLAG_KEY = 'cr584.menuColAdded.v1'; // CR-584 PD-584-3: adds 'foodFor' once; never resets the user's other columns
+
+// CR-584: add the Menu column once to an existing saved column list; a user who later hides it keeps it hidden
+export const addMenuColOnce = (stored, alreadyAdded) =>
+  (alreadyAdded || stored.includes('foodFor')) ? stored : [...stored, 'foodFor'];
+
+// CR-584: group rows by menu; custom menu names keep their own spelling
+export const groupRowsByMenu = (rows) => {
+  const labels = buildMenuLabels(rows);
+  const map = {};
+  (rows || []).forEach((r) => {
+    const key = menuKey(r.foodFor) || 'normal';
+    if (!map[key]) map[key] = [];
+    map[key].push(r);
+  });
+  return Object.entries(map)
+    .map(([key, items]) => ({
+      name: labels.get(key) || 'Normal',
+      key,
+      items,
+      totalNet: items.reduce((s, i) => s + i.netSales, 0),
+      totalQty: items.reduce((s, i) => s + i.totalQuantity, 0),
+    }))
+    .sort((a, b) => b.totalNet - a.totalNet);
+};
 
 const TABS = [
   { id: 'all',           label: 'All Items'    },
   { id: 'byCategory',    label: 'By Category'  },
   { id: 'byStation',     label: 'By Station'   },
+  { id: 'byMenu',        label: 'By Menu'      }, // CR-584
   { id: 'complementary', label: 'Complementary' },
 ];
 
@@ -127,7 +155,13 @@ const ItemSalesLedgerMockup = () => {
   const [visibleCols, setVisibleCols] = useState(() => {
     try {
       const stored = JSON.parse(localStorage.getItem(COL_STORAGE_KEY) || 'null');
-      if (Array.isArray(stored) && stored.length > 0) return new Set(stored);
+      if (Array.isArray(stored) && stored.length > 0) {
+        const added = localStorage.getItem(MENU_COL_FLAG_KEY) === '1'; // CR-584
+        const next = addMenuColOnce(stored, added);
+        if (!added) { try { localStorage.setItem(MENU_COL_FLAG_KEY, '1'); } catch (_) {} }
+        return new Set(next);
+      }
+      localStorage.setItem(MENU_COL_FLAG_KEY, '1'); // CR-584: defaults already include Menu
     } catch (_) {}
     return new Set(DEFAULT_VISIBLE);
   });
@@ -214,7 +248,8 @@ const ItemSalesLedgerMockup = () => {
     return src.filter(r =>
       r.foodItem.toLowerCase().includes(q) ||
       r.categoryName.toLowerCase().includes(q) ||
-      r.stationName.toLowerCase().includes(q)
+      r.stationName.toLowerCase().includes(q) ||
+      r.foodFor.toLowerCase().includes(q) // CR-584
     );
   }, [rowsWithPct, searchQuery, activeTab]);
 
@@ -266,6 +301,8 @@ const ItemSalesLedgerMockup = () => {
       .sort((a, b) => b.totalNet - a.totalNet);
   }, [rowsWithPct]);
 
+  const byMenu = useMemo(() => groupRowsByMenu(rowsWithPct), [rowsWithPct]); // CR-584
+
   // KPIs
   const kpis = useMemo(() => {
     const src = activeTab === 'complementary'
@@ -300,7 +337,7 @@ const ItemSalesLedgerMockup = () => {
       .filter(c => c.key !== 'pctOfTotal')
       .map(c => ({
         key: c.key, label: c.label,
-        format: c.numericExport ? 'inr' : c.key === 'totalQuantity' ? 'integer' : 'text',
+        format: c.numericExport ? 'inr' : c.key === 'totalQuantity' ? 'qty3' : 'text', // CR-584 PD-584-1
         align: c.align, width: c.key === 'foodItem' ? 200 : 110,
       }));
     const sumKeys = exportCols.filter(c => c.numericExport).map(c => c.key);
@@ -327,6 +364,7 @@ const ItemSalesLedgerMockup = () => {
         { name: 'All Items',   columns: exportCols, rows: sortedRows,             totals: makeTotals(sortedRows)             },
         { name: 'By Category', columns: exportCols, rows: flattenGroups(byCategory), totals: makeTotals(rowsWithPct)          },
         { name: 'By Station',  columns: exportCols, rows: flattenGroups(byStation),  totals: makeTotals(rowsWithPct)          },
+        { name: 'By Menu',     columns: exportCols, rows: flattenGroups(byMenu),     totals: makeTotals(rowsWithPct)          }, // CR-584
       ],
     };
   };
@@ -344,6 +382,7 @@ const ItemSalesLedgerMockup = () => {
   const cellVal = (row, col) => {
     if (col.key === 'rank')          return <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-zinc-100 text-zinc-600 text-[10px] font-semibold">{row.rank}</span>;
     if (col.key === 'stationName')   return <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${stationColor(row.stationName)}`}>{row.stationName || '—'}</span>;
+    if (col.key === 'foodFor')       return <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${menuBadgeCls(row.foodFor)}`}>{row.foodFor}</span>; // CR-584
     if (col.key === 'pctOfTotal')    return (
       <div className="flex items-center justify-end gap-1.5">
         <div className="w-12 h-1.5 bg-zinc-100 rounded-full overflow-hidden">
@@ -497,6 +536,7 @@ const ItemSalesLedgerMockup = () => {
                 ? rowsWithPct.filter(r => r.isComplementary).length
                 : t.id === 'byCategory' ? byCategory.length
                 : t.id === 'byStation'  ? byStation.length
+                : t.id === 'byMenu'     ? byMenu.length
                 : rowsWithPct.length;
               const active = activeTab === t.id;
               return (
@@ -583,7 +623,7 @@ const ItemSalesLedgerMockup = () => {
 
                         <tbody>
                           {sortedRows.map((row, idx) => (
-                            <tr key={`${row.foodItem}-${row.stationName}-${idx}`}
+                            <tr key={`${row.foodItem}-${row.foodFor}-${row.stationName}-${idx}`}
                               className="border-b border-zinc-100 hover:bg-zinc-50 transition-colors"
                               data-testid={`item-sales-row-${idx}`}>
                               {visibleColList.map(col => (
@@ -637,6 +677,7 @@ const ItemSalesLedgerMockup = () => {
                             {group.items.map((row, idx) => (
                               <tr key={idx} className={`border-t border-zinc-100 ${idx % 2 === 0 ? 'bg-zinc-50/50' : 'bg-white'} hover:bg-zinc-100/50 transition-colors`}>
                                 <td className="pl-12 pr-3 py-2 text-sm font-medium text-zinc-900 w-48">{row.foodItem}</td>
+                                <td className="px-3 py-2"><span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${menuBadgeCls(row.foodFor)}`}>{row.foodFor}</span></td>{/* CR-584 D-584-D */}
                                 <td className="px-3 py-2"><span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${stationColor(row.stationName)}`}>{row.stationName}</span></td>
                                 <td className="px-3 py-2 text-xs text-zinc-500 text-right">{row.totalQuantity} qty</td>
                                 <td className="px-3 py-2 text-xs text-zinc-500 text-right">{fmtCur(row.grossRevenue)} gross</td>
@@ -684,6 +725,7 @@ const ItemSalesLedgerMockup = () => {
                             {group.items.map((row, idx) => (
                               <tr key={idx} className={`border-t border-zinc-100 ${idx % 2 === 0 ? 'bg-zinc-50/50' : 'bg-white'} hover:bg-zinc-100/50 transition-colors`}>
                                 <td className="pl-12 pr-3 py-2 text-sm font-medium text-zinc-900 w-48">{row.foodItem}</td>
+                                <td className="px-3 py-2"><span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${menuBadgeCls(row.foodFor)}`}>{row.foodFor}</span></td>{/* CR-584 D-584-D */}
                                 <td className="px-3 py-2 text-xs text-zinc-500">{row.categoryName}</td>
                                 <td className="px-3 py-2 text-xs text-zinc-500 text-right">{row.totalQuantity} qty</td>
                                 <td className="px-3 py-2 text-xs text-zinc-500 text-right">{fmtCur(row.grossRevenue)} gross</td>
@@ -698,6 +740,53 @@ const ItemSalesLedgerMockup = () => {
                   );
                 })}
                 {byStation.length === 0 && (
+                  <div className="flex flex-col items-center py-20 text-zinc-400">
+                    <ShoppingBag className="w-10 h-10 mb-2 text-zinc-200" />
+                    <p className="text-sm">No data for selected range</p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* CR-584: By Menu accordion */}
+            {activeTab === 'byMenu' && (
+              <div className="space-y-2" data-testid="item-sales-menu-accordion">
+                {byMenu.map(group => {
+                  const isOpen = openAccordions.has(`mn-${group.name}`);
+                  return (
+                    <div key={group.name} className="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+                      <button
+                        onClick={() => toggleAccordion(`mn-${group.name}`)}
+                        className="w-full flex items-center justify-between px-5 py-3.5 hover:bg-zinc-50 transition-colors"
+                        data-testid={`menu-row-${group.name.replace(/\s+/g,'-')}`}
+                        aria-expanded={isOpen}>
+                        <div className="flex items-center gap-3">
+                          <ChevronDown className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                          <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${menuBadgeCls(group.name)}`}>{group.name}</span>
+                          <span className="text-xs text-zinc-400">{group.items.length} items · {group.totalQty} servings</span>
+                        </div>
+                        <span className="text-sm font-bold text-[#F26B33] tabular-nums">{fmtCur(group.totalNet)} net</span>
+                      </button>
+                      {isOpen && (
+                        <table className="w-full" style={{ borderCollapse: 'collapse' }}>
+                          <tbody>
+                            {group.items.map((row, idx) => (
+                              <tr key={idx} className={`border-t border-zinc-100 ${idx % 2 === 0 ? 'bg-zinc-50/50' : 'bg-white'} hover:bg-zinc-100/50 transition-colors`}>
+                                <td className="pl-12 pr-3 py-2 text-sm font-medium text-zinc-900 w-48">{row.foodItem}</td>
+                                <td className="px-3 py-2 text-xs text-zinc-500">{row.categoryName}</td>
+                                <td className="px-3 py-2 text-xs text-zinc-500 text-right">{row.totalQuantity} qty</td>
+                                <td className="px-3 py-2 text-xs text-zinc-500 text-right">{fmtCur(row.grossRevenue)} gross</td>
+                                <td className="px-3 py-2 text-xs text-zinc-400 text-right">{row.discount > 0 ? `−${fmtCur(row.discount)}` : '—'}</td>
+                                <td className="px-3 py-2 text-sm font-semibold text-[#F26B33] text-right pr-5 tabular-nums">{fmtCur(row.netSales)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      )}
+                    </div>
+                  );
+                })}
+                {byMenu.length === 0 && (
                   <div className="flex flex-col items-center py-20 text-zinc-400">
                     <ShoppingBag className="w-10 h-10 mb-2 text-zinc-200" />
                     <p className="text-sm">No data for selected range</p>

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CR-576 Phase 1: Report Split by Food Menu — Order Report Beta Mockup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f4f4f5; border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+    .badge-ring { box-shadow: 0 0 0 1px inset rgba(0,0,0,0.06); }
+    .chip-active {
+      background-color: #ecfdf5 !important;
+      border-color: #059669 !important;
+      color: #065f46 !important;
+      box-shadow: 0 1px 3px rgba(16, 185, 129, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-zinc-100 text-zinc-900 min-h-screen flex flex-col">
+
+  <!-- Top CR Review Bar -->
+  <header class="bg-zinc-900 text-white px-6 py-3.5 border-b border-zinc-800 flex items-center justify-between flex-wrap gap-3 sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-mono px-2 py-0.5 rounded-full font-semibold">CR-576 Phase 1</span>
+      <h1 class="text-sm font-bold tracking-tight">Order Report (Beta) — Report Split by Food Menu</h1>
+      <span class="text-zinc-400 text-xs hidden sm:inline">| Reviewable Interactive Design Proposal for Restaurant Owner</span>
+    </div>
+
+    <!-- Mode Switcher -->
+    <div class="flex items-center gap-2 bg-zinc-800/80 p-1 rounded-lg border border-zinc-700 text-xs">
+      <button id="viewBtnAfter" onclick="switchView('after')" class="px-3 py-1 rounded-md font-semibold bg-emerald-600 text-white shadow transition-all flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+        Proposed View (After)
+      </button>
+      <button id="viewBtnBefore" onclick="switchView('before')" class="px-3 py-1 rounded-md font-medium text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700/50 transition-all">
+        Current View (Before)
+      </button>
+      <button id="viewBtnSpecs" onclick="switchView('specs')" class="px-3 py-1 rounded-md font-medium text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700/50 transition-all">
+        Design System Specs
+      </button>
+    </div>
+  </header>
+
+  <!-- Scenario & State Tooling Bar (For Owner Testing) -->
+  <div id="scenarioBar" class="bg-white border-b border-zinc-200 px-6 py-2.5 flex items-center justify-between flex-wrap gap-2 text-xs">
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="font-semibold text-zinc-500 uppercase tracking-wider text-[10px]">Test Scenarios:</span>
+      <button onclick="setScenario('multi')" id="scen-multi" class="px-2.5 py-1 rounded-md border font-medium bg-emerald-50 border-emerald-300 text-emerald-800">1. Multi-Menu (Normal, Party, Premium, Aggregator)</button>
+      <button onclick="setScenario('blank')" id="scen-blank" class="px-2.5 py-1 rounded-md border font-medium bg-zinc-50 border-zinc-200 text-zinc-600 hover:bg-zinc-100">2. Includes Blank Menu ('No menu value')</button>
+      <button onclick="setScenario('single')" id="scen-single" class="px-2.5 py-1 rounded-md border font-medium bg-zinc-50 border-zinc-200 text-zinc-600 hover:bg-zinc-100">3. Single-Menu Outlet ('Normal' only)</button>
+      <button onclick="setScenario('many')" id="scen-many" class="px-2.5 py-1 rounded-md border font-medium bg-zinc-50 border-zinc-200 text-zinc-600 hover:bg-zinc-100">4. Many Custom Menus (7 Menus Scroll)</button>
+      <button onclick="setScenario('empty')" id="scen-empty" class="px-2.5 py-1 rounded-md border font-medium bg-zinc-50 border-zinc-200 text-zinc-600 hover:bg-zinc-100">5. Empty State (0 match)</button>
+    </div>
+    <div class="flex items-center gap-2 text-[11px] text-zinc-500">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+      <span id="activeScenarioLabel">Showing: Multi-Menu Outlet</span>
+    </div>
+  </div>
+
+  <!-- Main POS App Mockup Shell -->
+  <div id="appContainer" class="flex-1 flex overflow-hidden">
+
+    <!-- POS Sidebar Stub (mirrors MyGenie POS Sidebar) -->
+    <aside class="w-14 bg-white border-r border-zinc-200 flex flex-col items-center py-3 gap-3 flex-shrink-0 select-none">
+      <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold text-sm shadow-sm" title="MyGenie POS">
+        G
+      </div>
+      <div class="w-8 h-8 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-500 flex items-center justify-center cursor-pointer" title="Dashboard">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      </div>
+      <div class="w-8 h-8 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-500 flex items-center justify-center cursor-pointer" title="Order Entry">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      </div>
+      <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center cursor-pointer shadow-xs" title="Reports (Active)">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      </div>
+      <div class="mt-auto w-8 h-8 rounded-lg bg-zinc-100 text-zinc-500 flex items-center justify-center cursor-pointer" title="Settings">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </div>
+    </aside>
+
+    <!-- Page Body (mirrors OrderReportBetaPage.jsx) -->
+    <div class="flex-1 flex flex-col overflow-hidden bg-zinc-50">
+
+      <!-- Header Bar -->
+      <div class="bg-white border-b border-zinc-200 px-6 py-3 flex items-center gap-4 flex-shrink-0">
+        <button class="p-1.5 rounded-lg hover:bg-zinc-100 transition-colors" data-testid="back-btn">
+          <svg class="w-4 h-4 text-zinc-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        </button>
+        <div class="flex items-center gap-2">
+          <h1 class="text-lg font-bold text-zinc-800">Orders (Beta)</h1>
+          <span class="text-[10px] font-semibold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">CR-576</span>
+        </div>
+
+        <div class="flex items-center gap-2 ml-4">
+          <label class="text-xs text-zinc-500">From</label>
+          <div class="h-8 px-2.5 py-1 bg-white border border-zinc-300 rounded-lg text-xs font-medium text-zinc-700 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            2026-12-01
+          </div>
+          <label class="text-xs text-zinc-500">To</label>
+          <div class="h-8 px-2.5 py-1 bg-white border border-zinc-300 rounded-lg text-xs font-medium text-zinc-700 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            2026-12-21
+          </div>
+          <button class="h-8 px-4 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors shadow-xs" data-testid="apply-btn">
+            Apply
+          </button>
+        </div>
+
+        <div class="ml-auto flex items-center gap-2">
+          <button class="h-8 px-3 rounded-lg border border-zinc-300 text-xs font-medium text-zinc-700 hover:bg-zinc-50 flex items-center gap-1.5 transition-colors" data-testid="export-excel-btn">
+            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Export Excel
+            <span class="text-[10px] text-zinc-400 font-normal">(+Food Menu col)</span>
+          </button>
+          <button class="h-8 px-3 rounded-lg border border-zinc-300 text-xs font-medium text-zinc-700 hover:bg-zinc-50 flex items-center gap-1.5 transition-colors" data-testid="export-pdf-btn">
+            <svg class="w-3.5 h-3.5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Scrollable Body -->
+      <div class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+
+        <!-- Tabs Bar -->
+        <div class="flex items-center gap-1 bg-white rounded-xl border border-zinc-200 p-1" data-testid="tabs-bar">
+          <button class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-xs" data-testid="tab-all">All Orders</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 hover:bg-zinc-100 transition-colors" data-testid="tab-aggregator">Aggregator</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 hover:bg-zinc-100 transition-colors" data-testid="tab-settled">Settled</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 hover:bg-zinc-100 transition-colors" data-testid="tab-cancelled">Cancelled</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 hover:bg-zinc-100 transition-colors" data-testid="tab-credit">Credit</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 hover:bg-zinc-100 transition-colors" data-testid="tab-hold">Hold</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 hover:bg-zinc-100 transition-colors" data-testid="tab-merged">Merged</button>
+          <button class="px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 hover:bg-zinc-100 transition-colors" data-testid="tab-running">Running</button>
+        </div>
+
+        <!-- KPI Strip (Remains Unchanged & Non-Menu Aware) -->
+        <div class="flex gap-3" data-testid="kpi-strip">
+          <div class="bg-white rounded-xl border border-zinc-200 px-4 py-3 flex-1 min-w-[140px]" data-testid="kpi-total">
+            <div class="text-xs font-medium text-zinc-500 mb-1 flex items-center justify-between">
+              <span>Total Orders</span>
+              <span class="text-[10px] text-zinc-400">All Menus</span>
+            </div>
+            <div class="text-xl font-bold text-zinc-900" id="kpiTotalOrdersVal">148</div>
+          </div>
+          <div class="bg-white rounded-xl border border-zinc-200 px-4 py-3 flex-1 min-w-[140px]" data-testid="kpi-paid">
+            <div class="text-xs font-medium text-zinc-500 mb-1">Paid Orders</div>
+            <div class="text-xl font-bold text-emerald-600" id="kpiPaidOrdersVal">136</div>
+          </div>
+          <div class="bg-white rounded-xl border border-zinc-200 px-4 py-3 flex-1 min-w-[140px]" data-testid="kpi-unpaid">
+            <div class="text-xs font-medium text-zinc-500 mb-1">Unpaid Orders</div>
+            <div class="text-xl font-bold text-yellow-600" id="kpiUnpaidOrdersVal">8</div>
+          </div>
+          <div class="bg-white rounded-xl border border-zinc-200 px-4 py-3 flex-1 min-w-[140px]" data-testid="kpi-cancelled">
+            <div class="text-xs font-medium text-zinc-500 mb-1">Cancelled</div>
+            <div class="text-xl font-bold text-red-600" id="kpiCancelledVal">4</div>
+          </div>
+        </div>
+
+        <!-- Filter Bar with NEW Menu Filter -->
+        <div class="bg-white rounded-xl border border-zinc-200 px-4 py-3 flex items-end gap-3 flex-wrap" data-testid="filter-bar">
+          
+          <div class="flex flex-col gap-1">
+            <label class="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">Pay Type</label>
+            <select class="h-8 px-2 rounded-lg border text-xs font-medium bg-white text-zinc-700 border-zinc-300" data-testid="filter-pay-type">
+              <option value="">All</option>
+              <option>Prepaid</option>
+              <option>Postpaid</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">Payment</label>
+            <select class="h-8 px-2 rounded-lg border text-xs font-medium bg-white text-zinc-700 border-zinc-300" data-testid="filter-payment">
+              <option value="">All</option>
+              <option>Cash</option>
+              <option>UPI</option>
+              <option>Card</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">Channel</label>
+            <select class="h-8 px-2 rounded-lg border text-xs font-medium bg-white text-zinc-700 border-zinc-300" data-testid="filter-channel">
+              <option value="">All</option>
+              <option>Dine-in</option>
+              <option>Takeaway</option>
+              <option>Delivery</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">Platform</label>
+            <select class="h-8 px-2 rounded-lg border text-xs font-medium bg-white text-zinc-700 border-zinc-300" data-testid="filter-platform">
+              <option value="">All</option>
+              <option>POS</option>
+              <option>Swiggy</option>
+              <option>Zomato</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">Punched By</label>
+            <select class="h-8 px-2 rounded-lg border text-xs font-medium bg-white text-zinc-700 border-zinc-300" data-testid="filter-punched-by">
+              <option value="">All</option>
+              <option>Ramesh</option>
+              <option>Suresh</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">Collected By</label>
+            <select class="h-8 px-2 rounded-lg border text-xs font-medium bg-white text-zinc-700 border-zinc-300" data-testid="filter-collected-by">
+              <option value="">All</option>
+              <option>Counter 1</option>
+              <option>Cashier A</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">Status</label>
+            <select class="h-8 px-2 rounded-lg border text-xs font-medium bg-white text-zinc-700 border-zinc-300" data-testid="filter-status">
+              <option value="">All</option>
+              <option>Settled</option>
+              <option>Running</option>
+              <option>Cancelled</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">PG</label>
+            <select class="h-8 px-2 rounded-lg border text-xs font-medium bg-white text-zinc-700 border-zinc-300" data-testid="filter-pg">
+              <option value="">All</option>
+              <option>PG</option>
+              <option>Non-PG</option>
+            </select>
+          </div>
+
+          <!-- NEW CR-576 FILTER DROPDOWN: Menu Filter -->
+          <div id="filterMenuWrapper" class="flex flex-col gap-1 relative">
+            <div class="flex items-center gap-1">
+              <label class="text-[10px] font-semibold text-emerald-700 uppercase tracking-wider flex items-center gap-1">
+                <span>Menu</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              </label>
+            </div>
+            <select
+              id="filterMenuSelect"
+              onchange="onFilterMenuChange(this.value)"
+              class="h-8 px-2.5 rounded-lg border text-xs font-semibold bg-emerald-50/50 text-emerald-900 border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              data-testid="filter-menu"
+            >
+              <option value="">All Menus</option>
+              <option value="Normal">Normal</option>
+              <option value="Party">Party</option>
+              <option value="Premium">Premium</option>
+              <option value="Aggregator">Aggregator</option>
+              <option value="Bar & Drinks">Bar & Drinks</option>
+            </select>
+          </div>
+
+          <!-- Filter Bar Right Summary -->
+          <div class="ml-auto text-xs text-zinc-500 flex items-center gap-3">
+            <span data-testid="summary-orders" id="summaryOrdersCount">148 orders</span>
+            <span class="font-semibold text-zinc-800 text-sm" data-testid="summary-amount" id="summaryOrdersAmount">₹1,18,450</span>
+          </div>
+        </div>
+
+        <!-- NEW CR-576: Per-Menu Totals Strip (Placed between Filter Bar and Day Sections) -->
+        <div id="perMenuStripContainer" class="space-y-1.5">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+                Food Menu Breakdown
+              </span>
+              <span class="text-[10px] bg-zinc-100 text-zinc-500 px-2 py-0.2 rounded-full font-medium" id="menuCountLabel">4 menus</span>
+            </div>
+            <div class="text-[11px] text-zinc-400 flex items-center gap-1.5">
+              <span>Click a chip to filter</span>
+              <span class="text-zinc-300">·</span>
+              <span class="text-zinc-400 italic">KPIs & Grand Total reflect all tab orders</span>
+            </div>
+          </div>
+
+          <!-- Menu Chips Bar (Interactive) -->
+          <div id="menuChipsBar" class="flex items-center gap-2.5 overflow-x-auto pb-1 custom-scrollbar" data-testid="per-menu-totals-strip">
+            <!-- Chips rendered dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Day Sections (with NEW Menu Column in Table) -->
+        <div id="daySectionsContainer" class="space-y-4">
+
+          <!-- Day 1: Today -->
+          <div class="bg-white rounded-xl border border-zinc-200 overflow-hidden" data-testid="day-section-2026-12-21">
+            <!-- Day Header -->
+            <button class="w-full flex items-center justify-between px-4 py-3 hover:bg-zinc-50 transition-colors" data-testid="day-header-2026-12-21">
+              <div class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                <span class="text-sm font-bold text-zinc-800">Mon, 21 Dec 2026</span>
+                <span class="text-xs text-zinc-400" id="dayOrdersCountLabel">8 orders</span>
+              </div>
+              <div class="flex items-center gap-4 text-xs">
+                <span class="text-zinc-500">Revenue: <strong class="text-zinc-700">₹7,210</strong></span>
+                <span class="text-zinc-500">Sales: <strong class="text-zinc-700">₹7,800</strong></span>
+                <span class="text-zinc-500">Discount: <strong class="text-amber-600">₹590</strong></span>
+                <span class="text-zinc-500">Total: <strong class="text-zinc-800" id="dayTotalAmountLabel">₹7,210</strong></span>
+              </div>
+            </button>
+
+            <!-- Table -->
+            <div class="overflow-x-auto border-t border-zinc-100">
+              <table class="w-full text-xs" data-testid="order-table-2026-12-21">
+                <thead>
+                  <tr class="bg-zinc-50 text-zinc-500 font-semibold uppercase tracking-wider text-[11px]">
+                    <th class="px-3 py-2.5 text-left">Order #</th>
+                    <th class="px-3 py-2.5 text-left">Time</th>
+                    <th class="px-3 py-2.5 text-left">Platform</th>
+                    <th class="px-3 py-2.5 text-left">Type</th>
+                    <!-- NEW CR-576 COLUMN: Menu (Placed immediately after Type) -->
+                    <th id="thMenuCol" class="px-3 py-2.5 text-left bg-emerald-50/50 text-emerald-800 font-bold border-l border-r border-emerald-100/80">
+                      <div class="flex items-center gap-1">
+                        <span>Menu</span>
+                        <span class="text-[9px] bg-emerald-200/80 text-emerald-800 px-1 py-0.2 rounded">CR-576</span>
+                      </div>
+                    </th>
+                    <th class="px-3 py-2.5 text-left">Waiter</th>
+                    <th class="px-3 py-2.5 text-right">Items</th>
+                    <th class="px-3 py-2.5 text-right">Amount</th>
+                    <th class="px-3 py-2.5 text-right">GST</th>
+                    <th class="px-3 py-2.5 text-right">Service</th>
+                    <th class="px-3 py-2.5 text-left">Payment</th>
+                    <th class="px-3 py-2.5 text-left">Status</th>
+                    <th class="px-3 py-2.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="orderTableBody">
+                  <!-- Order rows injected dynamically based on filter and scenario -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Grand Total Section (Footer) -->
+        <div class="bg-white rounded-xl border border-zinc-200 px-5 py-4 space-y-3" data-testid="grand-total-section">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-zinc-800">Grand Total (2026-12-01 to 2026-12-21)</h3>
+            <span class="text-[11px] text-zinc-400 italic">Unchanged / Non-menu-aware summary</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 text-xs">
+            <div class="space-y-1.5">
+              <div class="font-semibold text-zinc-500 uppercase tracking-wider text-[10px]">Totals</div>
+              <div class="flex justify-between"><span class="text-zinc-500">Total Sales</span><span class="font-medium text-zinc-800">₹1,24,200</span></div>
+              <div class="flex justify-between"><span class="text-zinc-500">Paid Revenue</span><span class="font-medium text-emerald-700">₹1,18,450</span></div>
+              <div class="flex justify-between"><span class="text-zinc-500">Order Revenue</span><span class="font-medium text-zinc-700">₹1,18,450</span></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-semibold text-zinc-500 uppercase tracking-wider text-[10px]">By Payment</div>
+              <div class="flex justify-between"><span class="text-zinc-500">TAB Revenue</span><span class="font-medium text-amber-700">₹3,400</span></div>
+              <div class="flex justify-between"><span class="text-zinc-500">Room Revenue</span><span class="font-medium text-zinc-700">₹0</span></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-semibold text-zinc-500 uppercase tracking-wider text-[10px]">Unpaid</div>
+              <div class="flex justify-between"><span class="text-zinc-500">Unpaid Revenue</span><span class="font-medium text-yellow-700">₹4,200</span></div>
+              <div class="flex justify-between"><span class="text-zinc-500">Discount</span><span class="font-medium text-amber-600">₹5,750</span></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-semibold text-zinc-500 uppercase tracking-wider text-[10px]">Charges</div>
+              <div class="flex justify-between"><span class="text-zinc-500">GST</span><span class="font-medium text-zinc-700">₹5,920</span></div>
+              <div class="flex justify-between"><span class="text-zinc-500">Service</span><span class="font-medium text-zinc-700">₹2,360</span></div>
+              <div class="flex justify-between"><span class="text-zinc-500">Delivery</span><span class="font-medium text-zinc-700">₹450</span></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-semibold text-zinc-500 uppercase tracking-wider text-[10px]">Extras</div>
+              <div class="flex justify-between"><span class="text-zinc-500">Packing</span><span class="font-medium text-zinc-700">₹280</span></div>
+              <div class="flex justify-between"><span class="text-zinc-500">Tip</span><span class="font-medium text-zinc-700">₹320</span></div>
+              <div class="flex justify-between"><span class="text-zinc-500">Round-off</span><span class="font-medium text-zinc-700">₹-12</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Design System Specs Panel (Modal/Drawer for Owner Review) -->
+  <div id="specsModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b pb-4">
+        <div>
+          <h2 class="text-lg font-bold text-zinc-900">CR-576 Phase 1: Menu Split Design Specifications</h2>
+          <p class="text-xs text-zinc-500">Reference architecture and visual language decisions for MyGenie POS engineering</p>
+        </div>
+        <button onclick="switchView('after')" class="p-2 rounded-lg hover:bg-zinc-100 text-zinc-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Color Palette Matrix -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-bold text-zinc-800 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          1. Menu Pill Badges: Stable Semantic Color Mapping
+        </h3>
+        <p class="text-xs text-zinc-600">
+          To maintain visual order in a 15-column dense table, menu names must have distinct, readable, pastel pill badges with dark text that never vibrate or clash with Payment/Status badges.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+          <div class="border rounded-xl p-3 bg-zinc-50 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-zinc-700">Normal / normal</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-100 text-zinc-800 border border-zinc-300/80">Normal</span>
+            </div>
+            <p class="text-[11px] text-zinc-500">Neutral slate. Normalizes lowercase <code class="text-zinc-700">normal</code> → <code class="text-zinc-700">Normal</code>.</p>
+            <div class="text-[10px] font-mono text-zinc-400">bg-zinc-100 text-zinc-800 border-zinc-300</div>
+          </div>
+
+          <div class="border rounded-xl p-3 bg-zinc-50 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-zinc-700">Party</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-100 text-purple-800 border border-purple-200">Party</span>
+            </div>
+            <p class="text-[11px] text-zinc-500">Festive royal purple, high visual distinction from green/red status.</p>
+            <div class="text-[10px] font-mono text-zinc-400">bg-purple-100 text-purple-800 border-purple-200</div>
+          </div>
+
+          <div class="border rounded-xl p-3 bg-zinc-50 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-zinc-700">Premium</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300/80">Premium</span>
+            </div>
+            <p class="text-[11px] text-zinc-500">Rich amber/gold tone reflecting upscale dining tier.</p>
+            <div class="text-[10px] font-mono text-zinc-400">bg-amber-100 text-amber-900 border-amber-300</div>
+          </div>
+
+          <div class="border rounded-xl p-3 bg-zinc-50 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-zinc-700">Aggregator</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-orange-100 text-orange-800 border border-orange-200">Aggregator</span>
+            </div>
+            <p class="text-[11px] text-zinc-500">Matches Swiggy/Zomato aggregator channel conventions.</p>
+            <div class="text-[10px] font-mono text-zinc-400">bg-orange-100 text-orange-800 border-orange-200</div>
+          </div>
+
+          <div class="border rounded-xl p-3 bg-zinc-50 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-zinc-700">Custom (e.g. Bar & Drinks)</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800 border border-sky-200">Bar & Drinks</span>
+            </div>
+            <p class="text-[11px] text-zinc-500">Deterministic pastel cycling (sky / teal / indigo) for custom outlet menus.</p>
+            <div class="text-[10px] font-mono text-zinc-400">bg-sky-100 text-sky-800 border-sky-200</div>
+          </div>
+
+          <div class="border rounded-xl p-3 bg-zinc-50 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-zinc-700">Blank / No Menu</span>
+              <span class="text-zinc-400 italic text-xs">— (empty cell)</span>
+            </div>
+            <p class="text-[11px] text-zinc-500">Per owner instruction: blank value = empty cell. Row stays visible under any filter.</p>
+            <div class="text-[10px] font-mono text-zinc-400">empty cell or subtle em-dash</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Functional Questions Answered -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-bold text-zinc-800 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          2. Recommended Interaction Rules
+        </h3>
+        <div class="space-y-2 text-xs text-zinc-600 bg-zinc-50 rounded-xl p-4 border border-zinc-200">
+          <div class="flex gap-2">
+            <span class="font-bold text-emerald-700">Q: Should clicking a Menu Chip set the Menu Filter?</span>
+            <span class="font-semibold text-emerald-800 bg-emerald-100 px-1.5 py-0.2 rounded text-[11px]">YES (Strongly Recommended)</span>
+          </div>
+          <p class="pl-4 text-zinc-500">
+            Clicking a chip sets <code class="text-zinc-800 font-mono">filters.menu = menuName</code>. Clicking the active chip again toggles it back to "All". This provides one-tap drilldown without having to open the dropdown.
+          </p>
+
+          <div class="flex gap-2 pt-2 border-t border-zinc-200">
+            <span class="font-bold text-emerald-700">Q: Why doesn't the Per-Menu Strip filter when Menu Filter changes?</span>
+            <span class="font-semibold text-zinc-700 bg-zinc-200 px-1.5 py-0.2 rounded text-[11px]">By Design (Owner Requirement)</span>
+          </div>
+          <p class="pl-4 text-zinc-500">
+            The strip follows the date range, tab (Settled, Cancelled, etc.), and other filters (Pay Type, Channel, Waiter), but NOT the Menu filter itself. This ensures the operator always sees the proportional revenue breakdown of all menus in the selected cohort.
+          </p>
+
+          <div class="flex gap-2 pt-2 border-t border-zinc-200">
+            <span class="font-bold text-emerald-700">Q: Unobtrusive Hint for KPI Strip and Grand Total?</span>
+            <span class="font-semibold text-zinc-700 bg-zinc-200 px-1.5 py-0.2 rounded text-[11px]">Caption Included</span>
+          </div>
+          <p class="pl-4 text-zinc-500">
+            A small text notice is placed on the Per-Menu Strip header: <em class="text-zinc-700">"KPIs & Grand Total reflect all tab orders"</em>, and each KPI card header includes an "All Menus" subtle indicator.
+          </p>
+        </div>
+      </div>
+
+      <!-- Roadmap for Later Phases -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-bold text-zinc-800 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          3. Recommendations for Subsequent Phases (Beyond Phase 1)
+        </h3>
+        <p class="text-xs text-zinc-600">
+          While Phase 1 is strictly contained to <code class="text-zinc-800 font-mono">OrderReportBetaPage.jsx</code>, the following pages are primed to receive the Food Menu filter/column in Phase 2 & 3:
+        </p>
+        <ul class="space-y-1.5 text-xs text-zinc-600 list-disc pl-5">
+          <li><strong>Item Consumption Report (<code class="text-zinc-700 font-mono">/item-consumption</code>)</strong>: Already has <code class="text-zinc-700 font-mono">food_for</code> item-level filter (CR-475); should align chip badges to same color palette.</li>
+          <li><strong>Sales by Item / Daily Sales Hybrid</strong>: Add Menu breakdown pivot to see dish performance by menu category.</li>
+          <li><strong>Channel Pivot Report</strong>: Cross-tabulate Channel (Dine-in, Aggregator) vs Food Menu (Normal, Party, Premium).</li>
+          <li><strong>Dashboard Insights Widgets</strong>: Add "Top Food Menu by Sales" donut/bar chart widget.</li>
+        </ul>
+      </div>
+
+      <div class="pt-2 text-right">
+        <button onclick="switchView('after')" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-semibold hover:bg-emerald-700">
+          Return to Live Interactive Mockup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let currentView = 'after'; // 'after' | 'before' | 'specs'
+    let currentScenario = 'multi';
+    let selectedMenuFilter = ''; // '' = all
+
+    // Mock Data Sets
+    const SCENARIOS = {
+      multi: {
+        label: 'Multi-Menu Outlet (Normal, Party, Premium, Aggregator, Bar & Drinks)',
+        menus: [
+          { name: 'Normal', count: 92, amount: 68400, badgeClass: 'bg-zinc-100 text-zinc-800 border border-zinc-200' },
+          { name: 'Party', count: 18, amount: 24200, badgeClass: 'bg-purple-100 text-purple-800 border border-purple-200' },
+          { name: 'Premium', count: 24, amount: 18650, badgeClass: 'bg-amber-100 text-amber-900 border border-amber-300' },
+          { name: 'Aggregator', count: 14, amount: 7200, badgeClass: 'bg-orange-100 text-orange-800 border border-orange-200' }
+        ],
+        orders: [
+          { id: '10482', time: '14:20', plat: 'POS', type: 'Dine-in', menu: 'Normal', waiter: 'Ramesh', items: 3, amt: 640, gst: 32, svc: 12, pay: 'Cash', status: 'Paid' },
+          { id: '10483', time: '14:35', plat: 'Swiggy', type: 'Delivery', menu: 'Aggregator', waiter: '—', items: 2, amt: 480, gst: 24, svc: 0, pay: 'PG', status: 'Paid' },
+          { id: '10484', time: '15:10', plat: 'POS', type: 'Dine-in', menu: 'Party', waiter: 'Suresh', items: 12, amt: 4850, gst: 242, svc: 120, pay: 'Card', status: 'Paid' },
+          { id: '10485', time: '15:42', plat: 'POS', type: 'Dine-in', menu: 'Premium', waiter: 'Ramesh', items: 4, amt: 1280, gst: 64, svc: 25, pay: 'UPI', status: 'Paid' },
+          { id: '10486', time: '16:05', plat: 'Zomato', type: 'Delivery', menu: 'Aggregator', waiter: '—', items: 1, amt: 220, gst: 11, svc: 0, pay: 'PG', status: 'Paid' },
+          { id: '10487', time: '16:30', plat: 'POS', type: 'Takeaway', menu: 'Normal', waiter: 'Counter', items: 2, amt: 350, gst: 17, svc: 0, pay: 'Cash', status: 'Paid' },
+          { id: '10488', time: '17:15', plat: 'POS', type: 'Dine-in', menu: 'Party', waiter: 'Ramesh', items: 8, amt: 3100, gst: 155, svc: 80, pay: 'UPI', status: 'Paid' },
+          { id: '10489', time: '17:45', plat: 'POS', type: 'Dine-in', menu: 'Normal', waiter: 'Suresh', items: 1, amt: 180, gst: 9, svc: 5, pay: 'Cash', status: 'Paid' }
+        ]
+      },
+      blank: {
+        label: 'Includes Blank Menu Rows ("No menu value" tag present)',
+        menus: [
+          { name: 'Normal', count: 80, amount: 59000, badgeClass: 'bg-zinc-100 text-zinc-800 border border-zinc-200' },
+          { name: 'Party', count: 18, amount: 24200, badgeClass: 'bg-purple-100 text-purple-800 border border-purple-200' },
+          { name: 'Premium', count: 20, amount: 15500, badgeClass: 'bg-amber-100 text-amber-900 border border-amber-300' },
+          { name: '', count: 12, amount: 7800, isBlank: true, badgeClass: 'bg-zinc-50 text-zinc-500 border border-dashed border-zinc-300' }
+        ],
+        orders: [
+          { id: '10482', time: '14:20', plat: 'POS', type: 'Dine-in', menu: 'Normal', waiter: 'Ramesh', items: 3, amt: 640, gst: 32, svc: 12, pay: 'Cash', status: 'Paid' },
+          { id: '10483', time: '14:35', plat: 'POS', type: 'Dine-in', menu: '', waiter: 'Suresh', items: 2, amt: 520, gst: 26, svc: 10, pay: 'Cash', status: 'Paid' }, // BLANK
+          { id: '10484', time: '15:10', plat: 'POS', type: 'Dine-in', menu: 'Party', waiter: 'Suresh', items: 12, amt: 4850, gst: 242, svc: 120, pay: 'Card', status: 'Paid' },
+          { id: '10485', time: '15:42', plat: 'POS', type: 'Dine-in', menu: 'Premium', waiter: 'Ramesh', items: 4, amt: 1280, gst: 64, svc: 25, pay: 'UPI', status: 'Paid' },
+          { id: '10486', time: '16:05', plat: 'POS', type: 'Takeaway', menu: '', waiter: 'Counter', items: 1, amt: 290, gst: 14, svc: 0, pay: 'UPI', status: 'Paid' }, // BLANK
+          { id: '10487', time: '16:30', plat: 'POS', type: 'Dine-in', menu: 'Normal', waiter: 'Ramesh', items: 2, amt: 350, gst: 17, svc: 0, pay: 'Cash', status: 'Paid' }
+        ]
+      },
+      single: {
+        label: 'Single-Menu Outlet (Only "Normal" menu configured)',
+        menus: [
+          { name: 'Normal', count: 148, amount: 118450, badgeClass: 'bg-zinc-100 text-zinc-800 border border-zinc-200' }
+        ],
+        orders: [
+          { id: '10482', time: '14:20', plat: 'POS', type: 'Dine-in', menu: 'Normal', waiter: 'Ramesh', items: 3, amt: 640, gst: 32, svc: 12, pay: 'Cash', status: 'Paid' },
+          { id: '10483', time: '14:35', plat: 'POS', type: 'Takeaway', menu: 'Normal', waiter: 'Suresh', items: 2, amt: 480, gst: 24, svc: 0, pay: 'Card', status: 'Paid' },
+          { id: '10484', time: '15:10', plat: 'POS', type: 'Dine-in', menu: 'Normal', waiter: 'Ramesh', items: 5, amt: 1450, gst: 72, svc: 30, pay: 'UPI', status: 'Paid' },
+          { id: '10485', time: '15:42', plat: 'POS', type: 'Dine-in', menu: 'Normal', waiter: 'Ramesh', items: 4, amt: 1280, gst: 64, svc: 25, pay: 'UPI', status: 'Paid' }
+        ]
+      },
+      many: {
+        label: 'Many Custom Menus (7 Custom Menus with Horizontal Scroll)',
+        menus: [
+          { name: 'Normal', count: 62, amount: 48200, badgeClass: 'bg-zinc-100 text-zinc-800 border border-zinc-200' },
+          { name: 'Party', count: 18, amount: 24200, badgeClass: 'bg-purple-100 text-purple-800 border border-purple-200' },
+          { name: 'Premium', count: 24, amount: 18650, badgeClass: 'bg-amber-100 text-amber-900 border border-amber-300' },
+          { name: 'Aggregator', count: 14, amount: 7200, badgeClass: 'bg-orange-100 text-orange-800 border border-orange-200' },
+          { name: 'Bar & Drinks', count: 16, amount: 12400, badgeClass: 'bg-sky-100 text-sky-800 border border-sky-200' },
+          { name: 'Kids Menu', count: 8, amount: 3800, badgeClass: 'bg-teal-100 text-teal-800 border border-teal-200' },
+          { name: 'Catering', count: 6, amount: 4000, badgeClass: 'bg-indigo-100 text-indigo-800 border border-indigo-200' }
+        ],
+        orders: [
+          { id: '10482', time: '14:20', plat: 'POS', type: 'Dine-in', menu: 'Normal', waiter: 'Ramesh', items: 3, amt: 640, gst: 32, svc: 12, pay: 'Cash', status: 'Paid' },
+          { id: '10483', time: '14:35', plat: 'POS', type: 'Dine-in', menu: 'Bar & Drinks', waiter: 'Pooja', items: 4, amt: 1100, gst: 55, svc: 20, pay: 'Card', status: 'Paid' },
+          { id: '10484', time: '15:10', plat: 'POS', type: 'Dine-in', menu: 'Kids Menu', waiter: 'Suresh', items: 2, amt: 380, gst: 19, svc: 8, pay: 'Cash', status: 'Paid' },
+          { id: '10485', time: '15:42', plat: 'POS', type: 'Dine-in', menu: 'Catering', waiter: 'Ramesh', items: 10, amt: 3200, gst: 160, svc: 70, pay: 'UPI', status: 'Paid' },
+          { id: '10486', time: '16:05', plat: 'POS', type: 'Dine-in', menu: 'Premium', waiter: 'Suresh', items: 3, amt: 1200, gst: 60, svc: 25, pay: 'UPI', status: 'Paid' }
+        ]
+      },
+      empty: {
+        label: 'Empty Filter State (0 matching orders for current criteria)',
+        menus: [
+          { name: 'Normal', count: 0, amount: 0, badgeClass: 'bg-zinc-100 text-zinc-800 border border-zinc-200' },
+          { name: 'Party', count: 0, amount: 0, badgeClass: 'bg-purple-100 text-purple-800 border border-purple-200' }
+        ],
+        orders: []
+      }
+    };
+
+    function fmtINR(val) {
+      return '₹' + Number(val).toLocaleString('en-IN');
+    }
+
+    function getMenuBadge(menu) {
+      if (!menu) {
+        return { label: '—', cls: 'text-zinc-400 italic font-normal' };
+      }
+      const m = menu.trim();
+      const lm = m.toLowerCase();
+      if (lm === 'normal') return { label: 'Normal', cls: 'bg-zinc-100 text-zinc-800 border border-zinc-200' };
+      if (lm === 'party') return { label: 'Party', cls: 'bg-purple-100 text-purple-800 border border-purple-200' };
+      if (lm === 'premium') return { label: 'Premium', cls: 'bg-amber-100 text-amber-900 border border-amber-300' };
+      if (lm === 'aggregator') return { label: 'Aggregator', cls: 'bg-orange-100 text-orange-800 border border-orange-200' };
+      if (lm.includes('bar') || lm.includes('drink')) return { label: m, cls: 'bg-sky-100 text-sky-800 border border-sky-200' };
+      if (lm.includes('kid')) return { label: m, cls: 'bg-teal-100 text-teal-800 border border-teal-200' };
+      if (lm.includes('cater')) return { label: m, cls: 'bg-indigo-100 text-indigo-800 border border-indigo-200' };
+      return { label: m, cls: 'bg-blue-100 text-blue-800 border border-blue-200' };
+    }
+
+    function renderView() {
+      const isBefore = currentView === 'before';
+      const scen = SCENARIOS[currentScenario];
+
+      // Update visibility
+      document.getElementById('filterMenuWrapper').style.display = isBefore ? 'none' : 'flex';
+      document.getElementById('perMenuStripContainer').style.display = isBefore ? 'none' : 'block';
+      document.getElementById('thMenuCol').style.display = isBefore ? 'none' : 'table-cell';
+
+      // Rebuild Menu Filter options
+      const select = document.getElementById('filterMenuSelect');
+      select.innerHTML = '<option value="">All Menus</option>';
+      const uniqueMenus = [...new Set(scen.menus.map(m => m.name).filter(Boolean))];
+      uniqueMenus.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = m;
+        if (selectedMenuFilter === m) opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      // Rebuild Chips Strip
+      const chipsBar = document.getElementById('menuChipsBar');
+      chipsBar.innerHTML = '';
+      document.getElementById('menuCountLabel').textContent = scen.menus.length + ' menu' + (scen.menus.length > 1 ? 's' : '');
+
+      scen.menus.forEach(m => {
+        const isBlank = m.isBlank || !m.name;
+        const displayName = isBlank ? 'No menu value' : m.name;
+        const isSelected = selectedMenuFilter === m.name;
+
+        const chip = document.createElement('button');
+        chip.className = `flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-medium transition-all flex-shrink-0 cursor-pointer ${
+          isSelected
+            ? 'chip-active ring-2 ring-emerald-500'
+            : 'bg-white hover:bg-zinc-50 border-zinc-200 text-zinc-700 shadow-2xs'
+        }`;
+        chip.onclick = () => {
+          if (selectedMenuFilter === m.name) {
+            selectedMenuFilter = '';
+          } else {
+            selectedMenuFilter = m.name;
+          }
+          document.getElementById('filterMenuSelect').value = selectedMenuFilter;
+          renderTable();
+        };
+
+        const badgePill = isBlank
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-zinc-100 text-zinc-500 border border-dashed border-zinc-300">No menu</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${m.badgeClass}">${m.name}</span>`;
+
+        chip.innerHTML = `
+          ${badgePill}
+          <div class="flex items-baseline gap-1.5 ml-0.5">
+            <span class="text-zinc-500 font-normal">${m.count} orders</span>
+            <span class="font-bold text-zinc-800">${fmtINR(m.amount)}</span>
+          </div>
+        `;
+        chipsBar.appendChild(chip);
+      });
+
+      renderTable();
+    }
+
+    function renderTable() {
+      const isBefore = currentView === 'before';
+      const scen = SCENARIOS[currentScenario];
+      const tbody = document.getElementById('orderTableBody');
+      tbody.innerHTML = '';
+
+      // Filter orders:
+      // Functional requirement: "rows with no menu value stay visible under any selected menu"
+      let filteredOrders = scen.orders;
+      if (selectedMenuFilter && !isBefore) {
+        filteredOrders = filteredOrders.filter(o => o.menu === selectedMenuFilter || !o.menu);
+      }
+
+      if (filteredOrders.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${isBefore ? 13 : 14}" class="text-center py-12 text-zinc-400">
+              <div class="flex flex-col items-center justify-center gap-1">
+                <svg class="w-6 h-6 text-zinc-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>No orders found for the selected menu and filters.</span>
+              </div>
+            </td>
+          </tr>
+        `;
+        document.getElementById('summaryOrdersCount').textContent = '0 orders';
+        document.getElementById('summaryOrdersAmount').textContent = '₹0';
+        document.getElementById('dayOrdersCountLabel').textContent = '0 orders';
+        document.getElementById('dayTotalAmountLabel').textContent = '₹0';
+        return;
+      }
+
+      let totalAmt = 0;
+      filteredOrders.forEach(o => {
+        totalAmt += o.amt;
+        const badge = getMenuBadge(o.menu);
+
+        const tr = document.createElement('tr');
+        tr.className = 'border-t border-zinc-100 hover:bg-zinc-50/60 transition-colors';
+        tr.setAttribute('data-testid', `order-row-${o.id}`);
+
+        tr.innerHTML = `
+          <td class="px-3 py-2 font-mono font-medium text-zinc-800">#${o.id}</td>
+          <td class="px-3 py-2 text-zinc-500">${o.time}</td>
+          <td class="px-3 py-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+              o.plat === 'Swiggy' ? 'bg-orange-100 text-orange-800' : o.plat === 'Zomato' ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'
+            }">${o.plat}</span>
+          </td>
+          <td class="px-3 py-2 text-zinc-600 capitalize">${o.type}</td>
+          ${
+            isBefore
+              ? ''
+              : `<td class="px-3 py-2 border-l border-r border-emerald-100/40 bg-emerald-50/10" data-testid="menu-cell-${o.id}">
+                   ${o.menu ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${badge.cls}">${badge.label}</span>` : '<span class="text-zinc-300 italic">—</span>'}
+                 </td>`
+          }
+          <td class="px-3 py-2 text-zinc-600">${o.waiter}</td>
+          <td class="px-3 py-2 text-right text-zinc-600">${o.items}</td>
+          <td class="px-3 py-2 text-right font-medium text-zinc-800">${fmtINR(o.amt)}</td>
+          <td class="px-3 py-2 text-right text-zinc-500">${fmtINR(o.gst)}</td>
+          <td class="px-3 py-2 text-right text-zinc-500">${fmtINR(o.svc)}</td>
+          <td class="px-3 py-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">${o.pay}</span>
+          </td>
+          <td class="px-3 py-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">${o.status}</span>
+          </td>
+          <td class="px-3 py-2 text-right">
+            <button class="px-2 py-1 text-xs font-medium rounded border border-zinc-200 text-zinc-600 hover:bg-zinc-100">Reprint</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('summaryOrdersCount').textContent = `${filteredOrders.length} orders`;
+      document.getElementById('summaryOrdersAmount').textContent = fmtINR(totalAmt);
+      document.getElementById('dayOrdersCountLabel').textContent = `${filteredOrders.length} orders`;
+      document.getElementById('dayTotalAmountLabel').textContent = fmtINR(totalAmt);
+    }
+
+    function onFilterMenuChange(val) {
+      selectedMenuFilter = val;
+      renderView();
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.getElementById('specsModal').classList.toggle('hidden', view !== 'specs');
+
+      const btnAfter = document.getElementById('viewBtnAfter');
+      const btnBefore = document.getElementById('viewBtnBefore');
+      const btnSpecs = document.getElementById('viewBtnSpecs');
+
+      btnAfter.className = view === 'after'
+        ? 'px-3 py-1 rounded-md font-semibold bg-emerald-600 text-white shadow transition-all flex items-center gap-1.5'
+        : 'px-3 py-1 rounded-md font-medium text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700/50 transition-all';
+
+      btnBefore.className = view === 'before'
+        ? 'px-3 py-1 rounded-md font-semibold bg-zinc-600 text-white shadow transition-all'
+        : 'px-3 py-1 rounded-md font-medium text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700/50 transition-all';
+
+      btnSpecs.className = view === 'specs'
+        ? 'px-3 py-1 rounded-md font-semibold bg-zinc-600 text-white shadow transition-all'
+        : 'px-3 py-1 rounded-md font-medium text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700/50 transition-all';
+
+      renderView();
+    }
+
+    function setScenario(scen) {
+      currentScenario = scen;
+      selectedMenuFilter = '';
+      ['multi', 'blank', 'single', 'many', 'empty'].forEach(s => {
+        const btn = document.getElementById('scen-' + s);
+        if (s === scen) {
+          btn.className = 'px-2.5 py-1 rounded-md border font-medium bg-emerald-50 border-emerald-300 text-emerald-800';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-md border font-medium bg-zinc-50 border-zinc-200 text-zinc-600 hover:bg-zinc-100';
+        }
+      });
+      document.getElementById('activeScenarioLabel').textContent = 'Showing: ' + SCENARIOS[scen].label;
+      renderView();
+    }
+
+    // Initialize
+    renderView();
+  </script>
+</body>
+</html>

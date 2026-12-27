@@ -2,7 +2,7 @@
 import { useState } from "react";
 import {
   X, ArrowLeft, Store, Clock, Receipt, CreditCard, Percent,
-  Tags, Printer, Ban, LayoutGrid, Truck, SlidersHorizontal, Bell, Volume2,
+  Tags, Printer, Ban, LayoutGrid, Truck, SlidersHorizontal, Bell, Volume2, Contact, // CR-585 Contact
 } from "lucide-react";
 import { COLORS } from "../../constants";
 
@@ -15,6 +15,7 @@ import { TableManagementView } from "./settings/TableManagementView";
 // Notification Tester
 import NotificationTester from "../layout/NotificationTester";
 import OrderAlertToneView from "./settings/OrderAlertToneView";
+import CrmProfileView from "./settings/CrmProfileView"; // CR-585
 
 // ─── Tile Definitions ───────────────────────────────────────────────────────
 const TILES = [
@@ -30,6 +31,7 @@ const TILES = [
   { id: "general-settings", label: "General Settings", icon: SlidersHorizontal },
   { id: "service-charge", label: "Service Charge", icon: Percent },
   { id: "order-alerts", label: "Order Alerts", icon: Volume2 },
+  { id: "crm-profile", label: "CRM Profile", icon: Contact }, // CR-585
   { id: "notification-test", label: "Test Notifications", icon: Bell },
 ];
 
@@ -47,6 +49,7 @@ const DETAIL_VIEWS = {
   "general-settings": GeneralSettingsView,
   "service-charge": ServiceChargeView,
   "order-alerts": OrderAlertToneView,
+  "crm-profile": CrmProfileView, // CR-585
   "notification-test": NotificationTester,
 };
 

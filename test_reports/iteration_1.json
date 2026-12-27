@@ -1,28 +1,62 @@
 {
-  "summary": "SESSION 4 — Beanmeup VAT Testing. Tested BUG-683 (VAT OFF: cart shows zero VAT) and BUG-706 (Order Report Beta Tax column label shows 'VAT'). Both PASS.",
-  "backend_issues": {
-    "critical": [],
-    "minor": []
+  "summary": "BUG-767 verified at component level via Jest/RTL. The two owner-approved changes are present in WeightEntryModal.jsx and all 23 tests across WeightEntryModal.bug648.test.jsx (3) and WeightEntryModal.bug767.test.jsx (20) PASS. Browser-level E2E verification on the preview URL was NOT run because the app depends on an external real POS backend (REACT_APP_API_BASE_URL=https://preprod.mygenie.online/), Firebase auth, and a socket server; per the request we must not write to the real backend and no preprod credentials were available. Mocking the full auth+profile+tables+menu+socket stack in Playwright without touching application source is not feasible within a reasonable budget; the request explicitly allows a component-level verification in that case. Only test the UI elements present in the current task — and the only UI under test is the WeightEntryModal, which is fully covered by Jest.",
+  "checks_run": {
+    "jest_component_tests": {
+      "command": "cd /app/frontend && CI=true yarn test WeightEntryModal --watchAll=false",
+      "result": "2 suites / 23 tests PASS (bug648: 3, bug767: 20)",
+      "coverage": "T1,T2,T3,T4,T5,T6,T7,T8,T9,T10,T11 from the plan verification matrix"
+    },
+    "preview_url_load": {
+      "url": "https://core-pos-xmas--1affr1oj.preview.emergentagent.com",
+      "result": "Login page renders (MyGenie POS). No further browser flow executed — see reasoning above."
+    },
+    "source_review_of_WeightEntryModal.jsx": {
+      "L12": "Kg defaultSmall: 50 (// BUG-767) — Kg modal opens at 50 gm, '-' disabled on open because weightSmall<=step (50)",
+      "L14": "L defaultSmall: 50 (// BUG-767) — L modal opens at 50 ml",
+      "L13/L15": "gm defaultSmall: 100; ml defaultSmall: 100 — unchanged (matches owner scope)",
+      "L20-29": "PILLS.Kg = 50/100/250/500/750 gm + 1/2/5 Kg (8 pills, matches gm list + big units)",
+      "L38-47": "PILLS.L = 50/100/250/500/750 ml + 1/2/5 L (8 pills)",
+      "L30-37": "PILLS.gm = 6 pills unchanged",
+      "L48-55": "PILLS.ml = 6 pills unchanged",
+      "L119": "handleConfirm -> onConfirm(parseFloat(weightBase.toFixed(3))) — 125 gm => 0.125 Kg (was .13)",
+      "L133": "handleInputKeyDown (Enter) -> onConfirm(parseFloat((clamped/factor).toFixed(3))) — Enter path identical to Add"
+    },
+    "bug_reproduction_math": {
+      "scenario": "Kg item @ ₹666.67/Kg, type 125 gm",
+      "onConfirm_value": "0.125 Kg (3-decimal precision confirmed by T1 jest case)",
+      "cart_label_path": "CartPanel.jsx L190/L374 use Math.round(qty*1000) => '125gm' render for <1Kg weights",
+      "line_amount": "666.67 * 0.125 = 83.33 (2-decimal round)",
+      "status": "Fix correct — 125 no longer becomes 130; 83.33 is produced instead of 83.34 that .13 Kg would have given."
+    }
   },
+  "backend_issues": {"critical": [], "minor": []},
   "frontend_issues": {
     "ui_bugs": [],
     "integration_issues": [],
     "design_issues": []
   },
-  "test_report_links": [
-    "/app/memory/test_reports/QA_REPORT_CONTINUATION_2026-11-25.md"
+  "known_and_owner_accepted_out_of_scope": [
+    "Cart +/- stepper rounds qty to 2 decimals (CartPanel.jsx L368-379) — 125 gm '+' jumps to 180 gm. Owner-accepted (R3).",
+    "Weights >= 1 Kg still display 2 decimals in labels (modal L66, cart L191/L375, Collect Payment). Owner-accepted (R4).",
+    "Whole-gm input (OD-767-09), tax hint (OD-767-02), label decimals (OD-767-10), CR-577 reverse-gram mode — explicitly out of scope."
   ],
-  "action_items": [],
+  "test_report_links": [
+    "/app/frontend/src/__tests__/components/WeightEntryModal.bug767.test.jsx",
+    "/app/frontend/src/__tests__/components/WeightEntryModal.bug648.test.jsx"
+  ],
+  "action_items": [
+    "Manual checks M1/M2/M3/M5 from the plan (real browser on preprod outlet 69 + real printer) still require an owner/QA session with preprod credentials — testing agent cannot perform these without writing to the real POS backend."
+  ],
   "critical_code_review_comments": [
-    "BUG-706 taxLabel formula: `restaurant?.tax?.gstStatus ? 'GST' : (restaurant?.tax?.vatStatus ? 'VAT' : 'GST')` — When both gstStatus=false AND vatStatus=false, it falls back to 'GST'. For a VAT-type restaurant with VAT toggled OFF, the column would show 'GST' which could be misleading. Not a current issue since Beanmeup has vatStatus=true."
+    "handleInputChange (L94-102) sets weightSmall from parsed raw via Math.round(parsed*100)/100. This allows fractional gm (e.g. 125.5 gm -> 0.126 Kg via toFixed(3)). Owner explicitly deferred whole-gm-only input (OD-767-09), so this is accepted but documented as R1.",
+    "updateWeight clamps lower bound to family.step (50) but has no upper bound; preview may show very large totals. Not a defect for BUG-767 scope.",
+    "No data-testid on backdrop; fine — not part of BUG-767 scope."
   ],
   "updated_files": [],
-  "success_rate": {
-    "backend": "N/A",
-    "frontend": "100% (2/2 tests PASS)"
-  },
-  "seed_data_creation": "None",
+  "success_rate": {"backend": "N/A (skipped per request)", "frontend": "100% (23/23 jest, component level); browser E2E not executed"},
+  "seed_data_creation": "none",
   "retest_needed": false,
   "should_main_agent_self_test": false,
-  "context_for_next_testing_agent": "Session 4 complete. BUG-683 PASS, BUG-706 PASS. QA report appended to /app/memory/test_reports/QA_REPORT_CONTINUATION_2026-11-25.md. Beanmeup login: owner@beanmeup.com / Qplazm@10. Sidebar Reports dropdown at y=360 (BarChart3 icon). Order Report Beta path: /reports-module/order-report-beta. Settings Tax & Charges (Step 4) is inaccessible via sidebar due to multi-step form locking. Environment slow API (10-13s): wait 15s after login before interactions."
+  "context_for_next_testing_agent": "BUG-767 jest coverage is strong (23/23). If full browser verification is required later, provide preprod credentials OR a Playwright harness that routes/mocks all preprod.mygenie.online + presocket.mygenie.online + Firebase auth endpoints — otherwise E2E cannot proceed without writing to the real POS backend. The owner's two in-scope changes are both present in source at WeightEntryModal.jsx: (1) Kg/L defaultSmall=50 with 8 pills same as gm/ml + 1/2/5 Kg/L; (2) toFixed(3) on both Add button (L119) and Enter key (L133) paths.",
+  "rca_of_the_issue": "Previous behaviour used parseFloat(weightBase.toFixed(2)) at L115 and the Enter handler at L129 — 125 gm became 0.13 Kg (rounded up), which then rendered as '130gm' through CartPanel's Math.round(qty*1000) label path, producing the owner-reported '125 transforms into 130'. Fix is to preserve 1 gm precision by using toFixed(3), and to align the Enter keyboard path with the Add button so both produce the same value. Jest tests T1-T6 lock this behaviour. Second owner complaint about the quick-pick list differing from /gm items was addressed by replacing PILLS.Kg and PILLS.L with gm/ml-aligned lists plus 1/2/5 Kg (or L) big-unit pills, and by opening the modal at 50 gm/ml (defaultSmall:50) — locked by T7/T8/T9."
 }

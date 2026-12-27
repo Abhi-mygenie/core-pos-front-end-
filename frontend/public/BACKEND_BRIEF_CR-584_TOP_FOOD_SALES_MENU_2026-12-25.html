@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>CR-584 Backend Brief</title><style>body{font-family:sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px}code,pre{background:#f4f4f4}</style><h1>BACKEND BRIEF — CR-584: add Menu to the Item Sales report API (2026-12-25)</h1>
+<p><strong>Endpoint:</strong> <code>POST /api/v1/vendoremployee/top-food%20sales-report</code> body <code>{ "from": "YYYY-MM-DD", "to": "YYYY-MM-DD" }</code>
+<strong>Used by:</strong> POS Reports → Item Sales (<code>/reports-module/item-sales</code>)
+<strong>Status:</strong> READY TO SEND — owner chose Option A on 2026-12-25.</p>
+<h2>Problem (live, preprod, outlet "TH", 24 Dec 2026)</h2>
+<p>The dish "a1" exists in two menus as two products: food_id 248367 (menu <code>kop</code>, sold 1 for ₹100) and food_id 248368 (menu <code>Premium</code>, sold 1 for ₹20). <code>insights-items</code> returns them as two rows with <code>food_for</code>. This endpoint returns <strong>one row</strong> <code>a1</code>, qty 2, ₹120, with no menu and no food id. So the frontend cannot show sales by menu.</p>
+<h2>Ask</h2>
+<ol>
+<li>Group rows by <strong>product and menu</strong> (food_id + food_for), not by item name.</li>
+<li>Add to every row: <code>"food_for": "&lt;menu name&gt;"</code> (same values as <code>insights-items</code>; old lines with no menu → <code>"Normal"</code>), and <code>"food_id": &lt;int&gt;</code>.</li>
+<li>Keep every existing field, its meaning and string format unchanged (<code>net_sales</code>, <code>total_sales</code>, <code>gst</code>, <code>vat</code>, <code>service_charge</code>, <code>item_price</code>, <code>variation_price</code>, <code>addon_price</code>, <code>discount</code>, <code>complementary_*</code>, <code>total_quantity</code>), the root <code>total_sales</code>, <code>from</code>, <code>to</code>, and the sort (total_sales DESC).</li>
+<li>Root <code>total_sales</code> must not change (24 Dec TH = 520.00).</li>
+</ol>
+<h2>Expected for 24 Dec, outlet TH</h2>
+<table>
+<thead>
+<tr>
+<th>food_item</th>
+<th>food_for</th>
+<th>total_quantity</th>
+<th>net_sales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>premium food</td>
+<td>Premium</td>
+<td>3</td>
+<td>300.00</td>
+</tr>
+<tr>
+<td>a1</td>
+<td>kop</td>
+<td>1</td>
+<td>100.00</td>
+</tr>
+<tr>
+<td>korean gimchi</td>
+<td>kop</td>
+<td>1</td>
+<td>100.00</td>
+</tr>
+<tr>
+<td>a1</td>
+<td>Premium</td>
+<td>1</td>
+<td>20.00</td>
+</tr>
+</tbody>
+</table>
+<h2>Please confirm</h2>
+<ul>
+<li>Q1: Can rows be split by food_id + food_for? ETA for preprod?</li>
+<li>Q2: Multi-menu orders (Orders (Beta) shows "Multiple") — each line uses its own product's menu (not "Multiple")? Expected: yes.</li>
+<li>Q3: Is the per-range business-day window intended? (24 Dec → 00:01-23:59, 19-25 Dec → 19th 03:20 to 25th 05:59.) Information only.</li>
+</ul>

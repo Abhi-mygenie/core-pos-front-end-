@@ -1,0 +1,12 @@
+{
+  "probe_date": "2026-12-21",
+  "env": "preprod",
+  "list_has_food_for_all_rows": true,
+  "values_seen": [
+    "Normal",
+    "Aggregator",
+    "Premium"
+  ],
+  "aggregator_source_always_Aggregator": true,
+  "excel_food_menu_last_column": true
+}

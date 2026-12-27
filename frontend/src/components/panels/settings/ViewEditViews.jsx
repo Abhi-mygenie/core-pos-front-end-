@@ -5,6 +5,7 @@ import {
   Field, BoolBadge, SectionTitle, EditBar,
   TextInput, NumberInput, ToggleSwitch,
 } from "./shared";
+import GeneralApiToggles from "./GeneralApiToggles"; // CR-586
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Pattern A: View/Edit Toggle Views
@@ -292,6 +293,8 @@ export const GeneralSettingsView = () => {
           <Field label="Default Prep Time" value={`${settings.defaultPrepTime || 15} min`} />
         </>
       )}
+      {/* CR-586 */}
+      <GeneralApiToggles />
     </div>
   );
 };

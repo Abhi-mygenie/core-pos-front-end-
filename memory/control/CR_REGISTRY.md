@@ -1416,3 +1416,86 @@ Code existed on branch `order-alert-dual-write` (core remote) before an ID was a
 | **CR-568** | Order alert system (web) - socket + FCM dual-write, piggyback unlock, one banner per event with restaurant sequential order id, custom tone ring-until-accept with max time, acting-device mute, cancel banner-only, dashboard resume sync. Related: CR-440, CR-562, BUG-453, BUG-747, BUG-749, BUG-750, BUG-752, BUG-760, BUG-600. | **P1** | **HIGH** | **GATE_5A_IMPLEMENTED 2026-12-16** - 24 frontend files (19 modified + 5 new). QA + owner smoke pending. | `change_requests/ORDER_ALERT_DUAL_WRITE_SOCKET_FCM_INTAKE.md` · `impact/CR-568_IMPACT_ANALYSIS.md` · `plans/CR-568_IMPLEMENTATION_PLAN.md` · `handover/QA_HANDOVER_2026-12-16.md` |
 
 Duplicate check: RELATED (not duplicate) to the FCM Phase 1-3 pack items above. Next: QA on two real devices, then owner smoke (Gate 6).
+
+
+---
+
+**CURRENT 2026-12-17 - DEC SPRINT BATCH INTAKE (8 new CRs + 1 BUG; 2 updated).** All P0 (owner: release this week), client ALL, sprint `dec_sprint`. Intake: `change_requests/DEC_SPRINT_BATCH_INTAKE_2026-12-17.md`.
+
+| ID | Title | Sev | Risk | Status | Assignee |
+|---|---|---|---|---|---|
+| **CR-071** | REOPENED: role gating parity with old Flutter APK + messy hyperlink clean-up (awaiting owner Flutter doc) | **P0** | CRITICAL | GATE_1_INTAKE (reopened) | Abhishek |
+| **CR-421** | UPDATED: Inventory Purchase Orders - backend brief received (11 endpoints) at `evidence/CR-421/purchase-order-api-frontend.md` | **P0** | CRITICAL | GATE_1_INTAKE, ready for Gate 2 | Abhishek (was Parth) |
+| **CR-569** | Order Report + Order Report Beta: exact-order search | **P0** | MEDIUM | GATE_1_INTAKE | Abhishek |
+| **CR-570** | Inventory SKU ID + FEFO consumption | **P0** | HIGH | GATE_1_INTAKE - BACKEND-BLOCKED | Parth |
+| **CR-571** | Order entry: multi-select item cancel | **P0** | HIGH | GATE_1_INTAKE | Abhishek |
+| **CR-572** | Print failure feedback: tell the user when an auto-print / KOT did not print (OWNER CORRECTED 2026-12-20; was "selective KOT print") | **P0** | CRITICAL | GATE_1_INTAKE - BLOCKED ON PRINTER TEAM | Abhishek |
+| **CR-573** | WhatsApp on check-in and other ops through CRM (related CR-367, CR-427) | **P0** | HIGH | GATE_1_INTAKE - BACKEND-BLOCKED | Parth |
+| **CR-574** | Tab account with multiple diners: choose whose orders a payment clears (FIFO only today) | **P0** | CRITICAL | GATE_1_INTAKE - BACKEND-BLOCKED | Gyan |
+| **CR-575** | Clear credit with discount | **P0** | CRITICAL | GATE_1_INTAKE - BACKEND-BLOCKED | Gyan |
+| **CR-576** | Multi-menu report: split by food menu (Phase 1 Order Report Beta: backend `food_for` delivered 2026-12-20; IA at `impact/CR-576_IMPACT_ANALYSIS.md`) | **P0** | HIGH | GATE_5B_QA_PASS (Phase 1) - F1/F2 fixed and re-tested; ready for Gate 6 owner smoke; report `test_reports/QA_REPORT_CR-576_2026-12-21.md` | Abhishek |
+| **CR-583** | Block merge / transfer of items (and room moves) between orders of different food menus, frontend gate + backend rule. Source: order #000340 (CR-576 investigation). Intake `change_requests/CR-583_BLOCK_MIXED_MENU_MERGE_TRANSFER.md` | **P1** | HIGH (R5 hotspots: OrderEntry.jsx, orderTransform.js) | GATE_3_PLAN_DRAFT - plan `plans/CR-583_IMPLEMENTATION_PLAN.md`, awaiting Gate 4 GO; impact analysis `impact/CR-583_IMPACT_ANALYSIS.md` (backend brief v2 parallel, not blocking) | Abhishek |
+| **CR-584** | **Item Sales report (`/reports-module/item-sales`, `ItemSalesLedgerMockup.jsx`): add Menu.** Owner 2026-12-25: Item Ledger (`/reports-module/items`) is NOT changed. Gate 2 v2: **BACKEND BLOCKED** — `top-food sales-report` has no `food_for`/`food_id` and merges the same dish from two menus (live 24 Dec: a1 kop ₹100 + Premium ₹20 → one row ₹120). Brief READY TO SEND (`backend_briefs/BACKEND_BRIEF_CR-584_TOP_FOOD_SALES_MENU_2026-12-25.md`). Owner decisions recorded 2026-12-25: backend adds menu, By Menu tab + Menu column, column shown for all, Unique Items per menu. IN RELEASE | P1 | HIGH | GATE_2_IA_COMPLETE_BACKEND_BLOCKED 2026-12-25 (`impact/CR-584_IMPACT_ANALYSIS.md` v2) | Abhishek |
+
+BUG-765 (hard-coded Cash/Card/UPI in credit payment + Change Payment Method) is in `BUG_TRACKER.md`. Next: Planning Gate 2, frontend-ready items first (BUG-765, CR-569, CR-571, CR-421). CR-572 is no longer frontend-ready: it waits on the printer team (owner correction 2026-12-20).
+
+
+---
+
+**CURRENT 2026-12-18 — DEC SPRINT BATCH INTAKE #2 (5 new CRs + 1 BUG).** Sprint `dec_sprint`, client ALL (CR-581 = Aarva). Agent-classified severity, owner confirmation pending. Intake: `change_requests/DEC_SPRINT_BATCH_INTAKE_2_2026-12-18.md`.
+
+| ID | Title | Sev | Risk | Status | Assignee |
+|---|---|---|---|---|---|
+| **CR-577** | Reverse gram calculation — enter price, weight derived (and vice versa) for weight-based items | P2 | HIGH | GATE_1_INTAKE | Abhishek |
+| **CR-578** | Item-wise sales report: qty sold + role-based price visibility | P2 | HIGH | GATE_1_INTAKE | Abhishek |
+| **CR-579** | Role-based table area — waiter sees/operates only assigned area | P1 | HIGH | GATE_1_INTAKE — BACKEND-BLOCKED | Gyan |
+| **CR-580** | Table reservation for a customer at a specified time (related CR-385) | P2 | MEDIUM | GATE_1_INTAKE — BACKEND-BLOCKED | Gyan |
+| **CR-581** | POS feedback / order-source capture (Aarva): mandatory before bill, per order, source report by date/outlet, repeat-customer handling | P1 | HIGH | GATE_1_INTAKE — BACKEND-BLOCKED | Gyan |
+| **CR-582** | Weighted item quantity and unit on KOT, bill and screens: one rule (1 Kg/1 L or more = big unit, under 1 = gm/ml); Sold By = pricing only (related BUG-209, BUG-767) | P2 | HIGH | GATE_1_INTAKE — BACKEND-BLOCKED (B4) | Abhishek |
+
+BUG-766 (Add Role permissions not dynamic — frozen static catalog) is in `BUG_TRACKER.md`. Next: owner severity confirmation + Gate 2, frontend-ready first (BUG-766, CR-577, CR-578).
+
+---
+## Session log 2026-12-21 (latest)
+Full handover: `memory/handover/SESSION_HANDOVER_2026_12_21_FULL.md` (attachments in `memory/handover/SESSION_2026_12_21_ATTACHMENTS/`).
+- CR-576: GATE_5B_QA_PASS (Phase 1), awaiting owner smoke (Gate 6).
+- CR-583: PARKED 2026-12-24 (owner: multi-menu operations no longer blocked; orders with several menus show as "Multiple"). Plan kept, no code.
+- CR-582: GATE_1_INTAKE, backend-blocked on B4 (no reply on file).
+- BUG-767: GATE_2_IA_DRAFT. Owner question answered: both backend and frontend (per-Kg pricing data change needs no code; odd-weight rounding is frontend in 4 files, needs backend B1 answer on 3-decimal quantity).
+
+### 2026-12-25 Session close — "xmas-26th release" (handover `handover/SESSION_HANDOVER_XMAS_26TH_RELEASE_2026_12_25.md`)
+- No application code changed. Release set: CR-576 (Gate 6 owner smoke pending), CR-582 (backend B4), BUG-767 (backend B1 + owner), BUG-768 (Gate 2 complete → **next: Gate 3**), CR-584 (Gate 2 complete, **backend blocked**, brief READY TO SEND). CR-583 PARKED. BUG-769/770 Gate 1, not in release.
+- CR-584 target corrected by owner: `/reports-module/item-sales` (`ItemSalesLedgerMockup.jsx`); `/reports-module/items` NOT changed.
+- Branch pushed: `xmas-26th-release`.
+- **2026-12-25 PLANNING Gate 2 (no code):** CR-584 **v3 refresh** → GATE_2_IA_COMPLETE, backend delivered and verified on preprod (food_for + food_id on every row; outlet 69 24 Dec 4 rows, a1 kop ₹100 / a1 Premium ₹20 separate, total ₹520); blocker lifted; open OD-584-H (export Qty Sold integer), OD-584-I, OD-584-J (confirm production deploy). BUG-767 **v2 redo** → GATE_2_IA_COMPLETE, backend fixed (6-decimal rate, B1 answered YES), frontend-only scope (5 files, ~40-60 lines, 2 R5 hotspots); open OD-767-02 (tax hint), OD-767-09 (whole gm/ml), OD-767-10 (label decimals). Docs: `impact/CR-584_IMPACT_ANALYSIS.md` (v3), `impact/BUG-767_IMPACT_ANALYSIS.md` (v2).
+
+### 2026-12-26 INTAKE — CR-585
+| **CR-585** | **CRM profile (owner only) page with SQL as master (GET/PUT crm-profile, sync, import-draft get/apply/fetch/delete) + 3 new settings keys (`edit_order_confirm_web`, `show_out_of_stock_items`, `auto_hk_on_rm_checkout`).** Backend ready on preprod (read-only probes 200, outlets 69 and 675). | P2 (proposed) | HIGH | **GATE_1_INTAKE**. Code reality: NONE (CRM) / PARTIAL (auto_hk read from room status). Duplicate: RELATED (CR-483/489/493, CR-385). Open: owner decisions (overlap with Restaurant Info / Tax & GST, behaviour of 2 keys, owner gating, release, split) + backend B-585-1 (omitted keys on update-settings) / B-585-2. Intake: `change_requests/CR-585_CRM_PROFILE_AND_SETTINGS_KEYS_INTAKE_2026-12-26.md`. No code changed. |
+| **CR-586** | **General Settings: 3 new toggles (`edit_order_confirm_web`, `show_out_of_stock_items`, `auto_hk_on_rm_checkout`) on existing settings-list / update-settings. Split from CR-585 (owner 2026-12-26).** Additive only, no existing flow changes. | P3 | MEDIUM | **IMPLEMENTED 2026-12-26** (GATE_5A; browser checks pending). Intake: `change_requests/CR-586_SETTINGS_KEYS_TOGGLES_INTAKE_2026-12-26.md`. |
+| CR-585 update 2026-12-26 | Now Part A only (CRM profile page). Tile visible to everyone for now. B-585-1 and B-585-2 closed. Still GATE_1_INTAKE. | | | |
+| 2026-12-26 PLANNING Gate 2 | **CR-586** GATE_2_IA_COMPLETE (`impact/CR-586_IMPACT_ANALYSIS.md`) · **CR-585** GATE_2_IA_COMPLETE (`impact/CR-585_IMPACT_ANALYSIS.md`). Open owner questions: OD-586-1/2/3, OD-585-2..7. No code changed. | | | |
+| 2026-12-26 OWNER | **CR-586** scope = 4 toggles (+ E invoice, existing key read at login, CR-431). **CR-585** in the xmas release; write tests on 69 + Mantri 675. Both Gate 2 COMPLETE. | | | |
+| 2026-12-26 PLANNING Gate 3 | **CR-586** GATE_3 plan ready (`plans/CR-586_IMPLEMENTATION_PLAN.md`) · **CR-585** GATE_3 plan ready (`plans/CR-585_IMPLEMENTATION_PLAN.md`). Awaiting Gate 4 GO. No code changed. | | | |
+| 2026-12-26 PLANNING Gate 3 rev 2 | **Owner: the "Owner access required" message is not needed.** CR-585 plan + IA revised — no role gating, no owner-access panel; a 403 (or any load failure) shows one generic "Couldn't load CRM Profile. Try again." state. Matrix now 28 checks (20 auto, 8 manual); M2 (non-owner login) removed, no non-owner test login needed. CR-586 plan unchanged (re-verified). Both still awaiting Gate 4 GO. No code changed. | | | |
+| 2026-12-26 PLANNING Gate 3 | **CR-584** GATE_3 plan ready (`plans/CR-584_IMPLEMENTATION_PLAN.md`): Menu column (after Station, 14 cols) + By Menu tab + menu badges in Category/Station groups + By Menu export sheet + one-time column add via new flag key `cr584.menuColAdded.v1`. 15 edits in 3 source files (~70-90 lines) + 2 test files, 19 checks (11 auto, 8 manual read-only). New ask **PD-584-1**: 5 additive lines in shared `reportExporter.js` for a 3-decimal `qty3` Qty format (OD-584-H). Release dependency OD-584-J (production backend). Awaiting Gate 4 GO. No code changed. | | | |
+
+
+### 2026-12-26 Session close — Gate 3 batch (handover `handover/SESSION_HANDOVER_2026_12_26_GATE3_BATCH.md`, attachments `handover/SESSION_2026_12_26_ATTACHMENTS/`)
+- **No application code changed.** Only `memory/**`. Roles used: INTAKE → PLANNING Gate 2 → PLANNING Gate 3.
+- Gate status now: **CR-584 GATE_3_PLAN_READY** · **CR-585 GATE_3_PLAN_READY (rev 2)** · **CR-586 GATE_3_PLAN_READY** — all three awaiting owner Gate 4 GO. BUG-768 GATE_2_IA_COMPLETE (next: Gate 3, not blocked). BUG-767 GATE_2_IA_COMPLETE, owner-narrowed scope (stop 125→130 gm + Kg/L quick-pick parity only). CR-582 GATE_1_INTAKE (backend F-582-1/F-582-2). CR-576 awaiting Gate 6 owner smoke. CR-583 PARKED. BUG-769/770 Gate 1, not in release.
+- Open owner asks: **PD-584-1** (5 additive lines in shared `reportExporter.js` for 3-decimal `qty3` Qty export) · **OD-584-J** (confirm backend live on production) · Gate 4 GO for CR-584/585/586. Backend QA questions B-585-3..6 open.
+- Backend replies for every item consolidated in `handover/SESSION_2026_12_26_ATTACHMENTS/BACKEND_REPLIES_DIGEST_2026_12_26.md`; all investigation reports, impact analyses, plans, intakes and read-only probe evidence copied into the same folder.
+- Branches pushed: `xmas-26th-release` (this handover) and snapshot `20261226-153027`.
+- Carried-forward hygiene: `frontend/public/BACKEND_BRIEF_*` is public and ships with builds → remove before production release.
+
+
+### 2026-12-26 PLANNING Gate 3 (second batch, no code)
+- **BUG-768** GATE_3_PLAN_READY — `plans/BUG-768_IMPLEMENTATION_PLAN.md`. 4 edits in `PaymentsMockup.jsx` (import, `buildDailyRows` mapping, new `methodColumns`, 4 `allMethodNames` swaps) + NEW `pages/reports-module/paymentsDaily.js` + NEW `__tests__/pages/reports-module/paymentsDaily.bug768.test.js`. Implements D-768-1..4 (amount only · keep zero days · trend sheet untouched · one method list, ₹0 methods hidden). 14 checks (8 auto, 6 manual). No owner decisions open.
+- **BUG-767** GATE_3_PLAN_READY — `plans/BUG-767_IMPLEMENTATION_PLAN.md`, limited to the owner scope cut (IA section I): (1) L115 + L129 `toFixed(2)` → `toFixed(3)` so 125 gm stays 125 gm, (2) `UNIT_FAMILIES.Kg/L.defaultSmall` 1000 → 50 and `PILLS.Kg` / `PILLS.L` → 8 buttons (50/100/250/500/750 + 1/2/5). **One file** (`WeightEntryModal.jsx`) + NEW `__tests__/components/WeightEntryModal.bug767.test.jsx`; BUG-648 test untouched; no R5 hotspot edited. 16 checks (11 auto, 5 manual). Known consequences carried to QA: cart +/− stepper still rounds to 2 decimals; ≥1 Kg labels still 2 decimals. Gate 4 confirmations: Kg list keeps 1/2/5 Kg · Kg/L open at 50.
+- Gate status now: **CR-584 · CR-585 · CR-586 · BUG-767 · BUG-768 all GATE_3_PLAN_READY**, awaiting owner Gate 4 GO (CR-584 also needs PD-584-1 / OD-584-J; CR-585 needs B-585-3..6 before QA). No application code changed.
+
+- 2026-12-26 IMPLEMENTATION: **CR-586 IMPLEMENTED** (4 toggles in General Settings; jest 13/13, compile OK). Pending: preprod browser checks M1-M6. CR-584/585, BUG-767/768 unchanged.
+- 2026-12-26 IMPLEMENTATION: **BUG-767** and **BUG-768 IMPLEMENTED** (GATE_5A). Preprod browser checks pending. CR-584/585 still GATE_3_PLAN_READY.
+- 2026-12-26 IMPLEMENTATION: **CR-584 IMPLEMENTED** (GATE_5A; PD-584-1 `qty3` taken as approved with the Gate 4 GO). Mocked-data browser checks pass. Pending: live preprod M1/M6, OD-584-J. CR-136 / CR-138 / CR-578 to re-baseline on top of CR-584. CR-585 still GATE_3_PLAN_READY.
+- 2026-12-26 IMPLEMENTATION: **CR-585 IMPLEMENTED** (GATE_5A). CRM Profile tile (14th), `CrmProfileView` / `CrmImportReview` / `CrmProfileEditor`, `crmProfileService`, `crmProfileTransform`, `CRM_PROFILE` constant. 26/26 jest. Testing-agent fixes: R-BUG-001/018/025. Pending: preprod M1, M3-M9 (69 + Mantri 675 only, log writes), backend B-585-3..6, production backend live. Outlet 69 review = 21 rows (plan said 19).
+- 2026-12-26 SESSION CLOSE: implementation batch handover `handover/SESSION_HANDOVER_2026_12_26_IMPLEMENTATION_BATCH.md`; `main` updated (backup branch of old main kept).

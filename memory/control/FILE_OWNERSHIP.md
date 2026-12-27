@@ -1,3 +1,12 @@
+## 2026-12-21 — CR-576 Phase 1 IMPL (Order Report Beta: Menu filter, column, per-menu totals) — marker `// CR-576`
+| File | Change | Owner |
+|------|--------|-------|
+| `src/pages/reports-module/OrderReportBetaPage.jsx` | **CR-576** import foodMenu helpers (L26); `applyFilters` +Menu filter (blank-menu rows stay visible); `extractFilterOptions` +`menus`; `filters.menu`; `menuLabels` + `menuTotals` memos (tab + all filters EXCEPT Menu; amount = `getDisplayAmount`); `FilterSelect` Menu (`filter-menu`); per-menu totals strip (`per-menu-totals-strip`, `menu-chip-*`); Menu `<th>` + `<td>` after Type. PDF, Excel, KPI strip, Grand Total untouched. **Shared hotspot** (16 prior owners; CONFLICT-ADJACENT CR-569). | CR-576 IMPL 2026-12-21 |
+| `src/pages/reports-module/OrderReportBetaPage.jsx` (QA fix) | **CR-576 F2**: +`useEffect` clears Menu filter when absent from freshly loaded range | CR-576 BUGFIX 2026-12-21 |
+| `src/utils/foodMenu.js` | **NEW** pure helpers (F1: only the 4 standard names are capitalised): `menuKey`, `buildMenuLabels`, `listMenus`, `matchesMenuFilter`, `buildMenuTotals`, `menuBadgeCls` | CR-576 IMPL 2026-12-21 |
+| `src/__tests__/utils/foodMenu.cr576.test.js` | **NEW** 8 unit tests (V1-V7, V14) | CR-576 IMPL 2026-12-21 |
+| `public/cr576-food-menu-split-mockup.html` -> `memory/mockups/` ; `design_guidelines.json` -> `memory/design/CR-576_design_guidelines.json` | moved out of the build path (docs only) | CR-576 IMPL 2026-12-21 |
+
 ## 2026-11-24 — AUTHORITATIVE SYNC from notification-fix@254d9b6 (FE FCM/YTC/sound pack)
 Replaced verbatim from branch tip (supersedes earlier hand-ported Phase-3 edits):
 `utils/ytcFcmPending.js`, `components/notifications/YtcFcmHydrator.jsx`, `api/services/deviceTokenService.js`, `api/services/__tests__/deviceTokenService.bug749.test.js` (NEW), `api/constants.js`, `contexts/NotificationContext.jsx`, `contexts/AppProviders.jsx`, `components/notifications/SoundUnlockBanner.jsx`, `components/layout/Sidebar.jsx`, `pages/LoadingPage.jsx`, `pages/DashboardPage.jsx`, `utils/soundManager.js` (minus the duplicate `setBlockedHandler`), `components/dashboard/ScanOrderPopOut.jsx`, `components/order-entry/OrderEntry.jsx`.
@@ -2684,3 +2693,23 @@ NOT touched: `orderService.js`/`confirmOrder` · `toAPI.updateOrderStatus` · `p
 | `frontend/src/contexts/NotificationContext.jsx` | `item_added` socket-owned sound, banner copy, dual-write banner kind | IMPLEMENTATION | CR-568 | 2026-12-16 |
 | `frontend/src/__tests__/components/SoundUnlockBanner.cr568.test.jsx` | NEW - 5 tests | IMPLEMENTATION | CR-568 | 2026-12-16 |
 | BACKEND `app/Http/Controllers/Api/V2/Vendoremployee/OrderController.php` | order edit: socket `item_added` + FCM to all staff | IMPLEMENTATION | CR-568 | 2026-12-16 |
+
+| File | Change | Role | ID | Date |
+|---|---|---|---|---|
+| `frontend/src/api/services/restaurantSettingsService.js` | appended `getGeneralApiToggles`, `updateGeneralApiToggles` | IMPLEMENTATION | CR-586 | 2026-12-26 |
+| `frontend/src/components/panels/settings/GeneralApiToggles.jsx` | NEW - 4 server toggles | IMPLEMENTATION | CR-586 | 2026-12-26 |
+| `frontend/src/components/panels/settings/ViewEditViews.jsx` | import + mount in `GeneralSettingsView` | IMPLEMENTATION | CR-586 | 2026-12-26 |
+| `frontend/src/__tests__/api/services/restaurantSettingsToggles.cr586.test.js` | NEW - 6 tests | IMPLEMENTATION | CR-586 | 2026-12-26 |
+| `frontend/src/__tests__/components/GeneralApiToggles.cr586.test.jsx` | NEW - 7 tests | IMPLEMENTATION | CR-586 | 2026-12-26 |
+| `frontend/src/pages/reports-module/PaymentsMockup.jsx` | daily rows carry per-method amounts; `methodColumns` for header/body/export | IMPLEMENTATION | BUG-768 | 2026-12-26 |
+| `frontend/src/pages/reports-module/paymentsDaily.js` | NEW - daily row helper | IMPLEMENTATION | BUG-768 | 2026-12-26 |
+| `frontend/src/__tests__/pages/reports-module/paymentsDaily.bug768.test.js` | NEW - 8 tests | IMPLEMENTATION | BUG-768 | 2026-12-26 |
+| `frontend/src/components/order-entry/WeightEntryModal.jsx` | 3-decimal weight on Add/Enter; Kg/L quick picks open at 50 | IMPLEMENTATION | BUG-767 | 2026-12-26 |
+| `frontend/src/__tests__/components/WeightEntryModal.bug767.test.jsx` | NEW - 20 tests | IMPLEMENTATION | BUG-767 | 2026-12-26 |
+| `frontend/src/components/order-entry/CollectPaymentPanel.jsx` | missing import `API_NAME_TO_METHOD_ID` | IMPLEMENTATION | BUG-672 follow-up | 2026-12-26 |
+| `frontend/src/api/services/topFoodSalesService.js` | row carries `foodFor`, `food_for`, `foodId` | IMPLEMENTATION | CR-584 | 2026-12-26 |
+| `frontend/src/pages/reports-module/ItemSalesLedgerMockup.jsx` | Menu column, By Menu tab, badges, export sheet | IMPLEMENTATION | CR-584 | 2026-12-26 |
+| `frontend/src/utils/reportExporter.js` | additive `qty3` format only | IMPLEMENTATION | CR-584 | 2026-12-26 |
+| `frontend/src/__tests__/api/services/topFoodSalesService.test.js` | +2 tests | IMPLEMENTATION | CR-584 | 2026-12-26 |
+| `frontend/src/__tests__/pages/itemSalesMenu.cr584.test.js` | NEW | IMPLEMENTATION | CR-584 | 2026-12-26 |
+- CR-585 (2026-12-26): `api/constants.js` (CRM_PROFILE line), NEW `api/services/crmProfileService.js`, NEW `api/transforms/crmProfileTransform.js`, NEW `components/panels/settings/CrmProfileView.jsx`, `CrmImportReview.jsx`, `CrmProfileEditor.jsx`, `components/panels/SettingsPanel.jsx` (import, tile, view map), 3 test files `*.cr585.test.*`.

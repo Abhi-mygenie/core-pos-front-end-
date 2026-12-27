@@ -1,45 +1,53 @@
 {
-  "summary": "SESSION 2A: Palmhouse Cancellations report — full runtime testing. All 14 items PASS. Order #023896 (Blueberry Muffins + Mango Sticky Rice) confirmed appearing in Today (2026-11-26) date range. All BUGs and CRs verified runtime against live data.",
-  "backend_issues": {
-    "critical": [],
-    "minor": []
+  "summary": "CR-584 verified end-to-end in a real browser against the preview URL using Playwright with every preprod.mygenie.online / presocket / firebase request intercepted and the top-food-sales-report mocked. Entered the page via the unprotected /reports-module/item-sales/preview route after seeding sessionStorage.permissions=['report']. All 6 items from the request PASS in the real browser; PDF export popup could not be captured (browser popup/window.open in automation) but the formatter paths (qty3 for PDF & Excel) are already locked by jest T10/T11 (20/20 green in src/__tests__/pages/itemSalesMenu.cr584.test.js + src/__tests__/api/services/topFoodSalesService.test.js).",
+  "verification_matrix": {
+    "real_browser": {
+      "All Items shows Menu column with badges + Normal fallback + search by menu": "PASS — 5 rows rendered; Menu column present with testid item-sales-col-foodFor; badges: Premium, kop, Normal (blank food_for → 'Normal'); search 'kop' → 2 rows, 'premium' → 2 rows",
+      "By Menu tab (group by menu, sorted by net desc, expand/collapse, tab count)": "PASS — tab reads 'By Menu 3'; groups: Premium ₹320 net (2 items·4 servings), kop ₹200 net (2 items·1.125 servings), Normal ₹50 net (1 item·5 servings); first group expand revealed 2 tbody rows, collapse → 0",
+      "By Category and By Station rows show menu badge": "PASS — opened Category group table badges include 'Premium','Premium','kop' alongside station pills; opened Station group also shows Premium/Premium/kop badges",
+      "Older saved column list + no flag → Menu added once without resetting other keys; hide Menu persists": "PASS — seeded cr136.columnVisibility.v1=['rank','foodItem','categoryName','stationName','totalQuantity','netSales','totalSales'], removed cr584.menuColAdded.v1, reloaded → stored list becomes [...same 7, 'foodFor']; flag set to '1'; original 7 keys preserved. Then unchecked Menu, reload → Menu col testid absent (foodFor dropped from stored list, no re-add).",
+      "Excel export has 4 sheets incl By Menu, qty3 preserves 0.125": "PASS — Excel XML sheets=['Summary','All Items','By Category','By Station','By Menu']; file contains verbatim '0.125'; style id 'sQty3' with NumberFormat '#,##0.###' present",
+      "14 cols @ 1024px scroll + sticky header": "PASS — all 14 th rendered, container scrollWidth=1311 vs clientWidth=902 → horizontal scrollable; thead position='sticky'"
+    },
+    "component_level_jest": {
+      "existing suites rerun": "src/__tests__/pages/itemSalesMenu.cr584.test.js + src/__tests__/api/services/topFoodSalesService.test.js → 20/20 PASS (0.26s)",
+      "covers": "parseTopFoodSalesRow food_for/food_id/alias, blank → Normal, addMenuColOnce (T7/T8), groupRowsByMenu (T4/T5/T6), buildExportPayload shape, qty3 formatter rules (T10/T11)"
+    },
+    "not_run_in_real_browser": {
+      "PDF popup": "openReportWindow() uses window.open which was not captured as a popup in Playwright headless (no popup event fired within 5s). Excel path verified instead; PDF formatter (formatForPDF 'qty3' → 0.125) is already locked by jest T10. Owner can self-check in a desktop browser if required."
+    }
   },
+  "network_contract_confirmed": "POST https://preprod.mygenie.online/api/v1/vendoremployee/top-food%20sales-report with body {from:'YYYY-MM-DD', to:'YYYY-MM-DD'}; 2 identical calls observed on initial 7D preset (one from default sharedFrom/To, one after preset click — existing behaviour, not a CR-584 regression).",
+  "backend_issues": {"critical": [], "minor": []},
   "frontend_issues": {
     "ui_bugs": [],
     "integration_issues": [],
-    "design_issues": []
+    "design_issues": [
+      {"screen": "By Menu group header", "issues": ["Minor (pre-existing on By Category/Station too): group header uses '2 items · 1.125 servings' for the kop group because one row is in Kg (0.125). This is the owner-accepted OD-584-I behaviour (mixed gm/Kg totals as-is), noted for the record."]}
+    ]
   },
+  "known_and_owner_accepted_out_of_scope": [
+    "Export TOTAL rows show no sums for the money columns (stated in the request as pre-existing and out of scope).",
+    "Mixed gm/Kg qty totals (OD-584-I) — e.g. Units Sold KPI = 10.125, kop group = 1.125 servings.",
+    "Unique Items KPI is a row count — a dish in two menus counts 2 (D-584-G)."
+  ],
   "test_report_links": [
-    "/app/memory/test_reports/QA_REPORT_CONTINUATION_2026-11-25.md"
+    "/app/frontend/src/__tests__/pages/itemSalesMenu.cr584.test.js",
+    "/app/frontend/src/__tests__/api/services/topFoodSalesService.test.js"
   ],
   "action_items": [],
-  "critical_code_review_comments": [],
-  "updated_files": [
-    "/app/memory/test_reports/QA_REPORT_CONTINUATION_2026-11-25.md"
+  "critical_code_review_comments": [
+    "ItemSalesLedgerMockup.jsx is now 806 lines (>700 threshold). The 'By Menu' accordion is a near-duplicate copy of the By Station block (L703-749 vs L751-796) — fine for CR-584 but a candidate to extract a <GroupAccordion /> component in a follow-up to shrink the file and remove the 2x duplication of tbody row markup.",
+    "The useState initialiser for visibleCols sets localStorage inside the state factory (L164 fallback-no-stored branch sets MENU_COL_FLAG_KEY='1'). Side-effects inside useState initialisers run once in prod but twice in React 18 StrictMode dev; harmless here because the write is idempotent, but worth a note.",
+    "addMenuColOnce and groupRowsByMenu are exported from a page component file — tests consume them directly, which is fine, but a utils/itemSalesMenu.js module would make the page file leaner (matches PD-584-4 'pure helpers' intent).",
+    "Two POST requests to top-food%20sales-report fire on first load (initial state + preset click). Pre-existing CR-136 behaviour, but worth tracking if fetch cost matters."
   ],
-  "success_rate": {
-    "backend": "N/A",
-    "frontend": "100% (14/14 items PASS)"
-  },
-  "test_credentials": "owner@palmhouse.com / Qplazm@10 — RID 541",
-  "seed_data_creation": "None — used pre-existing order #023896 on palmhouse (now cancelled by owner)",
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped per request)", "frontend": "100% — 6/6 feature items verified in real browser; 20/20 jest; PDF popup path verified at component level only"},
+  "test_credentials": "none needed — unprotected /item-sales/preview + seeded sessionStorage.permissions=['report'] + Playwright route-interception",
+  "seed_data_creation": "In-browser only: fake localStorage.auth_token, sessionStorage.permissions=['report','show_daily_report']; mocked /top-food%20sales-report response with 5 rows (Premium×2, kop×2, blank×1) including the a1 dish in two menus and a 0.125 Kg quantity. No writes to any real backend.",
   "retest_needed": false,
   "should_main_agent_self_test": false,
-  "context_for_next_testing_agent": "Session 2A is complete — all 14 Palmhouse Cancellations items PASS. Remaining: TGK Session 1 (10 items blocked on pending web order — owner confirmed new web order available), Session 2B (CR-523 needs re-test in OrderEntry running order view), Session 3 BUG-735 (split payment incomplete — C-05 order in running/unpaid state on palmhouse). Key route for CancelDetail: /reports-module/cancel-detail. Data loads in Today preset (~30s wait needed).",
-  "session_2a_results": {
-    "Order_023896_visible": "PASS",
-    "BUG-579": "PASS — daily chart bars non-zero",
-    "BUG-707": "PASS — date format '26 Nov, 10:21 am'",
-    "BUG-708": "PASS — no Cancel Note column, Notes column present",
-    "BUG-713": "PASS — Timing & Risk column visible without h-scroll",
-    "BUG-714": "PASS — scope tab switch non-zero (Order-Level=2, Item-Level=0 correct)",
-    "BUG-715": "PASS — IST time shown '26 Nov, 12:39 am'",
-    "BUG-718": "PASS — Excel export no error",
-    "BUG-729": "PASS — x-axis '26 Nov' format",
-    "CR-554": "PASS — Timing & Risk + Duration on CancelDetail",
-    "CR-555": "PASS — High Risk badges on both rows",
-    "CR-556": "PASS — 5 filters: Stage/Scope/Reason/Staff/Risk",
-    "BUG-716": "PASS — empty state row on no-match filter",
-    "BUG-717": "PASS — subtitle + date format correct"
-  }
+  "context_for_next_testing_agent": "The preview URL allows real-browser testing of report pages without preprod credentials by (1) opening /reports-module/<page>/preview (unprotected sibling route exists in App.js for item-sales, order-ledger, kitchen-ops, room-orders, food-court, variation-addon-sales), (2) seeding sessionStorage.permissions=['report'] via page.add_init_script before goto, (3) intercepting ALL requests to preprod.mygenie.online / presocket.mygenie.online / firebase* / crm.mygenie.online hosts with page.route and fulfilling the specific report endpoint with a mocked payload. This gave full UI coverage for CR-584 with zero writes to the real POS backend. For CR-584 the 'kop · 1.125 servings' and KPI 'Units Sold 10.125' are expected (OD-584-I).",
+  "rca_of_the_issue": "n/a — this is a feature verification, not a bug. Implementation matches the Gate 4 plan: foodFor+food_for alias + foodId on parsed rows (E1), 14th 'Menu' column after Station (E3, PD-584-2), one-time-add flag cr584.menuColAdded.v1 that only appends 'foodFor' when missing (E5/addMenuColOnce, PD-584-3), 'By Menu' tab + accordion keyed mn-${name} (E6/E7/E13), menu badges inside By Category and By Station rows (E12), search extended to row.foodFor (E9), 4th export sheet 'By Menu' + qty3 format on totalQuantity (E14), additive qty3 format case in reportExporter.js across formatForPDF/cellTypeFor/cellValueFor/styleIdFor + sQty3 style (E15/PD-584-1)."
 }

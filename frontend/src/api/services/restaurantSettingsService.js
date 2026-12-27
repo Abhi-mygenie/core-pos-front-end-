@@ -70,3 +70,40 @@ export const updateFrontDeskRules = async ({ allowEarlyCheckin, extendRateMode }
   });
   return response.data;
 };
+
+// CR-586 — General Settings server toggles (partial write, same pattern as CR-385 M7 Front Desk rules)
+const isOn = (v) => v === true || v === 1 || ['yes', 'true', '1'].includes(String(v).toLowerCase());
+
+// Returns null for a key the server did not send (older backend) so the UI can disable it.
+export const getGeneralApiToggles = async () => {
+  const basic = (await api.get(API_ENDPOINTS.RESTAURANT_SETTINGS_LIST)).data?.data?.basic ?? {};
+  const read = (k) => (basic[k] === undefined ? null : isOn(basic[k]));
+  return {
+    editOrderConfirmWeb: read('edit_order_confirm_web'),
+    showOutOfStockItems: read('show_out_of_stock_items'),
+    autoHkOnRmCheckout: read('auto_hk_on_rm_checkout'),
+    eInvoice: read('e_invoice'),
+  };
+};
+
+const TOGGLE_WRITE = {
+  editOrderConfirmWeb: ['edit_order_confirm_web', (b) => (b ? 'Yes' : 'No')],
+  showOutOfStockItems: ['show_out_of_stock_items', (b) => (b ? 'Yes' : 'No')],
+  autoHkOnRmCheckout: ['auto_hk_on_rm_checkout', (b) => Boolean(b)],
+  eInvoice: ['e_invoice', (b) => (b ? 'Yes' : 'No')],
+};
+
+// CR-586 — `changed` holds only the toggles the owner flipped, e.g. { eInvoice: true }
+export const updateGeneralApiToggles = async (changed) => {
+  const basic = {};
+  Object.entries(changed).forEach(([k, v]) => {
+    if (TOGGLE_WRITE[k]) basic[TOGGLE_WRITE[k][0]] = TOGGLE_WRITE[k][1](v);
+  });
+  if (!Object.keys(basic).length) return null;
+  const formData = new FormData();
+  formData.append('data', JSON.stringify({ basic }));
+  const response = await api.post(API_ENDPOINTS.RESTAURANT_SETTINGS_UPDATE, formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return response.data;
+};

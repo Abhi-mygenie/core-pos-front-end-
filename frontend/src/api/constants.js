@@ -120,6 +120,7 @@ export const API_ENDPOINTS = {
   RESTAURANT_SETTINGS_UPDATE: '/api/v2/vendoremployee/restaurant-settings/update-settings',
   ORDER_ALERT_TONE: '/api/v2/vendoremployee/restaurant-settings/order-alert-tone',
   PRINTER_AGENT_CONFIG: '/api/v2/vendoremployee/restaurant-settings/printer-agent-config', // CR-133
+  CRM_PROFILE: '/api/v2/vendoremployee/crm-profile', // CR-585 owner CRM profile (+ /sync, /import-draft, /import-draft/apply, /import-draft/fetch)
   STATION_CONFIG_AREA_OPTIONS: '/api/v2/vendoremployee/restaurant-settings/printer-config/area-options',  // CR-167/CR-161
   PRINTER_MAPPING:     '/api/v2/vendoremployee/restaurant-settings/printer-mapping',       // CR-160
   STATION_PRINTER_MAP: '/api/v2/vendoremployee/restaurant-settings/station-printer-map',   // CR-359

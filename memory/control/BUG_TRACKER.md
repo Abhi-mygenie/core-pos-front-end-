@@ -1,3 +1,6 @@
+**CURRENT 2026-12-17 - INTAKE: BUG-765 REGISTERED (GATE_1_INTAKE, P0 owner override / CRITICAL, dec_sprint).** Credit payment (Record Payment) and Change Payment Method show only hard-coded Cash / Card / UPI, so newly added payment methods cannot be used. Confirmed in code: `components/credit/CreditClearanceModal.jsx` L19-22 `ALL_METHODS`; `components/reports/PaymentMethodPicker.jsx` L32-34. Evidence: `evidence/BUG-765/credit_record_payment_hardcoded_methods.png`. Related: BUG-342, CR-483. Client ALL, Assignee Abhishek. Open: does the settle / change-payment API accept custom method names? Intake: `change_requests/DEC_SPRINT_BATCH_INTAKE_2026-12-17.md`.
+
+
 **CURRENT 2026-12-01 — FAST LANE IMPLEMENTED: BUG-764 → GATE_5A_IMPLEMENTED.** Room Bill (Order View) double-count fix. `OrderCard.jsx` L116: added `getOrderById` to `useOrders()` destructure. L268-269: `const orderForPrint = getOrderById(orderId) || order;` — mirrors `TableCard.handlePrintBill` exactly. Compile: 0 new warnings. EXIT GATE 5/5 PASS. Owner approved Fast Lane (R5 hotspot exception, print path, 1 file, 2 lines). **Next: QA spot-check on preprod** — room order Bill from Order View: Grand Total = food + transfers + roomBal (not doubled). Table View regression check. Owner smoke → CLOSURE.
 
 
@@ -2462,3 +2465,26 @@ Break point: `ChannelColumn.jsx` L349 — `const order = item.order || item` ext
 
 IA: `impact/BUG-758_IMPACT_ANALYSIS.md` · Plan: `plans/BUG-758_IMPLEMENTATION_PLAN.md`
 Fix: `OrderCard.jsx` L17-25 (`formatElapsed`) — add days branch (+4 lines). Awaiting Gate 4 GO.
+
+
+---
+
+**2026-12-18 — BUG-766 GATE_1_INTAKE (Dec Sprint Batch #2).**
+
+| ID | Title | Sev | Risk | Status | Assignee |
+|---|---|---|---|---|---|
+| **BUG-766** | Add Role form: permission modules not dynamic — rendered from a frozen static catalog (`src/constants/permissionCatalog.js`, 52/53 keys), so modules the backend adds never appear. `RoleFormView.jsx` imports the static list; `roleService` fetches only roleTypes/master list. CONFIRMED in code + owner screenshot. | **P1** | **HIGH** | GATE_1_INTAKE 2026-12-18 | Abhishek |
+
+Evidence: `evidence/BUG-766/add_role_static_permissions.png` · Intake: `change_requests/DEC_SPRINT_BATCH_INTAKE_2_2026-12-18.md` · Related: CR-069, CR-071. Next: Gate 2 (confirm backend exposes a dynamic permission catalog).
+
+| **BUG-768** | Payments report: Daily Payment Breakdown shows "—" for Cash/UPI per day (totals show them). Code: `PaymentsMockup.jsx` L261-265 / L537-541. Backend `daily[].payments` delivered 2026-12-24. **IN RELEASE** | **P1** | HIGH | **IMPLEMENTED 2026-12-26** (GATE_5A; jest 8/8; browser checks pending; `handover/QA_HANDOVER_2026_12_26_BUG768.md`) | Abhishek |
+| **BUG-769** | Orders (Beta): PDF export prints an empty table (`handlePdfExport` reads `day.orders`, API rows are in `day.report`). Not in this release | **P2** | HIGH | GATE_1_INTAKE 2026-12-24 | Abhishek |
+| **BUG-770** | Orders (Beta): KPI strip shows 0 on ranges over 31 days (merged chunks drop `order_stats`, `reportService.js` L853-855). Not in this release | **P2** | HIGH | GATE_1_INTAKE 2026-12-24 | Abhishek |
+
+Intake: `change_requests/DEC_SPRINT_REPORTS_INTAKE_2026-12-24.md` · Evidence: `evidence/BUG-768/`, `evidence/BUG-PAYMENTS-DAILY/`, `evidence/IA_LIVE_2026-12-25/`. Next: BUG-768 Gate 4 GO → IMPLEMENTATION (plan: 4 edits in `PaymentsMockup.jsx` + new `paymentsDaily.js` helper + 1 unit test; 14 checks).
+
+2026-12-26: BUG-768 IMPLEMENTED per plan. Next: preprod checks M1-M6.
+
+| **BUG-767** | Weighted item: 125 gm became 130 gm; Kg/L quick picks (owner-cut scope) | P1 | HIGH | **IMPLEMENTED 2026-12-26** (GATE_5A; jest 23/23; browser checks pending) | Abhishek |
+
+- 2026-12-26: finish lint gate fix — added missing `API_NAME_TO_METHOD_ID` import in `CollectPaymentPanel.jsx` (pre-existing; prepaid-order payment layout path, BUG-672). One line, not covered by testing_agent; owner smoke: open Collect Bill on a prepaid order.

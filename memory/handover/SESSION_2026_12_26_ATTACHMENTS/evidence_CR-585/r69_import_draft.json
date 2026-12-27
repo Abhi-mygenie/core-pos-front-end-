@@ -1,0 +1,122 @@
+{
+ "draft": {
+  "status": "pending_review",
+  "fetched_at": "2026-12-26 16:52:30",
+  "applied_at": null,
+  "decisions": null,
+  "fields": {
+   "restaurant_name": {
+    "sql": "The Goan Kitchen",
+    "crm": "The Goan Kitchen",
+    "state": "same"
+   },
+   "email": {
+    "sql": null,
+    "crm": "owner@thegoankitchen.com",
+    "state": "crm_only"
+   },
+   "phone": {
+    "sql": "7391826054",
+    "crm": null,
+    "state": "sql_only"
+   },
+   "gstin": {
+    "sql": null,
+    "crm": "29ABCDE1234F1Z5",
+    "state": "crm_only"
+   },
+   "address_line1": {
+    "sql": "226F+QW6, Palolem Down St",
+    "crm": "226F+QW6, Palolem Down St1",
+    "state": "conflict"
+   },
+   "state": {
+    "sql": null,
+    "crm": "Karnataka",
+    "state": "crm_only"
+   },
+   "pos_name": {
+    "sql": "MyGenie",
+    "crm": "mygenie",
+    "state": "conflict"
+   },
+   "bill_settings.currency_symbol": {
+    "sql": null,
+    "crm": "INR",
+    "state": "crm_only"
+   },
+   "bill_settings.date_format": {
+    "sql": null,
+    "crm": "YYYY-MM-DD",
+    "state": "crm_only"
+   },
+   "bill_settings.header_color": {
+    "sql": null,
+    "crm": "#2B2B2B",
+    "state": "crm_only"
+   },
+   "bill_settings.accent_color": {
+    "sql": null,
+    "crm": "#F26B33",
+    "state": "crm_only"
+   },
+   "bill_settings.footer_message": {
+    "sql": null,
+    "crm": "dont kneel",
+    "state": "crm_only"
+   },
+   "bill_settings.footer_contact": {
+    "sql": null,
+    "crm": "9990008987",
+    "state": "crm_only"
+   },
+   "bill_settings.terms_and_conditions": {
+    "sql": null,
+    "crm": "noi,",
+    "state": "crm_only"
+   },
+   "bill_settings.sac_code": {
+    "sql": null,
+    "crm": "noki",
+    "state": "crm_only"
+   },
+   "bill_settings.show_gstin": {
+    "sql": null,
+    "crm": true,
+    "state": "crm_only"
+   },
+   "bill_settings.show_fssai": {
+    "sql": null,
+    "crm": true,
+    "state": "crm_only"
+   },
+   "bill_settings.show_sac_code": {
+    "sql": null,
+    "crm": true,
+    "state": "crm_only"
+   },
+   "bill_settings.show_loyalty_section": {
+    "sql": null,
+    "crm": true,
+    "state": "crm_only"
+   },
+   "bill_settings.show_veg_dots": {
+    "sql": null,
+    "crm": true,
+    "state": "crm_only"
+   },
+   "bill_settings.show_amount_in_words": {
+    "sql": null,
+    "crm": true,
+    "state": "crm_only"
+   },
+   "bill_settings.show_customer_gstin": {
+    "sql": null,
+    "crm": true,
+    "state": "crm_only"
+   }
+  },
+  "pos_managed": false,
+  "pos_managed_at": null
+ }
+}

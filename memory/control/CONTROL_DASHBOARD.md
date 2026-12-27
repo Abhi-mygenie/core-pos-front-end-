@@ -1,3 +1,47 @@
+**Last Updated:** 2026-12-26 — **SESSION CLOSE (implementation batch):** CR-586, BUG-768, BUG-767, CR-584, CR-585 all GATE_5A (code + jest; live preprod QA pending). Pushed snapshot `20261227-024641`, backed up old `main`, updated `main` (merge commit, no force). Handover: `handover/SESSION_HANDOVER_2026_12_26_IMPLEMENTATION_BATCH.md` + `handover/SESSION_2026_12_26_IMPL_ATTACHMENTS/`. Next: QA role preprod checks; owner OD-584-J, B-585-3..6; triage 35 open review findings.
+
+**Last Updated:** 2026-12-26 — **CR-585 IMPLEMENTED (GATE_5A)**: CRM Profile tile + review/editor/sync, 26/26 jest, testing-agent fixes R-BUG-001/018/025. Pending preprod M1, M3-M9 on 69 + Mantri 675, backend B-585-3..6.
+
+**Last Updated:** 2026-12-26 — **IMPLEMENTATION: CR-584 done (GATE_5A).** Item Sales has Menu column, By Menu tab, menu badges, By Menu export sheet. Verified with mocked data; live preprod checks + OD-584-J pending. `handover/QA_HANDOVER_2026_12_26_CR584.md`.
+
+**Last Updated:** 2026-12-26 — **IMPLEMENTATION: BUG-767 code done (GATE_5A).** 125 gm stays 125 gm; Kg/L quick picks match gm/ml. Jest 23/23; browser checks M1-M5 pending (owner login). `handover/QA_HANDOVER_2026_12_26_BUG767.md`.
+
+**Last Updated:** 2026-12-26 — **IMPLEMENTATION: BUG-768 code done (GATE_5A).** Payments daily breakdown shows per-method amounts; jest 8/8, compile OK. Preprod checks M1-M6 pending (owner login). `handover/QA_HANDOVER_2026_12_26_BUG768.md`.
+
+**Last Updated:** 2026-12-26 — **IMPLEMENTATION: CR-586 code done (GATE_5A).** 4 server toggles in General Settings; jest 13/13, compile OK. Preprod browser checks M1-M6 pending (owner credentials). `handover/QA_HANDOVER_2026_12_26_CR586.md`.
+
+**Last Updated:** 2026-12-26 — **SESSION CLOSE (no code changed): Gate 3 batch handover written.** `handover/SESSION_HANDOVER_2026_12_26_GATE3_BATCH.md` + attachment pack `handover/SESSION_2026_12_26_ATTACHMENTS/` (backend-reply digest, every investigation report, all Gate 2/3 docs, read-only probe evidence). Gate 4 queue: **CR-584, CR-585 (rev 2), CR-586** — plans ready, awaiting owner GO (CR-584 also needs PD-584-1 + OD-584-J). Next unblocked planning work: **BUG-768 Gate 3**, then **BUG-767 Gate 3** (owner-narrowed scope). Pushed to `xmas-26th-release` and snapshot branch `20261226-153027`.
+
+
+**Last Updated:** 2026-12-26 — **PLANNING Gate 3 (no code): CR-584 plan READY, awaiting Gate 4 GO.** Item Sales gets a Menu column (after Station), a By Menu tab, menu badges inside By Category/By Station, a By Menu export sheet and a one-time Menu-column add that does not reset saved columns. 15 edits in 3 source files + 2 test files; 19 checks (11 automated, 8 manual, all read-only on outlets 69 and Mantri). Open asks: **PD-584-1** (5 additive lines in shared `reportExporter.js` for 3-decimal Qty, OD-584-H) and **OD-584-J** (production backend live before release). Doc: `plans/CR-584_IMPLEMENTATION_PLAN.md`. Gate 4 queue now: CR-584, CR-585, CR-586.
+
+
+**Last Updated:** 2026-12-26 — **PLANNING Gate 3 revision 2 (no code): owner dropped the "Owner access required" message.** CR-585 plan and Impact Analysis revised: no role gating, no owner-access panel, no non-owner QA login; any load failure (403 included) shows one generic error + Retry. Verification matrix 28 checks (20 automated, 8 manual). CR-586 plan re-verified, unchanged (19 checks). Both READY, awaiting Gate 4 GO. Docs: `plans/CR-585_IMPLEMENTATION_PLAN.md`, `impact/CR-585_IMPACT_ANALYSIS.md`, `plans/CR-586_IMPLEMENTATION_PLAN.md`.
+
+
+**Last Updated:** 2026-12-26 — **PLANNING Gate 3 (no code): CR-586 and CR-585 plans READY, awaiting Gate 4 GO.** CR-586: 3 edits + 2 test files, 19 checks. CR-585: 7 edits (5 new source files, 3 tests), 29 checks, QA writes on outlets 69 and Mantri (irreversible Apply; backend questions B-585-3..6). Docs: `plans/CR-586_IMPLEMENTATION_PLAN.md`, `plans/CR-585_IMPLEMENTATION_PLAN.md`.
+
+**Last Updated:** 2026-12-26 — **Owner decisions:** CR-586 = 4 toggles in General Settings (adds **E invoice**; no hint); CR-585 all OD answered, **in the xmas release**, write tests on outlets 69 and Mantri 675. Both Gate 2 COMPLETE. Xmas release set now: CR-576 (done), BUG-768, BUG-767, CR-584, CR-586, CR-585. Open: OD-586-4 (E invoice refresh vs next login). Production backend deploy still to be confirmed (CR-584, CR-585). No code changed.
+
+**Last Updated:** 2026-12-26 — **PLANNING Gate 2 (no code): CR-586 and CR-585 → GATE_2_IA_COMPLETE.** CR-586: 3 settings toggles, partial-write pattern from CR-385 M7, SMALL; finding: /settings tile Edit/Save does not call the API. CR-585: CRM profile page (new service/transform/3 views/1 tile), HIGH risk, additive, defaults A. Owner questions OD-586-1/2/3 and OD-585-2..7 open; then Gate 3. Docs: `impact/CR-586_IMPACT_ANALYSIS.md`, `impact/CR-585_IMPACT_ANALYSIS.md`.
+
+**Last Updated:** 2026-12-26 — **CR-585 split:** CR-585 = CRM profile page only; **CR-586 registered** = 3 settings toggles (own CR, owner). Tile visible to everyone for now. Backend answers: update-settings is a partial update (omitted keys unchanged); auto_hk false = changed manually. Both Gate 1; owner to decide release timing and review-screen defaults. No code changed.
+
+**Last Updated:** 2026-12-26 — **CR-585 owner decisions:** CRM profile = separate page (existing Restaurant Info/Tax&GST unchanged); scope is ADDITIVE ONLY (3 keys are plain settings toggles, no existing flow changes; goal = centralized settings). Still Gate 1; open: owner gating, release, split, backend B-585-1/2. No code changed.
+
+**Last Updated:** 2026-12-26 — **INTAKE: CR-585 registered (GATE_1_INTAKE)** — owner CRM profile page (SQL master, import review) + 3 new settings keys. Backend ready on preprod (read-only probes OK, outlets 69/675). Needs owner decisions + backend B-585-1 (does update-settings keep omitted keys). No code changed. Intake: `change_requests/CR-585_CRM_PROFILE_AND_SETTINGS_KEYS_INTAKE_2026-12-26.md`; evidence `evidence/CR-585/`.
+
+**Last Updated:** 2026-12-25 — **Owner decisions:** CR-584 OD-584-H/I/J = YES (all questions closed, Gate 2 complete). **BUG-767 scope cut by owner to 2 changes** in `WeightEntryModal.jsx` only: (1) 125 gm must not become 130 gm, (2) Kg/L quick-select list same as gm/ml and opens at 50. Tax hint = no; everything else out of scope. Gate 2 complete for both; Gate 3 when owner asks. No code changed.
+
+**Last Updated:** 2026-12-25 — **PLANNING Gate 2 (no code): CR-584 v3 refresh + BUG-767 v2 redo → both GATE_2_IA_COMPLETE.** CR-584: backend delivered/verified (food_for+food_id on all rows; two-menu case proven on outlet 69), blocker lifted, owner to answer OD-584-H/I/J and confirm production backend deploy. BUG-767: backend fixed (6-decimal rate; 3-decimal quantity confirmed YES), frontend-only (WeightEntryModal, CartPanel, CollectPaymentPanel, CancelFoodModal, OrderEntry; owner screenshot proves 125 gm → 130 gm in cart), owner to answer OD-767-02/09/10. BUG-768 Gate 3 still next. No application code changed. Docs: `impact/CR-584_IMPACT_ANALYSIS.md` (v3) · `impact/BUG-767_IMPACT_ANALYSIS.md` (v2) · `investigations/BUG-767_CR-582_CR-584_BACKEND_RECHECK_INVESTIGATION_2026_12_25.md`.
+
+**Last Updated:** 2026-12-25 — **SESSION CLOSE "xmas-26th release"** → `handover/SESSION_HANDOVER_XMAS_26TH_RELEASE_2026_12_25.md`. No code changed. Next agent: BUG-768 Gate 3 (not blocked); CR-584 send backend brief then verify; CR-576 owner Gate 6. Branch `xmas-26th-release`.
+
+**Last Updated:** 2026-12-25 — **CR-584 re-targeted by owner to `/reports-module/item-sales` (ItemSalesLedgerMockup.jsx); Item Ledger `/reports-module/items` NOT changed.** Gate 2 v2: BACKEND BLOCKED (top-food sales-report has no menu, merges same dish across menus). Owner decisions recorded (By Menu tab + Menu column; backend adds menu). Brief READY TO SEND; Gate 3 after backend confirms. BUG-768 Gate 2 unchanged (ready for Gate 3).
+
+**Last Updated:** 2026-12-25 — **PLANNING Gate 2 (Impact Analysis) COMPLETE for BUG-768 and CR-584** (dec_sprint release items). BUG-768: `impact/BUG-768_IMPACT_ANALYSIS.md` (1 file, Code Reality NONE, owner decisions D-768-1..4). CR-584: `impact/CR-584_IMPACT_ANALYSIS.md` (2 files + 1 test, Code Reality NONE, future conflict with CR-578 on ItemSalesHybridMockup.jsx → CR-584 first, owner decisions D-584-1..8). No code changed. Owner decisions recorded 2026-12-25 (CR-584: food_id differs per menu, confirmed by order #000353). Live-data IA done 2026-12-25 (evidence/IA_LIVE_2026-12-25/): both confirmed live, scope unchanged. Side findings (not registered): Item Ledger pending/credit/cancel revenue hard-coded ₹0; Payments preset highlight mismatch on first load. Next: Gate 3 plans.
+
+
 **Last Updated:** 2026-11-20 — **Registry reconcile: Cluster B (BUG-714/715/716/717/718/729) was STALE** (gate=GATE_4 while status already said IMPLEMENTED). Verified all 6 fixes present in code (`CancellationsMockup.jsx` BUG-714 scope-reset L662 / BUG-729 x-axis L854 / BUG-715 punch-tz L1015; `CancelDetailMockup.jsx` BUG-715 L169 / BUG-716 empty-row L173 / BUG-717 L122,144,163 / BUG-718 export L109) → advanced to **GATE_5A_IMPLEMENTED**. Awaiting QA. No code changed (registry correction only).
 
 

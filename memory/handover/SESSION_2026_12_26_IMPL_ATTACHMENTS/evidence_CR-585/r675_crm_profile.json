@@ -1,0 +1,21 @@
+{
+ "profile": {
+  "pos_id": "0001",
+  "restaurant_id": "675",
+  "restaurant_name": "Mantri",
+  "phone": "9845314730",
+  "address_line1": "Bangalore",
+  "gstin": "ABDC",
+  "pos_name": "MyGenie",
+  "bill_settings": {
+   "footer_message": "Thank you, And Have A Great Day"
+  }
+ },
+ "sync": {
+  "status": "pending",
+  "last_error": null,
+  "synced_at": null
+ },
+ "pos_managed": false,
+ "pos_managed_at": null
+}
