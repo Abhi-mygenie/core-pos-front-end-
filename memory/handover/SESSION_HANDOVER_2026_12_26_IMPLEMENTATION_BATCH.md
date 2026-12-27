@@ -3,7 +3,7 @@
 **Working branch:** `xmas-26th-release` (local). **Roles used (AGENT_PROMPT_ALPHA.md):** Role 3 IMPLEMENTATION (Gate 4 GO given by the owner in chat for each item, one at a time) → Role 7-style git push.
 **Pushed this session:**
 - Snapshot branch **`20261227-024641`** = commit `21d558a` (all five items).
-- **Backup of the old `main`:** branch **`backup-main-<timestamp>`** (see section 6, exact name and SHA there) = old main `3f44f1f`.
+- **Backup of the old `main`:** branch **`backup-main-20261227-025133`** = old main `3f44f1f`.
 - **`main`** updated with a merge commit whose parents are old main `3f44f1f` and this session's HEAD; its tree is this session's code. History of `main` is kept — no force push.
 **Attachments:** `handover/SESSION_2026_12_26_IMPL_ATTACHMENTS/` (index in section 8).
 **Previous handover (planning, Gate 3):** `handover/SESSION_HANDOVER_2026_12_26_GATE3_BATCH.md`.
@@ -75,7 +75,7 @@
 
 ## 6. Git record
 - Snapshot branch: `20261227-024641` → `21d558a`.
-- Backup + main push: filled in by `handover/GIT_PUSH_RECORD_2026_12_27.md` (written right after the push, same commit series).
+- Backup of old main: `backup-main-20261227-025133` → `3f44f1f`. New main: merge commit `7ad8e2c` + record commit. Details: `handover/GIT_PUSH_RECORD_2026_12_27.md`.
 - Rollback of `main` if needed: reset `main` to the backup branch from GitHub (owner action).
 
 ## 7. Self-assessment
