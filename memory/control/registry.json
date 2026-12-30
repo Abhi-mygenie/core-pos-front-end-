@@ -40619,7 +40619,7 @@
       "title": "ScanOrderPopOut confirmation popup shows partial variation (group name only; v.values[].label/optionPrice not read)",
       "priority": "P0",
       "risk": "LOW",
-      "status": "GATE_5B_QA_PASSED 2026-11-26 (PASS — variation shows option label+price boli(+₹10.00) via flattenVariationOptions PopoutItemRow L160-169. QA session 2026-11-26)",
+      "status": "CLOSED 2026-11-25 — QA passed and tested, owner-confirmed closed 2026-12-30 (previous status: GATE_5B_QA_PASSED)",
       "sprint_key": "nov_cr_batch",
       "area": "Menu / Order Entry",
       "assignee": "Abhishek",
@@ -41324,7 +41324,7 @@
       "client": "ALL",
       "source": "QA_REPORT_NOV_SPRINT_2026-11-19.md (QA-FOUND) | merged into main (renumbered from BUG-719) 2026-11-19",
       "intake_doc": "change_requests/MERGE_QA_NOV_SPRINT_2026_11_19.md",
-      "status": "GATE_5B_QA_PASSED 2026-11-26 — code-verified PASS. Cancel reason in Status <td> (L752-757), no phantom cell. QA_REPORT_CONTINUATION_2026-11-25.md.",
+      "status": "CLOSED 2026-11-20 — QA passed and tested, owner-confirmed closed 2026-12-30 (previous status: GATE_5B_QA_PASSED)",
       "gate": "GATE_5A",
       "current_gate": 5,
       "blocked_on": "",
@@ -41396,7 +41396,7 @@
       "client": "ALL",
       "source": "QA_REPORT_NOV_SPRINT_2026-11-19.md (QA-FOUND) | merged into main (renumbered from BUG-722) 2026-11-19",
       "intake_doc": "change_requests/MERGE_QA_NOV_SPRINT_2026_11_19.md",
-      "status": "GATE_5B_QA_PASSED 2026-11-26 — runtime PASS. Daily Trend x-axis \"26 Nov\" format. QA_REPORT_CONTINUATION_2026-11-25.md.",
+      "status": "CLOSED 2026-11-20 — QA passed and tested, owner-confirmed closed 2026-12-30 (previous status: GATE_5B_QA_PASSED)",
       "gate": "GATE_5A",
       "current_gate": 5,
       "blocked_on": "",
@@ -41580,7 +41580,7 @@
       "client": "ALL",
       "source": "QA_REPORT_NOV_SPRINT_2026-11-19.md (QA-FOUND) | merged into main (renumbered from BUG-730) 2026-11-19",
       "intake_doc": "change_requests/MERGE_QA_NOV_SPRINT_2026_11_19.md",
-      "status": "GATE_5B_QA_PASSED 2026-11-26 — runtime PASS (prior run confirmed). No CR-003 console.log in AllOrders report. QA_REPORT_CONTINUATION_2026-11-25.md.",
+      "status": "CLOSED 2026-11-20 — QA passed and tested, owner-confirmed closed 2026-12-30 (previous status: GATE_5B_QA_PASSED)",
       "gate": "GATE_5A",
       "current_gate": 5,
       "blocked_on": "",
@@ -41697,7 +41697,7 @@
       "priority": "P1",
       "severity": "P1",
       "risk": "CRITICAL",
-      "status": "GATE_5B_QA_PASSED 2026-11-26 — code-verified PASS. autoKot=true in settings confirmed; Accept+KOT buttons present. Physical print owner-verified. QA_REPORT_CONTINUATION_2026-11-25.md.",
+      "status": "CLOSED 2026-11-20 — QA passed and tested, owner-confirmed closed 2026-12-30 (previous status: GATE_5B_QA_PASSED)",
       "gate": "GATE_4",
       "current_gate": 3,
       "sprint_key": "nov_cr_batch",
@@ -42097,7 +42097,7 @@
       "type": "BUG",
       "severity": "P0",
       "risk": "HIGH",
-      "status": "GATE_5A_QA_BLOCKED — needs real browser session on pms@macha (RID 69) with FCM notification permission already granted; Playwright cannot grant native browser permissions",
+      "status": "CLOSED 2026-11-24 — QA passed and tested, owner-confirmed closed 2026-12-30 (previous status: GATE_5A_QA_BLOCKED)",
       "gate": "GATE_5A_IMPLEMENTED",
       "current_gate": 4,
       "sprint_key": "nov_cr_batch",
@@ -42416,7 +42416,8 @@
       "sprint_key": "dec_sprint",
       "risk": "HIGH",
       "files": "src/pages/reports-module/OrderReportBetaPage.jsx",
-      "parent": "BUG-756"
+      "parent": "BUG-756",
+      "area": "Other"
     },
     {
       "id": "BUG-758",
@@ -42425,7 +42426,8 @@
       "status": "GATE_5A_IMPLEMENTED 2026-11-27",
       "sprint_key": "dec_sprint",
       "risk": "LOW",
-      "files": "src/components/cards/OrderCard.jsx"
+      "files": "src/components/cards/OrderCard.jsx",
+      "area": "Other"
     },
     {
       "id": "BUG-759",
@@ -42725,13 +42727,13 @@
       "blast_radius": "SMALL-MEDIUM (OrderEntry.jsx hotspot L183/L1617, CancelFoodModal)",
       "source": "OWNER-REPORTED 2026-12-17",
       "intake_doc": "change_requests/DEC_SPRINT_BATCH_INTAKE_2026-12-17.md ; change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
-      "notes": "P0 owner override (agent P2). Gate 2: bulk cancel API vs sequential per-item cancel; one reason vs per-item reason. | [2026-12-30 INTAKE] Owner re-raised 'multiple cancellation by check box' in backlog list item 8; linked here (no new ID). | [2026-12-30 STATE] STUCK: not blocked, never planned (Gate 1). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 REQ TRACKER MERGE REQ-018] Previous title: Order entry: multi-select item cancel. Previous priority P0, assignee Abhishek. Merged with REQ-018 (owner 'multiple cancellation by checkbox', item 8). Existing single-item cancel stays. Sheet priority P0 (reference only). The earlier P0 on this item was an owner override; the team re-confirms at review. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. Source: evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md",
+      "notes": "P0 owner override (agent P2). Gate 2: bulk cancel API vs sequential per-item cancel; one reason vs per-item reason. | [2026-12-30 INTAKE] Owner re-raised 'multiple cancellation by check box' in backlog list item 8; linked here (no new ID). | [2026-12-30 STATE] STUCK: not blocked, never planned (Gate 1). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 REQ TRACKER MERGE REQ-018] Previous title: Order entry: multi-select item cancel. Previous priority P0, assignee Abhishek. Merged with REQ-018 (owner 'multiple cancellation by checkbox', item 8). Existing single-item cancel stays. Sheet priority P0 (reference only). The earlier P0 on this item was an owner override; the team re-confirms at review. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. Source: evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: Bulk cancel API vs sequential cancel (Gate 2); new permission key overlaps CR-071; Captain App part tracked outside this repo; client chasing for release date",
       "req_id": "REQ-018",
       "related": [
         "BUG-776",
         "CR-071"
       ],
-      "blocked_on": "Bulk cancel API vs sequential cancel (Gate 2); new permission key overlaps CR-071; Captain App part tracked outside this repo; client chasing for release date"
+      "blocked_on": "BACKEND"
     },
     {
       "id": "CR-572",
@@ -42854,12 +42856,12 @@
         "BUG-598-B",
         "CR-376"
       ],
-      "blocked_on": "NONE (Phase 1 backend delivered 2026-12-20; Phase 2 Insights still needs backend)",
+      "blocked_on": "BACKEND",
       "blast_radius": "MEDIUM (new report page + transform)",
       "source": "OWNER-REPORTED 2026-12-17",
       "evidence": "evidence/CR-576/menu_management_multi_menu.png",
       "intake_doc": "change_requests/DEC_SPRINT_BATCH_INTAKE_2026-12-17.md",
-      "notes": "P0 owner override (agent P2). Orders/report API need a food-menu field. | 2026-12-20 INVESTIGATION: scope assumes one menu per order (mixed-menu orders deferred). Order Report Beta rows and Insights Sales have no menu field; Beta filters are client-side so a Menu filter works once backend adds an order-level menu value; Insights Sales needs a backend param. See investigations/CR-576_REPORT_MENU_SPLIT_INVESTIGATION_2026_12_20.md | 2026-12-20 OWNER DECISION: Phase 1 = Order Report Beta (backend order-level menu field + Beta filter); Phase 2 = all Insights reports. | Beta display decision: filter + Menu column (and Excel) + per-menu totals (orders, revenue). | Owner: Aggregator menu = aggregator platform orders (Platform filter already covers it); backend to confirm menu value on aggregator orders. | Old orders: backend backfills menu; rows with no value display as today. | Filter: rows with no menu value stay visible when a menu is selected. | Per-menu totals include a separate No menu value line so totals add up. | 2026-12-20 BACKEND REPLY (Phase 1): list rows have food_for (string, never null; Normal/Party/Premium/Aggregator or custom outlet menu names; old orders default Normal; some lowercase 'normal' so group case-insensitively; mixed orders show one item's menu); Excel has new last column 'Food Menu'. No 'No menu value' line needed per backend. | 2026-12-20 PLANNING Gate 2: Impact Analysis written (impact/CR-576_IMPACT_ANALYSIS.md). Risk HIGH. Only OrderReportBetaPage.jsx changes (shared hotspot; CONFLICT-ADJACENT with CR-569). 2026-12-21 R11 probe on preprod PASS (food_for on every row incl. Premium order #000335; aggregator rows = Aggregator; Excel last column Food Menu). Backend date-window quirk noted (to-date vs business day). Owner decisions 2026-12-21: chip click=yes, OD-576-01 keep hidden-when-zero No-menu chip, 02 same amount as page, 03 column after Type, 04 PDF left alone (PDF export confirmed empty today, unregistered), 05 Excel whole range. OD-576-06 assignee open. Design mockup: frontend/public/cr576-food-menu-split-mockup.html. | 2026-12-21 PLANNING Gate 3: Implementation Plan written (plans/CR-576_IMPLEMENTATION_PLAN.md): 9 edit items, files OrderReportBetaPage.jsx + NEW utils/foodMenu.js + NEW foodMenu.cr576.test.js; 26-check verification matrix; PDF and Excel untouched; mockup/design JSON to move out of public/ before QA. Awaiting Gate 4 GO. | 2026-12-21 IMPLEMENTATION: Gate 4 GO given by owner (hint wording: owner-approved; assignee Abhishek). Built per plan: OrderReportBetaPage.jsx + NEW utils/foodMenu.js + NEW foodMenu.cr576.test.js. Unit 8/8 PASS; preprod browser self-test PASS (chips == summary, aggregator tab parity, 50-day chunked range, Excel request unchanged). QA handover written. | 2026-12-21 QA: report at test_reports/QA_REPORT_CR-576_2026-12-21.md; 0 BLOCKER, 0 MAJOR, 2 MINOR; Excel Food Menu column verified (13/13 values match API). | 2026-12-21 Bug fix F1 (custom menu names shown exactly as created) + F2 (Menu filter auto-resets when menu absent from new range); re-test 3/3 PASS. | 2026-12-21 Order #000340 investigated (mixed Kop+Normal after merge; backend labels it Normal). Owner: keep report as is; prevention moved to CR-583. | 2026-12-24 OWNER: mixed-menu orders now come from backend as food_for=\"Multiple\" and show as a \"Multiple\" chip/value in Orders (Beta) (verified in API for #000347/349/350). Supersedes the \"one menu per order\" assumption. Owner asks: add a Menu filter to the Item Ledger report (insights-items has no menu field, backend needed); Payments daily breakdown per-method needs backend (see investigations/PAYMENTS_DAILY_BREAKDOWN_INVESTIGATION_2026_12_24.md). | 2026-12-24 OWNER: IN RELEASE set (CR-576, CR-582, BUG-767, BUG-768, CR-584); CR-583 parked. | [2026-12-30 STATE] ON main (pushed 2026-12-27), QA / owner smoke still open. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md",
+      "notes": "P0 owner override (agent P2). Orders/report API need a food-menu field. | 2026-12-20 INVESTIGATION: scope assumes one menu per order (mixed-menu orders deferred). Order Report Beta rows and Insights Sales have no menu field; Beta filters are client-side so a Menu filter works once backend adds an order-level menu value; Insights Sales needs a backend param. See investigations/CR-576_REPORT_MENU_SPLIT_INVESTIGATION_2026_12_20.md | 2026-12-20 OWNER DECISION: Phase 1 = Order Report Beta (backend order-level menu field + Beta filter); Phase 2 = all Insights reports. | Beta display decision: filter + Menu column (and Excel) + per-menu totals (orders, revenue). | Owner: Aggregator menu = aggregator platform orders (Platform filter already covers it); backend to confirm menu value on aggregator orders. | Old orders: backend backfills menu; rows with no value display as today. | Filter: rows with no menu value stay visible when a menu is selected. | Per-menu totals include a separate No menu value line so totals add up. | 2026-12-20 BACKEND REPLY (Phase 1): list rows have food_for (string, never null; Normal/Party/Premium/Aggregator or custom outlet menu names; old orders default Normal; some lowercase 'normal' so group case-insensitively; mixed orders show one item's menu); Excel has new last column 'Food Menu'. No 'No menu value' line needed per backend. | 2026-12-20 PLANNING Gate 2: Impact Analysis written (impact/CR-576_IMPACT_ANALYSIS.md). Risk HIGH. Only OrderReportBetaPage.jsx changes (shared hotspot; CONFLICT-ADJACENT with CR-569). 2026-12-21 R11 probe on preprod PASS (food_for on every row incl. Premium order #000335; aggregator rows = Aggregator; Excel last column Food Menu). Backend date-window quirk noted (to-date vs business day). Owner decisions 2026-12-21: chip click=yes, OD-576-01 keep hidden-when-zero No-menu chip, 02 same amount as page, 03 column after Type, 04 PDF left alone (PDF export confirmed empty today, unregistered), 05 Excel whole range. OD-576-06 assignee open. Design mockup: frontend/public/cr576-food-menu-split-mockup.html. | 2026-12-21 PLANNING Gate 3: Implementation Plan written (plans/CR-576_IMPLEMENTATION_PLAN.md): 9 edit items, files OrderReportBetaPage.jsx + NEW utils/foodMenu.js + NEW foodMenu.cr576.test.js; 26-check verification matrix; PDF and Excel untouched; mockup/design JSON to move out of public/ before QA. Awaiting Gate 4 GO. | 2026-12-21 IMPLEMENTATION: Gate 4 GO given by owner (hint wording: owner-approved; assignee Abhishek). Built per plan: OrderReportBetaPage.jsx + NEW utils/foodMenu.js + NEW foodMenu.cr576.test.js. Unit 8/8 PASS; preprod browser self-test PASS (chips == summary, aggregator tab parity, 50-day chunked range, Excel request unchanged). QA handover written. | 2026-12-21 QA: report at test_reports/QA_REPORT_CR-576_2026-12-21.md; 0 BLOCKER, 0 MAJOR, 2 MINOR; Excel Food Menu column verified (13/13 values match API). | 2026-12-21 Bug fix F1 (custom menu names shown exactly as created) + F2 (Menu filter auto-resets when menu absent from new range); re-test 3/3 PASS. | 2026-12-21 Order #000340 investigated (mixed Kop+Normal after merge; backend labels it Normal). Owner: keep report as is; prevention moved to CR-583. | 2026-12-24 OWNER: mixed-menu orders now come from backend as food_for=\"Multiple\" and show as a \"Multiple\" chip/value in Orders (Beta) (verified in API for #000347/349/350). Supersedes the \"one menu per order\" assumption. Owner asks: add a Menu filter to the Item Ledger report (insights-items has no menu field, backend needed); Payments daily breakdown per-method needs backend (see investigations/PAYMENTS_DAILY_BREAKDOWN_INVESTIGATION_2026_12_24.md). | 2026-12-24 OWNER: IN RELEASE set (CR-576, CR-582, BUG-767, BUG-768, CR-584); CR-583 parked. | [2026-12-30 STATE] ON main (pushed 2026-12-27), QA / owner smoke still open. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: NONE (Phase 1 backend delivered 2026-12-20; Phase 2 Insights still needs backend)",
       "impact_doc": "impact/CR-576_IMPACT_ANALYSIS.md",
       "backend_reply": "backend_replies/CR-576_PHASE1_BACKEND_REPLY_2026_12_20.md",
       "plan_doc": "plans/CR-576_IMPLEMENTATION_PLAN.md",
@@ -42913,12 +42915,12 @@
         "BUG-767",
         "CR-582"
       ],
-      "blocked_on": "BACKEND: B5-B7 in backend_briefs/BACKEND_BRIEF_CR-577_2026-12-20.md (can a line carry a fixed amount), plus B1 (3-decimal quantity) from BUG-767. Rate source question CLOSED.",
+      "blocked_on": "POS",
       "blast_radius": "MEDIUM (order-entry pricing input + calc)",
       "source": "OWNER-REPORTED 2026-12-18",
       "evidence": "owner description only",
       "intake_doc": "memory/change_requests/CR-577_INTAKE_ADDENDUM_2026-12-20.md",
-      "notes": "Owner: 'put price and weight gets calculated' — bidirectional. OPEN: is item rate per-gram from backend, or client-side from a unit price? Risk HIGH (pricing). | 2026-12-20 owner decisions OD-577-01..05: typed amount = final incl GST; price must stay exactly the typed amount; weight rounded to whole gm/ml without changing the price; amount box in weight window + tappable weight in cart (replace line); placed lines locked. Needs backend to accept a fixed line amount (B5-B7). | [2026-12-30 STATE] STUCK: backend-blocked, no brief written/answered yet; see handover/SESSION_2026_12_30_STUCK_RELEASE_ATTACHMENTS/BACKEND_REPLIES_DIGEST_2026_12_30.md. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md"
+      "notes": "Owner: 'put price and weight gets calculated' — bidirectional. OPEN: is item rate per-gram from backend, or client-side from a unit price? Risk HIGH (pricing). | 2026-12-20 owner decisions OD-577-01..05: typed amount = final incl GST; price must stay exactly the typed amount; weight rounded to whole gm/ml without changing the price; amount box in weight window + tappable weight in cart (replace line); placed lines locked. Needs backend to accept a fixed line amount (B5-B7). | [2026-12-30 STATE] STUCK: backend-blocked, no brief written/answered yet; see handover/SESSION_2026_12_30_STUCK_RELEASE_ATTACHMENTS/BACKEND_REPLIES_DIGEST_2026_12_30.md. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: BACKEND: B5-B7 in backend_briefs/BACKEND_BRIEF_CR-577_2026-12-20.md (can a line carry a fixed amount), plus B1 (3-decimal quantity) from BUG-767. Rate source question CLOSED."
     },
     {
       "id": "CR-578",
@@ -42939,12 +42941,12 @@
       "related": [
         "CR-576"
       ],
-      "blocked_on": "NO (qty/price likely in existing sales API — verify at Gate 2)",
+      "blocked_on": "POS",
       "blast_radius": "MEDIUM (report page + role gate on price column)",
       "source": "OWNER-REPORTED 2026-12-18",
       "evidence": "owner description only",
       "intake_doc": "change_requests/DEC_SPRINT_BATCH_INTAKE_2_2026-12-18.md",
-      "notes": "Qty sold always visible; price column gated by permission. OPEN: which permission key gates price? Risk HIGH (hides a financial field by role). | [2026-12-30 STATE] STUCK: not blocked, never planned (Gate 1). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md"
+      "notes": "Qty sold always visible; price column gated by permission. OPEN: which permission key gates price? Risk HIGH (hides a financial field by role). | [2026-12-30 STATE] STUCK: not blocked, never planned (Gate 1). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: NO (qty/price likely in existing sales API — verify at Gate 2)"
     },
     {
       "id": "CR-579",
@@ -42966,12 +42968,12 @@
         "CR-069",
         "CR-071"
       ],
-      "blocked_on": "BACKEND (waiter→area mapping storage + table area field)",
+      "blocked_on": "BACKEND",
       "blast_radius": "LARGE (table view, order entry table picker, permission model)",
       "source": "OWNER-REPORTED 2026-12-18",
       "evidence": "owner description only",
       "intake_doc": "change_requests/DEC_SPRINT_BATCH_INTAKE_2_2026-12-18.md",
-      "notes": "Access-control feature. OPEN: can a waiter be assigned multiple areas? Manager sees all? Risk HIGH (permissions + table ops). | [2026-12-30 STATE] STUCK: backend-blocked, no brief written/answered yet; see handover/SESSION_2026_12_30_STUCK_RELEASE_ATTACHMENTS/BACKEND_REPLIES_DIGEST_2026_12_30.md. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md"
+      "notes": "Access-control feature. OPEN: can a waiter be assigned multiple areas? Manager sees all? Risk HIGH (permissions + table ops). | [2026-12-30 STATE] STUCK: backend-blocked, no brief written/answered yet; see handover/SESSION_2026_12_30_STUCK_RELEASE_ATTACHMENTS/BACKEND_REPLIES_DIGEST_2026_12_30.md. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: BACKEND (waiter→area mapping storage + table area field)"
     },
     {
       "id": "CR-580",
@@ -42992,12 +42994,12 @@
       "related": [
         "CR-385"
       ],
-      "blocked_on": "BACKEND (table reservation storage + time slots)",
+      "blocked_on": "BACKEND",
       "blast_radius": "MEDIUM-LARGE (table view reservation state + new reservation UI)",
       "source": "OWNER-REPORTED 2026-12-18",
       "evidence": "owner description only",
       "intake_doc": "change_requests/DEC_SPRINT_BATCH_INTAKE_2_2026-12-18.md",
-      "notes": "OPEN: reservation fields (name, phone, party size, time, duration)? Auto-release on no-show? Risk MEDIUM. | [2026-12-30 STATE] STUCK: backend-blocked, no brief written/answered yet; see handover/SESSION_2026_12_30_STUCK_RELEASE_ATTACHMENTS/BACKEND_REPLIES_DIGEST_2026_12_30.md. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md"
+      "notes": "OPEN: reservation fields (name, phone, party size, time, duration)? Auto-release on no-show? Risk MEDIUM. | [2026-12-30 STATE] STUCK: backend-blocked, no brief written/answered yet; see handover/SESSION_2026_12_30_STUCK_RELEASE_ATTACHMENTS/BACKEND_REPLIES_DIGEST_2026_12_30.md. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: BACKEND (table reservation storage + time slots)"
     },
     {
       "id": "CR-581",
@@ -43016,12 +43018,12 @@
       "code_reality": "PARTIAL (order source concept exists via socket UPDATE_ORDER_SOURCE; mandatory capture-before-bill, per-order save, source report, per-customer save are NONE)",
       "duplicate_check": "DISTINCT",
       "related": [],
-      "blocked_on": "BACKEND (store source per order + source report endpoint)",
+      "blocked_on": "POS",
       "blast_radius": "LARGE (billing gate + capture UI + report/export + customer profile)",
       "source": "OWNER-REPORTED 2026-12-18",
       "evidence": "owner description only",
       "intake_doc": "change_requests/DEC_SPRINT_BATCH_INTAKE_2_2026-12-18.md",
-      "notes": "Client-specific (Aarva). Rules: (1) cannot generate/close bill without a selection; (2) saved per order; (3) report/export of order count + revenue by source, filterable by date range + outlet; (4) repeat customers asked every time, or once-per-customer saved to profile if per-order is hard. Risk HIGH (blocks bill generation). | [2026-12-30 STATE] STUCK: backend-blocked, no brief written/answered yet; see handover/SESSION_2026_12_30_STUCK_RELEASE_ATTACHMENTS/BACKEND_REPLIES_DIGEST_2026_12_30.md. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md"
+      "notes": "Client-specific (Aarva). Rules: (1) cannot generate/close bill without a selection; (2) saved per order; (3) report/export of order count + revenue by source, filterable by date range + outlet; (4) repeat customers asked every time, or once-per-customer saved to profile if per-order is hard. Risk HIGH (blocks bill generation). | [2026-12-30 STATE] STUCK: backend-blocked, no brief written/answered yet; see handover/SESSION_2026_12_30_STUCK_RELEASE_ATTACHMENTS/BACKEND_REPLIES_DIGEST_2026_12_30.md. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: BACKEND (store source per order + source report endpoint)"
     },
     {
       "id": "BUG-766",
@@ -43043,12 +43045,12 @@
         "CR-069",
         "CR-071"
       ],
-      "blocked_on": "Check: does a backend endpoint already return the full permission/module catalog? (getAllRoleList maps permissionCatalog)",
+      "blocked_on": "POS",
       "blast_radius": "MEDIUM (RoleFormView.jsx + permissionCatalog.js + roleService.js)",
       "source": "OWNER-REPORTED 2026-12-18 + AGENT-CONFIRMED in code",
       "evidence": "evidence/BUG-766/add_role_static_permissions.png (Add Role form, 0/53 hardcoded permissions)",
       "intake_doc": "change_requests/DEC_SPRINT_BATCH_INTAKE_2_2026-12-18.md",
-      "notes": "Confidence CONFIRMED. Static catalog means backend-added modules never surface in the UI. Risk HIGH (permissions). OPEN: confirm backend exposes a dynamic catalog to drive the form. | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md"
+      "notes": "Confidence CONFIRMED. Static catalog means backend-added modules never surface in the UI. Risk HIGH (permissions). OPEN: confirm backend exposes a dynamic catalog to drive the form. | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: Check: does a backend endpoint already return the full permission/module catalog? (getAllRoleList maps permissionCatalog)"
     },
     {
       "id": "BUG-767",
@@ -43075,7 +43077,7 @@
         "CR-582",
         "CR-577"
       ],
-      "blocked_on": "None",
+      "blocked_on": "",
       "blast_radius": "MEDIUM (OrderEntry.jsx weight modal + CartPanel.jsx tax/total)",
       "source": "OWNER-REPORTED 2026-12-18 (pos-uat, before Place Order)",
       "evidence": [
@@ -43110,7 +43112,7 @@
         "BUG-767",
         "CR-010"
       ],
-      "blocked_on": "BACKEND / PRINT: B4 in backend_briefs/BACKEND_BRIEF_BUG-767_2026-12-20.md (who draws the text; can it print a POS-sent display string)",
+      "blocked_on": "",
       "blast_radius": "MEDIUM-LARGE (3 POS display files + backend print template; all restaurants)",
       "source": "OWNER-REPORTED 2026-12-20",
       "evidence": [
@@ -43118,7 +43120,7 @@
         "memory/evidence/BUG-767/04_kot_print_0.1Kg.png"
       ],
       "intake_doc": "memory/change_requests/CR-582_INTAKE_2026-12-20_WEIGHT_UNIT_ON_KOT_BILL.md",
-      "notes": "Owner decisions 2026-12-20 OD-582-01..06: Sold By unit = pricing only; print/screen rule by quantity (>=1 Kg/L big unit, under 1 small unit in whole gm/ml); gm/ml items follow the same rule; Litre same; no restaurant setting (Phase 2, not this CR); new CR, BUG-209 receipt half superseded. Open: B4 answer, severity/assignee confirmation. | 2026-12-21 STATUS CHECK (no change): still GATE_1_INTAKE, blocked on backend B4 (who draws KOT/bill text: backend template or print agent) in backend_briefs/BACKEND_BRIEF_BUG-767_2026-12-20.md; no reply on file; the brief has not been confirmed as sent. See handover/SESSION_HANDOVER_2026_12_21_FULL.md. | 2026-12-24 OWNER: IN RELEASE set (CR-576, CR-582, BUG-767, BUG-768, CR-584); CR-583 parked. | [2026-12-30 STATE] STUCK: backend-blocked, no brief written/answered yet; see handover/SESSION_2026_12_30_STUCK_RELEASE_ATTACHMENTS/BACKEND_REPLIES_DIGEST_2026_12_30.md. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md",
+      "notes": "Owner decisions 2026-12-20 OD-582-01..06: Sold By unit = pricing only; print/screen rule by quantity (>=1 Kg/L big unit, under 1 small unit in whole gm/ml); gm/ml items follow the same rule; Litre same; no restaurant setting (Phase 2, not this CR); new CR, BUG-209 receipt half superseded. Open: B4 answer, severity/assignee confirmation. | 2026-12-21 STATUS CHECK (no change): still GATE_1_INTAKE, blocked on backend B4 (who draws KOT/bill text: backend template or print agent) in backend_briefs/BACKEND_BRIEF_BUG-767_2026-12-20.md; no reply on file; the brief has not been confirmed as sent. See handover/SESSION_HANDOVER_2026_12_21_FULL.md. | 2026-12-24 OWNER: IN RELEASE set (CR-576, CR-582, BUG-767, BUG-768, CR-584); CR-583 parked. | [2026-12-30 STATE] STUCK: backend-blocked, no brief written/answered yet; see handover/SESSION_2026_12_30_STUCK_RELEASE_ATTACHMENTS/BACKEND_REPLIES_DIGEST_2026_12_30.md. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: BACKEND / PRINT: B4 in backend_briefs/BACKEND_BRIEF_BUG-767_2026-12-20.md (who draws the text; can it print a POS-sent display string)",
       "investigation_ref": "memory/investigations/BUG-767_PRINT_UNIT_INVESTIGATION_2026_12_20.md"
     },
     {
@@ -43146,12 +43148,12 @@
         "BUG-656",
         "BUG-470"
       ],
-      "blocked_on": "NONE for the frontend gate (owner: not waiting for backend). Backend rule requested in parallel: backend_briefs/BACKEND_BRIEF_CR-583_MIXED_MENU_BLOCK_2026-12-21.md (v2, not yet sent)",
+      "blocked_on": "",
       "blast_radius": "LARGE: ~24 refs in 10 non-test files; hotspots OrderEntry.jsx + orderTransform.js (R5); no existing tests for the merge/transfer/shift modals",
       "source": "OWNER-REPORTED (order #000340), agent-verified on preprod; confidence CONFIRMED",
       "evidence": "evidence/CR-583/order_000340_mixed_menu_evidence.json",
       "intake_doc": "change_requests/CR-583_BLOCK_MIXED_MENU_MERGE_TRANSFER.md",
-      "notes": "2026-12-21 INTAKE from CR-576 investigation of order #000340 (merge produced a mixed order: kop item + Normal item; report labels it Normal). Owner decisions: (1) report side: KEEP AS IS (no Mixed label, no split); (2) PREVENT mixed orders: restrict transfer-food-item and merge/transfer-order when menus differ, in the FRONTEND (disable / explain) AND the BACKEND (reject with clear error). Open questions: does shift table (order-table-room-switch) ever merge into an occupied table; adding an item from another menu into a running order (a third source) is NOT in this CR unless owner adds it; existing mixed orders are left as they are. Needs backend brief answered before planning. Investigation: investigations/CR-576_ORDER_340_MIXED_MENU_INVESTIGATION_2026_12_21.md. Backend brief: backend_briefs/BACKEND_BRIEF_CR-583_MIXED_MENU_BLOCK_2026-12-21.md. Related: CR-576. | 2026-12-21 Backend brief finalised as copy-ready message (owner must forward; agent has no channel to backend). Frontend facts mapped: shift table offers FREE tables only; merge/transfer modals have no menu check; orderTransform.js does not keep food_for per item. Handover for the intake agent written. | 2026-12-21 INTAKE COMPLETE: P1, risk HIGH, client ALL, assignee Abhishek for everything (owner override), frontend gate not blocked on backend. Scope IN: merge, item transfer, room moves (room to table, split room items; whole order to room to be decided in planning). OUT: adding items from another menu (owner: one assigned menu per user; verified in code BUT two employees with different menus editing one order is an open question), cleaning existing mixed orders, report change. Duplicate check DISTINCT (related CR-576, BUG-372, BUG-066, BUG-271, CR-163). Blast radius LARGE: ~24 refs / 10 files, hotspots OrderEntry.jsx + orderTransform.js. Intake doc: change_requests/CR-583_BLOCK_MIXED_MENU_MERGE_TRANSFER.md. | 2026-12-21 Backend brief updated to v2 (room moves split-room-order / order-shifted-room / room to table, add-item question for two employees, error format, P1, not blocking). Still NOT sent. | 2026-12-21 PLANNING Gate 2: IA written. Menu data already on every order via rawOrderDetails (no orderTransform.js edit needed). Add-item path NOT closed by one-menu-per-user (employee 5865 has Normal and kop orders; no order-menu check on add). BUG-656 = conflict-adjacent only. Room-to-table and split-room-items cannot mix (destination empty); transfer-to-room (CollectPaymentPanel, R5) can. Decisions OD-583-01..05 pending. | 2026-12-21 Owner answered OD-583-01..05: allow if menu unknown; add-item guard = separate follow-up; transfer-to-room = separate CR; blocked targets HIDDEN in existing list filters; mixed order takes nothing new. Phase 1 = MergeTableModal + TransferFoodModal filters + new menuGuard helper + 1-3 lines OrderEntry.jsx. | 2026-12-21 PLANNING Gate 3: plan written. NO R5 hotspot touched (OrderEntry.jsx needs 0 edits; orderTransform.js and CollectPaymentPanel.jsx untouched). 3 source files + 2 test files; 10 unit + 7 component + 11 browser checks; browser QA is read-only (never press Confirm on preprod). Awaiting Gate 4 GO. | 2026-12-24 OWNER DECISION: PARKED. Merge/transfer between menus is allowed; an order with more than one menu is reported by the backend as food_for=\"Multiple\". Do not implement unless the owner reopens. | [2026-12-30 STATE] PARKED by owner 2026-12-24. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md",
+      "notes": "2026-12-21 INTAKE from CR-576 investigation of order #000340 (merge produced a mixed order: kop item + Normal item; report labels it Normal). Owner decisions: (1) report side: KEEP AS IS (no Mixed label, no split); (2) PREVENT mixed orders: restrict transfer-food-item and merge/transfer-order when menus differ, in the FRONTEND (disable / explain) AND the BACKEND (reject with clear error). Open questions: does shift table (order-table-room-switch) ever merge into an occupied table; adding an item from another menu into a running order (a third source) is NOT in this CR unless owner adds it; existing mixed orders are left as they are. Needs backend brief answered before planning. Investigation: investigations/CR-576_ORDER_340_MIXED_MENU_INVESTIGATION_2026_12_21.md. Backend brief: backend_briefs/BACKEND_BRIEF_CR-583_MIXED_MENU_BLOCK_2026-12-21.md. Related: CR-576. | 2026-12-21 Backend brief finalised as copy-ready message (owner must forward; agent has no channel to backend). Frontend facts mapped: shift table offers FREE tables only; merge/transfer modals have no menu check; orderTransform.js does not keep food_for per item. Handover for the intake agent written. | 2026-12-21 INTAKE COMPLETE: P1, risk HIGH, client ALL, assignee Abhishek for everything (owner override), frontend gate not blocked on backend. Scope IN: merge, item transfer, room moves (room to table, split room items; whole order to room to be decided in planning). OUT: adding items from another menu (owner: one assigned menu per user; verified in code BUT two employees with different menus editing one order is an open question), cleaning existing mixed orders, report change. Duplicate check DISTINCT (related CR-576, BUG-372, BUG-066, BUG-271, CR-163). Blast radius LARGE: ~24 refs / 10 files, hotspots OrderEntry.jsx + orderTransform.js. Intake doc: change_requests/CR-583_BLOCK_MIXED_MENU_MERGE_TRANSFER.md. | 2026-12-21 Backend brief updated to v2 (room moves split-room-order / order-shifted-room / room to table, add-item question for two employees, error format, P1, not blocking). Still NOT sent. | 2026-12-21 PLANNING Gate 2: IA written. Menu data already on every order via rawOrderDetails (no orderTransform.js edit needed). Add-item path NOT closed by one-menu-per-user (employee 5865 has Normal and kop orders; no order-menu check on add). BUG-656 = conflict-adjacent only. Room-to-table and split-room-items cannot mix (destination empty); transfer-to-room (CollectPaymentPanel, R5) can. Decisions OD-583-01..05 pending. | 2026-12-21 Owner answered OD-583-01..05: allow if menu unknown; add-item guard = separate follow-up; transfer-to-room = separate CR; blocked targets HIDDEN in existing list filters; mixed order takes nothing new. Phase 1 = MergeTableModal + TransferFoodModal filters + new menuGuard helper + 1-3 lines OrderEntry.jsx. | 2026-12-21 PLANNING Gate 3: plan written. NO R5 hotspot touched (OrderEntry.jsx needs 0 edits; orderTransform.js and CollectPaymentPanel.jsx untouched). 3 source files + 2 test files; 10 unit + 7 component + 11 browser checks; browser QA is read-only (never press Confirm on preprod). Awaiting Gate 4 GO. | 2026-12-24 OWNER DECISION: PARKED. Merge/transfer between menus is allowed; an order with more than one menu is reported by the backend as food_for=\"Multiple\". Do not implement unless the owner reopens. | [2026-12-30 STATE] PARKED by owner 2026-12-24. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: NONE for the frontend gate (owner: not waiting for backend). Backend rule requested in parallel: backend_briefs/BACKEND_BRIEF_CR-583_MIXED_MENU_BLOCK_2026-12-21.md (v2, not yet sent)",
       "impact_doc": "impact/CR-583_IMPACT_ANALYSIS.md",
       "backend_reply": null,
       "plan_doc": "plans/CR-583_IMPLEMENTATION_PLAN.md",
@@ -43167,7 +43169,7 @@
       "category": "order flow",
       "completeness": "1/7",
       "artifact_refs": null,
-      "closed_at": null,
+      "closed_at": "2026-12-24",
       "subsumed_by": null,
       "qa_gate_status": null,
       "intake_handover": "handover/INTAKE_HANDOVER_CR-583_MIXED_MENU_BLOCK_2026_12_21.md",
@@ -43197,8 +43199,8 @@
       ],
       "blast_radius": "SMALL (PaymentsMockup.jsx + export payload)",
       "evidence": "evidence/BUG-768/payments_daily_dash_owner_2026-12-24.png",
-      "blocked_on": "NONE (backend delivered)",
-      "notes": "IN RELEASE (dec_sprint release set with CR-576, CR-582, BUG-767, CR-584). Investigation: investigations/PAYMENTS_DAILY_BREAKDOWN_INVESTIGATION_2026_12_24.md. Backend reply: backend_replies/REPORTS_BRIEF_REPLY_2026-12-24.md | 2026-12-26 PLANNING Gate 3: plans/BUG-768_IMPLEMENTATION_PLAN.md. Implements D-768-1..4 (amount only, keep zero days, trend sheet untouched, one method list for header/body/export/footer with Rs.0 methods hidden). Files: PaymentsMockup.jsx (import + daily mapping + methodColumns + 4 allMethodNames->methodColumns swaps), NEW pages/reports-module/paymentsDaily.js (pure helper, testable), NEW __tests__/pages/reports-module/paymentsDaily.bug768.test.js. No code written. Awaiting Gate 4 GO. | [2026-12-30 STATE] ON main (pushed 2026-12-27), QA / owner smoke still open. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md",
+      "blocked_on": "",
+      "notes": "IN RELEASE (dec_sprint release set with CR-576, CR-582, BUG-767, CR-584). Investigation: investigations/PAYMENTS_DAILY_BREAKDOWN_INVESTIGATION_2026_12_24.md. Backend reply: backend_replies/REPORTS_BRIEF_REPLY_2026-12-24.md | 2026-12-26 PLANNING Gate 3: plans/BUG-768_IMPLEMENTATION_PLAN.md. Implements D-768-1..4 (amount only, keep zero days, trend sheet untouched, one method list for header/body/export/footer with Rs.0 methods hidden). Files: PaymentsMockup.jsx (import + daily mapping + methodColumns + 4 allMethodNames->methodColumns swaps), NEW pages/reports-module/paymentsDaily.js (pure helper, testable), NEW __tests__/pages/reports-module/paymentsDaily.bug768.test.js. No code written. Awaiting Gate 4 GO. | [2026-12-30 STATE] ON main (pushed 2026-12-27), QA / owner smoke still open. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: NONE (backend delivered)",
       "status": "IMPLEMENTED 2026-12-26 — unit tests 8/8, webpack compiles; browser checks M1-M6 pending (preprod login needed)",
       "gate": "GATE_5A_IMPLEMENTED",
       "files_changed": [
@@ -43238,8 +43240,8 @@
       ],
       "blast_radius": "MEDIUM (insightsService.js, ItemSalesHybridMockup.jsx, export columns, new test)",
       "evidence": "evidence/CR-584/item_ledger_owner_2026-12-24.png",
-      "blocked_on": "None (production backend deploy to be confirmed before release, OD-584-J)",
-      "notes": "IN RELEASE. Owner: filter AND column; two-menu row fix is inside this CR. Open points for Planning in the intake doc (audit tab, column position, persistence). | 2026-12-25 PLANNING Gate 2 v3: impact/CR-584_IMPACT_ANALYSIS.md section \"v3 REFRESH\". Verified read-only: outlet 69 24 Dec = 4 rows (a1 kop 100 / a1 Premium 20 separate, ids 248367/248368), total 520.00; outlet 675 284 rows all Normal. Grouping is food+menu+complimentary+station; foodMenu.js needs food_for alias (parsed rows are camelCase); export Qty Sold is integer-formatted (OD-584-H). Scope unchanged: topFoodSalesService.js + ItemSalesLedgerMockup.jsx + tests. No code changed. | 2026-12-25 OWNER: OD-584-H (export decimals) YES, OD-584-I (leave mixed units) YES, OD-584-J (confirm production backend) YES. Scope adds export Qty Sold decimals (L303). | [2026-12-30 STATE] ON main (pushed 2026-12-27), QA / owner smoke still open. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md",
+      "blocked_on": "",
+      "notes": "IN RELEASE. Owner: filter AND column; two-menu row fix is inside this CR. Open points for Planning in the intake doc (audit tab, column position, persistence). | 2026-12-25 PLANNING Gate 2 v3: impact/CR-584_IMPACT_ANALYSIS.md section \"v3 REFRESH\". Verified read-only: outlet 69 24 Dec = 4 rows (a1 kop 100 / a1 Premium 20 separate, ids 248367/248368), total 520.00; outlet 675 284 rows all Normal. Grouping is food+menu+complimentary+station; foodMenu.js needs food_for alias (parsed rows are camelCase); export Qty Sold is integer-formatted (OD-584-H). Scope unchanged: topFoodSalesService.js + ItemSalesLedgerMockup.jsx + tests. No code changed. | 2026-12-25 OWNER: OD-584-H (export decimals) YES, OD-584-I (leave mixed units) YES, OD-584-J (confirm production backend) YES. Scope adds export Qty Sold decimals (L303). | [2026-12-30 STATE] ON main (pushed 2026-12-27), QA / owner smoke still open. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: None (production backend deploy to be confirmed before release, OD-584-J)",
       "status": "IMPLEMENTED 2026-12-26 — jest pass; browser verified with mocked data (test_reports/iteration_2.json); live preprod checks and OD-584-J pending",
       "gate": "GATE_5A_IMPLEMENTED",
       "files_changed": [
@@ -43283,7 +43285,7 @@
       ],
       "blast_radius": "SMALL (OrderReportBetaPage.jsx handlePdfExport)",
       "evidence": "test_reports/QA_REPORT_CR-576_2026-12-21.md (A8)",
-      "blocked_on": "NONE",
+      "blocked_on": "POS",
       "notes": "NOT in this release (owner). Found in CR-576 QA, owner earlier chose to leave it; registered 2026-12-24. | [2026-12-30 STATE] STUCK: not blocked, never planned (Gate 1). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md",
       "status": "GATE_1_INTAKE",
       "gate": "GATE_1_INTAKE"
@@ -43310,7 +43312,7 @@
       ],
       "blast_radius": "SMALL (reportService.js and/or OrderReportBetaPage.jsx)",
       "evidence": "test_reports/QA_REPORT_CR-576_2026-12-21.md (N2)",
-      "blocked_on": "NONE",
+      "blocked_on": "POS",
       "notes": "NOT in this release (owner). Open: grand_total also missing on merged ranges? check at Planning. | [2026-12-30 STATE] STUCK: not blocked, never planned (Gate 1). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md",
       "status": "GATE_1_INTAKE",
       "gate": "GATE_1_INTAKE"
@@ -43340,11 +43342,11 @@
         "CR-493"
       ],
       "blast_radius": "MEDIUM (new panel + service + transform, 1 Settings tile, 3 toggles; additive, no existing flow changed, no R5 hotspot)",
-      "blocked_on": "Owner decisions: release timing, review-screen defaults. Backend B-585-1 and B-585-2 CLOSED 2026-12-26.",
+      "blocked_on": "",
       "intake_doc": "change_requests/CR-585_CRM_PROFILE_AND_SETTINGS_KEYS_INTAKE_2026-12-26.md",
       "evidence": "evidence/CR-585/ (6 read-only GET probes, preprod, outlets 69 and 675, 2026-12-26)",
       "source": "OWNER-REPORTED 2026-12-26 (backend brief pasted by owner)",
-      "notes": "Part A: owner-only crm-profile GET/PUT/sync/import-draft (get, apply, fetch, delete). Part B: 3 settings keys in settings-list/update-settings data.basic. Backend ready on preprod (probes 200 on both outlets). Keys present on both outlets; auto_hk_on_rm_checkout returns false (brief says default true). Open owner decisions: two places edit GSTIN/FSSAI/address (CRM profile vs Restaurant Info/Tax&GST); what the 2 behaviour keys do in POS; owner-role gating; release inclusion; split Part B. No code changed. | 2026-12-26 OWNER DECISIONS: (1) CRM profile is a SEPARATE page, existing Restaurant Info / Tax&GST untouched. (2) ADDITIVE ONLY: no change to any existing flow; the 3 keys are settings toggles that \"just sit\"; purpose = centralized settings (CRM). Still open: owner-role gating, release inclusion, split Part B, review defaults; backend B-585-1/B-585-2. | 2026-12-26 ROUND 2: tile visible to everyone for now (403 for non-owner must show a friendly message); Part B split to CR-586; B-585-1 closed (update-settings is a partial update, omitted keys unchanged); B-585-2 closed (auto_hk changed manually). Still GATE_1_INTAKE. | 2026-12-26 Gate 2: code reality NONE; endpoints are POS backend (not customer CRM client); defaults A (SQL), tile for everyone, separate page; live findings: 17 CRM-only fields on outlet 69, invalid GSTIN on 675, PUT cannot clear fields. | 2026-12-26 OD-585-7 answered: write tests on Mantri (675), testing outlet only. | 2026-12-26 OWNER: OD-585-2 yes (confirm dialog), -3 yes (blank = unchanged hint), -4 yes (button only sets crm on crm_only), -5 yes (separate-screens note), -6 NOW (xmas release), -7 both 69 and Mantri 675. | 2026-12-26 GATE 4 GO + IMPLEMENTED. Deviations: pickCrmForBlanks (not useCrmForBlanks, hook-name lint), native select for date format, Discard also confirmed. Plan count fix: outlet 69 review = 21 rows (not 19). Testing agent: fixed R-BUG-001 (StrictMode spinner), R-BUG-018 (non-pending fetch result -> reload), R-BUG-025 (no auto fetch after unmount). Open CR-585 findings left for owner: R-BUG-002 (no unsaved-changes warning), R-BUG-003 (tile not in URL), R-BUG-004 (Apply enabled with 0 rows), R-BUG-005 (dialog does not show kept-POS count). | [2026-12-30 STATE] ON main (pushed 2026-12-27), QA / owner smoke still open. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md",
+      "notes": "Part A: owner-only crm-profile GET/PUT/sync/import-draft (get, apply, fetch, delete). Part B: 3 settings keys in settings-list/update-settings data.basic. Backend ready on preprod (probes 200 on both outlets). Keys present on both outlets; auto_hk_on_rm_checkout returns false (brief says default true). Open owner decisions: two places edit GSTIN/FSSAI/address (CRM profile vs Restaurant Info/Tax&GST); what the 2 behaviour keys do in POS; owner-role gating; release inclusion; split Part B. No code changed. | 2026-12-26 OWNER DECISIONS: (1) CRM profile is a SEPARATE page, existing Restaurant Info / Tax&GST untouched. (2) ADDITIVE ONLY: no change to any existing flow; the 3 keys are settings toggles that \"just sit\"; purpose = centralized settings (CRM). Still open: owner-role gating, release inclusion, split Part B, review defaults; backend B-585-1/B-585-2. | 2026-12-26 ROUND 2: tile visible to everyone for now (403 for non-owner must show a friendly message); Part B split to CR-586; B-585-1 closed (update-settings is a partial update, omitted keys unchanged); B-585-2 closed (auto_hk changed manually). Still GATE_1_INTAKE. | 2026-12-26 Gate 2: code reality NONE; endpoints are POS backend (not customer CRM client); defaults A (SQL), tile for everyone, separate page; live findings: 17 CRM-only fields on outlet 69, invalid GSTIN on 675, PUT cannot clear fields. | 2026-12-26 OD-585-7 answered: write tests on Mantri (675), testing outlet only. | 2026-12-26 OWNER: OD-585-2 yes (confirm dialog), -3 yes (blank = unchanged hint), -4 yes (button only sets crm on crm_only), -5 yes (separate-screens note), -6 NOW (xmas release), -7 both 69 and Mantri 675. | 2026-12-26 GATE 4 GO + IMPLEMENTED. Deviations: pickCrmForBlanks (not useCrmForBlanks, hook-name lint), native select for date format, Discard also confirmed. Plan count fix: outlet 69 review = 21 rows (not 19). Testing agent: fixed R-BUG-001 (StrictMode spinner), R-BUG-018 (non-pending fetch result -> reload), R-BUG-025 (no auto fetch after unmount). Open CR-585 findings left for owner: R-BUG-002 (no unsaved-changes warning), R-BUG-003 (tile not in URL), R-BUG-004 (Apply enabled with 0 rows), R-BUG-005 (dialog does not show kept-POS count). | [2026-12-30 STATE] ON main (pushed 2026-12-27), QA / owner smoke still open. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: Owner decisions: release timing, review-screen defaults. Backend B-585-1 and B-585-2 CLOSED 2026-12-26.",
       "impact_doc": "impact/CR-585_IMPACT_ANALYSIS.md",
       "plan_doc": "plans/CR-585_IMPLEMENTATION_PLAN.md",
       "files": [
@@ -43392,11 +43394,11 @@
         "CR-385"
       ],
       "blast_radius": "SMALL (2-4 files, no R5 hotspot)",
-      "blocked_on": "None (backend ready; partial update confirmed)",
+      "blocked_on": "",
       "intake_doc": "change_requests/CR-586_SETTINGS_KEYS_TOGGLES_INTAKE_2026-12-26.md",
       "evidence": "evidence/CR-585/*_settings_list.json",
       "source": "OWNER-REPORTED 2026-12-26 (backend brief); split from CR-585 by owner",
-      "notes": "Additive only: toggles shown/saved in General Settings, no enforcement in any existing flow (owner). Backend: update-settings is a partial update, omitted keys unchanged. auto_hk false on both outlets = changed manually. | 2026-12-26 Gate 2: code reality PARTIAL; reuse CR-385 M7 pattern (partial multipart write, explicit multipart header); finding S1: /settings tile Edit/Save (Restaurant Info, Tax&GST, Service Charge, Delivery, General) does NOT call the API (onSave only setIsEditing(false)). | 2026-12-26 OWNER: section inside General Settings (a); labels \"Confirm before saving an order edit (web)\", \"Show out-of-stock items (web)\", \"Auto housekeeping on room checkout\", + \"E invoice\" (e_invoice); no hint. e_invoice is already read at login (profileTransform L455, CR-431) and gates the e-invoice link in Orders (Beta) L804-805, so that toggle has an effect on an existing link; POS value updates after next login. | OD-586-4: E invoice applies after next login (toast only). | [2026-12-30 STATE] ON main (pushed 2026-12-27), QA / owner smoke still open. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md",
+      "notes": "Additive only: toggles shown/saved in General Settings, no enforcement in any existing flow (owner). Backend: update-settings is a partial update, omitted keys unchanged. auto_hk false on both outlets = changed manually. | 2026-12-26 Gate 2: code reality PARTIAL; reuse CR-385 M7 pattern (partial multipart write, explicit multipart header); finding S1: /settings tile Edit/Save (Restaurant Info, Tax&GST, Service Charge, Delivery, General) does NOT call the API (onSave only setIsEditing(false)). | 2026-12-26 OWNER: section inside General Settings (a); labels \"Confirm before saving an order edit (web)\", \"Show out-of-stock items (web)\", \"Auto housekeeping on room checkout\", + \"E invoice\" (e_invoice); no hint. e_invoice is already read at login (profileTransform L455, CR-431) and gates the e-invoice link in Orders (Beta) L804-805, so that toggle has an effect on an existing link; POS value updates after next login. | OD-586-4: E invoice applies after next login (toast only). | [2026-12-30 STATE] ON main (pushed 2026-12-27), QA / owner smoke still open. Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: None (backend ready; partial update confirmed)",
       "impact_doc": "impact/CR-586_IMPACT_ANALYSIS.md",
       "plan_doc": "plans/CR-586_IMPLEMENTATION_PLAN.md"
     },
@@ -43421,11 +43423,11 @@
         "CR-135"
       ],
       "blast_radius": "UNKNOWN",
-      "blocked_on": "Backend/UrbanPiper to confirm Ownly support, API requirements and onboarding (sheet note: availability not independently verified)",
+      "blocked_on": "BACKEND",
       "intake_doc": "change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md ; change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "none provided (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (backlog list item 4)",
-      "notes": "Owner text: 'only integration need to confirmed by backend'. Ambiguous; do not plan until OD-587-1 answered. Priority agent-classified, assignee auto-routed. | [2026-12-30 OWNER] 'It is only food app': scope is the food/restaurant POS only (no PMS/rooms). Still open: OD-587-1 which integrations, and which are already backend-confirmed. | [2026-12-30 REQ TRACKER MERGE REQ-020] Previous title: Food app only: integration items that need backend confirmation (which integrations still to be named). Previous priority P2, assignee Gyan. Merged with REQ-020. Owner list item 4 'ownly integration need to be confirmed by backend' meant the Ownly integration. Requirement: add Ownly beside Swiggy and Zomato in aggregator settings, receive orders, accept, status updates, KOT and bill per existing config, menu/price/availability sync. Sheet priority P1 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. Source: evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md",
+      "notes": "Owner text: 'only integration need to confirmed by backend'. Ambiguous; do not plan until OD-587-1 answered. Priority agent-classified, assignee auto-routed. | [2026-12-30 OWNER] 'It is only food app': scope is the food/restaurant POS only (no PMS/rooms). Still open: OD-587-1 which integrations, and which are already backend-confirmed. | [2026-12-30 REQ TRACKER MERGE REQ-020] Previous title: Food app only: integration items that need backend confirmation (which integrations still to be named). Previous priority P2, assignee Gyan. Merged with REQ-020. Owner list item 4 'ownly integration need to be confirmed by backend' meant the Ownly integration. Requirement: add Ownly beside Swiggy and Zomato in aggregator settings, receive orders, accept, status updates, KOT and bill per existing config, menu/price/availability sync. Sheet priority P1 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. Source: evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: Backend/UrbanPiper to confirm Ownly support, API requirements and onboarding (sheet note: availability not independently verified)",
       "req_id": "REQ-020"
     },
     {
@@ -43448,11 +43450,11 @@
         "CR-446"
       ],
       "blast_radius": "UNKNOWN",
-      "blocked_on": "Owner decisions OD-588-1 (kind), OD-588-2 (first step)",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md",
       "evidence": "none provided (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (backlog list item 5)",
-      "notes": "Owner: 'note this as is - this requirement will complete step by step'. Registered with no scope. | [2026-12-30] Agent-proposed priority P2 reset to TBD (team reviews all intakes)."
+      "notes": "Owner: 'note this as is - this requirement will complete step by step'. Registered with no scope. | [2026-12-30] Agent-proposed priority P2 reset to TBD (team reviews all intakes). | [2026-12-30 Blocked-on cleanup] previous Blocked on: Owner decisions OD-588-1 (kind), OD-588-2 (first step)"
     },
     {
       "sprint_key": "TBD",
@@ -43482,11 +43484,11 @@
         "CR-595"
       ],
       "blast_radius": "UNKNOWN",
-      "blocked_on": "Product decisions: layout, alert thresholds, predictive-metric method (sheet)",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md ; change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "none provided (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (backlog list item 7)",
-      "notes": "Reassign to Parth if backend-blocked. Check whether an existing open inventory CR already covers it before Planning. | [2026-12-30 REQ TRACKER MERGE REQ-012] Previous title: Inventory improvement (specific improvements to be listed by owner). Previous priority P2, assignee Abhishek. Merged with REQ-012 (owner list item 7). Children linked: CR-595 (REQ-002 wastage), BUG-775 (REQ-014 recipe cost). Requirement: metrics and View Details open the matching report with filters kept; reconcile metrics with reports; Data Not Available vs real zero. Sheet priority p1 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. Source: evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md",
+      "notes": "Reassign to Parth if backend-blocked. Check whether an existing open inventory CR already covers it before Planning. | [2026-12-30 REQ TRACKER MERGE REQ-012] Previous title: Inventory improvement (specific improvements to be listed by owner). Previous priority P2, assignee Abhishek. Merged with REQ-012 (owner list item 7). Children linked: CR-595 (REQ-002 wastage), BUG-775 (REQ-014 recipe cost). Requirement: metrics and View Details open the matching report with filters kept; reconcile metrics with reports; Data Not Available vs real zero. Sheet priority p1 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. Source: evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: Product decisions: layout, alert thresholds, predictive-metric method (sheet)",
       "req_id": "REQ-012"
     },
     {
@@ -43510,11 +43512,11 @@
         "CR-520"
       ],
       "blast_radius": "UNKNOWN",
-      "blocked_on": "Product decisions: CRM parent/child, customer access, NFC hardware, security, offline sync, limits, reversals, reconciliation, compliance",
+      "blocked_on": "BACKEND",
       "intake_doc": "change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md ; change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "none provided (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (backlog list item 9)",
-      "notes": "No detail provided. | [2026-12-30 REQ TRACKER MERGE REQ-008] Previous title: RFID support (use case and hardware to be defined). Previous priority P2, assignee Gyan. Merged with REQ-008 (owner list item 9 RFID). Use cases include school canteens (sheet). Money and balances: CRITICAL, owner approval needed. Sheet priority P1 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. Source: evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md",
+      "notes": "No detail provided. | [2026-12-30 REQ TRACKER MERGE REQ-008] Previous title: RFID support (use case and hardware to be defined). Previous priority P2, assignee Gyan. Merged with REQ-008 (owner list item 9 RFID). Use cases include school canteens (sheet). Money and balances: CRITICAL, owner approval needed. Sheet priority P1 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. Source: evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: Product decisions: CRM parent/child, customer access, NFC hardware, security, offline sync, limits, reversals, reconciliation, compliance",
       "req_id": "REQ-008"
     },
     {
@@ -43542,11 +43544,11 @@
         "CR-422"
       ],
       "blast_radius": "MEDIUM-LARGE (all reports using date presets)",
-      "blocked_on": "Long-range timeouts BACKEND-BLOCKED (BUG-612/719/722); LM root cause not identified (sheet)",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md ; change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "none provided (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (backlog list item 10)",
-      "notes": "Owner symptoms: (1) long ranges time out; (2) Last Month shows blanks; (3) first open sometimes blank, re-click of pre-selected filter loads it. Not reproduced yet. OD-771-1: which reports and repro steps. Planning may split the backend part into a brief. Owner (2026-12-30): 'LM and report fixes needed, sometimes work, sometimes not'. | [2026-12-30 REQ TRACKER MERGE REQ-005] Previous title: Reports: Last Month shows blanks; first open sometimes shows blank until the pre-selected filter is clicked again; long ranges time out. Previous priority P1, assignee Abhishek. Merged with REQ-005. Rule: first to last day of the previous calendar month in the restaurant time zone (not rolling 30 days); handle 28/29/30/31-day months, leap years and year change; exports must match the screen; show No Data Available only when there are no records. Sheet priority p0 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. Source: evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md",
+      "notes": "Owner symptoms: (1) long ranges time out; (2) Last Month shows blanks; (3) first open sometimes blank, re-click of pre-selected filter loads it. Not reproduced yet. OD-771-1: which reports and repro steps. Planning may split the backend part into a brief. Owner (2026-12-30): 'LM and report fixes needed, sometimes work, sometimes not'. | [2026-12-30 REQ TRACKER MERGE REQ-005] Previous title: Reports: Last Month shows blanks; first open sometimes shows blank until the pre-selected filter is clicked again; long ranges time out. Previous priority P1, assignee Abhishek. Merged with REQ-005. Rule: first to last day of the previous calendar month in the restaurant time zone (not rolling 30 days); handle 28/29/30/31-day months, leap years and year change; exports must match the screen; show No Data Available only when there are no records. Sheet priority p0 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. Source: evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: Long-range timeouts BACKEND-BLOCKED (BUG-612/719/722); LM root cause not identified (sheet)",
       "req_id": "REQ-005"
     },
     {
@@ -43571,11 +43573,11 @@
         "CR-385"
       ],
       "blast_radius": "LARGE",
-      "blocked_on": "Owner decisions OD-591-1 (build order), OD-591-2 (captain app link), OD-591-3 (backend for non-AIOSELL reservations)",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md",
       "evidence": "none provided (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (backlog list item 11)",
-      "notes": "Parent CR with sub-items CR-591-A reservation, CR-591-B check-in/check-out, CR-591-C housekeeping, CR-591-D captain app integration (owner chose parent + sub-items). Risk may become CRITICAL at Planning if room billing/folio is touched. | [2026-12-30] Agent-proposed priority P1 reset to TBD (team reviews all intakes)."
+      "notes": "Parent CR with sub-items CR-591-A reservation, CR-591-B check-in/check-out, CR-591-C housekeeping, CR-591-D captain app integration (owner chose parent + sub-items). Risk may become CRITICAL at Planning if room billing/folio is touched. | [2026-12-30] Agent-proposed priority P1 reset to TBD (team reviews all intakes). | [2026-12-30 Blocked-on cleanup] previous Blocked on: Owner decisions OD-591-1 (build order), OD-591-2 (captain app link), OD-591-3 (backend for non-AIOSELL reservations)"
     },
     {
       "sprint_key": "TBD",
@@ -43598,11 +43600,11 @@
         "CR-358"
       ],
       "blast_radius": "LARGE",
-      "blocked_on": "See CR-591 owner decisions",
+      "blocked_on": "OWNER",
       "intake_doc": "change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md",
       "evidence": "none provided (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (backlog list item 11)",
-      "notes": "Sub-item of CR-591. Gate 2 not started. | [2026-12-30] Agent-proposed priority P1 reset to TBD (team reviews all intakes)."
+      "notes": "Sub-item of CR-591. Gate 2 not started. | [2026-12-30] Agent-proposed priority P1 reset to TBD (team reviews all intakes). | [2026-12-30 Blocked-on cleanup] previous Blocked on: See CR-591 owner decisions"
     },
     {
       "sprint_key": "TBD",
@@ -43625,11 +43627,11 @@
         "CR-358"
       ],
       "blast_radius": "LARGE",
-      "blocked_on": "See CR-591 owner decisions",
+      "blocked_on": "OWNER",
       "intake_doc": "change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md",
       "evidence": "none provided (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (backlog list item 11)",
-      "notes": "Sub-item of CR-591. Gate 2 not started. | [2026-12-30] Agent-proposed priority P1 reset to TBD (team reviews all intakes)."
+      "notes": "Sub-item of CR-591. Gate 2 not started. | [2026-12-30] Agent-proposed priority P1 reset to TBD (team reviews all intakes). | [2026-12-30 Blocked-on cleanup] previous Blocked on: See CR-591 owner decisions"
     },
     {
       "sprint_key": "TBD",
@@ -43652,11 +43654,11 @@
         "CR-358"
       ],
       "blast_radius": "LARGE",
-      "blocked_on": "See CR-591 owner decisions",
+      "blocked_on": "OWNER",
       "intake_doc": "change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md",
       "evidence": "none provided (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (backlog list item 11)",
-      "notes": "Sub-item of CR-591. Gate 2 not started. | [2026-12-30] Agent-proposed priority P1 reset to TBD (team reviews all intakes)."
+      "notes": "Sub-item of CR-591. Gate 2 not started. | [2026-12-30] Agent-proposed priority P1 reset to TBD (team reviews all intakes). | [2026-12-30 Blocked-on cleanup] previous Blocked on: See CR-591 owner decisions"
     },
     {
       "sprint_key": "TBD",
@@ -43679,11 +43681,11 @@
         "CR-358"
       ],
       "blast_radius": "LARGE",
-      "blocked_on": "See CR-591 owner decisions",
+      "blocked_on": "OWNER",
       "intake_doc": "change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md",
       "evidence": "none provided (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (backlog list item 11)",
-      "notes": "Sub-item of CR-591. Gate 2 not started. | [2026-12-30] Agent-proposed priority P1 reset to TBD (team reviews all intakes)."
+      "notes": "Sub-item of CR-591. Gate 2 not started. | [2026-12-30] Agent-proposed priority P1 reset to TBD (team reviews all intakes). | [2026-12-30 Blocked-on cleanup] previous Blocked on: See CR-591 owner decisions"
     },
     {
       "sprint_key": "TBD",
@@ -43705,11 +43707,11 @@
         "CR-581"
       ],
       "blast_radius": "MEDIUM",
-      "blocked_on": "Owner decisions OD-592-1 (when and what is asked), OD-592-2 (where stored/shown); backend support to be confirmed",
+      "blocked_on": "OWNER",
       "intake_doc": "change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md",
       "evidence": "none provided (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (backlog list item 12)",
-      "notes": "No detail provided. | [2026-12-30] Agent-proposed priority P2 reset to TBD (team reviews all intakes)."
+      "notes": "No detail provided. | [2026-12-30] Agent-proposed priority P2 reset to TBD (team reviews all intakes). | [2026-12-30 Blocked-on cleanup] previous Blocked on: Owner decisions OD-592-1 (when and what is asked), OD-592-2 (where stored/shown); backend support to be confirmed"
     },
     {
       "sprint_key": "TBD",
@@ -43729,11 +43731,11 @@
       "duplicate_check": "DISTINCT (PMS guest count only)",
       "related": [],
       "blast_radius": "MEDIUM (order payload, table card, reports)",
-      "blocked_on": "Owner decisions OD-593-1/2/3; backend order field name to be confirmed",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md",
       "evidence": "none provided (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (backlog list item 13)",
-      "notes": "No detail provided. | [2026-12-30] Agent-proposed priority P2 reset to TBD (team reviews all intakes)."
+      "notes": "No detail provided. | [2026-12-30] Agent-proposed priority P2 reset to TBD (team reviews all intakes). | [2026-12-30 Blocked-on cleanup] previous Blocked on: Owner decisions OD-593-1/2/3; backend order field name to be confirmed"
     },
     {
       "sprint_key": "TBD",
@@ -43758,7 +43760,7 @@
         "CR-061"
       ],
       "blast_radius": "SMALL (1-2 files)",
-      "blocked_on": "NONE known",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-003)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-003",
@@ -43788,11 +43790,11 @@
         "CR-603"
       ],
       "blast_radius": "LARGE (every report that shows Net Sales)",
-      "blocked_on": "Open: allocation for partially paid orders and refunds needs technical clarification (sheet note)",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-004)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-004",
-      "notes": "Sheet priority p0 (reference only). This is MyGenie's paid net F&B metric, not accounting net sales. Money and tax: CRITICAL gate flow, owner approval needed. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Sheet priority p0 (reference only). This is MyGenie's paid net F&B metric, not accounting net sales. Money and tax: CRITICAL gate flow, owner approval needed. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Open: allocation for partially paid orders and refunds needs technical clarification (sheet note)"
     },
     {
       "sprint_key": "TBD",
@@ -43814,11 +43816,12 @@
       "duplicate_check": "DISTINCT (not this repo)",
       "related": [],
       "blast_radius": "N/A",
-      "blocked_on": "NONE",
+      "blocked_on": "",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-013)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-013",
-      "notes": "CLOSED by owner 2026-12-30: root cause was a data-type issue; GST stored as a float froze the app on a blank page, even after reopening, and logout was not possible. Solved per owner. Not verified by the agent; no code in this repo. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "CLOSED by owner 2026-12-30: root cause was a data-type issue; GST stored as a float froze the app on a blank page, even after reopening, and logout was not possible. Solved per owner. Not verified by the agent; no code in this repo. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake.",
+      "closed_at": "2026-12-30"
     },
     {
       "sprint_key": "TBD",
@@ -43843,11 +43846,11 @@
         "BUG-611"
       ],
       "blast_radius": "MEDIUM",
-      "blocked_on": "Root cause unknown; outlet name not stated; possible backend costing issue",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-014)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-014",
-      "notes": "Sheet priority p0 (reference only). Ingredient purchase cost and stock update correctly; recipe mapping is correct per sheet. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Sheet priority p0 (reference only). Ingredient purchase cost and stock update correctly; recipe mapping is correct per sheet. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Root cause unknown; outlet name not stated; possible backend costing issue"
     },
     {
       "sprint_key": "TBD",
@@ -43871,11 +43874,11 @@
         "CR-571"
       ],
       "blast_radius": "MEDIUM-LARGE (order status, Collect Bill, Captain App)",
-      "blocked_on": "Root cause not confirmed; Captain App part is tracked outside this repo",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-017)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-017",
-      "notes": "Sheet priority P1 (reference only). Payment status must stay independent of preparation/serving status. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Sheet priority P1 (reference only). Payment status must stay independent of preparation/serving status. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Root cause not confirmed; Captain App part is tracked outside this repo"
     },
     {
       "sprint_key": "TBD",
@@ -43901,11 +43904,11 @@
         "CR-352"
       ],
       "blast_radius": "MEDIUM",
-      "blocked_on": "Root cause and whether the reset is in the web app or in the separate Printer Agent app: unconfirmed",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-019)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-019",
-      "notes": "Sheet priority P0 (reference only). Config must be keyed by restaurant ID + employee ID + counter/PC. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Sheet priority P0 (reference only). Config must be keyed by restaurant ID + employee ID + counter/PC. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Root cause and whether the reset is in the web app or in the separate Printer Agent app: unconfirmed"
     },
     {
       "sprint_key": "TBD",
@@ -43927,11 +43930,11 @@
       "duplicate_check": "DISTINCT (Old POS, not this repo)",
       "related": [],
       "blast_radius": "N/A",
-      "blocked_on": "Root cause and priority unconfirmed",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-022)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-022",
-      "notes": "Workaround: switch to New POS and re-enter customer details. Tracking entry only; Old POS area is normally Piyush, assigned Parth by owner override. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Workaround: switch to New POS and re-enter customer details. Tracking entry only; Old POS area is normally Piyush, assigned Parth by owner override. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Root cause and priority unconfirmed"
     },
     {
       "sprint_key": "TBD",
@@ -43953,11 +43956,11 @@
       "duplicate_check": "DISTINCT (0 registry hits)",
       "related": [],
       "blast_radius": "MEDIUM (settings, payment flow, printer/hardware)",
-      "blocked_on": "Hardware/browser compatibility to validate (sheet note)",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-001)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-001",
-      "notes": "Sheet priority p2 (reference only). Restaurant-level enable and payment-method selection. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Sheet priority p2 (reference only). Restaurant-level enable and payment-method selection. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Hardware/browser compatibility to validate (sheet note)"
     },
     {
       "sprint_key": "TBD",
@@ -43984,11 +43987,11 @@
         "CR-589"
       ],
       "blast_radius": "MEDIUM-LARGE",
-      "blocked_on": "Roles allowed to edit historical records not defined (sheet note)",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-002)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-002",
-      "notes": "Sheet priority P1 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Sheet priority P1 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Roles allowed to edit historical records not defined (sheet note)"
     },
     {
       "sprint_key": "TBD",
@@ -44013,11 +44016,11 @@
         "CR-155"
       ],
       "blast_radius": "LARGE (menu model, order entry, aggregators, migration)",
-      "blocked_on": "Product decisions open: mapping architecture, default-price inheritance, migration, aggregator compatibility",
+      "blocked_on": "BACKEND",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-006)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-006",
-      "notes": "Sheet priority p2 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Sheet priority p2 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Product decisions open: mapping architecture, default-price inheritance, migration, aggregator compatibility"
     },
     {
       "sprint_key": "TBD",
@@ -44044,11 +44047,11 @@
         "BUG-386"
       ],
       "blast_radius": "MEDIUM-LARGE",
-      "blocked_on": "Example in sheet: F&B 1000 + room 5000 = Total Sales 6000; GST 50 + 250; bill 6300",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-009)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-009",
-      "notes": "Sheet priority P0 (reference only). Money, tax and reports: CRITICAL gate flow. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Sheet priority P0 (reference only). Money, tax and reports: CRITICAL gate flow. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Example in sheet: F&B 1000 + room 5000 = Total Sales 6000; GST 50 + 250; bill 6300"
     },
     {
       "sprint_key": "TBD",
@@ -44070,11 +44073,11 @@
       "duplicate_check": "DISTINCT (0 registry hits)",
       "related": [],
       "blast_radius": "MEDIUM",
-      "blocked_on": "Needs a customer-orders endpoint (backend to confirm)",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-010)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-010",
-      "notes": "Sheet priority P2 (reference only). Web POS only; Captain App and cross-outlet history out of scope. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Sheet priority P2 (reference only). Web POS only; Captain App and cross-outlet history out of scope. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Needs a customer-orders endpoint (backend to confirm)"
     },
     {
       "sprint_key": "TBD",
@@ -44098,11 +44101,11 @@
         "BUG-390"
       ],
       "blast_radius": "MEDIUM (order entry item grid, settings)",
-      "blocked_on": "Backend setting for layout and image toggle to be confirmed",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-011)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-011",
-      "notes": "Added to the tracker 2026-12-30 (previously reserved REQ-011); text comes from the owner message, not the uploaded file. Priority and assignee not yet confirmed by the sheet. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Added to the tracker 2026-12-30 (previously reserved REQ-011); text comes from the owner message, not the uploaded file. Priority and assignee not yet confirmed by the sheet. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Backend setting for layout and image toggle to be confirmed"
     },
     {
       "sprint_key": "TBD",
@@ -44128,11 +44131,11 @@
         "CR-601"
       ],
       "blast_radius": "MEDIUM-LARGE",
-      "blocked_on": "Backend KOT history per order to be confirmed; Captain App part tracked outside this repo",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-015)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-015",
-      "notes": "Sheet priority p0 (reference only). Completed and cancelled orders out of scope. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Sheet priority p0 (reference only). Completed and cancelled orders out of scope. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Backend KOT history per order to be confirmed; Captain App part tracked outside this repo"
     },
     {
       "sprint_key": "TBD",
@@ -44156,11 +44159,11 @@
         "CR-600"
       ],
       "blast_radius": "MEDIUM (KOT payload and print templates)",
-      "blocked_on": "Wording, placement and visual style are a product decision; KDS out of scope",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-016)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-016",
-      "notes": "Sheet priority p0 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Sheet priority p0 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Wording, placement and visual style are a product decision; KDS out of scope"
     },
     {
       "sprint_key": "TBD",
@@ -44185,11 +44188,11 @@
         "CR-164"
       ],
       "blast_radius": "MEDIUM",
-      "blocked_on": "Expired-link handling is a product decision; resend history subject to feasibility",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-021)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-021",
-      "notes": "Sheet priority p1 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Sheet priority p1 (reference only). Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Expired-link handling is a product decision; resend history subject to feasibility"
     },
     {
       "sprint_key": "TBD",
@@ -44217,11 +44220,11 @@
         "BUG-484"
       ],
       "blast_radius": "MEDIUM-LARGE",
-      "blocked_on": "Backend bill payload to be confirmed",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/REQ_TRACKER_INTAKE_2026-12-30.md",
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-023)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-023",
-      "notes": "Sheet priority P0 (reference only). Money, tax and print: CRITICAL gate flow. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+      "notes": "Sheet priority P0 (reference only). Money, tax and print: CRITICAL gate flow. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Backend bill payload to be confirmed"
     },
     {
       "sprint_key": "TBD",
@@ -44245,11 +44248,11 @@
         "BUG-288"
       ],
       "blast_radius": "N/A in this repo (Flutter app); web POS unchanged",
-      "blocked_on": "Flutter team + backend to confirm setting keys; no web POS work",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/FLUTTER_KDS_AND_WEB_EDIT_CONFIRM_TRACKING_INTAKE_2026-12-31.md",
       "evidence": "none (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (chat)",
-      "notes": "Owner: the Flutter app needs a setting that decides which orders are sent to the KDS. Rule set (by order source, type, station) not defined yet: OD-604-1. Tracking entry only, enhancement. Enhancement. Priority TBD (team reviews all intakes). Assignee Parth carried over from the tracker intake rule; owner to confirm."
+      "notes": "Owner: the Flutter app needs a setting that decides which orders are sent to the KDS. Rule set (by order source, type, station) not defined yet: OD-604-1. Tracking entry only, enhancement. Enhancement. Priority TBD (team reviews all intakes). Assignee Parth carried over from the tracker intake rule; owner to confirm. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Flutter team + backend to confirm setting keys; no web POS work"
     },
     {
       "sprint_key": "TBD",
@@ -44273,11 +44276,11 @@
         "CR-552"
       ],
       "blast_radius": "N/A in this repo (Flutter app); web POS unchanged",
-      "blocked_on": "Flutter team + backend to confirm setting keys; no web POS work",
+      "blocked_on": "POS",
       "intake_doc": "change_requests/FLUTTER_KDS_AND_WEB_EDIT_CONFIRM_TRACKING_INTAKE_2026-12-31.md",
       "evidence": "none (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (chat)",
-      "notes": "Owner: the Flutter app needs a setting to control confirmation when a web order is edited. Reading: the same behaviour as the web setting edit_order_confirm_web (Yes/No) that CR-586 adds to the web POS General Settings. Assumption to confirm: OD-605-1. Tracking entry only, enhancement. Enhancement. Priority TBD (team reviews all intakes). Assignee Parth carried over from the tracker intake rule; owner to confirm."
+      "notes": "Owner: the Flutter app needs a setting to control confirmation when a web order is edited. Reading: the same behaviour as the web setting edit_order_confirm_web (Yes/No) that CR-586 adds to the web POS General Settings. Assumption to confirm: OD-605-1. Tracking entry only, enhancement. Enhancement. Priority TBD (team reviews all intakes). Assignee Parth carried over from the tracker intake rule; owner to confirm. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Flutter team + backend to confirm setting keys; no web POS work"
     }
   ],
   "meta": {
