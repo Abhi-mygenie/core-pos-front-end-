@@ -30317,7 +30317,8 @@
           "path": "memory/change_requests/BATCH_B_OWNER_DECISIONS_2026_11_14.md",
           "type": "decisions"
         }
-      ]
+      ],
+      "release_date": "2026-11-28"
     },
     {
       "id": "BUG-476",
@@ -34561,7 +34562,7 @@
           "type": "impact"
         }
       ],
-      "release_date": ""
+      "release_date": "2026-12-02"
     },
     {
       "id": "BUG-605",
@@ -34684,7 +34685,7 @@
           "type": "impact"
         }
       ],
-      "release_date": ""
+      "release_date": "2026-12-02"
     },
     {
       "id": "CR-446",
@@ -34740,7 +34741,8 @@
       "notes": "from TT-017, TT-022",
       "priority": "P1",
       "blocked_by": "BACKEND",
-      "assignee": "Gyan"
+      "assignee": "Gyan",
+      "release_date": "2026-12-01"
     },
     {
       "id": "BUG-606",
@@ -35237,7 +35239,8 @@
       "registered": "2026-10-22",
       "tt_source": "TT-040",
       "blocked_by": "BACKEND",
-      "assignee": "Gyan"
+      "assignee": "Gyan",
+      "release_date": "2026-12-02"
     },
     {
       "id": "CR-470",
@@ -39222,7 +39225,7 @@
           "type": "design"
         }
       ],
-      "release_date": "2026-11-30",
+      "release_date": "2026-11-28",
       "registered_date": "2026-11-15"
     },
     {
@@ -39440,7 +39443,8 @@
         "CR-515",
         "CR-349"
       ],
-      "registered_date": "2026-11-17"
+      "registered_date": "2026-11-17",
+      "release_date": "2026-12-02"
     },
     {
       "id": "CR-549",
@@ -39464,7 +39468,8 @@
         "CR-528"
       ],
       "design_mockup": "design/DASHBOARD_WIDGET_REDESIGN_12_TILES_2026_11_17.html",
-      "registered_date": "2026-11-17"
+      "registered_date": "2026-11-17",
+      "release_date": "2026-11-30"
     },
     {
       "id": "BUG-680",
@@ -40378,7 +40383,8 @@
         }
       ],
       "impact_doc": "memory/impact/AUDIT_REPORT_QA_BUGS_695-700_IMPACT_ANALYSIS.md",
-      "rebatch": "B3-AUDIT-BACKEND"
+      "rebatch": "B3-AUDIT-BACKEND",
+      "release_date": "2026-11-28"
     },
     {
       "id": "BUG-697",
@@ -40781,7 +40787,7 @@
       "blocked_on": "BACKEND",
       "notes": "AuditLogMockup correctly filters type==='make_unpaid'; backend insights-audit drops make_unpaid events once the order is cancelled. FE correct. Backend brief: audit events must be immutable/append-only. | IA (Gate 2) 2026-11-19: theory overturned — dashboard audits.orders[] DOES contain make_unpaid for cancelled ruby order 000802 (+ new cancel_after_unpaid). FE reads correctly. AWAITING OWNER confirm whether UI still shows it missing. | 2026-11-19: set P0, release 2026-11-17, assignee Abhishek (owner). Remaining open from nov_cr_batch session.",
       "registered_date": "2026-11-19",
-      "release_date": "2026-11-30",
+      "release_date": "2026-11-28",
       "ia_doc": "memory/impact/BATCH_2026_11_19_IMPACT_ANALYSIS.md",
       "gate": "GATE_2",
       "current_gate": 2
@@ -41150,7 +41156,7 @@
       ],
       "notes": "[OWNER OVERRIDE 2026-11-19: priority forced to P0, release 2026-11-17] audit-log 2026-10-01..11-19 → 'timeout of 60000ms exceeded'; narrow ranges load fine. Backend insights-dashboard ~78s for 50 days. NOT caused by getRiskTier refactor (Audit renders fine on normal ranges). Fix: backend optimise endpoint; optionally raise client timeout / paginate. Owner to route to backend. | PRIORITY RE-GRADED 2026-11-20 (impact-based, reverses owner 2026-11-19 blanket-P0): P0->P1.",
       "registered_date": "2026-11-19",
-      "release_date": "2026-11-30",
+      "release_date": "2026-11-28",
       "gate": "GATE_1",
       "current_gate": 1,
       "code_reality": "N/A (backend latency)",
