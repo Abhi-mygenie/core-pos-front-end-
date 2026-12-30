@@ -1514,3 +1514,20 @@ Full handover: `memory/handover/SESSION_HANDOVER_2026_12_21_FULL.md` (attachment
 | CR-571 update | Owner re-raised multi-cancel by checkbox (item 8); linked, no new ID | | | unchanged | |
 
 Intake doc: `change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md`. Client ALL. Priorities are agent-classified; owner to confirm.
+
+### 2026-12-30 INTAKE — REQ tracker (tab Requirements); priority TBD, assignee Parth
+| ID | REQ | Title | Risk | Status |
+|---|---|---|---|---|
+| **CR-594** | REQ-001 | Cash drawer integration | HIGH | GATE_1_INTAKE |
+| **CR-595** | REQ-002 | Daily wastage tracking and variance (child of CR-589) | HIGH | GATE_1_INTAKE |
+| **CR-596** | REQ-006 | Menu add-ons and variations restructure | HIGH | GATE_1_INTAKE |
+| **CR-597** | REQ-009 | Order Report (Beta): Room Price, Room GST, Total Sales | CRITICAL | GATE_1_INTAKE |
+| **CR-598** | REQ-010 | Customer order history in Web POS | MEDIUM | GATE_1_INTAKE |
+| **CR-599** | REQ-011 | POS item tile layout and images | MEDIUM | GATE_1_INTAKE |
+| **CR-600** | REQ-015 | Reprint last / selected KOTs (Web + Captain) | HIGH | GATE_1_INTAKE |
+| **CR-601** | REQ-016 | Additional-order marker on KOT (Web + Captain) | HIGH | GATE_1_INTAKE |
+| **CR-602** | REQ-021 | Resend / copy payment link | HIGH | GATE_1_INTAKE |
+| **CR-603** | REQ-023 | Itemised room charges on A4 and PDF bills | CRITICAL | GATE_1_INTAKE |
+| Merged | REQ-020 / REQ-005 / REQ-018 / REQ-008 / REQ-012 | into CR-587 (Ownly via UrbanPiper) / BUG-771 / CR-571 / CR-590 (wallet + NFC/RFID) / CR-589 (inventory umbrella) | | unchanged status |
+
+Intake doc: `change_requests/REQ_TRACKER_INTAKE_2026-12-30.md`. REQ-007 removed by the owner. Agent-proposed priorities from earlier today reset to TBD.

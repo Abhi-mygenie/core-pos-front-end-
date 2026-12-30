@@ -2493,3 +2493,15 @@ Intake: `change_requests/DEC_SPRINT_REPORTS_INTAKE_2026-12-24.md` · Evidence: `
 | **BUG-771** | Reports: Last Month shows blanks; first open sometimes blank until the pre-selected filter is clicked again; long ranges time out (related BUG-612/719/722, CR-422, BUG-704) | **P1** | HIGH | GATE_1_INTAKE 2026-12-30 | Abhishek |
 
 Intake doc: `change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md`. Not yet reproduced; OD-771-1 (which reports, repro steps). Timeout part is backend-blocked.
+
+### 2026-12-30 INTAKE — REQ tracker bugs (priority TBD, assignee Parth)
+| ID | REQ | Title | Risk | Status |
+|---|---|---|---|---|
+| **BUG-772** | REQ-003 | Expense list sorting (date desc, created desc) | MEDIUM | GATE_1_INTAKE |
+| **BUG-773** | REQ-004 | Net Sales calculation wrong (new formula) | CRITICAL | GATE_1_INTAKE |
+| **BUG-774** | REQ-013 | Android app blank pages (GST float data-type issue) | MEDIUM | **CLOSED — owner-reported solved 2026-12-30** (tracking entry, not verified by agent) |
+| **BUG-775** | REQ-014 | Recipe cost blank after purchase entry | HIGH | GATE_1_INTAKE |
+| **BUG-776** | REQ-017 | Postpaid payment blocked until Ready/Served | CRITICAL | GATE_1_INTAKE |
+| **BUG-777** | REQ-019 | Printer Agent settings reset after restart/refresh | HIGH | GATE_1_INTAKE |
+| **BUG-778** | REQ-022 | Old POS loyalty redeem option missing (tracking only) | HIGH | GATE_1_INTAKE |
+| Merged | REQ-005 | into BUG-771 (LM filter, previous calendar month) | | unchanged status |
