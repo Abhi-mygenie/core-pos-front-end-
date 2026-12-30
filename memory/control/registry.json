@@ -43397,7 +43397,7 @@
       "risk": "MEDIUM",
       "id": "CR-587",
       "type": "CR",
-      "title": "Integration-only items: frontend work that waits for backend confirmation (scope to be clarified)",
+      "title": "Food app only: integration items that need backend confirmation (which integrations still to be named)",
       "priority": "P2",
       "severity": "P2",
       "status": "GATE_1_INTAKE",
@@ -43406,11 +43406,11 @@
       "duplicate_check": "DISTINCT (wording unclear)",
       "related": [],
       "blast_radius": "UNKNOWN",
-      "blocked_on": "Owner decision OD-587-1 (which integrations, which are backend-confirmed)",
+      "blocked_on": "Owner decision OD-587-1 (name the integrations; backend confirmation)",
       "intake_doc": "change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md",
       "evidence": "none provided (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (backlog list item 4)",
-      "notes": "Owner text: 'only integration need to confirmed by backend'. Ambiguous; do not plan until OD-587-1 answered. Priority agent-classified, assignee auto-routed."
+      "notes": "Owner text: 'only integration need to confirmed by backend'. Ambiguous; do not plan until OD-587-1 answered. Priority agent-classified, assignee auto-routed. | [2026-12-30 OWNER] 'It is only food app': scope is the food/restaurant POS only (no PMS/rooms). Still open: OD-587-1 which integrations, and which are already backend-confirmed."
     },
     {
       "sprint_key": "TBD",

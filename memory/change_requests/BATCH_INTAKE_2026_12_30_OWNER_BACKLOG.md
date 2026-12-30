@@ -31,7 +31,7 @@
 
 ## 2. Per-item notes and open owner decisions
 
-**CR-587 (item 4).** Owner text: "only integration need to confirmed by backend". Wording is ambiguous. Possible readings: (a) only the integration part needs backend confirmation; (b) only integrations that are confirmed by backend should be built. OD-587-1: which integrations, and which are already confirmed? Will not go to Planning until answered.
+**CR-587 (item 4).** Owner text: "only integration need to confirmed by backend". Wording is ambiguous. Possible readings: (a) only the integration part needs backend confirmation; (b) only integrations that are confirmed by backend should be built. OD-587-1: which integrations, and which are already confirmed? Owner 2026-12-30: "it's only food app", so scope is the food/restaurant side only (no PMS/rooms). Will not go to Planning until OD-587-1 (which integrations) is answered.
 
 **CR-588 (item 5).** Owner: "note this as is, will complete step by step". Recorded with no scope. OD-588-1: kind of subscription (restaurant plans, report subscription = CR-446, or customer membership). OD-588-2: first step to build. Planning must not start until the first step is defined.
 

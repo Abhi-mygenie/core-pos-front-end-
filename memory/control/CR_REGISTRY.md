@@ -1503,7 +1503,7 @@ Full handover: `memory/handover/SESSION_HANDOVER_2026_12_21_FULL.md` (attachment
 ### 2026-12-30 INTAKE — Owner backlog (items 4–13)
 | ID | Title | Pri | Risk | Status | Assignee |
 |---|---|---|---|---|---|
-| **CR-587** | Integration-only items: frontend work waiting for backend confirmation (scope unclear, OD-587-1) | P2 | MEDIUM | GATE_1_INTAKE | Gyan |
+| **CR-587** | Food app only: integration items needing backend confirmation (integrations still to be named, OD-587-1) | P2 | MEDIUM | GATE_1_INTAKE | Gyan |
 | **CR-588** | Subscription module (kind and scope to be defined step by step; related CR-446) | P2 | HIGH | GATE_1_INTAKE | Gyan |
 | **CR-589** | Inventory improvement (list to come from owner; related CR-519/570/436/498/499/421) | P2 | HIGH | GATE_1_INTAKE | Abhishek |
 | **CR-590** | RFID support (use case and hardware to be defined) | P2 | HIGH | GATE_1_INTAKE | Gyan |
