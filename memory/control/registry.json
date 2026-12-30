@@ -39458,7 +39458,7 @@
       "assignee": "Gyan + Abhishek",
       "client": "ALL",
       "intake_doc": "change_requests/36_CR-549_DASHBOARD_WIDGET_REDESIGN_12_TILES_INTAKE.md",
-      "blocked_on": "BACKEND",
+      "blocked_on": "POS",
       "notes": "Owner directive during Batch C review. Depends on CR-543/544/546 backend (done). Backend: add revenue aggregations per risk tier, per event type, per channel, per customer type to insights-dashboard endpoint. Frontend: 12-tile grid, all clickable, row labels, risk bar in cancellations, 3 new audit widgets. Design mockup at design/DASHBOARD_WIDGET_REDESIGN_12_TILES_2026_11_17.html. 3 ODs open.",
       "release_target": "2026-11-20",
       "related": [
