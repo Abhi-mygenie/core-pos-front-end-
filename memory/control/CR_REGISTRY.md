@@ -1545,3 +1545,14 @@ Intake: `change_requests/FLUTTER_KDS_AND_WEB_EDIT_CONFIRM_TRACKING_INTAKE_2026-1
 
 Linked, no new ID: reports to selected employees → CR-424, CR-446; Razorpay enterprise → CR-447; Flutter KDS and web-order edit confirmation → CR-604, CR-605.
 Intake: `change_requests/OWNER_INTAKE_2026-12-31_REPORTS_CRM_EVENTS_EDC_FRESHSALES.md`. Open: OD-606-1, OD-607-1, OD-608-1, OD-424-1, OD-446-07.
+
+### 2026-12-31 INTAKE — CR-071 re-scope (role gating parity), no code
+| ID | Title | Sev | Risk | Status | Assignee |
+|---|---|---|---|---|---|
+| **CR-071** | Role gating parity with the Flutter POS — single parent, **Wave 1** (gates on existing keys) and **Wave 2** (waits for backend grants, flags, day lock) | **P0** | CRITICAL | GATE_1_INTAKE_COMPLETE 2026-12-31; Wave 1 ready for Gate 2 | Abhishek |
+| **CR-396** | Waiter Ready / Serve gates (frontend part) | P0 | HIGH | OPEN — covered by CR-071 Wave 1 (C-05); backend done | Abhishek (was Piyush) |
+| CR-579, CR-571 | Waiter table area; multiple-item cancellation | | | unchanged — kept separate from CR-071 (owner) | unchanged |
+
+Covered by CR-071 Wave 1, IDs stay open until Wave 1 owner smoke: BUG-720, BUG-470, BUG-721, BUG-766 (see `BUG_TRACKER.md`), CR-396.
+Backend state 2026-12-31: 14 new keys in the catalog, one-time grants not done (brief section 6).
+Intake: `change_requests/CR-071_ROLE_GATING_PARITY_INTAKE.md`. Open: OD-071-R1 to OD-071-R7. Handover: `handover/SESSION_HANDOVER_2026_12_31_CR071_RESCOPE.md`.

@@ -2505,3 +2505,14 @@ Intake doc: `change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md`. Not yet 
 | **BUG-777** | REQ-019 | Printer Agent settings reset after restart/refresh | HIGH | GATE_1_INTAKE |
 | **BUG-778** | REQ-022 | Old POS loyalty redeem option missing (tracking only) | HIGH | GATE_1_INTAKE |
 | Merged | REQ-005 | into BUG-771 (LM filter, previous calendar month) | | unchanged status |
+
+**2026-12-31 — CR-071 re-scope (INTAKE, no code): four bugs covered by CR-071 Wave 1.** (Also syncs the 2026-12-20 registry edits for BUG-470 and BUG-721.)
+
+| ID | Title | Sev | Risk | Status | Assignee |
+|---|---|---|---|---|---|
+| **BUG-720** | Restricted pages open by URL for a low-rights user | P0 | CRITICAL | OPEN — covered by CR-071 Wave 1 (C-10) | Abhishek |
+| **BUG-470** | Waiter can edit orders without `order_edit` (reopened 2026-12-20: no frontend gate exists) | P0 | HIGH | OPEN — covered by CR-071 Wave 1 (G-11) | Abhishek (was Gyan) |
+| **BUG-721** | Table card Print, Cancel and Collect not gated (scope widened 2026-12-20, C-04) | P0 | HIGH | OPEN — covered by CR-071 Wave 1 (C-04, C-14) | Abhishek |
+| **BUG-766** | Add Role form uses a fixed key list | P1 | HIGH | OPEN — covered by CR-071 Wave 1 (P-1) | Abhishek |
+
+No separate work on these IDs. Each closes when CR-071 Wave 1 passes owner smoke. Intake: `change_requests/CR-071_ROLE_GATING_PARITY_INTAKE.md`.
