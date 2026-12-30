@@ -30,6 +30,12 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <li><a href="#3-ask-b-day-closed-status">3. Ask B — day closed status</a></li>
 <li><a href="#4-questions">4. Questions</a></li>
 <li><a href="#5-change-log">5. Change log</a></li>
+<li><a href="#6-backend-verification-on-preprod-2026-12-31">6. Backend verification on preprod — 2026-12-31</a><ul>
+<li><a href="#61-keys-in-the-catalog-all-role-list">6.1 Keys in the catalog (all-role-list)</a></li>
+<li><a href="#62-one-time-grants">6.2 One-time grants</a></li>
+<li><a href="#63-open-points-for-the-backend-new-from-this-check">6.3 Open points for the backend (new, from this check)</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </nav>
@@ -502,6 +508,365 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 <tr>
 <td>2026-12-18</td>
 <td>C-04 frozen: table view uses the same gates as order view (<code>order_cancel</code>, <code>clear_payment</code>, <code>printer</code>). No new key, no new ask.</td>
+</tr>
+<tr>
+<td>2026-12-31</td>
+<td>Backend verification on preprod (read-only, one restaurant): all 14 keys A-1 to A-14 are in the catalog; no one-time grant done yet. New section 6 with the role-wise grant table and open points V-1 to V-6. No decision changed.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-backend-verification-on-preprod-2026-12-31">6. Backend verification on preprod — 2026-12-31</h2>
+<p><strong>What this is:</strong> a read-only check of what the backend has built so far against Ask A (section 2). <strong>Restaurant:</strong> The Goan Kitchen, Owner login, <code>preprod.mygenie.online</code>. <strong>Calls (all read-only, after login):</strong> <code>profile</code>, <code>all-role-list</code>, <code>role-list</code>, <code>role-master-list</code>, <code>employees-list</code>. Nothing was created or changed. <strong>Evidence:</strong> <code>evidence/CR-071/backend_verification_2026-12-31/</code> (tokens and personal data removed; <code>run1</code> = first check, <code>run2</code> = after the backend added the remaining keys).</p>
+<p><strong>Limits:</strong> one restaurant only. No low-rights login was used (all 4 employees of this restaurant are Owner). It is not yet proven that a ticked new key comes back in a user's profile, because no role holds a new key. Server-side enforcement (Q-1, Q-7, Q-9, Q-11) was not tested.</p>
+<h3 id="61-keys-in-the-catalog-all-role-list">6.1 Keys in the catalog (<code>all-role-list</code>)</h3>
+<p>Result: <strong>all 14 keys exist with the exact agreed spelling.</strong> First check: 4 of 14 (A-1 to A-4). Second check the same day: all 14. Catalog size 64 to 74 keys, nothing removed.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Key</th>
+<th>Module ID</th>
+<th>Catalog category</th>
+<th>Created</th>
+<th>First check</th>
+<th>Second check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A-1</td>
+<td><code>day_closure</code></td>
+<td>113</td>
+<td>report</td>
+<td>2026-12-18</td>
+<td>present</td>
+<td>present</td>
+</tr>
+<tr>
+<td>A-2</td>
+<td><code>expense_setup</code></td>
+<td>114</td>
+<td>frontend</td>
+<td>2026-12-18</td>
+<td>present</td>
+<td>present</td>
+</tr>
+<tr>
+<td>A-3</td>
+<td><code>credit_management</code></td>
+<td>115</td>
+<td>frontend</td>
+<td>2026-12-18</td>
+<td>present</td>
+<td>present</td>
+</tr>
+<tr>
+<td>A-4</td>
+<td><code>pms</code></td>
+<td>108</td>
+<td>frontend</td>
+<td>2026-12-07</td>
+<td>present</td>
+<td>present</td>
+</tr>
+<tr>
+<td>A-5</td>
+<td><code>expense_edit</code></td>
+<td>117</td>
+<td>frontend</td>
+<td>2026-12-31</td>
+<td>missing</td>
+<td>present</td>
+</tr>
+<tr>
+<td>A-6</td>
+<td><code>expense_delete</code></td>
+<td>118</td>
+<td>frontend</td>
+<td>2026-12-31</td>
+<td>missing</td>
+<td>present</td>
+</tr>
+<tr>
+<td>A-7</td>
+<td><code>operating_hours</code></td>
+<td>119</td>
+<td>frontend</td>
+<td>2026-12-31</td>
+<td>missing</td>
+<td>present</td>
+</tr>
+<tr>
+<td>A-8</td>
+<td><code>tax_gst</code></td>
+<td>120</td>
+<td>frontend</td>
+<td>2026-12-31</td>
+<td>missing</td>
+<td>present</td>
+</tr>
+<tr>
+<td>A-9</td>
+<td><code>payment_methods</code></td>
+<td>121</td>
+<td>frontend</td>
+<td>2026-12-31</td>
+<td>missing</td>
+<td>present</td>
+</tr>
+<tr>
+<td>A-10</td>
+<td><code>discount_types</code></td>
+<td>122</td>
+<td>frontend</td>
+<td>2026-12-31</td>
+<td>missing</td>
+<td>present</td>
+</tr>
+<tr>
+<td>A-11</td>
+<td><code>cancellation_reasons</code></td>
+<td>123</td>
+<td>frontend</td>
+<td>2026-12-31</td>
+<td>missing</td>
+<td>present</td>
+</tr>
+<tr>
+<td>A-12</td>
+<td><code>service_charge</code></td>
+<td>124</td>
+<td>frontend</td>
+<td>2026-12-31</td>
+<td>missing</td>
+<td>present</td>
+</tr>
+<tr>
+<td>A-13</td>
+<td><code>order_alerts</code></td>
+<td>125</td>
+<td>frontend</td>
+<td>2026-12-31</td>
+<td>missing</td>
+<td>present</td>
+</tr>
+<tr>
+<td>A-14</td>
+<td><code>test_notifications</code></td>
+<td>126</td>
+<td>frontend</td>
+<td>2026-12-31</td>
+<td>missing</td>
+<td>present</td>
+</tr>
+</tbody>
+</table></div>
+<p>This answers "please confirm for each key" in section 2 (exact string, category, module ID) from the API; the backend team has not confirmed it in writing.</p>
+<h3 id="62-one-time-grants">6.2 One-time grants</h3>
+<p>Result: <strong>not done.</strong> No role holds any of the 14 new keys, including Owner (Owner login and profile still return the same 50 permissions in both checks). The role list was identical in both checks. The default role templates (<code>role-master-list</code>, 10 templates) contain none of the new keys.</p>
+<p>Grants still missing on this restaurant, worked out by applying the section 2 rules to what each role holds today (13 roles, all "System Protected" and not editable from the app):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Grant</th>
+<th>Because the role has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accountant</td>
+<td>nothing</td>
+<td>none of the trigger keys</td>
+</tr>
+<tr>
+<td>BAR</td>
+<td><code>aggregator</code></td>
+<td><code>order</code></td>
+</tr>
+<tr>
+<td>Billing User</td>
+<td><code>day_closure</code>, <code>expense_setup</code>, <code>credit_management</code>, <code>pms</code></td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>aggregator</code></td>
+<td><code>order</code></td>
+</tr>
+<tr>
+<td>captain</td>
+<td><code>day_closure</code>, <code>expense_setup</code>, <code>credit_management</code>, <code>pms</code></td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>aggregator</code></td>
+<td><code>order</code></td>
+</tr>
+<tr>
+<td>Cashier</td>
+<td><code>day_closure</code>, <code>expense_setup</code>, <code>credit_management</code>, <code>pms</code></td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>aggregator</code></td>
+<td><code>order</code></td>
+</tr>
+<tr>
+<td>Delivery Boy</td>
+<td><code>day_closure</code>, <code>expense_setup</code>, <code>credit_management</code>, <code>pms</code></td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td>KDS</td>
+<td><code>aggregator</code></td>
+<td><code>order</code></td>
+</tr>
+<tr>
+<td>Manager</td>
+<td><code>day_closure</code>, <code>expense_setup</code>, <code>credit_management</code>, <code>pms</code></td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>aggregator</code></td>
+<td><code>order</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>clear_payment</code></td>
+<td><code>bill</code></td>
+</tr>
+<tr>
+<td>Owner</td>
+<td><code>day_closure</code>, <code>expense_setup</code>, <code>credit_management</code>, <code>pms</code></td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>expense_edit</code>, <code>expense_delete</code></td>
+<td><code>expence</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>operating_hours</code>, <code>tax_gst</code>, <code>payment_methods</code>, <code>discount_types</code>, <code>cancellation_reasons</code>, <code>service_charge</code>, <code>order_alerts</code>, <code>test_notifications</code></td>
+<td><code>restaurant_settings</code></td>
+</tr>
+<tr>
+<td>Station (Chef)</td>
+<td><code>day_closure</code>, <code>expense_setup</code>, <code>credit_management</code>, <code>pms</code></td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td>Waiter</td>
+<td><code>day_closure</code>, <code>expense_setup</code>, <code>credit_management</code>, <code>pms</code></td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>aggregator</code></td>
+<td><code>order</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>clear_payment</code></td>
+<td><code>bill</code></td>
+</tr>
+<tr>
+<td>Waiter(S)</td>
+<td><code>day_closure</code>, <code>expense_setup</code>, <code>credit_management</code>, <code>pms</code></td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>aggregator</code></td>
+<td><code>order</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>printer</code></td>
+<td><code>print_icon</code></td>
+</tr>
+<tr>
+<td>Waiter(T)</td>
+<td><code>day_closure</code>, <code>expense_setup</code>, <code>credit_management</code>, <code>pms</code></td>
+<td><code>pos</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>aggregator</code></td>
+<td><code>order</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Other restaurants can have different roles, so the backend should apply the rules, not copy this table.</p>
+<p>Grants that cannot be worked out from a key the role already holds (they depend on who does the work today); holders on this restaurant now:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Ask</th>
+<th>Held today by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>confirm_order</code></td>
+<td>Q-16</td>
+<td>Billing User, Owner</td>
+</tr>
+<tr>
+<td><code>assign_online_order</code></td>
+<td>Q-18</td>
+<td>Cashier, Owner</td>
+</tr>
+<tr>
+<td><code>physicalqty_master</code></td>
+<td>Q-19</td>
+<td>no role</td>
+</tr>
+<tr>
+<td><code>order_edit_access</code></td>
+<td>Q-4</td>
+<td>no role</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="63-open-points-for-the-backend-new-from-this-check">6.3 Open points for the backend (new, from this check)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V-1</td>
+<td>Do the one-time grants of section 2 and Q-6, Q-8 (table in 6.2). Until they are confirmed, React keeps each function on its current key (transition rule).</td>
+</tr>
+<tr>
+<td>V-2</td>
+<td>Should the new keys be added to the default role templates (<code>role-master-list</code>), so that newly set-up restaurants get them? Not asked before; owner to decide.</td>
+</tr>
+<tr>
+<td>V-3</td>
+<td><code>day_closure</code> is in the <code>report</code> category; the other 13 new keys are in <code>frontend</code>. Is that intended?</td>
+</tr>
+<tr>
+<td>V-4</td>
+<td>A key <code>kot_print</code> (id 116, created 2026-12-18) is in the catalog and is not in this brief. What is it for?</td>
+</tr>
+<tr>
+<td>V-5</td>
+<td>Not CR-071, seen in the same catalog: <code>razorpay_refund</code> appears 2 times (frontend id 111, backend id 107); <code>razorpay_manage</code> appears 2 times (frontend id 112, backend id 106). A role form that loads from the catalog (BUG-766) will show them twice.</td>
+</tr>
+<tr>
+<td>V-6</td>
+<td>Owner question, not a backend ask: the <code>pos</code> rule also gives Day Closure, Expense Setup, Credit Management and Rooms to floor roles that hold <code>pos</code> (here: Waiter, Waiter(S), Waiter(T), captain, Delivery Boy, Station (Chef)). This keeps today's behaviour (OQ-6, frozen). The owner has not changed it.</td>
 </tr>
 </tbody>
 </table></div></main></div></body></html>

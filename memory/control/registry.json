@@ -15530,7 +15530,7 @@
       "client": "ALL",
       "batch": "BATCH-A-2026-11-14",
       "blocked_on": "BACKEND",
-      "notes": "[2026-11-14 Gate 2 IA merged] IA: only rights Batch A needs; full app-wide wiring ON HOLD until all batches done. || [2026-11-14 owner decisions] Pulled into Batch A. | [2026-12-30 INTAKE] Owner re-raised 'role gating' in backlog list item 6; linked here (no new ID). Related: BUG-470, CR-396, BUG-720. | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md",
+      "notes": "[2026-11-14 Gate 2 IA merged] IA: only rights Batch A needs; full app-wide wiring ON HOLD until all batches done. || [2026-11-14 owner decisions] Pulled into Batch A. | [2026-12-30 INTAKE] Owner re-raised 'role gating' in backlog list item 6; linked here (no new ID). Related: BUG-470, CR-396, BUG-720. | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-31 BACKEND VERIFICATION, read-only, preprod, The Goan Kitchen] All 14 new keys A-1..A-14 exist in all-role-list (exact spelling). One-time grants NOT done: no role holds a new key; aggregator / clear_payment / printer grants also missing. Details and role-wise grant table: backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md section 6; evidence/CR-071/backend_verification_2026-12-31/. Status and gate unchanged.",
       "artifact_refs": [
         {
           "label": "Batch A owner decisions",
@@ -15546,6 +15546,11 @@
           "label": "Batch A IA summary",
           "path": "memory/impact/BATCH-A_IMPACT_ANALYSIS_SUMMARY_2026_11_14.md",
           "type": "impact"
+        },
+        {
+          "label": "Backend verification 2026-12-31",
+          "path": "memory/evidence/CR-071/backend_verification_2026-12-31/",
+          "type": "evidence"
         }
       ],
       "release_date": ""

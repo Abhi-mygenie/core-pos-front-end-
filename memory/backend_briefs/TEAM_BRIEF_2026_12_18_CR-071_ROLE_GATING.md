@@ -138,3 +138,91 @@ Owner rule (frozen, N-01): once a day is closed, nothing for that day can be edi
 | 2026-12-19 | OQ-1 confirmed: no React change; backend confirms `order_edit_access` in every catalog and grants it once to Owner and Manager if missing (Q-4). |
 | 2026-12-18 | C-05 frozen: Ready buttons on `Ready`, Serve buttons on `serve` (both existing). Q-10 (count and rename lowercase roles) and Q-11 added. No new key. |
 | 2026-12-18 | C-04 frozen: table view uses the same gates as order view (`order_cancel`, `clear_payment`, `printer`). No new key, no new ask. |
+| 2026-12-31 | Backend verification on preprod (read-only, one restaurant): all 14 keys A-1 to A-14 are in the catalog; no one-time grant done yet. New section 6 with the role-wise grant table and open points V-1 to V-6. No decision changed. |
+
+---
+
+## 6. Backend verification on preprod — 2026-12-31
+
+**What this is:** a read-only check of what the backend has built so far against Ask A (section 2). **Restaurant:** The Goan Kitchen, Owner login, `preprod.mygenie.online`. **Calls (all read-only, after login):** `profile`, `all-role-list`, `role-list`, `role-master-list`, `employees-list`. Nothing was created or changed. **Evidence:** `evidence/CR-071/backend_verification_2026-12-31/` (tokens and personal data removed; `run1` = first check, `run2` = after the backend added the remaining keys).
+
+**Limits:** one restaurant only. No low-rights login was used (all 4 employees of this restaurant are Owner). It is not yet proven that a ticked new key comes back in a user's profile, because no role holds a new key. Server-side enforcement (Q-1, Q-7, Q-9, Q-11) was not tested.
+
+### 6.1 Keys in the catalog (`all-role-list`)
+
+Result: **all 14 keys exist with the exact agreed spelling.** First check: 4 of 14 (A-1 to A-4). Second check the same day: all 14. Catalog size 64 to 74 keys, nothing removed.
+
+| # | Key | Module ID | Catalog category | Created | First check | Second check |
+|---|---|---|---|---|---|---|
+| A-1 | `day_closure` | 113 | report | 2026-12-18 | present | present |
+| A-2 | `expense_setup` | 114 | frontend | 2026-12-18 | present | present |
+| A-3 | `credit_management` | 115 | frontend | 2026-12-18 | present | present |
+| A-4 | `pms` | 108 | frontend | 2026-12-07 | present | present |
+| A-5 | `expense_edit` | 117 | frontend | 2026-12-31 | missing | present |
+| A-6 | `expense_delete` | 118 | frontend | 2026-12-31 | missing | present |
+| A-7 | `operating_hours` | 119 | frontend | 2026-12-31 | missing | present |
+| A-8 | `tax_gst` | 120 | frontend | 2026-12-31 | missing | present |
+| A-9 | `payment_methods` | 121 | frontend | 2026-12-31 | missing | present |
+| A-10 | `discount_types` | 122 | frontend | 2026-12-31 | missing | present |
+| A-11 | `cancellation_reasons` | 123 | frontend | 2026-12-31 | missing | present |
+| A-12 | `service_charge` | 124 | frontend | 2026-12-31 | missing | present |
+| A-13 | `order_alerts` | 125 | frontend | 2026-12-31 | missing | present |
+| A-14 | `test_notifications` | 126 | frontend | 2026-12-31 | missing | present |
+
+This answers "please confirm for each key" in section 2 (exact string, category, module ID) from the API; the backend team has not confirmed it in writing.
+
+### 6.2 One-time grants
+
+Result: **not done.** No role holds any of the 14 new keys, including Owner (Owner login and profile still return the same 50 permissions in both checks). The role list was identical in both checks. The default role templates (`role-master-list`, 10 templates) contain none of the new keys.
+
+Grants still missing on this restaurant, worked out by applying the section 2 rules to what each role holds today (13 roles, all "System Protected" and not editable from the app):
+
+| Role | Grant | Because the role has |
+|---|---|---|
+| Accountant | nothing | none of the trigger keys |
+| BAR | `aggregator` | `order` |
+| Billing User | `day_closure`, `expense_setup`, `credit_management`, `pms` | `pos` |
+|  | `aggregator` | `order` |
+| captain | `day_closure`, `expense_setup`, `credit_management`, `pms` | `pos` |
+|  | `aggregator` | `order` |
+| Cashier | `day_closure`, `expense_setup`, `credit_management`, `pms` | `pos` |
+|  | `aggregator` | `order` |
+| Delivery Boy | `day_closure`, `expense_setup`, `credit_management`, `pms` | `pos` |
+| KDS | `aggregator` | `order` |
+| Manager | `day_closure`, `expense_setup`, `credit_management`, `pms` | `pos` |
+|  | `aggregator` | `order` |
+|  | `clear_payment` | `bill` |
+| Owner | `day_closure`, `expense_setup`, `credit_management`, `pms` | `pos` |
+|  | `expense_edit`, `expense_delete` | `expence` |
+|  | `operating_hours`, `tax_gst`, `payment_methods`, `discount_types`, `cancellation_reasons`, `service_charge`, `order_alerts`, `test_notifications` | `restaurant_settings` |
+| Station (Chef) | `day_closure`, `expense_setup`, `credit_management`, `pms` | `pos` |
+| Waiter | `day_closure`, `expense_setup`, `credit_management`, `pms` | `pos` |
+|  | `aggregator` | `order` |
+|  | `clear_payment` | `bill` |
+| Waiter(S) | `day_closure`, `expense_setup`, `credit_management`, `pms` | `pos` |
+|  | `aggregator` | `order` |
+|  | `printer` | `print_icon` |
+| Waiter(T) | `day_closure`, `expense_setup`, `credit_management`, `pms` | `pos` |
+|  | `aggregator` | `order` |
+
+Other restaurants can have different roles, so the backend should apply the rules, not copy this table.
+
+Grants that cannot be worked out from a key the role already holds (they depend on who does the work today); holders on this restaurant now:
+
+| Key | Ask | Held today by |
+|---|---|---|
+| `confirm_order` | Q-16 | Billing User, Owner |
+| `assign_online_order` | Q-18 | Cashier, Owner |
+| `physicalqty_master` | Q-19 | no role |
+| `order_edit_access` | Q-4 | no role |
+
+### 6.3 Open points for the backend (new, from this check)
+
+| # | Point |
+|---|---|
+| V-1 | Do the one-time grants of section 2 and Q-6, Q-8 (table in 6.2). Until they are confirmed, React keeps each function on its current key (transition rule). |
+| V-2 | Should the new keys be added to the default role templates (`role-master-list`), so that newly set-up restaurants get them? Not asked before; owner to decide. |
+| V-3 | `day_closure` is in the `report` category; the other 13 new keys are in `frontend`. Is that intended? |
+| V-4 | A key `kot_print` (id 116, created 2026-12-18) is in the catalog and is not in this brief. What is it for? |
+| V-5 | Not CR-071, seen in the same catalog: `razorpay_refund` appears 2 times (frontend id 111, backend id 107); `razorpay_manage` appears 2 times (frontend id 112, backend id 106). A role form that loads from the catalog (BUG-766) will show them twice. |
+| V-6 | Owner question, not a backend ask: the `pos` rule also gives Day Closure, Expense Setup, Credit Management and Rooms to floor roles that hold `pos` (here: Waiter, Waiter(S), Waiter(T), captain, Delivery Boy, Station (Chef)). This keeps today's behaviour (OQ-6, frozen). The owner has not changed it. |
