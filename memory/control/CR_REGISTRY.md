@@ -1531,3 +1531,9 @@ Intake doc: `change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md`. Client A
 | Merged | REQ-020 / REQ-005 / REQ-018 / REQ-008 / REQ-012 | into CR-587 (Ownly via UrbanPiper) / BUG-771 / CR-571 / CR-590 (wallet + NFC/RFID) / CR-589 (inventory umbrella) | | unchanged status |
 
 Intake doc: `change_requests/REQ_TRACKER_INTAKE_2026-12-30.md`. REQ-007 removed by the owner. Agent-proposed priorities from earlier today reset to TBD.
+
+### 2026-12-30 INTAKE — Flutter app configuration (tracking only, enhancement)
+| **CR-604** | Flutter app: configuration to decide which orders go to the KDS and which do not | TBD | MEDIUM | GATE_1_INTAKE (tracking only) | Parth |
+| **CR-605** | Flutter app: configuration for web-order edit confirmation (same idea as `edit_order_confirm_web`, CR-586) | TBD | MEDIUM | GATE_1_INTAKE (tracking only) | Parth |
+
+Intake: `change_requests/FLUTTER_KDS_AND_WEB_EDIT_CONFIRM_TRACKING_INTAKE_2026-12-31.md`. Open: OD-604-1, OD-605-1.

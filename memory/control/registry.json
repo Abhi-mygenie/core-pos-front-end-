@@ -44216,18 +44216,74 @@
       "evidence": "evidence/REQ-TRACKER/REQ_TRACKER_EXTRACT_2026-12-30.md (section REQ-023)",
       "source": "OWNER-REPORTED via MyGenie Bug & Feature Tracker, tab Requirements (2026-12-30) - REQ-023",
       "notes": "Sheet priority P0 (reference only). Money, tax and print: CRITICAL gate flow. Priority/severity intentionally TBD: team reviews all intakes and sets priority (owner 2026-12-30). Assignee Parth = owner override for the whole tracker intake."
+    },
+    {
+      "sprint_key": "TBD",
+      "client": "ALL",
+      "assignee": "Parth",
+      "registered_date": "2026-12-30",
+      "area": "Settings / Configuration",
+      "risk": "MEDIUM",
+      "id": "CR-604",
+      "type": "CR",
+      "platform": "Flutter app (tracking only)",
+      "title": "Flutter app: configuration to decide which orders go to KDS and which do not",
+      "priority": "TBD",
+      "severity": "TBD",
+      "status": "GATE_1_INTAKE — TRACKING ONLY (Flutter app)",
+      "gate": "GATE_1_INTAKE",
+      "code_reality": "NOT IN THIS REPO (Flutter app). Web POS only has KDS station view and station config pages",
+      "duplicate_check": "RELATED to BUG-067, BUG-288; not a duplicate",
+      "related": [
+        "BUG-067",
+        "BUG-288"
+      ],
+      "blast_radius": "N/A in this repo (Flutter app); web POS unchanged",
+      "blocked_on": "Flutter team + backend to confirm setting keys; no web POS work",
+      "intake_doc": "change_requests/FLUTTER_KDS_AND_WEB_EDIT_CONFIRM_TRACKING_INTAKE_2026-12-31.md",
+      "evidence": "none (owner text only)",
+      "source": "OWNER-REPORTED 2026-12-30 (chat)",
+      "notes": "Owner: the Flutter app needs a setting that decides which orders are sent to the KDS. Rule set (by order source, type, station) not defined yet: OD-604-1. Tracking entry only, enhancement. Enhancement. Priority TBD (team reviews all intakes). Assignee Parth carried over from the tracker intake rule; owner to confirm."
+    },
+    {
+      "sprint_key": "TBD",
+      "client": "ALL",
+      "assignee": "Parth",
+      "registered_date": "2026-12-30",
+      "area": "Settings / Configuration",
+      "risk": "MEDIUM",
+      "id": "CR-605",
+      "type": "CR",
+      "platform": "Flutter app (tracking only)",
+      "title": "Flutter app: configuration for web-order edit confirmation (edit_order_confirm_web)",
+      "priority": "TBD",
+      "severity": "TBD",
+      "status": "GATE_1_INTAKE — TRACKING ONLY (Flutter app)",
+      "gate": "GATE_1_INTAKE",
+      "code_reality": "Web POS: setting added by CR-586 (GATE_5A). Flutter app: NOT IN THIS REPO",
+      "duplicate_check": "RELATED to CR-586, CR-552; not a duplicate",
+      "related": [
+        "CR-586",
+        "CR-552"
+      ],
+      "blast_radius": "N/A in this repo (Flutter app); web POS unchanged",
+      "blocked_on": "Flutter team + backend to confirm setting keys; no web POS work",
+      "intake_doc": "change_requests/FLUTTER_KDS_AND_WEB_EDIT_CONFIRM_TRACKING_INTAKE_2026-12-31.md",
+      "evidence": "none (owner text only)",
+      "source": "OWNER-REPORTED 2026-12-30 (chat)",
+      "notes": "Owner: the Flutter app needs a setting to control confirmation when a web order is edited. Reading: the same behaviour as the web setting edit_order_confirm_web (Yes/No) that CR-586 adds to the web POS General Settings. Assumption to confirm: OD-605-1. Tracking entry only, enhancement. Enhancement. Priority TBD (team reviews all intakes). Assignee Parth carried over from the tracker intake rule; owner to confirm."
     }
   ],
   "meta": {
     "last_updated": "2026-12-30",
-    "last_action": "INTAKE (REQ tracker): 17 new (BUG-772..778, CR-594..603; BUG-774 closed by owner) + 5 merges (CR-587=REQ-020, BUG-771=REQ-005, CR-571=REQ-018, CR-590=REQ-008, CR-589=REQ-012). Priority TBD, assignee Parth. REQ-007 excluded by owner.",
+    "last_action": "INTAKE (tracking only): CR-604 Flutter KDS routing config, CR-605 Flutter web-order edit confirmation config registered (GATE_1_INTAKE).",
     "current_gate": "5A",
     "last_qa_batch": "CR-528 + CR-546 (Audit Report v3) 2026-11-18",
     "last_qa_date": "2026-11-18",
     "qa_group_c_report": "test_reports/QA_REPORT_GROUP_C_2026_07_31.md",
     "gate_5b_complete": true,
-    "total": 1264,
-    "total_items": 1264,
+    "total": 1266,
+    "total_items": 1266,
     "last_session": {
       "date": "2026-12-25",
       "handover": "handover/SESSION_HANDOVER_XMAS_26TH_RELEASE_2026_12_25.md",
@@ -44325,6 +44381,19 @@
       "attachments": "evidence/REQ-TRACKER/",
       "pushed": [],
       "next": "Team review of all intakes and priorities, then Planning"
+    },
+    {
+      "date": "2026-12-30",
+      "type": "INTAKE (tracking only, no code)",
+      "items": [
+        "CR-604",
+        "CR-605"
+      ],
+      "status": "Registered GATE_1_INTAKE, Flutter tracking",
+      "handover": "change_requests/FLUTTER_KDS_AND_WEB_EDIT_CONFIRM_TRACKING_INTAKE_2026-12-31.md",
+      "attachments": "",
+      "pushed": [],
+      "next": "Team review"
     }
   ]
 }
