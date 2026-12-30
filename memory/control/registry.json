@@ -44295,7 +44295,7 @@
       "evidence": "none (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (chat)",
       "id": "CR-606",
-      "title": "CRM event notifications: CRM sends an event to the right person (for example purchase order to vendor, room check-in)",
+      "title": "POS sends business events to the CRM (for example purchase order to vendor, room check-in); the CRM sends the WhatsApp message",
       "area": "CRM / Customer Intelligence",
       "risk": "HIGH",
       "status": "GATE_1_INTAKE",
@@ -44306,9 +44306,9 @@
         "CR-421",
         "CR-367"
       ],
-      "blast_radius": "UNKNOWN until backend and CRM scope it",
+      "blast_radius": "UNKNOWN until CRM scopes the event API; POS side is outbound event calls from order, PO and PMS flows",
       "blocked_on": "BACKEND",
-      "notes": "Owner: check with CRM where an event can be sent to the respective user, for example purchase order to a vendor, check-in into a room. Framework only; event list to be decided later (OD-606-1). Priority TBD (team reviews all intakes). Assignee Abhishek owner-confirmed."
+      "notes": "Owner clarification 2026-12-30: POS sends the event to the CRM, and the CRM sends the WhatsApp message to the respective user. POS does not send WhatsApp itself. Framework only; event list to be decided later (OD-606-1). Needs a CRM event-receive API and WhatsApp templates (backend/CRM). Priority TBD (team reviews all intakes). Assignee Abhishek owner-confirmed."
     },
     {
       "sprint_key": "TBD",
@@ -44367,7 +44367,7 @@
   ],
   "meta": {
     "last_updated": "2026-12-30",
-    "last_action": "INTAKE (no code): CR-606 CRM event notifications, CR-607 Razorpay EDC, CR-608 Freshsales to SQL registered (GATE_1_INTAKE). Duplicates linked: CR-447, CR-604, CR-605. Notes added to CR-424, CR-446.",
+    "last_action": "INTAKE (no code): CR-606 POS events to CRM (CRM sends WhatsApp), CR-607 Razorpay EDC, CR-608 Freshsales to SQL registered (GATE_1_INTAKE). Duplicates linked: CR-447, CR-604, CR-605. Notes added to CR-424, CR-446.",
     "current_gate": "5A",
     "last_qa_batch": "CR-528 + CR-546 (Audit Report v3) 2026-11-18",
     "last_qa_date": "2026-11-18",

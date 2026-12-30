@@ -1539,7 +1539,7 @@ Intake doc: `change_requests/REQ_TRACKER_INTAKE_2026-12-30.md`. REQ-007 removed 
 Intake: `change_requests/FLUTTER_KDS_AND_WEB_EDIT_CONFIRM_TRACKING_INTAKE_2026-12-31.md`. Open: OD-604-1, OD-605-1.
 
 ### 2026-12-30 INTAKE — reports to employees, CRM events, Razorpay EDC, Freshsales to SQL
-| **CR-606** | CRM event notifications (for example purchase order to vendor, room check-in) | TBD | HIGH | GATE_1_INTAKE | Abhishek |
+| **CR-606** | POS sends events to the CRM (purchase order to vendor, room check-in); CRM sends the WhatsApp | TBD | HIGH | GATE_1_INTAKE | Abhishek |
 | **CR-607** | Razorpay EDC (card machine) integration | TBD | CRITICAL | GATE_1_INTAKE | Abhishek |
 | **CR-608** | Freshsales CRM keys integrated with SQL (subscription start/end date, plan purchased, id) | TBD | HIGH | GATE_1_INTAKE | Abhishek |
 
