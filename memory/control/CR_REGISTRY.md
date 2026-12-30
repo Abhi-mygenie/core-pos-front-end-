@@ -1499,3 +1499,18 @@ Full handover: `memory/handover/SESSION_HANDOVER_2026_12_21_FULL.md` (attachment
 - 2026-12-26 IMPLEMENTATION: **CR-584 IMPLEMENTED** (GATE_5A; PD-584-1 `qty3` taken as approved with the Gate 4 GO). Mocked-data browser checks pass. Pending: live preprod M1/M6, OD-584-J. CR-136 / CR-138 / CR-578 to re-baseline on top of CR-584. CR-585 still GATE_3_PLAN_READY.
 - 2026-12-26 IMPLEMENTATION: **CR-585 IMPLEMENTED** (GATE_5A). CRM Profile tile (14th), `CrmProfileView` / `CrmImportReview` / `CrmProfileEditor`, `crmProfileService`, `crmProfileTransform`, `CRM_PROFILE` constant. 26/26 jest. Testing-agent fixes: R-BUG-001/018/025. Pending: preprod M1, M3-M9 (69 + Mantri 675 only, log writes), backend B-585-3..6, production backend live. Outlet 69 review = 21 rows (plan said 19).
 - 2026-12-26 SESSION CLOSE: implementation batch handover `handover/SESSION_HANDOVER_2026_12_26_IMPLEMENTATION_BATCH.md`; `main` updated (backup branch of old main kept).
+
+### 2026-12-30 INTAKE — Owner backlog (items 4–13)
+| ID | Title | Pri | Risk | Status | Assignee |
+|---|---|---|---|---|---|
+| **CR-587** | Integration-only items: frontend work waiting for backend confirmation (scope unclear, OD-587-1) | P2 | MEDIUM | GATE_1_INTAKE | Gyan |
+| **CR-588** | Subscription module (kind and scope to be defined step by step; related CR-446) | P2 | HIGH | GATE_1_INTAKE | Gyan |
+| **CR-589** | Inventory improvement (list to come from owner; related CR-519/570/436/498/499/421) | P2 | HIGH | GATE_1_INTAKE | Abhishek |
+| **CR-590** | RFID support (use case and hardware to be defined) | P2 | HIGH | GATE_1_INTAKE | Gyan |
+| **CR-591** | PMS for non-AIOSELL properties (parent; related CR-358): sub-items CR-591-A reservation, -B check-in/out, -C housekeeping, -D captain app integration | P1 | HIGH | GATE_1_INTAKE | Parth |
+| **CR-592** | Customer feedback capture (related CR-581, different goal) | P2 | MEDIUM | GATE_1_INTAKE | Gyan |
+| **CR-593** | Customer count (pax) per table at order entry | P2 | HIGH | GATE_1_INTAKE | Abhishek |
+| CR-071 update | Owner re-raised role gating (item 6); linked, no new ID | | | unchanged | |
+| CR-571 update | Owner re-raised multi-cancel by checkbox (item 8); linked, no new ID | | | unchanged | |
+
+Intake doc: `change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md`. Client ALL. Priorities are agent-classified; owner to confirm.

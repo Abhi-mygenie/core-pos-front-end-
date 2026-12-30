@@ -2488,3 +2488,8 @@ Intake: `change_requests/DEC_SPRINT_REPORTS_INTAKE_2026-12-24.md` · Evidence: `
 | **BUG-767** | Weighted item: 125 gm became 130 gm; Kg/L quick picks (owner-cut scope) | P1 | HIGH | **IMPLEMENTED 2026-12-26** (GATE_5A; jest 23/23; browser checks pending) | Abhishek |
 
 - 2026-12-26: finish lint gate fix — added missing `API_NAME_TO_METHOD_ID` import in `CollectPaymentPanel.jsx` (pre-existing; prepaid-order payment layout path, BUG-672). One line, not covered by testing_agent; owner smoke: open Collect Bill on a prepaid order.
+
+### 2026-12-30 INTAKE — BUG-771
+| **BUG-771** | Reports: Last Month shows blanks; first open sometimes blank until the pre-selected filter is clicked again; long ranges time out (related BUG-612/719/722, CR-422, BUG-704) | **P1** | HIGH | GATE_1_INTAKE 2026-12-30 | Abhishek |
+
+Intake doc: `change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md`. Not yet reproduced; OD-771-1 (which reports, repro steps). Timeout part is backend-blocked.
