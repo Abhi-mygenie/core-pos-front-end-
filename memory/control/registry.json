@@ -32908,7 +32908,7 @@
       "registered": "2026-10-15",
       "registered_by": "INTAKE agent",
       "risk": "HIGH",
-      "notes": "DEFERRED — big CR. Owner to provide BSP API details for WhatsApp channel. Email confirmed needed. Scope: per-report send action + email template + WhatsApp BSP integration.",
+      "notes": "DEFERRED — big CR. Owner to provide BSP API details for WhatsApp channel. Email confirmed needed. Scope: per-report send action + email template + WhatsApp BSP integration. | [2026-12-30 INTAKE] Owner also wants reports sent by email and WhatsApp to selected employees. Open OD-424-1: which employees receive which report. Related CR-446.",
       "priority": "P1",
       "blocked_by": "BACKEND",
       "assignee": "Gyan"
@@ -34712,7 +34712,7 @@
         "OD-446-05",
         "OD-446-06"
       ],
-      "notes": "from TT-014",
+      "notes": "from TT-014 | [2026-12-30 INTAKE] Owner also wants reports sent by email and WhatsApp to selected employees. Open OD-446-07: employee selection per report. Related CR-424.",
       "blocked_by": "BACKEND",
       "assignee": "Gyan",
       "priority": "P2"
@@ -34738,7 +34738,7 @@
         "OD-447-03",
         "OD-447-04"
       ],
-      "notes": "from TT-017, TT-022",
+      "notes": "from TT-017, TT-022 | [2026-12-30 INTAKE] Owner repeated: Razorpay enterprise integration. Duplicate of this item, no new ID. Related CR-607 (Razorpay EDC).",
       "priority": "P1",
       "blocked_by": "BACKEND",
       "assignee": "Gyan",
@@ -44252,7 +44252,7 @@
       "intake_doc": "change_requests/FLUTTER_KDS_AND_WEB_EDIT_CONFIRM_TRACKING_INTAKE_2026-12-31.md",
       "evidence": "none (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (chat)",
-      "notes": "Owner: the Flutter app needs a setting that decides which orders are sent to the KDS. Rule set (by order source, type, station) not defined yet: OD-604-1. Tracking entry only, enhancement. Enhancement. Priority TBD (team reviews all intakes). Assignee Parth carried over from the tracker intake rule; owner to confirm. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Flutter team + backend to confirm setting keys; no web POS work"
+      "notes": "Owner: the Flutter app needs a setting that decides which orders are sent to the KDS. Rule set (by order source, type, station) not defined yet: OD-604-1. Tracking entry only, enhancement. Enhancement. Priority TBD (team reviews all intakes). Assignee Parth carried over from the tracker intake rule; owner to confirm. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Flutter team + backend to confirm setting keys; no web POS work | [2026-12-30 INTAKE] Owner repeated this request (Flutter, tracking only, enhancement). Duplicate, no new ID."
     },
     {
       "sprint_key": "TBD",
@@ -44280,19 +44280,101 @@
       "intake_doc": "change_requests/FLUTTER_KDS_AND_WEB_EDIT_CONFIRM_TRACKING_INTAKE_2026-12-31.md",
       "evidence": "none (owner text only)",
       "source": "OWNER-REPORTED 2026-12-30 (chat)",
-      "notes": "Owner: the Flutter app needs a setting to control confirmation when a web order is edited. Reading: the same behaviour as the web setting edit_order_confirm_web (Yes/No) that CR-586 adds to the web POS General Settings. Assumption to confirm: OD-605-1. Tracking entry only, enhancement. Enhancement. Priority TBD (team reviews all intakes). Assignee Parth carried over from the tracker intake rule; owner to confirm. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Flutter team + backend to confirm setting keys; no web POS work"
+      "notes": "Owner: the Flutter app needs a setting to control confirmation when a web order is edited. Reading: the same behaviour as the web setting edit_order_confirm_web (Yes/No) that CR-586 adds to the web POS General Settings. Assumption to confirm: OD-605-1. Tracking entry only, enhancement. Enhancement. Priority TBD (team reviews all intakes). Assignee Parth carried over from the tracker intake rule; owner to confirm. | [2026-12-30 Blocked-on cleanup] previous Blocked on: Flutter team + backend to confirm setting keys; no web POS work | [2026-12-30 INTAKE] Owner repeated this request (Flutter, tracking only, enhancement). Duplicate, no new ID."
+    },
+    {
+      "sprint_key": "TBD",
+      "client": "ALL",
+      "assignee": "Abhishek",
+      "registered_date": "2026-12-30",
+      "type": "CR",
+      "priority": "TBD",
+      "severity": "TBD",
+      "gate": "GATE_1_INTAKE",
+      "intake_doc": "change_requests/OWNER_INTAKE_2026-12-31_REPORTS_CRM_EVENTS_EDC_FRESHSALES.md",
+      "evidence": "none (owner text only)",
+      "source": "OWNER-REPORTED 2026-12-30 (chat)",
+      "id": "CR-606",
+      "title": "CRM event notifications: CRM sends an event to the right person (for example purchase order to vendor, room check-in)",
+      "area": "CRM / Customer Intelligence",
+      "risk": "HIGH",
+      "status": "GATE_1_INTAKE",
+      "code_reality": "NONE",
+      "duplicate_check": "RELATED to CR-573, CR-421, CR-367; not a duplicate",
+      "related": [
+        "CR-573",
+        "CR-421",
+        "CR-367"
+      ],
+      "blast_radius": "UNKNOWN until backend and CRM scope it",
+      "blocked_on": "BACKEND",
+      "notes": "Owner: check with CRM where an event can be sent to the respective user, for example purchase order to a vendor, check-in into a room. Framework only; event list to be decided later (OD-606-1). Priority TBD (team reviews all intakes). Assignee Abhishek owner-confirmed."
+    },
+    {
+      "sprint_key": "TBD",
+      "client": "ALL",
+      "assignee": "Abhishek",
+      "registered_date": "2026-12-30",
+      "type": "CR",
+      "priority": "TBD",
+      "severity": "TBD",
+      "gate": "GATE_1_INTAKE",
+      "intake_doc": "change_requests/OWNER_INTAKE_2026-12-31_REPORTS_CRM_EVENTS_EDC_FRESHSALES.md",
+      "evidence": "none (owner text only)",
+      "source": "OWNER-REPORTED 2026-12-30 (chat)",
+      "id": "CR-607",
+      "title": "Razorpay EDC (card machine) integration for in-person card payments",
+      "area": "Payments / Coupons / Credit",
+      "risk": "CRITICAL",
+      "status": "GATE_1_INTAKE",
+      "code_reality": "NONE for EDC. Razorpay payment link and refund code exists (paymentLinkService.js, razorpayRefundService.js)",
+      "duplicate_check": "DISTINCT; related to CR-447, CR-165",
+      "related": [
+        "CR-447",
+        "CR-165"
+      ],
+      "blast_radius": "LARGE: payment flow, settlement, reports",
+      "blocked_on": "OWNER",
+      "notes": "Owner: Razorpay EDC integration. Open: provider and hardware, result handling, refunds and settlement (OD-607-1). Money path, CRITICAL, full gate flow and owner approval needed. Priority TBD. Assignee Abhishek owner-confirmed."
+    },
+    {
+      "sprint_key": "TBD",
+      "client": "ALL",
+      "assignee": "Abhishek",
+      "registered_date": "2026-12-30",
+      "type": "CR",
+      "priority": "TBD",
+      "severity": "TBD",
+      "gate": "GATE_1_INTAKE",
+      "intake_doc": "change_requests/OWNER_INTAKE_2026-12-31_REPORTS_CRM_EVENTS_EDC_FRESHSALES.md",
+      "evidence": "none (owner text only)",
+      "source": "OWNER-REPORTED 2026-12-30 (chat)",
+      "id": "CR-608",
+      "title": "Freshsales CRM keys integrated with SQL: subscription start date, end date, plan purchased, id",
+      "area": "CRM / Customer Intelligence",
+      "risk": "HIGH",
+      "status": "GATE_1_INTAKE",
+      "code_reality": "NONE (no Freshsales reference in code)",
+      "duplicate_check": "DISTINCT; related to CR-588, CR-585",
+      "related": [
+        "CR-588",
+        "CR-585"
+      ],
+      "blast_radius": "UNKNOWN until backend scopes the SQL side",
+      "blocked_on": "BACKEND",
+      "notes": "Owner: Freshsales CRM keys need to be integrated with SQL for subscription start date, end date, plan purchased and id. Master and sync direction open (OD-608-1). Keys must go through the secure secrets flow, never in chat or docs. Priority TBD. Assignee Abhishek owner-confirmed."
     }
   ],
   "meta": {
     "last_updated": "2026-12-30",
-    "last_action": "INTAKE (tracking only): CR-604 Flutter KDS routing config, CR-605 Flutter web-order edit confirmation config registered (GATE_1_INTAKE).",
+    "last_action": "INTAKE (no code): CR-606 CRM event notifications, CR-607 Razorpay EDC, CR-608 Freshsales to SQL registered (GATE_1_INTAKE). Duplicates linked: CR-447, CR-604, CR-605. Notes added to CR-424, CR-446.",
     "current_gate": "5A",
     "last_qa_batch": "CR-528 + CR-546 (Audit Report v3) 2026-11-18",
     "last_qa_date": "2026-11-18",
     "qa_group_c_report": "test_reports/QA_REPORT_GROUP_C_2026_07_31.md",
     "gate_5b_complete": true,
-    "total": 1266,
-    "total_items": 1266,
+    "total": 1269,
+    "total_items": 1269,
     "last_session": {
       "date": "2026-12-25",
       "handover": "handover/SESSION_HANDOVER_XMAS_26TH_RELEASE_2026_12_25.md",
@@ -44403,6 +44485,20 @@
       "attachments": "",
       "pushed": [],
       "next": "Team review"
+    },
+    {
+      "date": "2026-12-30",
+      "type": "INTAKE (no code)",
+      "items": [
+        "CR-606",
+        "CR-607",
+        "CR-608"
+      ],
+      "status": "Registered GATE_1_INTAKE; linked CR-424, CR-446, CR-447, CR-604, CR-605",
+      "handover": "change_requests/OWNER_INTAKE_2026-12-31_REPORTS_CRM_EVENTS_EDC_FRESHSALES.md",
+      "attachments": "",
+      "pushed": [],
+      "next": "Team review of priorities, then Planning"
     }
   ]
 }

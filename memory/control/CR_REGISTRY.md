@@ -1537,3 +1537,11 @@ Intake doc: `change_requests/REQ_TRACKER_INTAKE_2026-12-30.md`. REQ-007 removed 
 | **CR-605** | Flutter app: configuration for web-order edit confirmation (same idea as `edit_order_confirm_web`, CR-586) | TBD | MEDIUM | GATE_1_INTAKE (tracking only) | Parth |
 
 Intake: `change_requests/FLUTTER_KDS_AND_WEB_EDIT_CONFIRM_TRACKING_INTAKE_2026-12-31.md`. Open: OD-604-1, OD-605-1.
+
+### 2026-12-30 INTAKE — reports to employees, CRM events, Razorpay EDC, Freshsales to SQL
+| **CR-606** | CRM event notifications (for example purchase order to vendor, room check-in) | TBD | HIGH | GATE_1_INTAKE | Abhishek |
+| **CR-607** | Razorpay EDC (card machine) integration | TBD | CRITICAL | GATE_1_INTAKE | Abhishek |
+| **CR-608** | Freshsales CRM keys integrated with SQL (subscription start/end date, plan purchased, id) | TBD | HIGH | GATE_1_INTAKE | Abhishek |
+
+Linked, no new ID: reports to selected employees → CR-424, CR-446; Razorpay enterprise → CR-447; Flutter KDS and web-order edit confirmation → CR-604, CR-605.
+Intake: `change_requests/OWNER_INTAKE_2026-12-31_REPORTS_CRM_EVENTS_EDC_FRESHSALES.md`. Open: OD-606-1, OD-607-1, OD-608-1, OD-424-1, OD-446-07.
