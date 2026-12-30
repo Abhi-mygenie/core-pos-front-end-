@@ -1556,3 +1556,11 @@ Intake: `change_requests/OWNER_INTAKE_2026-12-31_REPORTS_CRM_EVENTS_EDC_FRESHSAL
 Covered by CR-071 Wave 1, IDs stay open until Wave 1 owner smoke: BUG-720, BUG-470, BUG-721, BUG-766 (see `BUG_TRACKER.md`), CR-396.
 Backend state 2026-12-31: 14 new keys in the catalog, one-time grants not done (brief section 6).
 Intake: `change_requests/CR-071_ROLE_GATING_PARITY_INTAKE.md`. Open: OD-071-R1 to OD-071-R7. Handover: `handover/SESSION_HANDOVER_2026_12_31_CR071_RESCOPE.md`.
+
+### 2026-12-31 INTAKE CLOSED — CR-071 final structure (replaces the wave block above), no code
+| ID | Title | Sev | Risk | Status | Assignee |
+|---|---|---|---|---|---|
+| **CR-071** | Role gating parity with the Flutter POS — single parent, **7 slices** (role form; entry points; order and table cards; order entry, payment, print; settings and aggregator; reports, customer, stock; day lock) | **P0** | CRITICAL | GATE_1_INTAKE_COMPLETE 2026-12-31 — BACKEND-BLOCKED until backend readiness is validated (Step 0) | Abhishek |
+| **CR-396** | Waiter Ready / Serve gates (frontend part) | P0 | HIGH | Covered by CR-071 Slice 3 | Abhishek (was Piyush) |
+
+Owner decision: no start in parts; the two-wave split is withdrawn. Start condition R-1 to R-7 (keys PASS on one restaurant; one-time grants NOT DONE). One Impact Analysis for the whole CR, then one plan per slice; slices 1 to 6 released together, day lock separately. Covered: BUG-766 (Slice 1), BUG-720 (Slice 2), BUG-470, BUG-721, CR-396 (Slice 3). Open: OD-071-R1 to R8. Intake: `change_requests/CR-071_ROLE_GATING_PARITY_INTAKE.md`.

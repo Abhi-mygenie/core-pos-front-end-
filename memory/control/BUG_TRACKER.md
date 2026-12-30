@@ -2516,3 +2516,5 @@ Intake doc: `change_requests/BATCH_INTAKE_2026_12_30_OWNER_BACKLOG.md`. Not yet 
 | **BUG-766** | Add Role form uses a fixed key list | P1 | HIGH | OPEN — covered by CR-071 Wave 1 (P-1) | Abhishek |
 
 No separate work on these IDs. Each closes when CR-071 Wave 1 passes owner smoke. Intake: `change_requests/CR-071_ROLE_GATING_PARITY_INTAKE.md`.
+
+**2026-12-31 (later) — CR-071 intake CLOSED: wave split withdrawn, bugs now mapped to slices.** BUG-766 → CR-071 Slice 1 (role form); BUG-720 → Slice 2 (entry points); BUG-470, BUG-721 → Slice 3 (order and table cards). No separate work; each ID closes with its slice. CR-071 starts only after backend readiness is validated. Intake: `change_requests/CR-071_ROLE_GATING_PARITY_INTAKE.md`.

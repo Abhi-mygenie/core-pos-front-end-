@@ -1,31 +1,36 @@
-# SESSION HANDOVER — CR-071 re-scope and backend verification (2026-12-31)
+# SESSION HANDOVER — CR-071 re-scope, intake closed (2026-12-31)
 
-**From:** INTAKE agent (Role 1) · **To:** PLANNING (Role 2), Gate 2 for CR-071 Wave 1 · **Entry doc:** `change_requests/CR-071_ROLE_GATING_PARITY_INTAKE.md`
+**From:** INTAKE agent (Role 1) · **To:** whoever validates backend readiness (Step 0), then PLANNING (Role 2) · **Entry doc:** `change_requests/CR-071_ROLE_GATING_PARITY_INTAKE.md`
 
 ## 0. State header
-- **Sprint:** dec_sprint (CR-071). **Branch:** `stuck_release` (remote `23c6754f` holds the backend verification; this re-scope was pushed to `stuck_release` on owner instruction the same day; owner rule: push only when told).
-- **Shipped this session:** CR-071 re-scoped (GATE_1_INTAKE_COMPLETE, two waves); five items marked covered by Wave 1; backend verification recorded (brief section 6 + evidence).
+- **Sprint:** dec_sprint (CR-071). **Branch:** `stuck_release`. The earlier two-wave version is commit `799e88fc`; the final 7-slice version was pushed to `stuck_release` on owner instruction the same day (owner rule: push only when told).
+- **Shipped this session:** backend verification (brief section 6 + evidence, pushed); CR-071 re-scoped and intake CLOSED: one parent, 7 slices, starts only after backend readiness is validated.
 - **No app code, no testing agent.** Nothing was tested with a low-rights login.
-- **Blocked:** Wave 2 on backend grants, flags and day lock. Wave 1 release (not planning) on OD-071-R2.
+- **Blocked:** the whole CR on the backend (Step 0, R-2 to R-7).
 
-## 1. What changed
-- `registry.json`: CR-071 (title, status, gate, `covers`, `waves`, `open_decisions`, blocked_on POS); BUG-720, BUG-470, BUG-721, CR-396, BUG-766 (status "GATE_1_INTAKE — COVERED BY CR-071 WAVE 1", `covered_by`, assignee Abhishek, previous values kept in notes); CR-579, CR-571 (note only: kept separate). Total unchanged at 1,269.
-- `CR_REGISTRY.md`, `BUG_TRACKER.md`, `CONTROL_DASHBOARD.md`: dated blocks added. The 2026-12-20 registry edits for BUG-470 and BUG-721, which were never mirrored in the trackers, are now mirrored.
-- New: `change_requests/CR-071_ROLE_GATING_PARITY_INTAKE.md`, this file.
-- Earlier the same day (pushed): brief section 6, `evidence/CR-071/backend_verification_2026-12-31/`, rebuilt `frontend/public/CR-071_BACKEND_BRIEF_2026_12_18.*`.
+## 1. Owner decisions taken
+1. CR-071 is the single parent. BUG-766, BUG-720, BUG-470, BUG-721, CR-396 are covered by it and close with their slice. CR-579 and CR-571 stay separate.
+2. No start in parts. The two-wave split recorded earlier today (commit `799e88fc`) is withdrawn; intake doc section 5 keeps the mapping.
+3. Start condition: the backend has delivered everything and it is validated (intake doc section 4, Step 0).
+4. Plan: one Impact Analysis for the whole CR; 7 slices, each with its own plan, Gate 4 GO, QA with low-rights logins and owner smoke; one regression; slices 1 to 6 released together, slice 7 (day lock) separately.
+5. One assignee for the family: Abhishek. P0 unchanged.
 
-## 2. Backend state (read-only checks on preprod, The Goan Kitchen, Owner login)
-- All 14 keys A-1 to A-14 exist in `all-role-list` (exact spelling). `day_closure` is in category `report`, the rest in `frontend`.
-- No one-time grant is done: no role holds a new key; `aggregator`, `clear_payment`, `printer` grants also missing. Checked three times on 2026-12-31; the third check came after the backend said keys and roles were added and showed no change (same 13 roles, same 4 Owner employees). Ask the backend which restaurant and environment they changed.
-- Open backend points V-1 to V-6 in the brief, section 6.3.
+## 2. What changed in the documents
+- `registry.json`: CR-071 (title, status BACKEND-BLOCKED, `start_condition`, `slices`, `covers`, `open_decisions`; `waves` removed); BUG-720, BUG-470, BUG-721, CR-396, BUG-766 (status "GATE_1_INTAKE — COVERED BY CR-071 SLICE n", `covered_by`, `slice`, assignee Abhishek, previous values in notes); CR-579, CR-571 (note only). Total 1,269.
+- `CR_REGISTRY.md`, `BUG_TRACKER.md`, `CONTROL_DASHBOARD.md`: dated blocks (the later block replaces the wave block). The 2026-12-20 registry edits for BUG-470 and BUG-721 are now mirrored in the trackers.
+- `change_requests/CR-071_ROLE_GATING_PARITY_INTAKE.md` (new), this file (new). Brief section 6 and `evidence/CR-071/backend_verification_2026-12-31/` (pushed earlier).
 
-## 3. Owner decisions open
-OD-071-R1 to OD-071-R7 (intake doc section 9). The important one for Wave 1 is **R2**: gates on existing keys hide buttons from roles that never had the key (for example `Ready` is held only by Owner on The Goan Kitchen), and system roles cannot be edited from the app.
+## 3. Backend state (read-only checks on preprod, The Goan Kitchen, Owner login)
+- R-1 PASS: all 14 keys A-1 to A-14 are in `all-role-list` (exact spelling). `day_closure` is in category `report`, the rest in `frontend`.
+- R-2 NOT DONE: no role holds a new key; `aggregator`, `clear_payment`, `printer` grants also missing. Checked three times on 2026-12-31; the third check, after the backend said keys and roles were added, showed no change (13 roles, 4 Owner employees). Ask the backend which restaurant and environment they changed.
+- R-3 to R-7 not checked or not delivered. Open backend points V-1 to V-6: brief section 6.3.
 
-## 4. Where the next agent picks up
-1. PLANNING Gate 2 (Impact Analysis) for **Wave 1** only (intake doc section 4, W1-1 to W1-12). Read the frozen report first; do not reopen frozen items. Check `FILE_OWNERSHIP.md` and the R5 hotspots. The old `impact/CR-071_IMPACT_ANALYSIS.md` (14 Nov) is out of date.
-2. Planning must decide with the owner whether the Wave 1 page guards and landing rule use today's sidebar keys (`pos`) until Wave 2 moves the sidebar (transition rule), since `order` is not held by every role that has `pos`.
-3. Test roles and employees on preprod are needed before any QA (OD-071-R5). Use the secure key card for logins; never write passwords in documents.
-4. Re-run the read-only backend check before Wave 2 planning.
-5. Remove `frontend/public/CR-071_*` before any production deploy.
-6. Do not stage `.emergent/stripped_env_names` or `.emergent/cron/`.
+## 4. Open owner decisions
+OD-071-R1 to OD-071-R8 (intake doc section 9). R1 and R4 are needed before the backend runs the grants. R2 (role review per restaurant) is needed before release. R8 is new: keep the one-release old-OR-new key rule for Print and Collect?
+
+## 5. Where the next agent picks up
+1. **Do not plan or code yet.** Re-run the read-only backend check when the backend reports delivery (the method is in brief section 6; the evidence folder shows the files to compare). Record each run in the brief.
+2. When R-1 to R-7 pass: PLANNING Gate 2, one Impact Analysis for the whole CR. Read the frozen report first; do not reopen frozen items. Check `FILE_OWNERSHIP.md` and the R5 hotspots.
+3. Logins only through the secure key card; never write passwords in documents.
+4. Remove `frontend/public/CR-071_*` before any production deploy.
+5. Do not stage `.emergent/stripped_env_names` or `.emergent/cron/`.

@@ -15494,12 +15494,12 @@
     },
     {
       "id": "CR-071",
-      "title": "Role gating parity with the Flutter POS (one function, one permission) — parent, Wave 1 and Wave 2",
+      "title": "Role gating parity with the Flutter POS (one function, one permission) — parent, 7 slices",
       "type": "CR",
       "priority": "P0",
       "severity": "P0",
       "risk": "CRITICAL",
-      "status": "GATE_1_INTAKE_COMPLETE 2026-12-31 — re-scoped: Wave 1 (existing keys) ready for planning; Wave 2 waits for backend grants",
+      "status": "GATE_1_INTAKE_COMPLETE 2026-12-31 — BACKEND-BLOCKED: starts after backend readiness is validated (Step 0); plan = 7 slices",
       "gate": "GATE_1_INTAKE_COMPLETE",
       "sprint_key": "dec_sprint",
       "reopened": "2026-12-17",
@@ -15536,8 +15536,8 @@
       "assignee": "Abhishek",
       "client": "ALL",
       "batch": "BATCH-A-2026-11-14",
-      "blocked_on": "POS",
-      "notes": "[2026-11-14 Gate 2 IA merged] IA: only rights Batch A needs; full app-wide wiring ON HOLD until all batches done. || [2026-11-14 owner decisions] Pulled into Batch A. | [2026-12-30 INTAKE] Owner re-raised 'role gating' in backlog list item 6; linked here (no new ID). Related: BUG-470, CR-396, BUG-720. | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-31 BACKEND VERIFICATION, read-only, preprod, The Goan Kitchen] All 14 new keys A-1..A-14 exist in all-role-list (exact spelling). One-time grants NOT done: no role holds a new key; aggregator / clear_payment / printer grants also missing. Details and role-wise grant table: backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md section 6; evidence/CR-071/backend_verification_2026-12-31/. Status and gate unchanged. | [2026-12-31 INTAKE RE-SCOPE, owner approved] CR-071 is the single parent in two waves. Wave 1 = gates on existing keys, goes to planning now. Wave 2 = everything that needs backend grants, flags or the day lock. Five items are covered by Wave 1 and close with it: BUG-720, BUG-470, BUG-721, CR-396, BUG-766. CR-579 and CR-571 stay separate (owner). Previous title: App-Wide Role Gating / Permission Consumer Wiring (Migration Phase 3 — DEFERRED). Previous Blocked on: BACKEND (now POS for Wave 1 planning; Wave 2 is backend-blocked). Owner decisions OD-071-R1..R7 in change_requests/CR-071_ROLE_GATING_PARITY_INTAKE.md.",
+      "blocked_on": "BACKEND",
+      "notes": "[2026-11-14 Gate 2 IA merged] IA: only rights Batch A needs; full app-wide wiring ON HOLD until all batches done. || [2026-11-14 owner decisions] Pulled into Batch A. | [2026-12-30 INTAKE] Owner re-raised 'role gating' in backlog list item 6; linked here (no new ID). Related: BUG-470, CR-396, BUG-720. | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-31 BACKEND VERIFICATION, read-only, preprod, The Goan Kitchen] All 14 new keys A-1..A-14 exist in all-role-list (exact spelling). One-time grants NOT done: no role holds a new key; aggregator / clear_payment / printer grants also missing. Details and role-wise grant table: backend_briefs/TEAM_BRIEF_2026_12_18_CR-071_ROLE_GATING.md section 6; evidence/CR-071/backend_verification_2026-12-31/. Status and gate unchanged. | [2026-12-31 INTAKE RE-SCOPE, owner approved] CR-071 is the single parent in two waves. Wave 1 = gates on existing keys, goes to planning now. Wave 2 = everything that needs backend grants, flags or the day lock. Five items are covered by Wave 1 and close with it: BUG-720, BUG-470, BUG-721, CR-396, BUG-766. CR-579 and CR-571 stay separate (owner). Previous title: App-Wide Role Gating / Permission Consumer Wiring (Migration Phase 3 — DEFERRED). Previous Blocked on: BACKEND (now POS for Wave 1 planning; Wave 2 is backend-blocked). Owner decisions OD-071-R1..R7 in change_requests/CR-071_ROLE_GATING_PARITY_INTAKE.md. | [2026-12-31 INTAKE CLOSED, owner decision] The two-wave split of earlier today is withdrawn. CR-071 starts only after the backend has delivered everything and that is validated (Step 0, R-1..R-7). Plan: one Impact Analysis for the whole CR, then 7 slices each with its own plan, Gate 4 GO, QA and owner smoke; slices 1-6 released together, slice 7 (day lock) separately. Blocked on BACKEND again. New open decision OD-071-R8 (keep the one-release old-OR-new key rule for Print and Collect?).",
       "artifact_refs": [
         {
           "label": "Batch A owner decisions",
@@ -15575,10 +15575,6 @@
         "CR-396",
         "BUG-766"
       ],
-      "waves": {
-        "wave_1": "W1-1..W1-12, existing keys, no backend dependency for planning",
-        "wave_2": "W2-1..W2-12, waits for grants A-1..A-14, Q-6/Q-8/Q-12/Q-14/Q-15/Q-16/Q-18/Q-19, day lock B-1/B-3/B-4"
-      },
       "open_decisions": [
         "OD-071-R1",
         "OD-071-R2",
@@ -15586,8 +15582,19 @@
         "OD-071-R4",
         "OD-071-R5",
         "OD-071-R6",
-        "OD-071-R7"
-      ]
+        "OD-071-R7",
+        "OD-071-R8"
+      ],
+      "start_condition": "Step 0 of the intake doc: R-1 keys (PASS on one restaurant), R-2 one-time grants (NOT DONE), R-3 order flags, R-4 day lock support, R-5 server enforcement, R-6 written answers, R-7 test roles and employees",
+      "slices": {
+        "1": "Role form (BUG-766)",
+        "2": "Entry points: login block, landing, page guards, sidebar on final keys (BUG-720)",
+        "3": "Order and table cards (BUG-470, BUG-721, CR-396)",
+        "4": "Order entry, payment and print",
+        "5": "Settings and Aggregator",
+        "6": "Reports, customer, stock",
+        "7": "Day lock, expense edit/delete (released separately)"
+      }
     },
     {
       "id": "CR-072",
@@ -30253,21 +30260,22 @@
       "type": "BUG",
       "severity": "P0",
       "risk": "HIGH",
-      "status": "GATE_1_INTAKE — COVERED BY CR-071 WAVE 1 (G-11); ID closes together with CR-071 Wave 1",
+      "status": "GATE_1_INTAKE — COVERED BY CR-071 SLICE 3 (G-11); ID closes together with that slice; waits for CR-071 start condition",
       "sprint_key": "oct_bug_batch",
       "area": "Permissions / Security",
       "source": "OWNER-REPORTED",
       "registered": "2026-09-27",
       "classification": "FE_BUG",
-      "notes": "CONFIRMED FE_BUG — no edit_order permission key exists in OrderEntry.jsx. updateQuantity / cart mutations are not permission-gated. Permissions checked: cancel, food, transfer_table, merge_table, food_transfer, customer_management, bill, discount, print_icon. Edit is missing. | 2026-10-22: Backend reports CLOSED. Moved to SMOKE for owner verification. | 2026-12-20: reopened by CR-071 (FROZEN investigation). The frontend has no `order_edit` consumer; fix is part of the CR-071 order-card gates (G-11). | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-31 CR-071 RE-SCOPE, owner approved] Covered by CR-071 Wave 1 (G-11); no separate work. ID stays open and closes when Wave 1 passes owner smoke. Previous status: OPEN — REOPENED 2026-12-20 (CR-071 investigation: Edit button not gated; covered by gate G-11 `order_edit`; backend closed its part 2026-10-22, frontend gate open). Previous assignee: Gyan; now Abhishek (one owner for the CR-071 family).",
+      "notes": "CONFIRMED FE_BUG — no edit_order permission key exists in OrderEntry.jsx. updateQuantity / cart mutations are not permission-gated. Permissions checked: cancel, food, transfer_table, merge_table, food_transfer, customer_management, bill, discount, print_icon. Edit is missing. | 2026-10-22: Backend reports CLOSED. Moved to SMOKE for owner verification. | 2026-12-20: reopened by CR-071 (FROZEN investigation). The frontend has no `order_edit` consumer; fix is part of the CR-071 order-card gates (G-11). | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-31 CR-071 RE-SCOPE, owner approved] Covered by CR-071 Wave 1 (G-11); no separate work. ID stays open and closes when Wave 1 passes owner smoke. Previous status: OPEN — REOPENED 2026-12-20 (CR-071 investigation: Edit button not gated; covered by gate G-11 `order_edit`; backend closed its part 2026-10-22, frontend gate open). Previous assignee: Gyan; now Abhishek (one owner for the CR-071 family). | [2026-12-31 later] Wave split withdrawn by owner; now covered by CR-071 Slice 3. Starts with CR-071 after backend readiness is validated. Blocked on set to BACKEND with CR-071 (previous: None).",
       "assignee": "Abhishek",
       "priority": "P0",
       "release_date": "",
       "covered_by": "CR-071",
-      "wave": "Wave 1",
       "related": [
         "CR-071"
-      ]
+      ],
+      "slice": "Slice 3",
+      "blocked_on": "BACKEND"
     },
     {
       "id": "BUG-471",
@@ -30615,20 +30623,21 @@
       "type": "CR",
       "severity": "P0",
       "risk": "HIGH",
-      "status": "GATE_1_INTAKE — COVERED BY CR-071 WAVE 1 (C-05); ID closes together with CR-071 Wave 1",
+      "status": "GATE_1_INTAKE — COVERED BY CR-071 SLICE 3 (C-05); ID closes together with that slice; waits for CR-071 start condition",
       "sprint_key": "oct_cr_batch",
       "area": "Permissions / Security",
       "source": "OWNER-REPORTED",
       "registered": "2026-09-27",
-      "notes": "Waiter should be able to take orders but only serve items assigned to their tables/sections. Separate from BUG-470 (which is about edit permission missing). This is a new permission scope feature. | 2026-10-22: External team reports DONE. Moved to SMOKE for owner verification. | 2026-12-20: CR-071 investigation found the frontend gate is not built (serve / Ready gates decided in C-05); backend done, frontend open. | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-31 CR-071 RE-SCOPE, owner approved] Covered by CR-071 Wave 1 (C-05); no separate work. ID stays open and closes when Wave 1 passes owner smoke. Previous status: BACKEND DONE — FRONTEND OPEN (2026-12-20, CR-071). Previous assignee: Piyush; now Abhishek (one owner for the CR-071 family).",
+      "notes": "Waiter should be able to take orders but only serve items assigned to their tables/sections. Separate from BUG-470 (which is about edit permission missing). This is a new permission scope feature. | 2026-10-22: External team reports DONE. Moved to SMOKE for owner verification. | 2026-12-20: CR-071 investigation found the frontend gate is not built (serve / Ready gates decided in C-05); backend done, frontend open. | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-31 CR-071 RE-SCOPE, owner approved] Covered by CR-071 Wave 1 (C-05); no separate work. ID stays open and closes when Wave 1 passes owner smoke. Previous status: BACKEND DONE — FRONTEND OPEN (2026-12-20, CR-071). Previous assignee: Piyush; now Abhishek (one owner for the CR-071 family). | [2026-12-31 later] Wave split withdrawn by owner; now covered by CR-071 Slice 3. Starts with CR-071 after backend readiness is validated. Blocked on set to BACKEND with CR-071 (previous: None).",
       "assignee": "Abhishek",
       "priority": "P0",
       "release_date": "",
       "covered_by": "CR-071",
-      "wave": "Wave 1",
       "related": [
         "CR-071"
-      ]
+      ],
+      "slice": "Slice 3",
+      "blocked_on": "BACKEND"
     },
     {
       "id": "CR-397",
@@ -41220,10 +41229,10 @@
       "client": "ALL",
       "source": "QA_REPORT_NOV_SPRINT_2026-11-19.md (QA-FOUND) | merged into main (renumbered from BUG-713) 2026-11-19",
       "intake_doc": "change_requests/MERGE_QA_NOV_SPRINT_2026_11_19.md",
-      "status": "GATE_1_INTAKE — COVERED BY CR-071 WAVE 1 (C-10, 5.10); ID closes together with CR-071 Wave 1",
+      "status": "GATE_1_INTAKE — COVERED BY CR-071 SLICE 2 (C-10, 5.10); ID closes together with that slice; waits for CR-071 start condition",
       "gate": "GATE_1",
       "current_gate": 1,
-      "blocked_on": "",
+      "blocked_on": "BACKEND",
       "registered_date": "2026-11-19",
       "release_date": "2026-11-30",
       "id": "BUG-720",
@@ -41231,14 +41240,14 @@
       "priority": "P0",
       "risk": "CRITICAL",
       "duplicate_check": "DISTINCT",
-      "notes": "[OWNER OVERRIDE 2026-11-19: priority forced to P0, release 2026-11-17] [QA severity MAJOR] Low-rights user can deep-link to /settings, /menu, /employees, /inventory-*, /pms/* — App.js L253-289 use ProtectedRoute not PermissionRoute. /employees exposes all staff email+phone with editable password/role/status. Only reports routes are gated. QA Group 4. | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-31 CR-071 RE-SCOPE, owner approved] Covered by CR-071 Wave 1 (C-10, 5.10); no separate work. ID stays open and closes when Wave 1 passes owner smoke. Previous status: GATE_1_INTAKE 2026-11-19 — registered; awaiting G2 IA. Previous assignee: Abhishek; now Abhishek (one owner for the CR-071 family).",
+      "notes": "[OWNER OVERRIDE 2026-11-19: priority forced to P0, release 2026-11-17] [QA severity MAJOR] Low-rights user can deep-link to /settings, /menu, /employees, /inventory-*, /pms/* — App.js L253-289 use ProtectedRoute not PermissionRoute. /employees exposes all staff email+phone with editable password/role/status. Only reports routes are gated. QA Group 4. | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-31 CR-071 RE-SCOPE, owner approved] Covered by CR-071 Wave 1 (C-10, 5.10); no separate work. ID stays open and closes when Wave 1 passes owner smoke. Previous status: GATE_1_INTAKE 2026-11-19 — registered; awaiting G2 IA. Previous assignee: Abhishek; now Abhishek (one owner for the CR-071 family). | [2026-12-31 later] Wave split withdrawn by owner; now covered by CR-071 Slice 2. Starts with CR-071 after backend readiness is validated. Blocked on set to BACKEND with CR-071 (previous: '').",
       "severity": "P0",
       "rebatch": "B1-PERMISSIONS",
       "covered_by": "CR-071",
-      "wave": "Wave 1",
       "related": [
         "CR-071"
-      ]
+      ],
+      "slice": "Slice 2"
     },
     {
       "type": "BUG",
@@ -41248,10 +41257,10 @@
       "client": "ALL",
       "source": "QA_REPORT_NOV_SPRINT_2026-11-19.md (QA-FOUND) | merged into main (renumbered from BUG-714) 2026-11-19",
       "intake_doc": "change_requests/MERGE_QA_NOV_SPRINT_2026_11_19.md",
-      "status": "GATE_1_INTAKE — COVERED BY CR-071 WAVE 1 (C-04, C-14); ID closes together with CR-071 Wave 1",
+      "status": "GATE_1_INTAKE — COVERED BY CR-071 SLICE 3 (C-04, C-14); ID closes together with that slice; waits for CR-071 start condition",
       "gate": "GATE_1",
       "current_gate": 1,
-      "blocked_on": "",
+      "blocked_on": "BACKEND",
       "registered_date": "2026-11-19",
       "release_date": "2026-11-30",
       "id": "BUG-721",
@@ -41259,14 +41268,14 @@
       "priority": "P0",
       "risk": "HIGH",
       "duplicate_check": "RELATED BUG-711, CR-515",
-      "notes": "[OWNER OVERRIDE 2026-11-19: priority forced to P0, release 2026-11-17] [QA severity MAJOR] Dashboard TableCard Print KOT (print-btn-*) and YTC Cancel (cancel-btn-*) not gated by print_icon/order_cancel. ChannelColumn L321 does not pass canPrintBill/canCancelOrder to TableCard (OrderCard is gated). Captain could print/cancel. QA Group 4. | PRIORITY RE-GRADED 2026-11-20 (owner): P0->P1; moved P0->P1 fix handover. | 2026-12-20: scope widened by CR-071 C-04 / C-14: table view and order view use the same gate per button (`order_cancel`, `clear_payment`, `printer`); card tap not gated. | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-31 CR-071 RE-SCOPE, owner approved] Covered by CR-071 Wave 1 (C-04, C-14); no separate work. ID stays open and closes when Wave 1 passes owner smoke. Previous status: OPEN — scope widened 2026-12-20 (CR-071 C-04 / C-14). Previous assignee: Abhishek; now Abhishek (one owner for the CR-071 family).",
+      "notes": "[OWNER OVERRIDE 2026-11-19: priority forced to P0, release 2026-11-17] [QA severity MAJOR] Dashboard TableCard Print KOT (print-btn-*) and YTC Cancel (cancel-btn-*) not gated by print_icon/order_cancel. ChannelColumn L321 does not pass canPrintBill/canCancelOrder to TableCard (OrderCard is gated). Captain could print/cancel. QA Group 4. | PRIORITY RE-GRADED 2026-11-20 (owner): P0->P1; moved P0->P1 fix handover. | 2026-12-20: scope widened by CR-071 C-04 / C-14: table view and order view use the same gate per button (`order_cancel`, `clear_payment`, `printer`); card tap not gated. | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-31 CR-071 RE-SCOPE, owner approved] Covered by CR-071 Wave 1 (C-04, C-14); no separate work. ID stays open and closes when Wave 1 passes owner smoke. Previous status: OPEN — scope widened 2026-12-20 (CR-071 C-04 / C-14). Previous assignee: Abhishek; now Abhishek (one owner for the CR-071 family). | [2026-12-31 later] Wave split withdrawn by owner; now covered by CR-071 Slice 3. Starts with CR-071 after backend readiness is validated. Blocked on set to BACKEND with CR-071 (previous: '').",
       "severity": "P0",
       "rebatch": "B1-PERMISSIONS",
       "covered_by": "CR-071",
-      "wave": "Wave 1",
       "related": [
         "CR-071"
-      ]
+      ],
+      "slice": "Slice 3"
     },
     {
       "type": "BUG",
@@ -43088,7 +43097,7 @@
       "id": "BUG-766",
       "type": "BUG",
       "title": "Add Role form: permission modules are not dynamic — rendered from a frozen static catalog (52/53 keys), so new backend modules/permissions don't appear",
-      "status": "GATE_1_INTAKE — COVERED BY CR-071 WAVE 1 (P-1, C-05, C-06); ID closes together with CR-071 Wave 1",
+      "status": "GATE_1_INTAKE — COVERED BY CR-071 SLICE 1 (P-1, C-05, C-06); ID closes together with that slice; waits for CR-071 start condition",
       "gate": "GATE_1_INTAKE",
       "priority": "P1",
       "severity": "P1",
@@ -43104,14 +43113,14 @@
         "CR-069",
         "CR-071"
       ],
-      "blocked_on": "POS",
+      "blocked_on": "BACKEND",
       "blast_radius": "MEDIUM (RoleFormView.jsx + permissionCatalog.js + roleService.js)",
       "source": "OWNER-REPORTED 2026-12-18 + AGENT-CONFIRMED in code",
       "evidence": "evidence/BUG-766/add_role_static_permissions.png (Add Role form, 0/53 hardcoded permissions)",
       "intake_doc": "change_requests/DEC_SPRINT_BATCH_INTAKE_2_2026-12-18.md",
-      "notes": "Confidence CONFIRMED. Static catalog means backend-added modules never surface in the UI. Risk HIGH (permissions). OPEN: confirm backend exposes a dynamic catalog to drive the form. | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: Check: does a backend endpoint already return the full permission/module catalog? (getAllRoleList maps permissionCatalog) | [2026-12-31 CR-071 RE-SCOPE, owner approved] Covered by CR-071 Wave 1 (P-1, C-05, C-06); no separate work. ID stays open and closes when Wave 1 passes owner smoke. Previous status: GATE_1_INTAKE. Previous assignee: Abhishek; now Abhishek (one owner for the CR-071 family).",
+      "notes": "Confidence CONFIRMED. Static catalog means backend-added modules never surface in the UI. Risk HIGH (permissions). OPEN: confirm backend exposes a dynamic catalog to drive the form. | [2026-12-30 STATE] STUCK: role gating family; waits for owner slice split of CR-071 + backend key grants (A-1..A-14, Q-1..Q-19). Details: handover/SESSION_HANDOVER_2026_12_30_STUCK_RELEASE.md | [2026-12-30 Blocked-on cleanup] previous Blocked on: Check: does a backend endpoint already return the full permission/module catalog? (getAllRoleList maps permissionCatalog) | [2026-12-31 CR-071 RE-SCOPE, owner approved] Covered by CR-071 Wave 1 (P-1, C-05, C-06); no separate work. ID stays open and closes when Wave 1 passes owner smoke. Previous status: GATE_1_INTAKE. Previous assignee: Abhishek; now Abhishek (one owner for the CR-071 family). | [2026-12-31 later] Wave split withdrawn by owner; now covered by CR-071 Slice 1. Starts with CR-071 after backend readiness is validated. Blocked on set to BACKEND with CR-071 (previous: 'POS').",
       "covered_by": "CR-071",
-      "wave": "Wave 1"
+      "slice": "Slice 1"
     },
     {
       "id": "BUG-767",
@@ -44428,7 +44437,7 @@
   ],
   "meta": {
     "last_updated": "2026-12-31",
-    "last_action": "INTAKE (no code): CR-071 re-scoped into Wave 1 and Wave 2 (GATE_1_INTAKE_COMPLETE). BUG-720, BUG-470, BUG-721, CR-396, BUG-766 covered by CR-071 Wave 1. CR-579 and CR-571 kept separate. Backend verification: 14 keys in catalog, grants not done.",
+    "last_action": "INTAKE CLOSED (no code): CR-071 re-scoped as one parent in 7 slices; starts only after backend readiness is validated (Step 0). BUG-766 (Slice 1), BUG-720 (Slice 2), BUG-470, BUG-721, CR-396 (Slice 3) covered. CR-579 and CR-571 kept separate. Backend: 14 keys in catalog, grants not done.",
     "current_gate": "5A",
     "last_qa_batch": "CR-528 + CR-546 (Audit Report v3) 2026-11-18",
     "last_qa_date": "2026-11-18",
@@ -44572,11 +44581,11 @@
         "CR-396",
         "BUG-766"
       ],
-      "status": "CR-071 GATE_1_INTAKE_COMPLETE, two waves; five items covered by Wave 1; CR-579 and CR-571 separate",
+      "status": "CR-071 GATE_1_INTAKE_COMPLETE, intake closed; 7-slice plan; BACKEND-BLOCKED until Step 0 passes; five items covered; CR-579 and CR-571 separate",
       "handover": "handover/SESSION_HANDOVER_2026_12_31_CR071_RESCOPE.md",
       "attachments": "",
       "pushed": [],
-      "next": "PLANNING Gate 2 for CR-071 Wave 1; owner decisions OD-071-R1..R7"
+      "next": "Step 0 backend readiness validation (R-1..R-7); then PLANNING Gate 2, one Impact Analysis for the whole CR"
     }
   ]
 }
